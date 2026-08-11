@@ -1,0 +1,24 @@
+# Risk Register
+
+Records identified risks, their classification, and mitigation status.
+
+| ID | Risk | Class | Likelihood | Impact | Mitigation | Owner | Status |
+|---|---|---|---|---|---|---|---|
+| R-0001 | No product source tree exists; repository is empty except for governance scaffold | Structural | Certain | High | Resolved by Phase 1 Sprint 1 (P1-001 creates governance; P1-002–P1-010 build the foundation) | M5 | Open (mitigated by Phase 1 execution) |
+| R-0002 | No lockfiles or frozen toolchain evidence exist | Reproducibility | Certain | High | P1-002 pins toolchains and generates all three lockfiles | M5 | Open (P1-002) |
+| R-0003 | No Pattern Master / human technical team | Authority | Certain | Critical | Standing constraint (MOI §9); all high-risk work caps at AI_IMPLEMENTED_PENDING_HUMAN_REVIEW; does not block synthetic Phase 1 work | Product Owner | Open (ongoing) |
+| R-0004 | Gate zero not passed — no SME-approved trouser block, ease, POM, formulas, fit evidence, or commercial rights | Authority | Certain | Critical | Does not block Phase 1 synthetic work; blocks Phase 2 production-rule development; tracked as SME_REQUIRED | Product Owner / Pattern SME | Open (Gate zero) |
+| R-0005 | Gerber 14.2 / Optitex 2022 round-trip testing is a future external-environment requirement | External | Certain | High | Documented as FUTURE requirement; not described as completed evidence; no DXF compatibility claims made without testing | M1 | Open (future) |
+
+## Schema
+
+| Column | Description |
+|---|---|
+| ID | Unique risk identifier (R-NNNNN) |
+| Risk | Description of the risk |
+| Class | Structural / Reproducibility / Authority / Security / Privacy / External / Operational |
+| Likelihood | Certain / High / Medium / Low |
+| Impact | Critical / High / Medium / Low |
+| Mitigation | How the risk is being addressed |
+| Owner | Module or role responsible |
+| Status | Open / Mitigated / Closed / Accepted |

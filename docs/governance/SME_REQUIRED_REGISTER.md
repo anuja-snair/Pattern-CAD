@@ -1,0 +1,29 @@
+# SME-Required Register
+
+Records items that require a human Pattern Master or Pattern SME before they can
+proceed. Per MOI §4.5, only an authorised human Pattern Master or Pattern SME may
+approve production blocks, drafting formulas, ease policies, alteration rules,
+rule precedence, POM definitions, construction tolerances, fit acceptance,
+production-ready patterns, and promotion of pattern-learning candidates.
+
+Until the Pattern Master joins, these items remain `SME_REQUIRED`.
+
+| ID | Issue | Component | Missing Input | Reason Human Authority Needed | Blocks Pilot | Blocks Production | Blocks GA | Status |
+|---|---|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — | — | — |
+
+*No SME-required items registered yet.*
+
+## Schema
+
+| Column | Description |
+|---|---|
+| ID | Unique identifier (SME-NNNN) |
+| Issue | Related issue ID |
+| Component | Affected component |
+| Missing Input | What is missing |
+| Reason Human Authority Needed | Why an AI model cannot supply this |
+| Blocks Pilot | Yes / No |
+| Blocks Production | Yes / No |
+| Blocks GA | Yes / No |
+| Status | Open / Resolved / Deferred |

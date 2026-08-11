@@ -1,0 +1,58 @@
+# Secrets and environment
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Build artifacts
+target/
+dist/
+build/
+.next/
+out/
+*.wasm
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+.desktop.ini
+
+# Test and coverage
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+*.lcov
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/

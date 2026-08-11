@@ -1,0 +1,19 @@
+# =============================================================================
+# OWNER_REQUIRED
+#
+# No enforceable owner identity has yet been configured.
+# A valid GitHub username or team MUST be added before remote branch protection
+# is activated.
+#
+# To configure: replace the placeholder line below with the appropriate
+# GitHub handle, e.g.:
+#   *       @product-owner-username
+#   *       @pattern-cad/engineering
+#
+# This placeholder satisfies the P1-001 scaffold requirement.
+# Functional CODEOWNERS enforcement is PENDING Product Owner input and
+# GitHub remote configuration.
+# =============================================================================
+
+# PLACEHOLDER — NO VALID OWNER CONFIGURED
+# *       OWNER_REQUIRED

@@ -1,0 +1,80 @@
+{
+  "manifest_version": "1.0",
+  "generated": "2026-08-11",
+  "generated_by": "GLM 5.2 — P1-001 implementation",
+  "workspace": {
+    "path": "/Volumes/Samsung 2TB Aju/Macbook Files/Documents/Project SECom/New Projects/CAD Project/LLM Handoff",
+    "note": "External specification workspace. Sources are referenced by path and digest; binaries are NOT copied into this repository."
+  },
+  "materialised_sources": [
+    {
+      "id": "MOI",
+      "name": "Revised Master Operating Instruction",
+      "version": "v1.0",
+      "date": "2026-08-09",
+      "external_path": "MASTER_OPERATING_INSTRUCTION.md",
+      "authority": "controlling",
+      "supersedes": null,
+      "sha256": "f63d67378aceb7a3faf5c416c5a054f5cf1c177ac4746270aac95db2ef971f91"
+    },
+    {
+      "id": "PHASE0_DPR",
+      "name": "Phase 0 Revised DPR and LLM Handoff",
+      "version": "v1.0",
+      "date": "2026-08-09",
+      "external_path": "Phase 0/Pattern_CAD_v3_Revised_DPR_and_LLM_Handoff.pdf",
+      "authority": "controlling",
+      "supersedes": null,
+      "sha256": "6a8fc60c0cdb3127c454b0d0f6c357f8b1418ae6a1a7b9da0f14ff5f4a25591f"
+    },
+    {
+      "id": "PHASE0_HANDOFF",
+      "name": "Phase 0 Complete LLM Handoff",
+      "version": "v1.0",
+      "date": "2026-08-09",
+      "external_path": "Phase 0/Pattern_CAD_v3_Complete_LLM_Handoff.md",
+      "authority": "controlling",
+      "supersedes": null,
+      "sha256": "145cdd73651f184d1b67028824a4d0d236e3f1578601a4058c439fa7c3a78f0d"
+    },
+    {
+      "id": "PHASE1_HANDOFF",
+      "name": "Phase 1 Complete Handoff",
+      "version": "v1.0",
+      "date": "2026-08-09",
+      "external_path": "Phase 1/Pattern_CAD_Phase1_Complete_Handoff.md",
+      "authority": "controlling",
+      "supersedes": null,
+      "sha256": "dd9e7b93842445fa7c291e42ace14b7f297a60ba2d87c54d99489c490e784885"
+    },
+    {
+      "id": "PHASE1_PACK",
+      "name": "Phase 1 Implementation Launch Pack",
+      "version": "v1.0",
+      "date": "2026-08-09",
+      "external_path": "Phase 1/Pattern_CAD_Phase1_Implementation_Launch_Pack.pdf",
+      "authority": "controlling",
+      "supersedes": null,
+      "sha256": "d0f690367de93d17c979a25be904caadf958af2cdb181c23edf5c3bf59e61549"
+    }
+  ],
+  "non_materialised_instructions": [
+    {
+      "id": "NMI-001",
+      "title": "P1-001 Approved Issue Packet",
+      "date": "2026-08-11",
+      "authority": "controlling",
+      "limitation": "Exists only in conversation context. Materialised as docs/issues/P1-001/ISSUE_PACKET.md in this repository.",
+      "digest": null
+    },
+    {
+      "id": "NMI-002",
+      "title": "Product Owner Corrections to P1-001 Packet",
+      "date": "2026-08-11",
+      "authority": "controlling",
+      "limitation": "Register-count correction, commit-sequence correction, CODEOWNERS decision, validation refinements. Exists only in conversation context.",
+      "digest": null
+    }
+  ],
+  "owner_required": "Non-materialised instructions should be materialised as versioned text specification files in a future text-only specification repository for cross-machine portability and auditability."
+}

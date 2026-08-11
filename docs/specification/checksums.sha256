@@ -1,0 +1,13 @@
+# SHA-256 checksums of controlling source files
+# Generated: 2026-08-11 by GLM 5.2 — P1-001 implementation
+# These files reside in the external LLM Handoff workspace.
+# The checksums were computed from the original files; the files themselves
+# are NOT copied into this repository.
+#
+# Format: <SHA-256>  <relative path from LLM Handoff workspace root>
+
+f63d67378aceb7a3faf5c416c5a054f5cf1c177ac4746270aac95db2ef971f91  MASTER_OPERATING_INSTRUCTION.md
+6a8fc60c0cdb3127c454b0d0f6c357f8b1418ae6a1a7b9da0f14ff5f4a25591f  Phase 0/Pattern_CAD_v3_Revised_DPR_and_LLM_Handoff.pdf
+145cdd73651f184d1b67028824a4d0d236e3f1578601a4058c439fa7c3a78f0d  Phase 0/Pattern_CAD_v3_Complete_LLM_Handoff.md
+dd9e7b93842445fa7c291e42ace14b7f297a60ba2d87c54d99489c490e784885  Phase 1/Pattern_CAD_Phase1_Complete_Handoff.md
+d0f690367de93d17c979a25be904caadf958af2cdb181c23edf5c3bf59e61549  Phase 1/Pattern_CAD_Phase1_Implementation_Launch_Pack.pdf
