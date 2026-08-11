@@ -1,0 +1,9 @@
+[project]
+name = "toolchain-probe"
+version = "0.0.0"
+description = "P1-002 placeholder package: proves the pinned Python toolchain resolves and locks. No application code. Superseded by services/* workspace members once P1-006/007 land."
+requires-python = "==3.13.*"
+dependencies = []
+
+[tool.uv]
+package = false
