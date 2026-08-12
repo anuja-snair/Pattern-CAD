@@ -1,0 +1,81 @@
+name: CI
+
+# P1-003 scope only. See docs/issues/P1-003/ISSUE_PACKET.md section 4 for the
+# full mapping of which Phase 1 pack PR-CI items are covered here versus
+# deferred to later issues. Do not add TypeScript/Python source lint-test-build,
+# migration/RLS, Docker Compose, or contract-structural steps here until the
+# issues that add that content (P1-005/006/007/008/009 etc.) land — a step
+# that runs against nonexistent source is not coverage, it is a false signal.
+
+on:
+  pull_request:
+  push:
+    branches: ["**"]
+
+jobs:
+  lock-and-toolchain-drift:
+    name: Lock/toolchain drift (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Rust toolchain is pinned in rust-toolchain.toml (1.97.1); rustup
+      # picks it up automatically once rustup itself is on PATH.
+      - name: Ensure rustup toolchain from rust-toolchain.toml
+        run: rustup show
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Enable corepack and pin pnpm
+        run: corepack enable && corepack prepare pnpm@11.21.0 --activate
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: ".python-version"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+
+      # --- Item 1 (Phase 1 pack PR-CI list): lock/toolchain drift ---
+      - name: Cargo build against committed Cargo.lock (fails on drift)
+        run: cargo build --workspace --locked
+
+      - name: pnpm install against committed pnpm-lock.yaml (fails on drift)
+        run: pnpm install --frozen-lockfile
+
+      - name: uv lock check against committed uv.lock (fails on drift)
+        working-directory: tools/toolchain_probe/python
+        run: uv lock --check
+
+      # --- Item 2 (partial): Rust format/lint/build on the one real crate ---
+      - name: cargo fmt --check
+        run: cargo fmt --check
+
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
+
+  # Deferred, not yet added — see docs/issues/P1-003/ISSUE_PACKET.md section 4:
+  #   - TypeScript install/type/lint/test/build              -> P1-005/008/009
+  #   - Python Ruff/type/tests (beyond lock drift, above)     -> P1-006/007
+  #   - JSON Schema/OpenAPI/event structural checks           -> issue that adds contracts/
+  #   - Migration + two-tenant RLS tests on Postgres+pgvector -> issue that adds migrations/
+  #   - Docker Compose config + service smoke                 -> issue that adds deploy/compose/
+  #   - Dependency/licence/SBOM scan                           -> once real (non-placeholder) deps exist
