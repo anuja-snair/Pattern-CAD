@@ -43,7 +43,7 @@ def test_mock_is_deterministic_and_record_has_no_content():
     assert rec.system_policy_version == "system-policy/0.1"
     assert rec.redactions == {"email": 1, "phone": 1}
     assert rec.attempts[0].provider == "mock" and rec.attempts[0].outcome == "ok"
-    assert "82" not in repr(rec) and "a@b.com" not in repr(rec)
+    assert "girth" not in repr(rec) and "a@b.com" not in repr(rec)
 
 
 def test_redaction_reaches_the_provider():
