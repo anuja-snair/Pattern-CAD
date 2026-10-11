@@ -80,8 +80,15 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libxdo-dev libssl-dev libayatana-appindicator3-dev
       - run: rustup show && rustup component add clippy
-      - run: cargo clippy -p pattern-cad-desktop --locked --all-targets -- -D warnings
-      - run: cargo test -p pattern-cad-desktop --locked
+      - name: Clippy + tests (desktop)
+        shell: bash
+        run: |
+          set -o pipefail
+          { cargo clippy -p pattern-cad-desktop --locked --all-targets -- -D warnings && cargo test -p pattern-cad-desktop --locked; } 2>&1 | tee desktop-output.txt
+      - name: Surface desktop failures as annotations
+        if: failure()
+        shell: bash
+        run: grep -B2 -A6 -E "^error|panicked at" desktop-output.txt | head -80 | sed 's/^/::error::/' || true
 
   web:
     name: TypeScript (type/test/build)
