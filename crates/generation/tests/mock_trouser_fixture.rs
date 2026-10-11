@@ -81,8 +81,9 @@ fn mutate(
         m.1 = serde_json::to_vec(&mv).unwrap();
     }
     let mut w = zip::ZipWriter::new(Cursor::new(Vec::new()));
-    let o =
-        zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
+    let o = zip::write::SimpleFileOptions::default()
+        .compression_method(zip::CompressionMethod::Stored)
+        .system(zip::System::Unix);
     for (n, d) in &entries {
         w.start_file(n.as_str(), o).unwrap();
         w.write_all(d).unwrap();

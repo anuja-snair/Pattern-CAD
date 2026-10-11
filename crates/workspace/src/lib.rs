@@ -160,11 +160,14 @@ impl Workspace {
                 Ok(r) => {
                     // Keep the existing journal (never rewrite recovered work):
                     // drop only a torn tail, then continue the hash chain.
-                    let file = OpenOptions::new().append(true).open(&jpath)?;
                     if r.truncated_tail {
-                        file.set_len(r.valid_len as u64)?;
-                        file.sync_all()?;
+                        // Separate write handle: Windows refuses set_len on an
+                        // append-only handle.
+                        let f = OpenOptions::new().write(true).open(&jpath)?;
+                        f.set_len(r.valid_len as u64)?;
+                        f.sync_all()?;
                     }
+                    let file = OpenOptions::new().append(true).open(&jpath)?;
                     let writer = JournalWriter::resume_at(file, r.replayed, r.last_line_sha256);
                     let outcome = if r.replayed == 0 && !r.truncated_tail {
                         RecoveryOutcome::Clean
