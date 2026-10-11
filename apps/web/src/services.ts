@@ -5,6 +5,8 @@
  */
 import type { CommandInvocation } from "@pattern-cad/command-registry";
 import { defaultKernel, type CadKernel } from "./cad/kernel.ts";
+import { demoWorkflow } from "./workflow/demo.ts";
+import type { WorkflowServices } from "./workflow/types.ts";
 
 export interface TenantSummary {
   readonly tenantId: string;
@@ -26,6 +28,8 @@ export interface Services {
   sendCommand(invocation: CommandInvocation): void;
   /** Source of canvas projections (desktop kernel or the synthetic fixture). */
   readonly cadKernel?: CadKernel;
+  /** Operator workflow API for the selected tenant (explicit tenant context). */
+  readonly workflow?: (tenant: TenantSummary) => WorkflowServices;
 }
 
 export const SYNTHETIC_LABEL = "SYNTHETIC_NOT_FOR_PRODUCTION";
@@ -49,5 +53,18 @@ export function demoServices(sink: (i: CommandInvocation) => void = () => {}): S
       Promise.resolve(tenants.some((t) => t.tenantId === tenantId) ? projects : []),
     sendCommand: sink,
     cadKernel: defaultKernel(),
+    workflow: () =>
+      demoWorkflow([
+        {
+          revision_id: "7b1d9c2e-0f4a-4d6b-8e3c-5a2f1b0c9d81",
+          parent_revision_id: null,
+          status: "working",
+          // SHA-256 of fixtures/mock_trouser/mock_trouser_phase1.pattx.
+          artifact_sha256: "3d7e063689df503ed489cb4d33d49428f7308207b16309b5bad3db7815e8b909",
+          restriction_labels: [SYNTHETIC_LABEL],
+          engine_version: "0.1.0",
+          created_at: "2026-10-11T00:00:00Z",
+        },
+      ]),
   };
 }

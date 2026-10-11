@@ -15,7 +15,7 @@ from .db_directory import DbDirectory
 from .errors import error_response, install_error_handlers
 from .kernel import KernelVerifier
 from .membership import InMemoryDirectory, MembershipDirectory
-from .routers import artifacts, context, health, projects, sync
+from .routers import artifacts, assistant, context, health, projects, sync
 from .settings import AuthMode, Settings
 from .storage import FilesystemObjectStore, ObjectStore
 from .tracing import trace_middleware
@@ -57,6 +57,7 @@ def create_app(
     app.state.object_store = object_store or (
         FilesystemObjectStore(settings.artifact_store_dir) if settings.artifact_store_dir else None
     )
+    app.state.registries = assistant.Registries(settings.registry_dir) if settings.registry_dir else None
     app.state.kernel_verifier = (
         KernelVerifier(settings.kernel_cli, settings.kernel_timeout_s) if settings.kernel_cli else None
     )
@@ -80,5 +81,6 @@ def create_app(
     app.include_router(context.router)
     app.include_router(projects.router)
     app.include_router(artifacts.router)
+    app.include_router(assistant.router)
     app.include_router(sync.router)
     return app

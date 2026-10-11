@@ -4,6 +4,35 @@ import { Workspace } from "../cad/Workspace.tsx";
 import { PROJECT_STEPS, type ProjectStep, type Route } from "../routes.ts";
 import { SYNTHETIC_LABEL, type ProjectSummary, type Services, type TenantSummary } from "../services.ts";
 import { EmptyState, LoadingState, SyntheticBanner } from "../shell/StateViews.tsx";
+import { ApprovalScreen } from "../workflow/ApprovalScreen.tsx";
+import { MeasurementsScreen } from "../workflow/MeasurementsScreen.tsx";
+import { PlanReviewScreen } from "../workflow/PlanReviewScreen.tsx";
+import { StyleScreen } from "../workflow/StyleScreen.tsx";
+import type { WorkflowServices } from "../workflow/types.ts";
+
+type StepStatus = "complete" | "warning" | "blocking" | "not_started";
+
+/** Step badges derive from typed workflow records, never from UI flags. */
+function useStepStatus(workflow: WorkflowServices | undefined, projectId: string, step: ProjectStep): Partial<Record<ProjectStep, StepStatus>> {
+  const [st, setSt] = useState<Partial<Record<ProjectStep, StepStatus>>>({});
+  useEffect(() => {
+    if (workflow === undefined) return;
+    let live = true;
+    Promise.allSettled([workflow.latestBodyProfile(projectId), workflow.latestStyle(projectId)]).then(([b, s]) => {
+      if (!live) return;
+      const have = (r: PromiseSettledResult<unknown>) => r.status === "fulfilled" && r.value !== null;
+      setSt({
+        measurements: have(b) ? "complete" : "blocking",
+        style: have(s) ? "complete" : "blocking",
+        generation: have(b) && have(s) ? "not_started" : "blocking",
+      });
+    });
+    return () => {
+      live = false;
+    };
+  }, [workflow, projectId, step]);
+  return st;
+}
 
 export function ProjectPage({
   services,
@@ -23,6 +52,8 @@ export function ProjectPage({
   run: (id: CommandId, s: InvocationSource) => void;
 }) {
   const [project, setProject] = useState<ProjectSummary | null | undefined>(undefined);
+  const [workflow] = useState(() => services.workflow?.(tenant));
+  const status = useStepStatus(workflow, projectId, step);
   useEffect(() => {
     services
       .listProjects(tenant.tenantId)
@@ -43,6 +74,8 @@ export function ProjectPage({
               <button
                 type="button"
                 aria-current={s.step === step ? "step" : undefined}
+                data-status={status[s.step] ?? "not_started"}
+                aria-label={`${s.title} — ${(status[s.step] ?? "not_started").replace("_", " ")}`}
                 onClick={() => navigate({ name: "project", projectId, step: s.step })}
               >
                 {s.title}
@@ -53,6 +86,14 @@ export function ProjectPage({
       </nav>
       {step === "pattern" ? (
         <Workspace ctx={ctx} run={run} kernel={services.cadKernel} />
+      ) : workflow !== undefined && step === "measurements" ? (
+        <MeasurementsScreen projectId={projectId} workflow={workflow} />
+      ) : workflow !== undefined && step === "style" ? (
+        <StyleScreen projectId={projectId} workflow={workflow} />
+      ) : workflow !== undefined && step === "generation" ? (
+        <PlanReviewScreen projectId={projectId} workflow={workflow} />
+      ) : workflow !== undefined && step === "approval" ? (
+        <ApprovalScreen projectId={projectId} workflow={workflow} />
       ) : (
         <EmptyState title={current.title} detail={`Specified; screen implemented by ${current.issue} (${current.owner}).`} />
       )}

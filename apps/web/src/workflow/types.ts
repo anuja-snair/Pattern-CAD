@@ -1,0 +1,166 @@
+/** Wire types of the control-plane workflow API (contracts/openapi/openapi.json). */
+
+export interface ApiFailure {
+  readonly status: number;
+  readonly code: string;
+  readonly message: string;
+  readonly field_errors?: readonly { field: string; code: string; message: string }[];
+}
+
+export class WorkflowError extends Error implements ApiFailure {
+  readonly status: number;
+  readonly code: string;
+  readonly field_errors?: readonly { field: string; code: string; message: string }[];
+  constructor(f: ApiFailure) {
+    super(f.message);
+    this.status = f.status;
+    this.code = f.code;
+    if (f.field_errors !== undefined) this.field_errors = f.field_errors;
+  }
+}
+
+export interface MeasurementDef {
+  readonly code: string;
+  readonly label: string;
+  readonly required: boolean;
+  readonly minimum_mm: number | null;
+  readonly maximum_mm: number | null;
+}
+export interface StyleDef {
+  readonly code: string;
+  readonly label: string;
+  readonly type: "choice" | "flag";
+  readonly values: readonly string[];
+  readonly required: boolean;
+}
+export interface Registries {
+  readonly measurement_registry: string;
+  readonly style_registry: string;
+  readonly measurements: readonly MeasurementDef[];
+  readonly style: readonly StyleDef[];
+}
+
+export interface DraftMeasurement {
+  readonly code: string;
+  readonly value_mm: number;
+  readonly side?: string;
+  readonly original_value?: number;
+  readonly original_unit?: "mm" | "cm" | "in";
+  readonly source: { readonly kind: string; readonly confidence: number; readonly evidence_ref?: string };
+}
+export interface DraftAttribute {
+  readonly code: string;
+  readonly value: string | boolean;
+  readonly confidence: number;
+  readonly evidence_ref?: string;
+}
+export interface IntakeResult {
+  readonly status: "validated" | "needs_clarification" | "rejected";
+  readonly draft: { readonly measurements?: readonly DraftMeasurement[]; readonly attributes?: readonly DraftAttribute[] } | null;
+  readonly issues: readonly { code: string; field: string; message: string }[];
+  readonly questions: readonly string[];
+  readonly provider: string | null;
+  readonly template: string | null;
+  readonly redactions: Readonly<Record<string, number>>;
+}
+
+export interface ConfirmMeasurement {
+  readonly code: string;
+  readonly value_mm: number;
+  readonly origin: "customer_text" | "manual";
+  readonly evidence_ref?: string;
+  readonly original_value?: number;
+  readonly original_unit?: "mm" | "cm" | "in";
+}
+export interface ConfirmAttribute {
+  readonly code: string;
+  readonly value: string | boolean;
+  readonly origin: "text_inference" | "manual";
+  readonly evidence_ref?: string;
+}
+export interface StoredRecord {
+  readonly record_id: string;
+  readonly revision_id: string;
+  readonly status: "confirmed";
+  readonly payload: Record<string, unknown>;
+}
+
+export interface Evidence {
+  readonly kind: string;
+  readonly code: string;
+  readonly version: number;
+  readonly ref: { readonly id: string; readonly revision_id: string };
+  readonly tenant_scope: string;
+  readonly rights_record_id: string;
+  readonly restriction_labels: readonly string[];
+  readonly score: { readonly structured: number; readonly lexical: number; readonly vector: number | null; readonly total: number };
+  readonly compatibility: readonly string[];
+  readonly label: string | null;
+}
+export interface PlanResult {
+  readonly status: "validated" | "needs_clarification" | "rejected";
+  readonly plan: {
+    readonly plan_id: string;
+    readonly block: { readonly id: string; readonly revision_id: string };
+    readonly recipe: { readonly id: string; readonly revision_id: string };
+    readonly alterations: readonly { rule: { id: string; revision_id: string }; parameters: Record<string, unknown>; reason: string }[];
+    readonly warnings?: readonly string[];
+    readonly status: string;
+    readonly provenance: Readonly<Record<string, string>>;
+  } | null;
+  readonly errors: readonly string[];
+  readonly warnings: readonly string[];
+  readonly evidence: readonly Evidence[];
+  readonly considered: number;
+  readonly incompatible: number;
+  readonly module2: {
+    readonly available: boolean;
+    readonly valid: boolean | null;
+    readonly errors: readonly { rule_id?: string; message?: string }[];
+    readonly clarifications: readonly { rule_id?: string; message?: string }[];
+    readonly note: string;
+  };
+  readonly synthetic: boolean;
+  readonly body_profile_revision_id: string;
+  readonly style_spec_revision_id: string;
+}
+
+export type RevisionStatus = "working" | "submitted" | "approved" | "production_ready" | "superseded" | "rejected";
+export interface Revision {
+  readonly revision_id: string;
+  readonly parent_revision_id: string | null;
+  readonly status: RevisionStatus;
+  readonly artifact_sha256: string;
+  readonly restriction_labels: readonly string[];
+  readonly engine_version: string;
+  readonly created_at: string;
+}
+export type TransitionTarget = "submitted" | "approved" | "rejected" | "production_ready";
+export interface TransitionResult {
+  readonly revision_id: string;
+  readonly status: RevisionStatus;
+  readonly approval_id: string;
+  readonly replayed: boolean;
+}
+
+/** Operator workflow operations (server is the authority for every rule). */
+export interface WorkflowServices {
+  readonly mode: "api" | "demo";
+  registries(projectId: string): Promise<Registries>;
+  intakeMeasurements(projectId: string, text: string): Promise<IntakeResult>;
+  confirmMeasurements(projectId: string, items: readonly ConfirmMeasurement[]): Promise<StoredRecord>;
+  latestBodyProfile(projectId: string): Promise<StoredRecord | null>;
+  intakeStyle(projectId: string, text: string): Promise<IntakeResult>;
+  confirmStyle(projectId: string, items: readonly ConfirmAttribute[], notes?: string): Promise<StoredRecord>;
+  latestStyle(projectId: string): Promise<StoredRecord | null>;
+  proposePlan(projectId: string, notes: string): Promise<PlanResult>;
+  listRevisions(projectId: string): Promise<readonly Revision[]>;
+  transition(
+    projectId: string,
+    revisionId: string,
+    to: TransitionTarget,
+    artifactSha256: string,
+    reason: string | null,
+    idempotencyKey: string,
+  ): Promise<TransitionResult>;
+}

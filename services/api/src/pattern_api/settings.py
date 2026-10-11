@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from datetime import date
 from enum import StrEnum
 
 
@@ -38,6 +39,13 @@ class Settings:
     kernel_cli: str = ""
     max_artifact_bytes: int = 64 * 1_048_576
     kernel_timeout_s: float = 30.0
+    # Assistant: "disabled" (default; manual entry only) or "mock" (deterministic mock provider).
+    # Real providers are added behind the same gateway after evaluation (M3-010).
+    ai_mode: str = "disabled"
+    # Directory with measurement_registry.json and style_registry.json (Module 2 registries).
+    registry_dir: str = ""
+    # Tests only: fixed "today" for rights effective-date filtering.
+    today_override: date | None = None
 
     @staticmethod
     def from_env() -> Settings:
@@ -52,6 +60,8 @@ class Settings:
             artifact_store_dir=os.environ.get("PATTERN_ARTIFACT_STORE_DIR", ""),
             kernel_cli=os.environ.get("PATTERN_KERNEL_CLI", ""),
             max_artifact_bytes=int(os.environ.get("PATTERN_MAX_ARTIFACT_BYTES", str(64 * 1_048_576))),
+            ai_mode=os.environ.get("PATTERN_AI_MODE", "disabled"),
+            registry_dir=os.environ.get("PATTERN_REGISTRY_DIR", ""),
         )
         s.check()
         return s
@@ -63,6 +73,10 @@ class Settings:
             raise ValueError("max_request_bytes must be positive")
         if not (0 < self.max_artifact_bytes <= 256 * 1_048_576):
             raise ValueError("max_artifact_bytes must be in (0, 256 MiB] (kernel reader budget)")
+        if self.ai_mode not in ("disabled", "mock"):
+            raise ValueError("ai_mode must be 'disabled' or 'mock'")
+        if self.environment == "production" and self.today_override is not None:
+            raise ValueError("today_override is for tests only")
         if self.auth_mode is AuthMode.OIDC:
             if not (self.oidc_issuer.startswith("https://") or self.environment != "production"):
                 raise ValueError("OIDC issuer must be https in production")

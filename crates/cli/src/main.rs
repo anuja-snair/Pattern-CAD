@@ -1,7 +1,7 @@
 use pattern_cli::{synthetic_package, verify};
 use std::process::ExitCode;
 
-const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json>\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
+const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json> [<body-profile.json> <style-spec.json>]\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
 // Hard ceiling before reading; the reader applies its own budgets afterwards.
 const MAX_FILE_BYTES: u64 = 256 << 20;
 
@@ -39,13 +39,23 @@ fn main() -> ExitCode {
                 ExitCode::from(2)
             }
         }
-        Some("validate-plan-synthetic") if args.len() == 2 => {
-            let bytes = match std::fs::metadata(&args[1]) {
-                Ok(m) if m.len() > 1 << 20 => return usage(),
-                Ok(_) => std::fs::read(&args[1]).unwrap_or_default(),
-                Err(_) => return usage(),
+        Some("validate-plan-synthetic") if args.len() == 2 || args.len() == 4 => {
+            let read = |p: &String| match std::fs::metadata(p) {
+                Ok(m) if m.len() <= 1 << 20 => std::fs::read(p).ok(),
+                _ => None,
             };
-            let check = pattern_cli::validate_plan_synthetic(&bytes);
+            let files: Vec<Option<Vec<u8>>> = args[1..].iter().map(read).collect();
+            if files.iter().any(Option::is_none) {
+                return usage();
+            }
+            let files: Vec<Vec<u8>> = files.into_iter().flatten().collect();
+            let check = match files.as_slice() {
+                [plan] => pattern_cli::validate_plan_synthetic(plan),
+                [plan, body, style] => {
+                    pattern_cli::validate_plan_synthetic_with(plan, Some((body, style)))
+                }
+                _ => return usage(),
+            };
             println!("{}", serde_json::to_string(&check).expect("serialisable"));
             if check.valid {
                 ExitCode::SUCCESS

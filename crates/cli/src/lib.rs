@@ -134,27 +134,40 @@ pub struct PlanCheck {
     pub clarifications: Vec<pattern_generation::PlanIssue>,
 }
 
+fn parse_failure(e: impl std::fmt::Display) -> PlanCheck {
+    PlanCheck {
+        schema_version: PLAN_CHECK_SCHEMA,
+        valid: false,
+        parse_error: Some(e.to_string()),
+        errors: vec![],
+        clarifications: vec![],
+    }
+}
+
 /// Independent Module 2 validation of a proposed plan (synthetic catalogue only).
 pub fn validate_plan_synthetic(json: &[u8]) -> PlanCheck {
+    validate_plan_synthetic_with(json, None)
+}
+
+/// As [`validate_plan_synthetic`], with the confirmed body profile and style
+/// the plan was made for (JSON); defaults to the synthetic fixtures.
+pub fn validate_plan_synthetic_with(json: &[u8], inputs: Option<(&[u8], &[u8])>) -> PlanCheck {
     let plan: pattern_generation::PatternGenerationPlan = match serde_json::from_slice(json) {
         Ok(p) => p,
-        Err(e) => {
-            return PlanCheck {
-                schema_version: PLAN_CHECK_SCHEMA,
-                valid: false,
-                parse_error: Some(e.to_string()),
-                errors: vec![],
-                clarifications: vec![],
-            }
-        }
+        Err(e) => return parse_failure(e),
+    };
+    let (body, style) = match inputs {
+        None => (
+            pattern_mtm::synthetic::body_profile(),
+            pattern_mtm::synthetic::style_spec(),
+        ),
+        Some((b, s)) => match (serde_json::from_slice(b), serde_json::from_slice(s)) {
+            (Ok(b), Ok(s)) => (b, s),
+            (Err(e), _) | (_, Err(e)) => return parse_failure(e),
+        },
     };
     let world = pattern_generation::fixture::SyntheticWorld::new();
-    let report = pattern_generation::validate_plan(
-        &plan,
-        &pattern_mtm::synthetic::body_profile(),
-        &pattern_mtm::synthetic::style_spec(),
-        &world.catalogues(),
-    );
+    let report = pattern_generation::validate_plan(&plan, &body, &style, &world.catalogues());
     PlanCheck {
         schema_version: PLAN_CHECK_SCHEMA,
         valid: report.is_valid(),
