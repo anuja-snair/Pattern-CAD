@@ -2232,6 +2232,8 @@ name = "pattern-cad-desktop"
 version = "0.1.0"
 dependencies = [
  "pattern_domain",
+ "pattern_mtm",
+ "pattern_view",
  "serde",
  "serde_json",
  "tauri",
@@ -2371,6 +2373,19 @@ version = "0.1.0"
 dependencies = [
  "pattern_domain",
  "pattern_geometry",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pattern_view"
+version = "0.1.0"
+dependencies = [
+ "pattern_domain",
+ "pattern_geometry",
+ "pattern_mtm",
+ "pattern_validation",
  "serde",
  "serde_json",
  "thiserror 2.0.21",

@@ -1,7 +1,13 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "main-window",
-  "description": "Least-privilege capability for the main window: only the two kernel bridge commands. No shell, filesystem, HTTP or process plugins.",
-  "windows": ["main"],
-  "permissions": ["allow-kernel-info", "allow-dispatch-command"]
+  "description": "Least-privilege capability for the main window: only the kernel bridge commands (info, dispatch, read-only view projection). No shell, filesystem, HTTP or process plugins.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "allow-kernel-info",
+    "allow-dispatch-command",
+    "allow-view-display-list"
+  ]
 }

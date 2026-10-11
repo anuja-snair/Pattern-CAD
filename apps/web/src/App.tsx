@@ -17,6 +17,7 @@ import type { Services, TenantSummary } from "./services.ts";
 import { CommandPalette } from "./shell/CommandPalette.tsx";
 import { StatusBar } from "./shell/StatusBar.tsx";
 import { EmptyState } from "./shell/StateViews.tsx";
+import { VIEW_EVENT } from "./cad/CadCanvas.tsx";
 
 export interface AppProps {
   readonly services: Services;
@@ -82,6 +83,10 @@ export function App({ services, initialPath, isMac = false }: AppProps) {
     (id: CommandId, source: InvocationSource) => {
       const r = dispatcher.dispatch(id, ctx, source);
       setLastMessage(r.ok ? `Dispatched ${id}.` : r.reason);
+      // View commands change only the camera: the canvas applies them locally.
+      if (r.ok && id.startsWith("view.")) {
+        window.dispatchEvent(new CustomEvent(VIEW_EVENT, { detail: r.invocation }));
+      }
     },
     [dispatcher, ctx],
   );

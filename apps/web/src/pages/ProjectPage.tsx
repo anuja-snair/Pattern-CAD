@@ -5,7 +5,10 @@ import {
   type CommandId,
   type InvocationSource,
 } from "@pattern-cad/command-registry";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { CadCanvas } from "../cad/CadCanvas.tsx";
+import type { CadKernel } from "../cad/kernel.ts";
+import type { Pt } from "../cad/camera.ts";
 import { PROJECT_STEPS, type ProjectStep, type Route } from "../routes.ts";
 import { SYNTHETIC_LABEL, type ProjectSummary, type Services, type TenantSummary } from "../services.ts";
 import { EmptyState, LoadingState, SyntheticBanner } from "../shell/StateViews.tsx";
@@ -34,11 +37,29 @@ function CommandButton({
   );
 }
 
-function Workspace({ ctx, run }: { ctx: CommandContext; run: (id: CommandId, s: InvocationSource) => void }) {
+function fmt(p: Pt | null): string {
+  return p === null ? "—" : `X ${p[0].toFixed(2)} mm · Y ${p[1].toFixed(2)} mm`;
+}
+
+function Workspace({
+  ctx,
+  run,
+  kernel,
+}: {
+  ctx: CommandContext;
+  run: (id: CommandId, s: InvocationSource) => void;
+  kernel: CadKernel | undefined;
+}) {
+  const [status, setStatus] = useState<{ zoom: string; cursor: Pt | null; deviationMm: number | null }>({
+    zoom: "100%",
+    cursor: null,
+    deviationMm: null,
+  });
+  const onStatus = useCallback((s: typeof status) => setStatus(s), []);
   return (
     <div className="workspace">
       <div className="ws-top" role="toolbar" aria-label="Project commands">
-        {(["history.undo", "history.redo", "project.save", "validation.run"] as const).map((id) => (
+        {(["history.undo", "history.redo", "project.save", "validation.run", "view.zoom", "view.fit_piece"] as const).map((id) => (
           <CommandButton key={id} id={id} ctx={ctx} run={run} />
         ))}
       </div>
@@ -50,14 +71,20 @@ function Workspace({ ctx, run }: { ctx: CommandContext; run: (id: CommandId, s: 
         )}
       </nav>
       <section className="ws-canvas" aria-label="Model-space canvas">
-        <p>Model-space canvas (millimetres). Rendering of kernel projections arrives in P1-041.</p>
+        {kernel === undefined ? (
+          <p>No kernel is available in this browser session; open the project in the desktop app.</p>
+        ) : (
+          <CadCanvas kernel={kernel} onStatus={onStatus} />
+        )}
       </section>
       <aside className="ws-right" aria-label="Inspector">
         <h3>Inspector</h3>
         <p>Nothing selected.</p>
       </aside>
       <div className="ws-bottom" aria-label="Prompt rail">
-        Choose a tool. Units: mm · Tolerance profile: SYNTHETIC_DEV v1
+        <span>Choose a tool.</span> <span data-testid="zoom">Zoom {status.zoom}</span> ·{" "}
+        <span data-testid="cursor">{fmt(status.cursor)}</span> · Units: mm · Tolerance profile: SYNTHETIC_DEV v1
+        {status.deviationMm !== null && <> · Display tolerance {status.deviationMm.toPrecision(2)} mm</>}
       </div>
     </div>
   );
@@ -110,7 +137,7 @@ export function ProjectPage({
         </ol>
       </nav>
       {step === "pattern" ? (
-        <Workspace ctx={ctx} run={run} />
+        <Workspace ctx={ctx} run={run} kernel={services.cadKernel} />
       ) : (
         <EmptyState title={current.title} detail={`Specified; screen implemented by ${current.issue} (${current.owner}).`} />
       )}

@@ -65,6 +65,12 @@ external = ["serde", "serde_json", "thiserror"]
 internal = ["pattern_domain", "pattern_validation", "pattern_pattx", "pattern_mtm", "pattern_generation"]
 external = ["serde", "serde_json"]
 
+[crates.pattern_view]
+# Viewport camera + transient display/pick projections (ADR-0001 Sprint 5 amendment; P1-041..043).
+internal = ["pattern_domain", "pattern_geometry", "pattern_validation"]
+external = ["serde", "serde_json", "thiserror"]
+internal_dev = ["pattern_mtm"]
+
 [global]
 # Never allowed in any kernel crate, even if listed above by mistake.
 forbidden = ["tokio", "async-std", "reqwest", "hyper", "sqlx", "diesel", "postgres", "wasm-bindgen", "tauri", "rand"]

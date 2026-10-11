@@ -1,0 +1,541 @@
+{
+  "bounds": [
+    -5.0,
+    0.0,
+    1000.0,
+    1030.0
+  ],
+  "flatten_deviation_mm": 0.06614583333333332,
+  "pieces": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "0311ed2e-fd5a-5d27-a820-fbb07f624050",
+          "at": [
+            10.0,
+            480.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "side_knee"
+        },
+        {
+          "anchor_id": "04665d6a-a6f5-593a-b2c9-7ef09c54e8af",
+          "at": [
+            20.0,
+            1000.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "waist_side"
+        },
+        {
+          "anchor_id": "419d33b3-2aca-5948-b37d-1b556e718951",
+          "at": [
+            270.0,
+            820.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "centre_seat"
+        },
+        {
+          "anchor_id": "619f4258-7521-51a0-ace9-1984a7259812",
+          "at": [
+            265.0,
+            1000.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "waist_centre"
+        },
+        {
+          "anchor_id": "61d74e36-21b7-5c58-807f-20fd3ecf3d22",
+          "at": [
+            -5.0,
+            820.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "side_hip"
+        },
+        {
+          "anchor_id": "8cb54516-268f-51e5-8499-aabc7be8dd09",
+          "at": [
+            320.0,
+            760.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "crotch_point"
+        },
+        {
+          "anchor_id": "a72b3d86-3b8f-5c04-8e69-af0ff7e4ddb6",
+          "at": [
+            235.0,
+            480.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "inseam_knee"
+        },
+        {
+          "anchor_id": "b1b53a0f-c475-5d84-9611-4dd6d18b7d16",
+          "at": [
+            0.0,
+            0.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "side_hem"
+        },
+        {
+          "anchor_id": "b69a28e4-107e-5832-9a56-c8f1663ef967",
+          "at": [
+            220.0,
+            0.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "inseam_hem"
+        }
+      ],
+      "bounds": [
+        -5.0,
+        0.0,
+        320.0,
+        1000.0
+      ],
+      "features": [
+        {
+          "at": [
+            10.0,
+            480.0
+          ],
+          "feature_id": "1b00bd8e-8773-5f13-b00b-96afef78537b",
+          "kind": "notch",
+          "semantic_code": "side_knee_notch"
+        },
+        {
+          "at": [
+            235.0,
+            480.0
+          ],
+          "feature_id": "fc5e9de0-e17d-5103-85d5-e599160c5aef",
+          "kind": "notch",
+          "semantic_code": "inseam_knee_notch"
+        }
+      ],
+      "grain": [
+        [
+          130.0,
+          100.0
+        ],
+        [
+          130.0,
+          900.0
+        ]
+      ],
+      "name": "Mock trouser front (synthetic)",
+      "piece_code": "front",
+      "piece_id": "1f39465a-f552-553f-b2f1-6db897c0c28c",
+      "segments": [
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              270.0,
+              820.0
+            ],
+            [
+              265.0,
+              1000.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "306dd00f-4036-5a09-91cf-bb4503b004b7"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              265.0,
+              1000.0
+            ],
+            [
+              20.0,
+              1000.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "38ba466f-c8df-50de-bb87-084563d44adf"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              -5.0,
+              820.0
+            ],
+            [
+              10.0,
+              480.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "3ce3f60c-8540-5095-b557-3fe6e52a6bab"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              220.0,
+              0.0
+            ],
+            [
+              235.0,
+              480.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "834e366d-c853-5591-8185-9bb8c6f02058"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              320.0,
+              760.0
+            ],
+            [
+              270.0,
+              820.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "ad282b44-3f82-503a-a2cd-42e489c8bcd5"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              235.0,
+              480.0
+            ],
+            [
+              320.0,
+              760.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "d382bbac-db55-5cf1-80da-5c8323583c83"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              10.0,
+              480.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "d6e4e989-ad02-580d-911d-8521617375e6"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              20.0,
+              1000.0
+            ],
+            [
+              -5.0,
+              820.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "dcb67a5d-455a-5c67-a770-a9972e1058f4"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              220.0,
+              0.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "e2e0f4bc-7853-539a-ae8c-236b0ec25920"
+        }
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "07d09965-5a2e-5bb1-8224-3a94348c6e35",
+          "at": [
+            1000.0,
+            740.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "crotch_point"
+        },
+        {
+          "anchor_id": "21c09252-8f81-592b-80e5-be73709c32ec",
+          "at": [
+            605.0,
+            480.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "side_knee"
+        },
+        {
+          "anchor_id": "816674f5-edf1-50cc-9443-8e9f2f07d734",
+          "at": [
+            610.0,
+            1000.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "waist_side"
+        },
+        {
+          "anchor_id": "8c79fb10-0581-575f-a19a-c1ebcc07b4f6",
+          "at": [
+            585.0,
+            820.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "side_hip"
+        },
+        {
+          "anchor_id": "920aeb9c-b548-5e97-950a-55fe916ccf52",
+          "at": [
+            870.0,
+            480.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "inseam_knee"
+        },
+        {
+          "anchor_id": "b3dac3c0-f651-5c78-85c7-13ae71737e7f",
+          "at": [
+            900.0,
+            1030.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "waist_centre"
+        },
+        {
+          "anchor_id": "c981da52-233a-5144-9682-a98598f84387",
+          "at": [
+            850.0,
+            0.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "inseam_hem"
+        },
+        {
+          "anchor_id": "e4223c10-0e5e-5b2a-8ffe-b21915475757",
+          "at": [
+            910.0,
+            830.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "centre_seat"
+        },
+        {
+          "anchor_id": "fb1cd230-18ae-5eb5-9381-fb6da04d31c8",
+          "at": [
+            600.0,
+            0.0
+          ],
+          "kind": "vertex",
+          "semantic_code": "side_hem"
+        }
+      ],
+      "bounds": [
+        585.0,
+        0.0,
+        1000.0,
+        1030.0
+      ],
+      "features": [
+        {
+          "at": [
+            605.0,
+            480.0
+          ],
+          "feature_id": "5d5fc8ef-014e-5102-bcaa-41c07f32953d",
+          "kind": "notch",
+          "semantic_code": "side_knee_notch"
+        },
+        {
+          "at": [
+            870.0,
+            480.0
+          ],
+          "feature_id": "cc713c16-1279-5d27-b17c-4f1b41a696d0",
+          "kind": "notch",
+          "semantic_code": "inseam_knee_notch"
+        }
+      ],
+      "grain": [
+        [
+          730.0,
+          100.0
+        ],
+        [
+          730.0,
+          900.0
+        ]
+      ],
+      "name": "Mock trouser back (synthetic)",
+      "piece_code": "back",
+      "piece_id": "7d346c89-84ab-5f84-89e2-be6ce6bf8dd7",
+      "segments": [
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              850.0,
+              0.0
+            ],
+            [
+              870.0,
+              480.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "1c63c5dd-8992-5810-aa65-7231018a2a26"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              610.0,
+              1000.0
+            ],
+            [
+              585.0,
+              820.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "710127bd-3006-5bed-b28b-bc9a88ead146"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              600.0,
+              0.0
+            ],
+            [
+              850.0,
+              0.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "a1a055cb-6ef3-54a3-b24e-d717841ba288"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              900.0,
+              1030.0
+            ],
+            [
+              610.0,
+              1000.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "a5192421-1220-5155-9fea-cafa96ba4ceb"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              1000.0,
+              740.0
+            ],
+            [
+              910.0,
+              830.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "ad23edd6-253f-522a-ad76-b7179402871b"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              585.0,
+              820.0
+            ],
+            [
+              605.0,
+              480.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "cde7757f-b0b6-5dcb-92ae-69ab21d426ee"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              870.0,
+              480.0
+            ],
+            [
+              1000.0,
+              740.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "d89b8e8c-7dfc-59c8-a7ee-ef213e605a1a"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              910.0,
+              830.0
+            ],
+            [
+              900.0,
+              1030.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "da88143f-f1b3-5e0d-a6bc-a71ee3519151"
+        },
+        {
+          "on_perimeter": true,
+          "points": [
+            [
+              605.0,
+              480.0
+            ],
+            [
+              600.0,
+              0.0
+            ]
+          ],
+          "role": "perimeter",
+          "segment_id": "e71bbcc7-80a0-54ff-beed-357853ce8b99"
+        }
+      ]
+    }
+  ],
+  "project_id": "ac33decc-c612-55b2-8c0c-e3aee6578aef",
+  "revision_id": "dfb5b5c0-0537-50d0-8470-679de0f944d1",
+  "schema_version": "display-list/0.1",
+  "synthetic": true,
+  "valid_zoom_range": [
+    0.5,
+    2.0
+  ]
+}

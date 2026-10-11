@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-view-display-list"
+description = "Enables the view_display_list command without any pre-configured scope."
+commands.allow = ["view_display_list"]
+
+[[permission]]
+identifier = "deny-view-display-list"
+description = "Denies the view_display_list command without any pre-configured scope."
+commands.deny = ["view_display_list"]

@@ -4,6 +4,7 @@
  * implementations (API client P1-033, Tauri bridge P1-009) are injected.
  */
 import type { CommandInvocation } from "@pattern-cad/command-registry";
+import { defaultKernel, type CadKernel } from "./cad/kernel.ts";
 
 export interface TenantSummary {
   readonly tenantId: string;
@@ -23,6 +24,8 @@ export interface Services {
   listProjects(tenantId: string): Promise<readonly ProjectSummary[]>;
   /** Receives every dispatched command invocation (bridge to the Rust kernel). */
   sendCommand(invocation: CommandInvocation): void;
+  /** Source of canvas projections (desktop kernel or the synthetic fixture). */
+  readonly cadKernel?: CadKernel;
 }
 
 export const SYNTHETIC_LABEL = "SYNTHETIC_NOT_FOR_PRODUCTION";
@@ -45,5 +48,6 @@ export function demoServices(sink: (i: CommandInvocation) => void = () => {}): S
     listProjects: (tenantId) =>
       Promise.resolve(tenants.some((t) => t.tenantId === tenantId) ? projects : []),
     sendCommand: sink,
+    cadKernel: defaultKernel(),
   };
 }

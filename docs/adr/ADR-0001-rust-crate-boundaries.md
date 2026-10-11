@@ -29,6 +29,10 @@ Module 2 code lives in `pattern_mtm` (`crates/mtm`: measurement registry, BodyPr
 
 Added `pattern_cli` (`crates/cli`, binary `pattern-kernel`): the headless kernel tool services call so the SaaS control plane never parses geometry itself (M4-070). It opens packages with the same hostile-input reader as the desktop (`verify`) and writes re-identified synthetic packages for tests (`synthetic-package`). Allowed: `pattern_domain`, `pattern_validation`, `pattern_pattx`, `pattern_mtm`, `serde`, `serde_json`. No network, database or async runtime. P1-040 adds the `pattern_generation` edge so `validate-plan-synthetic` can run Module 2 plan validation independently of the AI service (M3-140 'Module 2 independently validates every executable plan').
 
+## Amendment (Sprint 5, 2026-10-11)
+
+Added `pattern_view` (`crates/view`): viewport camera and transient display/pick projections for the CAD canvas (P1-041..P1-043). Allowed: `pattern_domain`, `pattern_geometry`, `pattern_validation`, `serde`, `serde_json`, `thiserror`; `pattern_mtm` for tests only. Projections are never persisted and never mutate CGDM.
+
 ## Consequences
 
 Adding a dependency to a kernel crate is a reviewed change to `crate_boundaries.toml`. Geometry cannot accidentally gain I/O. The epsilon scan is lexical, so it can be bypassed by constants computed at runtime; reviewers still check tolerance use.

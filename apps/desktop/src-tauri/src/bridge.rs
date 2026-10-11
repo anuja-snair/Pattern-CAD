@@ -39,6 +39,8 @@ pub enum BridgeError {
     UnknownCommand(String),
     #[error("command '{0}' is recognised but not yet wired to the kernel")]
     NotYetWired(String),
+    #[error("invalid argument '{0}'")]
+    InvalidArgument(String),
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]

@@ -1,0 +1,21 @@
+[package]
+name = "pattern_view"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Viewport camera and transient display projections of CGDM for the CAD canvas (P1-041). Projections are never persisted and never change pattern geometry."
+
+[dependencies]
+pattern_domain = { path = "../domain" }
+pattern_geometry = { path = "../geometry" }
+pattern_validation = { path = "../validation" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+pattern_mtm = { path = "../mtm" }
+
+[lints]
+workspace = true
