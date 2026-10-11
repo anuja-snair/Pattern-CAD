@@ -12,6 +12,7 @@ Records identified risks, their classification, and mitigation status.
 | R-0006 | Tenant-isolation design is AI-authored and only self-reviewed | Security | Possible | Critical | Composite tenant FKs, forced RLS, fail-closed context, 15 negative tests; human security review required before pilot | Product Owner (appoint reviewer) | Open |
 | R-0007 | Desktop bundle identifier, code-signing identities and notarisation account not decided | Release | Certain | Medium | Placeholder identifier; bundling disabled until OWNER_REQUIRED decision (P1-056/057) | Product Owner | Open |
 | R-0008 | CI actions pinned by major tag, not commit SHA (supply-chain) | Security | Possible | Medium | Pin to SHAs with Dependabot in P1-055 release hardening | M5 | Open |
+| R-0009 | Identity provider not chosen (Keycloak/Entra/Auth0/…); client registrations and MFA policy undefined | Security | Certain | High | API validates any standards-compliant OIDC IdP; OWNER_REQUIRED decision before pilot | Product Owner | Open |
 
 ## Schema
 

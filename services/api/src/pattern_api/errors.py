@@ -70,10 +70,13 @@ _STATUS_CODES = {
 
 
 def _response(status: int, body: ErrorBody) -> JSONResponse:
+    headers = {"X-Trace-Id": body.trace_id}
+    if status == 401:
+        headers["WWW-Authenticate"] = 'Bearer error="invalid_token"'
     return JSONResponse(
         status_code=status,
         content=body.model_dump(exclude_none=True),
-        headers={"X-Trace-Id": body.trace_id},
+        headers=headers,
     )
 
 

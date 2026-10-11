@@ -8,13 +8,18 @@ from fastapi import FastAPI, Request
 from starlette.responses import Response
 
 from . import API_VERSION, __version__
+from .auth import TokenVerifier
 from .errors import error_response, install_error_handlers
+from .membership import InMemoryDirectory, MembershipDirectory
 from .routers import context, health
-from .settings import Settings
+from .settings import AuthMode, Settings
 from .tracing import trace_middleware
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    membership_directory: MembershipDirectory | None = None,
+) -> FastAPI:
     settings = settings or Settings.from_env()
     settings.check()
     app = FastAPI(
@@ -24,6 +29,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         redoc_url=None,
     )
     app.state.settings = settings
+    app.state.membership_directory = membership_directory or InMemoryDirectory()
+    app.state.token_verifier = (
+        TokenVerifier(
+            settings.oidc_issuer,
+            settings.oidc_audience,
+            settings.oidc_jwks_json,
+            settings.oidc_leeway_s,
+            settings.oidc_max_token_age_s,
+        )
+        if settings.auth_mode is AuthMode.OIDC
+        else None
+    )
 
     @app.middleware("http")
     async def limit_body(

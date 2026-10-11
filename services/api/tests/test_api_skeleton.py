@@ -73,7 +73,7 @@ def test_invalid_tenant_rejected(client: TestClient, tenant: str) -> None:
 def test_tenant_context_resolved(client: TestClient) -> None:
     r = client.get("/v1/context", headers={"X-Tenant-Id": TENANT, "X-Actor-Id": ACTOR})
     assert r.status_code == 200
-    assert r.json() == {"tenant_id": TENANT, "actor_id": ACTOR}
+    assert r.json() == {"tenant_id": TENANT, "actor_id": ACTOR, "roles": []}
 
 
 def test_auth_none_fails_closed(closed_client: TestClient) -> None:

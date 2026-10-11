@@ -8,6 +8,13 @@
             "title": "Actor Id",
             "type": "string"
           },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
           "tenant_id": {
             "format": "uuid",
             "title": "Tenant Id",
@@ -16,7 +23,8 @@
         },
         "required": [
           "tenant_id",
-          "actor_id"
+          "actor_id",
+          "roles"
         ],
         "title": "ContextEcho",
         "type": "object"
@@ -150,6 +158,22 @@
         "parameters": [
           {
             "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
             "name": "x-tenant-id",
             "required": false,
             "schema": {
@@ -178,6 +202,22 @@
                 }
               ],
               "title": "X-Actor-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-roles",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Roles"
             }
           }
         ],
