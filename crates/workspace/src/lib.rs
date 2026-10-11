@@ -266,6 +266,9 @@ impl Workspace {
                 created_at: created_at.into(),
             },
         )?;
+        // Release our handle on the old journal first: Windows cannot rename
+        // over a file that is still open.
+        drop(self.session.take_journal());
         // Step 2: atomic journal reset to the new base. A crash between the
         // steps leaves a journal whose base is `next.parent_revision_id`,
         // which `open` recognises as already incorporated.

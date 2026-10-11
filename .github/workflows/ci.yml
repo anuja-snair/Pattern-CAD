@@ -44,7 +44,15 @@ jobs:
       - name: Clippy (kernel crates = default-members)
         run: cargo clippy --locked --all-targets -- -D warnings
       - name: Tests (kernel crates)
-        run: cargo test --locked
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test --locked 2>&1 | tee test-output.txt
+      - name: Surface test failures as annotations
+        if: failure()
+        shell: bash
+        run: |
+          grep -E "panicked at|^test .* FAILED|^---- |left:|right:|error(\[|:)" test-output.txt | head -60 | sed 's/^/::error::/' || true
       - name: Fixed-seed 10,000-command replay vs cross-platform golden (M1-110)
         run: cargo test --release --locked -p pattern_commands --test history_journal fixed_seed
         env:
