@@ -75,3 +75,15 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
 .cad-canvas:focus-visible { outline: 2px solid #3d5a99; outline-offset: -2px; }
 .cad-source { margin: 0; padding: 2px 8px; font-size: 11px; color: var(--muted); background: transparent; }
 .cad-error { position: absolute; inset: 8px auto auto 8px; margin: 0; background: #fff4f2; color: #8a2a16; padding: 6px 10px; border-radius: 6px; }
+.ws-bottom p { margin: 2px 0; }
+.ws-bottom .prompt { color: var(--text, #1d2433); font-weight: 500; }
+.ws-bottom .blocked { color: #8a2a16; }
+.delta input { width: 12ch; font: inherit; }
+.inspector dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 0; font-size: 13px; }
+.inspector dt { color: var(--muted); }
+.inspector dd { margin: 0; font-variant-numeric: tabular-nums; }
+.inspector h4 { margin: 10px 0 4px; font-size: 12px; }
+.findings { padding-left: 16px; font-size: 12px; }
+.findings .sev-error { color: #8a2a16; }
+.muted { color: var(--muted); }
+button[aria-pressed="true"] { outline: 2px solid #3d5a99; }

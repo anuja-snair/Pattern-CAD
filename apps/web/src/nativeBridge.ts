@@ -16,8 +16,11 @@ export function nativeSink(
   if (!isTauri()) return fallback;
   return (invocation) => {
     void import("@tauri-apps/api/core").then(({ invoke }) =>
-      invoke("dispatch_command", { invocation }).then(
-        () => onResult(`${invocation.commandId} accepted by kernel.`),
+      invoke<{ state?: unknown }>("dispatch_command", { invocation }).then(
+        (resp) => {
+          onResult(`${invocation.commandId} accepted by kernel.`);
+          if (resp.state !== undefined) window.dispatchEvent(new CustomEvent("pattern-cad:editor-state", { detail: resp.state }));
+        },
         (err: unknown) => {
           const code =
             typeof err === "object" && err !== null && "code" in err ? String(err.code) : "bridge_error";

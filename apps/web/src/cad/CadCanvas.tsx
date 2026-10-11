@@ -36,6 +36,10 @@ export interface CadCanvasProps {
   readonly onPointerMove?: (p: CanvasPointer) => void;
   readonly onStatus?: (s: { zoom: string; cursor: Pt | null; deviationMm: number | null }) => void;
   readonly initialSize?: readonly [number, number];
+  /** Changes whenever the document changes; forces a fresh projection. */
+  readonly documentVersion?: number;
+  /** Keyboard for the active tool (Enter accepts, Escape cancels). */
+  readonly onToolKey?: (key: "accept" | "cancel") => void;
 }
 
 function boundsOf(list: DisplayList, pieceId?: string): Bounds | undefined {
@@ -46,7 +50,17 @@ function boundsOf(list: DisplayList, pieceId?: string): Bounds | undefined {
   return list.bounds;
 }
 
-export function CadCanvas({ kernel, highlight, focusPieceId, onPointerDown, onPointerMove, onStatus, initialSize }: CadCanvasProps) {
+export function CadCanvas({
+  kernel,
+  highlight,
+  focusPieceId,
+  onPointerDown,
+  onPointerMove,
+  onStatus,
+  initialSize,
+  documentVersion = 0,
+  onToolKey,
+}: CadCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [viewport, setViewport] = useState<Viewport>(() => newViewport(...(initialSize ?? [800, 600])));
   const [list, setList] = useState<DisplayList | null>(null);
@@ -55,14 +69,15 @@ export function CadCanvas({ kernel, highlight, focusPieceId, onPointerDown, onPo
   const fitted = useRef(false);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const space = useRef(false);
-  const requested = useRef<number | null>(null);
+  const requested = useRef<{ zoom: number; version: number } | null>(null);
 
-  // Fetch a projection; refetch when zoom leaves the list's valid range.
+  // Fetch a projection; refetch when zoom leaves the list's valid range or the document changes.
   useEffect(() => {
     const z = viewport.zoom;
-    if (list !== null && z >= list.valid_zoom_range[0] && z <= list.valid_zoom_range[1]) return;
-    if (requested.current !== null && list === null) return;
-    requested.current = z;
+    const fresh = requested.current !== null && requested.current.version === documentVersion;
+    if (fresh && list !== null && z >= list.valid_zoom_range[0] && z <= list.valid_zoom_range[1]) return;
+    if (fresh && list === null) return; // first request still in flight
+    requested.current = { zoom: z, version: documentVersion };
     kernel.displayList(z).then(
       (l) => {
         setList(l);
@@ -70,7 +85,7 @@ export function CadCanvas({ kernel, highlight, focusPieceId, onPointerDown, onPo
       },
       (e: unknown) => setError(e instanceof Error ? e.message : "Projection failed."),
     );
-  }, [kernel, viewport.zoom, list]);
+  }, [kernel, viewport.zoom, list, documentVersion]);
 
   // First projection: fit everything.
   useEffect(() => {
@@ -187,6 +202,8 @@ export function CadCanvas({ kernel, highlight, focusPieceId, onPointerDown, onPo
     else if (k === "0") fitTo();
     else if (k === "1") setViewport((v) => withZoom(v, 1));
     else if (k === " ") space.current = true;
+    else if (k === "Enter" && onToolKey !== undefined) onToolKey("accept");
+    else if (k === "Escape" && onToolKey !== undefined) onToolKey("cancel");
     else handled = false;
     if (handled) e.preventDefault();
   };

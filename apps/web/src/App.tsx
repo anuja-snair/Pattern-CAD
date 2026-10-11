@@ -18,6 +18,7 @@ import { CommandPalette } from "./shell/CommandPalette.tsx";
 import { StatusBar } from "./shell/StatusBar.tsx";
 import { EmptyState } from "./shell/StateViews.tsx";
 import { VIEW_EVENT } from "./cad/CadCanvas.tsx";
+import { EDITOR_STATE_EVENT, type EditorState } from "./cad/editor.ts";
 
 export interface AppProps {
   readonly services: Services;
@@ -47,6 +48,13 @@ export function App({ services, initialPath, isMac = false }: AppProps) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [lastMessage, setLastMessage] = useState<string>("Ready.");
   const online = useOnline();
+  // Kernel editor state (desktop): drives undo/redo/selection availability.
+  const [editor, setEditor] = useState<EditorState | null>(null);
+  useEffect(() => {
+    const on = (e: Event) => setEditor((e as CustomEvent<EditorState>).detail);
+    window.addEventListener(EDITOR_STATE_EVENT, on);
+    return () => window.removeEventListener(EDITOR_STATE_EVENT, on);
+  }, []);
 
   const navigate = useCallback((next: Route) => {
     setRoute(next);
@@ -62,21 +70,21 @@ export function App({ services, initialPath, isMac = false }: AppProps) {
 
   const dispatcher = useMemo(() => new CommandDispatcher((i) => services.sendCommand(i)), [services]);
 
-  // Phase 1 shell: kernel state (undo depth, selection, dirty) arrives with the
-  // Tauri/WASM bridge (P1-009/P1-041). Until then those flags are false, so the
-  // matching commands are visibly disabled with a reason.
+  // Undo depth, selection and dirty state come from the Rust editor session
+  // (desktop). Without a kernel they stay false, so those commands are visibly
+  // disabled with a reason.
   const ctx: CommandContext = useMemo(
     () => ({
       permissions: new Set(tenant === null ? [] : PERMISSION_IDS),
       projectOpen: route.name === "project",
-      canUndo: false,
-      canRedo: false,
-      hasSelection: false,
+      canUndo: editor?.can_undo ?? false,
+      canRedo: editor?.can_redo ?? false,
+      hasSelection: editor?.selection !== undefined && editor !== null,
       runningJob: false,
       offline: !online,
-      dirty: false,
+      dirty: editor?.dirty ?? false,
     }),
-    [tenant, route.name, online],
+    [tenant, route.name, online, editor],
   );
 
   const run = useCallback(

@@ -6,11 +6,14 @@
 import mockTrouser from "../../../../fixtures/view/mock_trouser_display_list.json";
 import { isTauri } from "../nativeBridge.ts";
 import { isDisplayList, type DisplayList } from "./displayList.ts";
+import type { EditorBridge, EditorState, Inspector, PointerPhase } from "./editor.ts";
 
 export interface CadKernel {
   readonly kind: "desktop" | "fixture";
   readonly label: string;
   displayList(zoom: number): Promise<DisplayList>;
+  /** Present only when a Rust kernel can edit (desktop). */
+  readonly editor?: EditorBridge;
 }
 
 export function fixtureKernel(): CadKernel {
@@ -23,10 +26,28 @@ export function fixtureKernel(): CadKernel {
   };
 }
 
+async function call<T>(cmd: string, args: Record<string, unknown> = {}): Promise<T> {
+  const { invoke } = await import("@tauri-apps/api/core");
+  return invoke<T>(cmd, args);
+}
+
+export function desktopEditor(): EditorBridge {
+  return {
+    pointer: (phase: PointerPhase, at, apertureMm) =>
+      call<EditorState>("editor_pointer", { args: { phase, x_mm: at[0], y_mm: at[1], aperture_mm: apertureMm } }),
+    typeDelta: (dx, dy) => call<EditorState>("editor_type_delta", { dxMm: dx, dyMm: dy }),
+    accept: () => call<EditorState>("editor_accept"),
+    cancel: () => call<EditorState>("editor_cancel"),
+    state: () => call<EditorState>("editor_state"),
+    inspector: () => call<Inspector | null>("editor_inspector"),
+  };
+}
+
 export function desktopKernel(): CadKernel {
   return {
     kind: "desktop",
     label: "Desktop kernel",
+    editor: desktopEditor(),
     async displayList(zoom) {
       const { invoke } = await import("@tauri-apps/api/core");
       const v: unknown = await invoke("view_display_list", { zoom });

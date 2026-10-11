@@ -41,6 +41,8 @@ pub enum BridgeError {
     NotYetWired(String),
     #[error("invalid argument '{0}'")]
     InvalidArgument(String),
+    #[error("refused: {0}")]
+    Refused(String),
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -55,6 +57,8 @@ pub struct KernelInfo {
 pub struct BridgeResponse {
     pub command_id: String,
     pub accepted: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub state: Option<pattern_editor::EditorState>,
 }
 
 pub fn kernel_info() -> KernelInfo {
@@ -89,10 +93,19 @@ pub fn validate_invocation(value: &serde_json::Value) -> Result<String, BridgeEr
     Ok(id.to_owned())
 }
 
-/// Phase 1 Sprint 1: validated commands are acknowledged as not yet wired.
-pub fn handle(value: serde_json::Value) -> Result<BridgeResponse, BridgeError> {
+/// Validate, then route to the kernel. Commands without kernel wiring yet
+/// return `NotYetWired` (visible to the operator, never silently ignored).
+pub fn handle(
+    value: serde_json::Value,
+    kernel: &mut crate::kernel::KernelState,
+) -> Result<BridgeResponse, BridgeError> {
     let id = validate_invocation(&value)?;
-    Err(BridgeError::NotYetWired(id))
+    let state = kernel.dispatch(&id)?;
+    Ok(BridgeResponse {
+        command_id: id,
+        accepted: true,
+        state: Some(state),
+    })
 }
 
 #[cfg(test)]
@@ -119,9 +132,14 @@ mod tests {
     fn accepts_allowlisted_command() {
         let v = json!({"commandId": "history.undo", "args": {}});
         assert_eq!(validate_invocation(&v), Ok("history.undo".into()));
+        let mut k = crate::kernel::KernelState::synthetic_demo();
+        // Nothing to undo yet: refused with a reason, not silently accepted.
+        assert!(matches!(handle(v, &mut k), Err(BridgeError::Refused(_))));
+        let r = handle(json!({"commandId": "selection.anchor", "args": {}}), &mut k).unwrap();
+        assert!(r.accepted && r.state.is_some());
         assert_eq!(
-            handle(v),
-            Err(BridgeError::NotYetWired("history.undo".into()))
+            handle(json!({"commandId": "project.save", "args": {}}), &mut k),
+            Err(BridgeError::NotYetWired("project.save".into()))
         );
     }
 

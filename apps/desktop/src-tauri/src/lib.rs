@@ -1,8 +1,8 @@
 //! Pattern CAD desktop shell (P1-009).
 //!
 //! Security model for the native bridge:
-//! * IPC commands (`kernel_info`, `dispatch_command`, `view_display_list`) must
-//!   each be granted by `capabilities/main.json` (build.rs app manifest).
+//! * Every IPC command (see `APP_COMMANDS` in build.rs) must be granted by
+//!   `capabilities/main.json`; nothing is callable by default.
 //! * No shell/fs/http/process plugins are installed.
 //! * Every invocation is validated by [`bridge::validate_invocation`]: the
 //!   command ID must be on the Phase 1 allowlist and the argument payload is
@@ -22,19 +22,67 @@ fn kernel_info() -> KernelInfo {
     bridge::kernel_info()
 }
 
+type Kernel<'a> = tauri::State<'a, Mutex<KernelState>>;
+
+fn lock<'a>(k: &'a Kernel<'_>) -> Result<std::sync::MutexGuard<'a, KernelState>, BridgeError> {
+    k.lock()
+        .map_err(|_| BridgeError::Refused("kernel state unavailable".into()))
+}
+
 #[tauri::command]
-fn dispatch_command(invocation: serde_json::Value) -> Result<BridgeResponse, BridgeError> {
-    bridge::handle(invocation)
+fn dispatch_command(
+    invocation: serde_json::Value,
+    kernel: Kernel<'_>,
+) -> Result<BridgeResponse, BridgeError> {
+    bridge::handle(invocation, &mut *lock(&kernel)?)
 }
 
 /// Transient display projection at `zoom` (P1-041). Read-only.
 #[tauri::command]
 fn view_display_list(
     zoom: f64,
-    state: tauri::State<'_, Mutex<KernelState>>,
+    kernel: Kernel<'_>,
 ) -> Result<pattern_view::DisplayList, BridgeError> {
-    let k = state.lock().map_err(|_| BridgeError::MalformedInvocation)?;
-    k.display_list(zoom)
+    lock(&kernel)?.display_list(zoom)
+}
+
+/// Pointer intent in model millimetres (P1-042/P1-043).
+#[tauri::command]
+fn editor_pointer(
+    args: kernel::PointerArgs,
+    kernel: Kernel<'_>,
+) -> Result<pattern_editor::EditorState, BridgeError> {
+    lock(&kernel)?.pointer(args)
+}
+
+/// Typed delta for the active tool step (exact, no snapping).
+#[tauri::command]
+fn editor_type_delta(
+    dx_mm: f64,
+    dy_mm: f64,
+    kernel: Kernel<'_>,
+) -> Result<pattern_editor::EditorState, BridgeError> {
+    lock(&kernel)?.type_delta(dx_mm, dy_mm)
+}
+
+#[tauri::command]
+fn editor_accept(kernel: Kernel<'_>) -> Result<pattern_editor::EditorState, BridgeError> {
+    lock(&kernel)?.accept()
+}
+
+#[tauri::command]
+fn editor_cancel(kernel: Kernel<'_>) -> Result<pattern_editor::EditorState, BridgeError> {
+    Ok(lock(&kernel)?.cancel())
+}
+
+#[tauri::command]
+fn editor_state(kernel: Kernel<'_>) -> Result<pattern_editor::EditorState, BridgeError> {
+    Ok(lock(&kernel)?.state())
+}
+
+#[tauri::command]
+fn editor_inspector(kernel: Kernel<'_>) -> Result<Option<pattern_view::Inspector>, BridgeError> {
+    Ok(lock(&kernel)?.inspector())
 }
 
 pub fn run() {
@@ -43,7 +91,13 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             kernel_info,
             dispatch_command,
-            view_display_list
+            view_display_list,
+            editor_pointer,
+            editor_type_delta,
+            editor_accept,
+            editor_cancel,
+            editor_state,
+            editor_inspector
         ])
         .run(tauri::generate_context!())
         .expect("error while running Pattern CAD desktop");

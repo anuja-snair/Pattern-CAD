@@ -71,6 +71,12 @@ internal = ["pattern_domain", "pattern_geometry", "pattern_validation"]
 external = ["serde", "serde_json", "thiserror"]
 internal_dev = ["pattern_mtm"]
 
+[crates.pattern_editor]
+# Interactive editor session: selection + tool state machines over the command engine (ADR-0001 Sprint 5; P1-042/043).
+internal = ["pattern_domain", "pattern_geometry", "pattern_commands", "pattern_view", "pattern_validation"]
+external = ["serde", "thiserror"]
+internal_dev = ["pattern_mtm"]
+
 [global]
 # Never allowed in any kernel crate, even if listed above by mistake.
 forbidden = ["tokio", "async-std", "reqwest", "hyper", "sqlx", "diesel", "postgres", "wasm-bindgen", "tauri", "rand"]

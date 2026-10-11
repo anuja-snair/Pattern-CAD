@@ -183,6 +183,42 @@
           "markdownDescription": "Enables the dispatch_command command without any pre-configured scope."
         },
         {
+          "description": "Enables the editor_accept command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-editor-accept",
+          "markdownDescription": "Enables the editor_accept command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the editor_cancel command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-editor-cancel",
+          "markdownDescription": "Enables the editor_cancel command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the editor_inspector command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-editor-inspector",
+          "markdownDescription": "Enables the editor_inspector command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the editor_pointer command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-editor-pointer",
+          "markdownDescription": "Enables the editor_pointer command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the editor_state command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-editor-state",
+          "markdownDescription": "Enables the editor_state command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the editor_type_delta command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-editor-type-delta",
+          "markdownDescription": "Enables the editor_type_delta command without any pre-configured scope."
+        },
+        {
           "description": "Enables the kernel_info command without any pre-configured scope.",
           "type": "string",
           "const": "allow-kernel-info",
@@ -199,6 +235,42 @@
           "type": "string",
           "const": "deny-dispatch-command",
           "markdownDescription": "Denies the dispatch_command command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the editor_accept command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-editor-accept",
+          "markdownDescription": "Denies the editor_accept command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the editor_cancel command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-editor-cancel",
+          "markdownDescription": "Denies the editor_cancel command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the editor_inspector command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-editor-inspector",
+          "markdownDescription": "Denies the editor_inspector command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the editor_pointer command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-editor-pointer",
+          "markdownDescription": "Denies the editor_pointer command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the editor_state command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-editor-state",
+          "markdownDescription": "Denies the editor_state command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the editor_type_delta command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-editor-type-delta",
+          "markdownDescription": "Denies the editor_type_delta command without any pre-configured scope."
         },
         {
           "description": "Denies the kernel_info command without any pre-configured scope.",

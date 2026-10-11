@@ -1,0 +1,23 @@
+[package]
+name = "pattern_editor"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Interactive editor session for the CAD workspace: selection, inspector and tool state machines (move-anchor) over the command engine (P1-042/P1-043). UI-independent and deterministic."
+
+[dependencies]
+pattern_domain = { path = "../domain" }
+pattern_geometry = { path = "../geometry" }
+pattern_commands = { path = "../commands" }
+pattern_view = { path = "../view" }
+pattern_validation = { path = "../validation" }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+pattern_mtm = { path = "../mtm" }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

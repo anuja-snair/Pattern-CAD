@@ -202,6 +202,15 @@ pub fn display_list(project: &PatternProject, tol: &ToleranceProfile, zoom: f64)
     }
 }
 
+/// Project a single piece at `zoom` (used for disposable edit previews).
+pub fn display_piece(piece: &PatternPiece, tol: &ToleranceProfile, zoom: f64) -> DisplayPiece {
+    let display_tol = ToleranceProfile {
+        flattening_deviation_mm: display_deviation_mm(tol, zoom),
+        ..tol.clone()
+    };
+    project_piece(piece, &display_tol)
+}
+
 /// Bounding box of one piece (for `view.fit_piece`).
 pub fn piece_bounds(list: &DisplayList, piece_id: &str) -> Option<BoundingBox> {
     list.pieces

@@ -13,9 +13,11 @@
 
 pub mod camera;
 pub mod display;
+pub mod pick;
 
 pub use camera::*;
 pub use display::*;
+pub use pick::*;
 
 /// Stable crate role identifier, used by the architecture conformance check.
 pub const CRATE_ROLE: &str = "view";

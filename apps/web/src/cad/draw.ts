@@ -1,6 +1,6 @@
 /** Canvas 2D painter for a kernel display list. Applies the camera matrix only. */
 import { matrix, type Viewport } from "./camera.ts";
-import type { DisplayList } from "./displayList.ts";
+import type { DisplayList, DisplayPiece } from "./displayList.ts";
 
 export interface Palette {
   readonly perimeter: string;
@@ -23,9 +23,12 @@ export const LIGHT: Palette = {
 };
 
 export interface Highlight {
-  readonly pieceId?: string;
-  readonly segmentId?: string;
-  readonly anchorId?: string;
+  readonly pieceId?: string | undefined;
+  readonly segmentId?: string | undefined;
+  readonly anchorId?: string | undefined;
+  /** Disposable kernel preview of the piece being edited (drawn dashed on top). */
+  readonly preview?: DisplayPiece | undefined;
+  readonly snapAt?: readonly [number, number] | undefined;
 }
 
 type Ctx = Pick<
@@ -82,5 +85,23 @@ export function draw(ctx: Ctx, list: DisplayList, v: Viewport, dpr: number, hi: 
       ctx.fillStyle = pal.feature;
       ctx.fill();
     }
+  }
+  if (hi.preview !== undefined) {
+    ctx.setLineDash([6 * px, 4 * px]);
+    ctx.lineWidth = 1.5 * px;
+    ctx.strokeStyle = pal.selected;
+    for (const s of hi.preview.segments) {
+      ctx.beginPath();
+      s.points.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+  if (hi.snapAt !== undefined) {
+    ctx.beginPath();
+    ctx.arc(hi.snapAt[0], hi.snapAt[1], 6 * px, 0, Math.PI * 2);
+    ctx.lineWidth = 1.5 * px;
+    ctx.strokeStyle = pal.selected;
+    ctx.stroke();
   }
 }
