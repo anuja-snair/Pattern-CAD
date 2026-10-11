@@ -1,0 +1,25 @@
+[package]
+name = "pattern_generation"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Deterministic pattern-generation pipeline: plan validation, compilation of recipe and rules to kernel commands, execution, POM/validation evidence and generation report (M2-090)."
+
+[dependencies]
+pattern_domain = { path = "../domain" }
+pattern_mtm = { path = "../mtm" }
+pattern_recipes = { path = "../pattern_recipes" }
+pattern_alterations = { path = "../alterations" }
+pattern_commands = { path = "../commands" }
+pattern_validation = { path = "../validation" }
+pattern_pattx = { path = "../pattx" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+zip = { workspace = true }
+
+[lints]
+workspace = true

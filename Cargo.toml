@@ -12,6 +12,7 @@ members = [
     "crates/marker",
     "crates/workspace",
     "crates/mtm",
+    "crates/generation",
     "apps/desktop/src-tauri",
 ]
 # Kernel crates build without native GUI libraries; the desktop shell is built
@@ -28,6 +29,7 @@ default-members = [
     "crates/marker",
     "crates/workspace",
     "crates/mtm",
+    "crates/generation",
 ]
 
 [workspace.package]

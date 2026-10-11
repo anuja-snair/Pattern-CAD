@@ -1,0 +1,108 @@
+[
+  {
+    "code": "synthetic_front_waist_width",
+    "label": "Synthetic synthetic front waist width",
+    "piece_code": "front",
+    "method": {
+      "method": "anchor_distance",
+      "from": "waist_side",
+      "to": "waist_centre"
+    },
+    "authority": "synthetic"
+  },
+  {
+    "code": "synthetic_front_side_length",
+    "label": "Synthetic synthetic front side length",
+    "piece_code": "front",
+    "method": {
+      "method": "perimeter_path",
+      "from": "waist_side",
+      "to": "side_hem"
+    },
+    "authority": "synthetic"
+  },
+  {
+    "code": "synthetic_front_inseam_length",
+    "label": "Synthetic synthetic front inseam length",
+    "piece_code": "front",
+    "method": {
+      "method": "perimeter_path",
+      "from": "inseam_hem",
+      "to": "crotch_point"
+    },
+    "authority": "synthetic"
+  },
+  {
+    "code": "synthetic_front_hem_width",
+    "label": "Synthetic synthetic front hem width",
+    "piece_code": "front",
+    "method": {
+      "method": "anchor_distance",
+      "from": "side_hem",
+      "to": "inseam_hem"
+    },
+    "authority": "synthetic"
+  },
+  {
+    "code": "synthetic_front_perimeter",
+    "label": "Synthetic synthetic front perimeter",
+    "piece_code": "front",
+    "method": {
+      "method": "perimeter_length"
+    },
+    "authority": "synthetic"
+  },
+  {
+    "code": "synthetic_back_waist_width",
+    "label": "Synthetic synthetic back waist width",
+    "piece_code": "back",
+    "method": {
+      "method": "anchor_distance",
+      "from": "waist_side",
+      "to": "waist_centre"
+    },
+    "authority": "synthetic"
+  },
+  {
+    "code": "synthetic_back_side_length",
+    "label": "Synthetic synthetic back side length",
+    "piece_code": "back",
+    "method": {
+      "method": "perimeter_path",
+      "from": "waist_side",
+      "to": "side_hem"
+    },
+    "authority": "synthetic"
+  },
+  {
+    "code": "synthetic_back_inseam_length",
+    "label": "Synthetic synthetic back inseam length",
+    "piece_code": "back",
+    "method": {
+      "method": "perimeter_path",
+      "from": "inseam_hem",
+      "to": "crotch_point"
+    },
+    "authority": "synthetic"
+  },
+  {
+    "code": "synthetic_back_hem_width",
+    "label": "Synthetic synthetic back hem width",
+    "piece_code": "back",
+    "method": {
+      "method": "anchor_distance",
+      "from": "side_hem",
+      "to": "inseam_hem"
+    },
+    "authority": "synthetic"
+  },
+  {
+    "code": "synthetic_back_perimeter",
+    "label": "Synthetic synthetic back perimeter",
+    "piece_code": "back",
+    "method": {
+      "method": "perimeter_length"
+    },
+    "authority": "synthetic"
+  }
+]

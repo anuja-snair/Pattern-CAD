@@ -55,6 +55,11 @@ external = ["thiserror"]
 internal = ["pattern_domain", "pattern_geometry"]
 external = ["serde", "serde_json", "thiserror"]
 
+[crates.pattern_generation]
+# Generation pipeline (ADR-0001 Sprint 3 amendment; P1-029/P1-030).
+internal = ["pattern_domain", "pattern_mtm", "pattern_recipes", "pattern_alterations", "pattern_commands", "pattern_validation", "pattern_pattx"]
+external = ["serde", "serde_json", "thiserror"]
+
 [global]
 # Never allowed in any kernel crate, even if listed above by mistake.
 forbidden = ["tokio", "async-std", "reqwest", "hyper", "sqlx", "diesel", "postgres", "wasm-bindgen", "tauri", "rand"]

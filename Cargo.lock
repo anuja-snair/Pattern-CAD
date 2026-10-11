@@ -2274,6 +2274,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "pattern_generation"
+version = "0.1.0"
+dependencies = [
+ "pattern_alterations",
+ "pattern_commands",
+ "pattern_domain",
+ "pattern_mtm",
+ "pattern_pattx",
+ "pattern_recipes",
+ "pattern_validation",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "zip",
+]
+
+[[package]]
 name = "pattern_geometry"
 version = "0.1.0"
 dependencies = [

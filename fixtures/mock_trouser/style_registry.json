@@ -1,0 +1,92 @@
+{
+  "registry_id": "trouser_style_phase1",
+  "version": 1,
+  "garment_family": "trouser",
+  "authority": "candidate",
+  "definitions": [
+    {
+      "code": "front_style",
+      "label": "Front style",
+      "value_type": {
+        "type": "choice",
+        "values": [
+          "flat_front",
+          "single_pleat",
+          "double_pleat"
+        ]
+      },
+      "required": true
+    },
+    {
+      "code": "fit_category",
+      "label": "Fit category",
+      "value_type": {
+        "type": "choice",
+        "values": [
+          "slim",
+          "regular",
+          "relaxed"
+        ]
+      },
+      "required": true
+    },
+    {
+      "code": "closure",
+      "label": "Closure",
+      "value_type": {
+        "type": "choice",
+        "values": [
+          "zip_fly",
+          "button_fly"
+        ]
+      },
+      "required": false
+    },
+    {
+      "code": "waistband",
+      "label": "Waistband",
+      "value_type": {
+        "type": "choice",
+        "values": [
+          "standard",
+          "extended_tab",
+          "side_adjusters"
+        ]
+      },
+      "required": false
+    },
+    {
+      "code": "hem_finish",
+      "label": "Hem finish",
+      "value_type": {
+        "type": "choice",
+        "values": [
+          "plain",
+          "turn_up"
+        ]
+      },
+      "required": false
+    },
+    {
+      "code": "back_pockets",
+      "label": "Back pockets",
+      "value_type": {
+        "type": "choice",
+        "values": [
+          "none",
+          "one",
+          "two"
+        ]
+      },
+      "required": false
+    },
+    {
+      "code": "belt_loops",
+      "label": "Belt loops",
+      "value_type": {
+        "type": "flag"
+      },
+      "required": false
+    }
+  ]
+}

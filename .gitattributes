@@ -1,0 +1,5 @@
+# Byte-stable fixtures and goldens must not be rewritten on checkout (Windows autocrlf).
+* text=auto eol=lf
+*.pattx binary
+*.png binary
+*.ico binary

@@ -1,0 +1,92 @@
+{
+  "registry_id": "synthetic_phase1",
+  "version": 1,
+  "authority": "synthetic",
+  "definitions": {
+    "synthetic_class_c": {
+      "code": "synthetic_class_c",
+      "label": "Synthetic synthetic class c",
+      "kind": "classification",
+      "procedure": "SYNTHETIC_NOT_FOR_PRODUCTION: pipeline test input with no anatomical meaning.",
+      "requirement": "optional",
+      "classification_values": [
+        "variant_one",
+        "variant_two"
+      ],
+      "sided": false,
+      "applies_to": [
+        "trouser"
+      ],
+      "privacy": "sensitive_body",
+      "authority": "synthetic"
+    },
+    "synthetic_girth_a": {
+      "code": "synthetic_girth_a",
+      "label": "Synthetic synthetic girth a",
+      "kind": "circumference",
+      "procedure": "SYNTHETIC_NOT_FOR_PRODUCTION: pipeline test input with no anatomical meaning.",
+      "requirement": "required",
+      "plausible_range": {
+        "minimum_mm": 400.0,
+        "maximum_mm": 2000.0
+      },
+      "sided": false,
+      "applies_to": [
+        "trouser"
+      ],
+      "privacy": "sensitive_body",
+      "authority": "synthetic"
+    },
+    "synthetic_girth_b": {
+      "code": "synthetic_girth_b",
+      "label": "Synthetic synthetic girth b",
+      "kind": "circumference",
+      "procedure": "SYNTHETIC_NOT_FOR_PRODUCTION: pipeline test input with no anatomical meaning.",
+      "requirement": "required",
+      "plausible_range": {
+        "minimum_mm": 400.0,
+        "maximum_mm": 2000.0
+      },
+      "sided": false,
+      "applies_to": [
+        "trouser"
+      ],
+      "privacy": "sensitive_body",
+      "authority": "synthetic"
+    },
+    "synthetic_length_a": {
+      "code": "synthetic_length_a",
+      "label": "Synthetic synthetic length a",
+      "kind": "linear",
+      "procedure": "SYNTHETIC_NOT_FOR_PRODUCTION: pipeline test input with no anatomical meaning.",
+      "requirement": "required",
+      "plausible_range": {
+        "minimum_mm": 300.0,
+        "maximum_mm": 1500.0
+      },
+      "sided": true,
+      "applies_to": [
+        "trouser"
+      ],
+      "privacy": "sensitive_body",
+      "authority": "synthetic"
+    },
+    "synthetic_length_b": {
+      "code": "synthetic_length_b",
+      "label": "Synthetic synthetic length b",
+      "kind": "linear",
+      "procedure": "SYNTHETIC_NOT_FOR_PRODUCTION: pipeline test input with no anatomical meaning.",
+      "requirement": "optional",
+      "plausible_range": {
+        "minimum_mm": 50.0,
+        "maximum_mm": 600.0
+      },
+      "sided": false,
+      "applies_to": [
+        "trouser"
+      ],
+      "privacy": "sensitive_body",
+      "authority": "synthetic"
+    }
+  }
+}
