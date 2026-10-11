@@ -1,0 +1,128 @@
+name: Desktop pilot installers
+
+# P1-056 (Windows NSIS installer) and P1-057 (macOS .app/.dmg, universal).
+#
+# Signing is never faked. Each job runs in one of two modes:
+#   signed   — the signing material below is configured; the artifact is signed
+#              (Windows) or signed + notarised + stapled (macOS) and verified.
+#   UNSIGNED — no signing material; the artifact is built, verified as *not*
+#              signed, installed and smoke-tested, and published under an
+#              UNSIGNED-* name. It is NOT a pilot artifact.
+# A `desktop-v*` tag or a manual run with require_signed=true fails if signing
+# material is missing (release rule: pilot artifacts must be signed).
+#
+# Signing material (owned by a named human, never committed):
+#   Windows: repo variable WINDOWS_SIGN_COMMAND — Tauri `signCommand`, `%1` is the
+#            file. Its credentials come from secrets WINDOWS_SIGN_SECRET_1..3,
+#            exposed to the command as env vars of the same names. The provider
+#            (cloud HSM / key vault service) is an owner decision (R-0013).
+#   macOS:   secrets APPLE_CERTIFICATE (base64 .p12), APPLE_CERTIFICATE_PASSWORD,
+#            APPLE_SIGNING_IDENTITY, and for notarisation either APPLE_API_KEY,
+#            APPLE_API_ISSUER, APPLE_API_KEY_P8 (base64 .p8) or APPLE_ID,
+#            APPLE_PASSWORD, APPLE_TEAM_ID.
+
+on:
+  workflow_dispatch:
+    inputs:
+      require_signed:
+        description: "Fail unless the artifacts are signed (pilot release)"
+        type: boolean
+        default: false
+  push:
+    tags: ["desktop-v*"]
+    branches: ["phase-1", "main"]
+    paths:
+      - "apps/desktop/**"
+      - ".github/workflows/desktop-pilot.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-pilot-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  REQUIRE_SIGNED: ${{ startsWith(github.ref, 'refs/tags/desktop-v') || inputs.require_signed == true }}
+
+jobs:
+  windows:
+    name: Windows installer (x64, NSIS)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+      - run: corepack enable && corepack prepare pnpm@11.21.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - run: rustup show
+      - name: Signing mode
+        id: mode
+        shell: bash
+        env:
+          SIGN_COMMAND: ${{ vars.WINDOWS_SIGN_COMMAND }}
+        run: |
+          if [ -n "$SIGN_COMMAND" ]; then
+            echo "mode=signed" >> "$GITHUB_OUTPUT"
+            python -c 'import json,os; print(json.dumps({"bundle":{"windows":{"signCommand":os.environ["SIGN_COMMAND"]}}}))' > sign.conf.json
+          else
+            echo "mode=UNSIGNED" >> "$GITHUB_OUTPUT"
+            echo '{}' > sign.conf.json
+            if [ "$REQUIRE_SIGNED" = "true" ]; then
+              echo "::error::Signed pilot build requested but WINDOWS_SIGN_COMMAND is not configured (stop condition R-0013)."; exit 1
+            fi
+            echo "::warning::No Windows signing material configured — producing an UNSIGNED verification build (not a pilot artifact)."
+          fi
+      - name: Build installer
+        working-directory: apps/desktop
+        env:
+          WINDOWS_SIGN_SECRET_1: ${{ secrets.WINDOWS_SIGN_SECRET_1 }}
+          WINDOWS_SIGN_SECRET_2: ${{ secrets.WINDOWS_SIGN_SECRET_2 }}
+          WINDOWS_SIGN_SECRET_3: ${{ secrets.WINDOWS_SIGN_SECRET_3 }}
+        run: pnpm exec tauri build --ci --config src-tauri/tauri.pilot.conf.json --config ../../sign.conf.json --bundles nsis
+      - name: Verify signature, install, self-check, uninstall
+        shell: pwsh
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Get-ChildItem target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          if (-not $setup) { throw "NSIS installer not found" }
+          New-Item -ItemType Directory -Force out | Out-Null
+          $sig = Get-AuthenticodeSignature $setup.FullName
+          Write-Host "Installer signature: $($sig.Status) $($sig.SignerCertificate.Subject)"
+          if ($env:MODE -eq 'signed' -and $sig.Status -ne 'Valid') { throw "Installer signature is $($sig.Status)" }
+          if ($env:MODE -ne 'signed' -and $sig.Status -ne 'NotSigned') { throw "Unexpected signature state $($sig.Status) in UNSIGNED mode" }
+          $p = Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer exit code $($p.ExitCode)" }
+          $dir = @((Join-Path $env:LOCALAPPDATA 'Pattern CAD'), (Join-Path $env:LOCALAPPDATA 'Programs\Pattern CAD')) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $dir) { throw "Install directory not found under $env:LOCALAPPDATA" }
+          Write-Host "Installed to $dir"
+          $exe = Get-ChildItem $dir -Filter *.exe | Where-Object { $_.Name -notlike 'uninstall*' } | Select-Object -First 1
+          if (-not $exe) { throw "Installed executable not found in $dir" }
+          $exeSig = Get-AuthenticodeSignature $exe.FullName
+          if ($env:MODE -eq 'signed' -and $exeSig.Status -ne 'Valid') { throw "Installed executable signature is $($exeSig.Status)" }
+          $check = Join-Path (Resolve-Path out) 'self-check-windows.json'
+          $r = Start-Process -FilePath $exe.FullName -ArgumentList @('--self-check', "`"$check`"") -Wait -PassThru
+          Get-Content $check
+          if ($r.ExitCode -ne 0) { throw "Self-check failed with exit code $($r.ExitCode)" }
+          $u = Start-Process -FilePath (Join-Path $dir 'uninstall.exe') -ArgumentList '/S' -Wait -PassThru
+          for ($i = 0; $i -lt 60 -and (Test-Path $exe.FullName); $i++) { Start-Sleep -Seconds 1 }
+          if (Test-Path $exe.FullName) { throw "Uninstall left the executable behind" }
+          Copy-Item $setup.FullName out/
+          @{ schema_version = 'desktop-artifact-report/0.1'; platform = 'windows-x64'; mode = $env:MODE;
+             installer = $setup.Name; installer_signature = "$($sig.Status)"; executable_signature = "$($exeSig.Status)";
+             signer = "$($sig.SignerCertificate.Subject)"; commit = "$env:GITHUB_SHA";
+             install_uninstall = 'passed'; self_check = 'passed' } | ConvertTo-Json | Set-Content out/artifact-report-windows.json
+      - name: Checksums
+        shell: bash
+        run: cd out && sha256sum *.exe *.json > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.mode.outputs.mode == 'signed' && 'pilot' || 'UNSIGNED' }}-desktop-windows-x64
+          path: out/
+          retention-days: 30
+

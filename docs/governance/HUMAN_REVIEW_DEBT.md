@@ -45,6 +45,7 @@ migrations, or production release.
 | P1-054 | Private Atelier edition: Compose, API/web images, atelier.sh (preflight/install/backup/restore/upgrade/uninstall), ops commands | High | Claude Opus 5.5 | Self-review only | ops DB test; script syntax + compose config locally; full run in the images/drill workflow (P1-058) | Platform/ops reviewer; security reviewer (secrets, exposure) | Customer-installed software with data-loss and exposure risks | Yes | Yes | Yes |
 | P1-055 | Multi-architecture (amd64/arm64) API and web images with SBOM and max provenance attestations as OCI archives | Medium | Claude Opus 5.5 | Self-review only | GitHub images workflow (4 builds) with checksums; not buildable locally (Docker Hub blocked) | Platform/release reviewer | Supply-chain evidence for pilot images | No | Yes | Yes |
 | P1-058 | Automated private backup/restore/upgrade/uninstall drill through real images and API | High | Claude Opus 5.5 | Self-review only | GitHub drill job | Platform reviewer | Recoverability evidence; SaaS drill blocked (R-0012) | Yes | Yes | Yes |
+| P1-056 | Windows NSIS pilot installer pipeline (signing hook, Authenticode verification, silent install, self-check, uninstall) | High | Claude Opus 5.5 | Self-review only | GitHub desktop-pilot windows job (UNSIGNED mode) | Release + security reviewer | Code signing and customer-installed software; signed artifact blocked by R-0013 | Yes | Yes | Yes |
 
 
 ## Schema

@@ -101,6 +101,37 @@ fn editor_inspector(kernel: Kernel<'_>) -> Result<Option<pattern_view::Inspector
     Ok(lock(&kernel)?.inspector())
 }
 
+/// Headless installer smoke check (P1-056/P1-057). Exercises the bundled
+/// kernel without opening a window: kernel identity, a display projection of the
+/// synthetic demo and a DXF export round trip. Contains no body data.
+#[derive(Debug, serde::Serialize)]
+pub struct SelfCheck {
+    pub schema_version: &'static str,
+    pub app_version: &'static str,
+    pub kernel: KernelInfo,
+    pub synthetic: bool,
+    pub pieces: usize,
+    pub dxf_round_trip_passed: bool,
+    pub passed: bool,
+}
+
+pub fn self_check() -> Result<SelfCheck, BridgeError> {
+    let mut state = KernelState::synthetic_demo();
+    let list = state.display_list(1.0)?;
+    let export = state.export_dxf()?;
+    let pieces = list.pieces.len();
+    let passed = pieces > 0 && export.report.passed;
+    Ok(SelfCheck {
+        schema_version: "desktop-self-check/0.1",
+        app_version: env!("CARGO_PKG_VERSION"),
+        kernel: bridge::kernel_info(),
+        synthetic: list.synthetic,
+        pieces,
+        dxf_round_trip_passed: export.report.passed,
+        passed,
+    })
+}
+
 pub fn run() {
     tauri::Builder::default()
         .manage(Mutex::new(KernelState::synthetic_demo()))
@@ -119,4 +150,16 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running Pattern CAD desktop");
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn self_check_passes_on_synthetic_demo() {
+        let r = super::self_check().expect("self check");
+        assert!(r.passed);
+        assert!(r.synthetic, "self check must only ever see synthetic data");
+        assert!(r.pieces > 0);
+        assert!(r.dxf_round_trip_passed);
+    }
 }
