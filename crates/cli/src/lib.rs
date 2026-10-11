@@ -220,3 +220,90 @@ pub fn dxf_export(pattx: &[u8]) -> Result<(Vec<u8>, pattern_interchange::RoundTr
     pattern_interchange::round_trip(&opened.project, tol, &pattern_interchange::pcad_neutral())
         .map_err(|e| e.to_string())
 }
+
+fn now_s() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs())
+}
+
+/// `sync <dir> <tenant> <project> <op> …` — drives the desktop sync queue
+/// (P1-053) for headless hosts and end-to-end tests. The caller does HTTP.
+pub fn sync_command(args: &[String]) -> Result<serde_json::Value, String> {
+    use pattern_sync::{PushOutcome, RemoteRevision, SyncStore};
+    let [dir, tenant, project, op, rest @ ..] = args else {
+        return Err("usage".into());
+    };
+    let mut s =
+        SyncStore::open(std::path::Path::new(dir), tenant, project).map_err(|e| e.to_string())?;
+    let read = |p: &String| std::fs::read(p).map_err(|e| e.to_string());
+    let v = match (op.as_str(), rest) {
+        ("enqueue", [file, more @ ..]) => {
+            let resolves: Vec<String> = more
+                .first()
+                .map(|r| {
+                    r.split(',')
+                        .filter(|x| !x.is_empty())
+                        .map(String::from)
+                        .collect()
+                })
+                .unwrap_or_default();
+            serde_json::to_value(
+                s.enqueue(&read(file)?, &resolves, now_s())
+                    .map_err(|e| e.to_string())?,
+            )
+        }
+        ("next", [out]) => match s.next_push(now_s()).map_err(|e| e.to_string())? {
+            None => Ok(serde_json::Value::Null),
+            Some(req) => {
+                std::fs::write(out, &req.bytes).map_err(|e| e.to_string())?;
+                Ok(serde_json::json!({
+                    "revision_id": req.revision_id, "sha256": req.sha256, "expected_parent": req.expected_parent,
+                    "resolves": req.resolves, "attempt": req.attempt, "project_id": req.project_id,
+                }))
+            }
+        },
+        ("complete", [rev, outcome]) => {
+            let o: PushOutcome =
+                serde_json::from_slice(&read(outcome)?).map_err(|e| e.to_string())?;
+            serde_json::to_value(s.complete(rev, o, now_s()).map_err(|e| e.to_string())?)
+        }
+        ("remote", [state]) => {
+            #[derive(serde::Deserialize)]
+            struct Page {
+                revisions: Vec<RemoteRevisionWire>,
+                heads: Vec<String>,
+                cursor: Option<String>,
+            }
+            #[derive(serde::Deserialize)]
+            struct RemoteRevisionWire {
+                revision_id: String,
+                parent_revision_id: Option<String>,
+                artifact_sha256: String,
+                status: String,
+            }
+            let p: Page = serde_json::from_slice(&read(state)?).map_err(|e| e.to_string())?;
+            let revs: Vec<RemoteRevision> = p
+                .revisions
+                .into_iter()
+                .map(|r| RemoteRevision {
+                    revision_id: r.revision_id,
+                    parent_revision_id: r.parent_revision_id,
+                    sha256: r.artifact_sha256,
+                    status: r.status,
+                })
+                .collect();
+            s.apply_remote(&revs, &p.heads, p.cursor)
+                .map_err(|e| e.to_string())?;
+            serde_json::to_value(s.status())
+        }
+        ("cache", [rev, file]) => {
+            s.cache_remote(rev, &read(file)?)
+                .map_err(|e| e.to_string())?;
+            serde_json::to_value(s.status())
+        }
+        ("status", []) => serde_json::to_value(s.status()),
+        _ => return Err("unknown sync operation".into()),
+    };
+    v.map_err(|e| e.to_string())
+}

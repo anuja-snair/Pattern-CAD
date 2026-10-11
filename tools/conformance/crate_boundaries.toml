@@ -64,7 +64,7 @@ external = ["serde", "serde_json", "thiserror"]
 
 [crates.pattern_cli]
 # Headless kernel tool for services (ADR-0001 Sprint 4 amendment; P1-034). No network/DB.
-internal = ["pattern_domain", "pattern_validation", "pattern_pattx", "pattern_mtm", "pattern_generation", "pattern_interchange"]
+internal = ["pattern_domain", "pattern_validation", "pattern_pattx", "pattern_mtm", "pattern_generation", "pattern_interchange", "pattern_sync"]
 external = ["serde", "serde_json"]
 
 [crates.pattern_view]
@@ -77,6 +77,12 @@ internal_dev = ["pattern_mtm"]
 # Interactive editor session: selection + tool state machines over the command engine (ADR-0001 Sprint 5; P1-042/043).
 internal = ["pattern_domain", "pattern_geometry", "pattern_commands", "pattern_view", "pattern_validation"]
 external = ["serde", "thiserror"]
+internal_dev = ["pattern_mtm"]
+
+[crates.pattern_sync]
+# Desktop offline cache + durable sync queue; no network (ADR-0001 Sprint 6; P1-053).
+internal = ["pattern_domain", "pattern_pattx"]
+external = ["serde", "serde_json", "thiserror", "sha2"]
 internal_dev = ["pattern_mtm"]
 
 [global]

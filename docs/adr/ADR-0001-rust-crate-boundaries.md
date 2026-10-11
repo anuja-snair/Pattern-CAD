@@ -33,6 +33,10 @@ Added `pattern_cli` (`crates/cli`, binary `pattern-kernel`): the headless kernel
 
 Added `pattern_view` (`crates/view`): viewport camera and transient display/pick projections for the CAD canvas (P1-041..P1-043). Allowed: `pattern_domain`, `pattern_geometry`, `pattern_validation`, `serde`, `serde_json`, `thiserror`; `pattern_mtm` for tests only. Projections are never persisted and never mutate CGDM. Added `pattern_editor` (`crates/editor`): the interactive editor session (selection mode, selection, tool state machines) over `pattern_commands`; allowed `pattern_domain`, `pattern_geometry`, `pattern_commands`, `pattern_view`, `pattern_validation`, `serde`, `thiserror`. Only an accepted tool step produces a `DomainCommand`. `pattern_interchange` gains `serde`, `serde_json`, `thiserror` and `sha2` (export checksums) for the DXF parser, inspector and export (P1-048..P1-050); `pattern_cli` may depend on it.
 
+## Amendment (Sprint 6, 2026-10-11)
+
+Added `pattern_sync` (`crates/sync`): desktop offline cache (content-addressed `.pattx` objects) and durable sync queue (P1-053). Allowed: `pattern_domain`, `pattern_pattx`, `serde`, `serde_json`, `thiserror`, `sha2`. It performs no network I/O; hosts (desktop UI, `pattern-kernel sync`) do HTTP and report outcomes. `pattern_cli` may depend on it. `pattern_generation` gains a production-candidate report module (P1-051) using existing edges.
+
 ## Consequences
 
 Adding a dependency to a kernel crate is a reviewed change to `crate_boundaries.toml`. Geometry cannot accidentally gain I/O. The epsilon scan is lexical, so it can be bypassed by constants computed at runtime; reviewers still check tolerance use.

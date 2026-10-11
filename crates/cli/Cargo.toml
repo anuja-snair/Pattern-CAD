@@ -17,6 +17,7 @@ pattern_pattx = { path = "../pattx" }
 pattern_mtm = { path = "../mtm" }
 pattern_generation = { path = "../generation" }
 pattern_interchange = { path = "../interchange" }
+pattern_sync = { path = "../sync" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 

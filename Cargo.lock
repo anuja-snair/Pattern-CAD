@@ -2264,6 +2264,7 @@ dependencies = [
  "pattern_interchange",
  "pattern_mtm",
  "pattern_pattx",
+ "pattern_sync",
  "pattern_validation",
  "serde",
  "serde_json",
@@ -2388,6 +2389,19 @@ dependencies = [
  "pattern_validation",
  "serde",
  "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pattern_sync"
+version = "0.1.0"
+dependencies = [
+ "pattern_domain",
+ "pattern_mtm",
+ "pattern_pattx",
+ "serde",
+ "serde_json",
+ "sha2 0.11.0",
  "thiserror 2.0.21",
 ]
 

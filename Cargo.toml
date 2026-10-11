@@ -16,6 +16,7 @@ members = [
     "crates/cli",
     "crates/view",
     "crates/editor",
+    "crates/sync",
     "apps/desktop/src-tauri",
 ]
 # Kernel crates build without native GUI libraries; the desktop shell is built
@@ -36,6 +37,7 @@ default-members = [
     "crates/cli",
     "crates/view",
     "crates/editor",
+    "crates/sync",
 ]
 
 [workspace.package]

@@ -1,0 +1,21 @@
+[package]
+name = "pattern_sync"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Desktop offline cache and durable sync queue (P1-053). No network: the host performs HTTP and reports outcomes; local work is never deleted by sync."
+
+[dependencies]
+pattern_domain = { path = "../domain" }
+pattern_pattx = { path = "../pattx" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+sha2 = { workspace = true }
+
+[dev-dependencies]
+pattern_mtm = { path = "../mtm" }
+
+[lints]
+workspace = true

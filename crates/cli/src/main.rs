@@ -1,7 +1,7 @@
 use pattern_cli::{synthetic_package, verify};
 use std::process::ExitCode;
 
-const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json> [<body-profile.json> <style-spec.json>]\n  pattern-kernel dxf-inspect <file.dxf> [mm|cm|m|in]\n  pattern-kernel dxf-export <file.pattx> --out <file.dxf>\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
+const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json> [<body-profile.json> <style-spec.json>]\n  pattern-kernel dxf-inspect <file.dxf> [mm|cm|m|in]\n  pattern-kernel dxf-export <file.pattx> --out <file.dxf>\n  pattern-kernel sync <state-dir> <tenant> <project> enqueue <file.pattx> [<resolves,...>] | next <out.pattx> | complete <revision> <outcome.json> | remote <state.json> | cache <revision> <file.pattx> | status\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
 // Hard ceiling before reading; the reader applies its own budgets afterwards.
 const MAX_FILE_BYTES: u64 = 256 << 20;
 
@@ -116,6 +116,16 @@ fn main() -> ExitCode {
                 }
             }
         }
+        Some("sync") if args.len() >= 5 => match pattern_cli::sync_command(&args[1..]) {
+            Ok(v) => {
+                println!("{v}");
+                ExitCode::SUCCESS
+            }
+            Err(e) => {
+                println!("{}", serde_json::json!({"error": e}));
+                ExitCode::from(2)
+            }
+        },
         Some("synthetic-package") => {
             let mut flags = std::collections::BTreeMap::new();
             let mut it = args[1..].iter();
