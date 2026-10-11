@@ -216,7 +216,10 @@ pub fn package_bytes(
     let options = SimpleFileOptions::default()
         .compression_method(CompressionMethod::Stored)
         .last_modified_time(DateTime::default())
-        .unix_permissions(0o644);
+        .unix_permissions(0o644)
+        // The "version made by" host byte otherwise defaults to the build OS
+        // (DOS on Windows), which broke cross-platform byte stability.
+        .system(zip::System::Unix);
     let mut zip = ZipWriter::new(Cursor::new(Vec::new()));
     zip.start_file(MANIFEST, options)?;
     zip.write_all(&canonical_json(&manifest))?;
