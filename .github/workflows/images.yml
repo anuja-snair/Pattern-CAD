@@ -58,6 +58,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Operator log location
         run: echo "PATTERN_ATELIER_LOG=$RUNNER_TEMP/atelier.log" >> "$GITHUB_ENV"
+      - name: Free runner disk (keeps the product's 10 GB preflight requirement honest)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
       - uses: docker/setup-buildx-action@v3
       - name: Build images for the drill
         run: |
