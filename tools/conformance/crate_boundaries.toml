@@ -51,8 +51,8 @@ internal = ["pattern_domain", "pattern_commands", "pattern_pattx"]
 external = ["thiserror"]
 
 [crates.pattern_mtm]
-# Module 2 domain types (ADR-0001 amendment, P1-021). Geometry added by P1-028 (POM service).
-internal = ["pattern_domain"]
+# Module 2 domain types (ADR-0001 amendment, P1-021); geometry for the POM service (P1-028).
+internal = ["pattern_domain", "pattern_geometry"]
 external = ["serde", "serde_json", "thiserror"]
 
 [global]

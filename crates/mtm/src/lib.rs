@@ -11,6 +11,7 @@ pub mod authority;
 pub mod block;
 pub mod body;
 pub mod measurement;
+pub mod pom;
 pub mod style;
 pub mod synthetic;
 
@@ -18,6 +19,7 @@ pub use authority::*;
 pub use block::*;
 pub use body::*;
 pub use measurement::*;
+pub use pom::*;
 pub use style::*;
 
 /// Stable crate role identifier, used by the architecture conformance check.

@@ -13,6 +13,7 @@ Until the Pattern Master joins, these items remain `SME_REQUIRED`.
 | SME-0001 | P1-004 | Tolerance profiles | Production construction / POM tolerance values (seam match, POM acceptance, notch position) | Construction tolerances are Pattern SME authority (MOI §4.5); only numeric-robustness SYNTHETIC_DEV profile exists | No | Yes | Yes | Open |
 | SME-0002 | P1-021 | Measurement ontology | Real trouser measurement definitions: codes, landmarks, procedures, plausible ranges, required/derived policy, derivations | Measurement definitions are Pattern SME authority (M2-020, MOI §4.5) | No | Yes | Yes | Open |
 | SME-0003 | P1-023 | Trouser style vocabulary | Confirmation of style options (front style, fit category, closure, waistband, hem finish, pockets, belt loops) and which affect geometry | Style taxonomy and its geometric consequences are domain authority | No | Yes | Yes | Open |
+| SME-0004 | P1-028 | POM definitions | Real trouser POM list, measurement methods, expected values and acceptance tolerances | POM definitions and construction tolerances are Pattern SME authority (M2-100, MOI §4.5) | No | Yes | Yes | Open |
 
 
 ## Schema
