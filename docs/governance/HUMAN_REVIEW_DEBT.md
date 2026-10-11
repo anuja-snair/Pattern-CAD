@@ -8,10 +8,8 @@ migrations, or production release.
 
 | Issue | Component | Risk | AI Implementer | AI Reviewer | Automated Evidence | Required Human Reviewer | Reason | Blocks Pilot | Blocks Production | Blocks GA |
 |---|---|---|---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — | — | — | — | — |
+| P1-004 | pattern_domain ids/units/tolerance | Medium | Claude Opus 5.5 | Self-review (D-0002) | 15 unit tests, clippy -D warnings | Rust technical reviewer | Core value types every crate depends on | No | Yes | Yes |
 
-*No human-review debt recorded yet. P1-001 is low-risk governance work; no high-risk
-AI-implemented code exists.*
 
 ## Schema
 

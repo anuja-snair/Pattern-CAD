@@ -1,8 +1,16 @@
 [workspace]
 resolver = "2"
-members = ["tools/toolchain_probe/rust"]
+members = ["crates/domain", "tools/toolchain_probe/rust"]
 
 [workspace.package]
 edition = "2021"
 rust-version = "1.97.1"
 publish = false
+
+# Pinned shared dependencies. Version changes require an ADR (Phase 1 pack:
+# "Dependency updates require an ADR and regenerated lockfiles").
+[workspace.dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.152" }
+uuid = { version = "=1.28.0", features = ["serde", "v4", "v5"] }
+thiserror = { version = "=2.0.21" }

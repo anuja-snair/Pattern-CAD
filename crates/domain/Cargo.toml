@@ -1,0 +1,13 @@
+[package]
+name = "pattern_domain"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "CGDM v0.1 serialized source types: canonical identifiers, millimetre units, named tolerance profiles and the pattern domain model. No geometry algorithms (see pattern_geometry)."
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+thiserror = { workspace = true }
