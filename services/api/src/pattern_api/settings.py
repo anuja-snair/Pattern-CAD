@@ -32,6 +32,12 @@ class Settings:
     # Allowed clock skew and maximum accepted token lifetime (seconds).
     oidc_leeway_s: int = 30
     oidc_max_token_age_s: int = 3600
+    # Content-addressed artifact store root (filesystem implementation, P1-034).
+    artifact_store_dir: str = ""
+    # Path to the `pattern-kernel` binary (crates/cli) used to verify packages.
+    kernel_cli: str = ""
+    max_artifact_bytes: int = 64 * 1_048_576
+    kernel_timeout_s: float = 30.0
 
     @staticmethod
     def from_env() -> Settings:
@@ -43,6 +49,9 @@ class Settings:
             oidc_issuer=os.environ.get("PATTERN_OIDC_ISSUER", ""),
             oidc_audience=os.environ.get("PATTERN_OIDC_AUDIENCE", ""),
             oidc_jwks_json=_read_optional(os.environ.get("PATTERN_OIDC_JWKS_FILE")),
+            artifact_store_dir=os.environ.get("PATTERN_ARTIFACT_STORE_DIR", ""),
+            kernel_cli=os.environ.get("PATTERN_KERNEL_CLI", ""),
+            max_artifact_bytes=int(os.environ.get("PATTERN_MAX_ARTIFACT_BYTES", str(64 * 1_048_576))),
         )
         s.check()
         return s
@@ -52,6 +61,8 @@ class Settings:
             raise ValueError("dev_header auth mode is forbidden in production")
         if self.max_request_bytes <= 0:
             raise ValueError("max_request_bytes must be positive")
+        if not (0 < self.max_artifact_bytes <= 256 * 1_048_576):
+            raise ValueError("max_artifact_bytes must be in (0, 256 MiB] (kernel reader budget)")
         if self.auth_mode is AuthMode.OIDC:
             if not (self.oidc_issuer.startswith("https://") or self.environment != "production"):
                 raise ValueError("OIDC issuer must be https in production")

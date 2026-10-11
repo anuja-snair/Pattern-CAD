@@ -1,0 +1,22 @@
+[package]
+name = "pattern_cli"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Headless kernel command-line tool used by services: authoritative .pattx verification (P1-034) and synthetic test packages. No network, no database."
+
+[[bin]]
+name = "pattern-kernel"
+path = "src/main.rs"
+
+[dependencies]
+pattern_domain = { path = "../domain" }
+pattern_validation = { path = "../validation" }
+pattern_pattx = { path = "../pattx" }
+pattern_mtm = { path = "../mtm" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

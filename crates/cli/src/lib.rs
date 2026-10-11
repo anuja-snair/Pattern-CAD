@@ -1,0 +1,120 @@
+//! # pattern_cli — headless kernel tool for services (P1-034)
+//!
+//! The SaaS control plane never interprets geometry itself (M4-070). It asks
+//! this tool, built from the same kernel crates as the desktop, whether an
+//! uploaded `.pattx` package is valid, and records the answer.
+//!
+//! * `verify <path>` — open with the hostile-input reader and default budgets,
+//!   print one JSON line (`VerifyOutcome`). Exit 0 when the package opened,
+//!   2 when it was rejected, 64 on usage errors.
+//! * `synthetic-package --tenant T --project P --revision R [--parent Q] --out F`
+//!   — write the mock trouser base re-identified for tests and demos. Always
+//!   labelled `SYNTHETIC_NOT_FOR_PRODUCTION`.
+
+use pattern_domain::{ProjectId, RevisionId, TenantId, ToleranceProfile, ToleranceRegistry};
+use pattern_pattx::{open_bytes, package_bytes, PackageExtras, ReadLimits, WriteOptions};
+use pattern_validation::ValidationLevel;
+use serde::Serialize;
+
+/// Stable crate role identifier, used by the architecture conformance check.
+pub const CRATE_ROLE: &str = "cli";
+pub const OUTCOME_SCHEMA: &str = "pattern-kernel-verify/0.1";
+
+#[derive(Debug, Serialize, PartialEq)]
+pub struct VerifyOutcome {
+    pub schema_version: &'static str,
+    pub ok: bool,
+    pub engine_version: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub package: Option<PackageSummary>,
+}
+
+#[derive(Debug, Serialize, PartialEq)]
+pub struct PackageSummary {
+    pub format_version: String,
+    pub schema_version: String,
+    pub tenant_id: String,
+    pub project_id: String,
+    pub revision_id: String,
+    pub parent_revision_id: Option<String>,
+    pub restriction_labels: Vec<String>,
+    pub tolerance_profile: String,
+    pub generator: String,
+    pub achieved_level: ValidationLevel,
+    pub error_findings: usize,
+    pub warning_findings: usize,
+}
+
+pub fn verify(bytes: &[u8]) -> VerifyOutcome {
+    let engine_version = pattern_validation::ENGINE_VERSION;
+    match open_bytes(
+        bytes,
+        &ReadLimits::default(),
+        &ToleranceRegistry::with_builtin(),
+    ) {
+        Err(e) => VerifyOutcome {
+            schema_version: OUTCOME_SCHEMA,
+            ok: false,
+            engine_version,
+            error: Some(e.to_string()),
+            package: None,
+        },
+        Ok(p) => {
+            let count = |s| p.report.findings.iter().filter(|f| f.severity == s).count();
+            let m = &p.manifest;
+            VerifyOutcome {
+                schema_version: OUTCOME_SCHEMA,
+                ok: true,
+                engine_version,
+                error: None,
+                package: Some(PackageSummary {
+                    format_version: m.format_version.clone(),
+                    schema_version: m.schema_version.clone(),
+                    tenant_id: m.tenant_id.to_string(),
+                    project_id: m.project_id.to_string(),
+                    revision_id: m.revision_id.to_string(),
+                    parent_revision_id: p.project.parent_revision_id.map(|r| r.to_string()),
+                    restriction_labels: m
+                        .restriction_labels
+                        .iter()
+                        .map(|l| l.to_string())
+                        .collect(),
+                    tolerance_profile: format!(
+                        "{}@{}",
+                        m.tolerance_profile.profile_id, m.tolerance_profile.version
+                    ),
+                    generator: format!("{}/{}", m.generator.name, m.generator.version),
+                    achieved_level: p.report.achieved_level,
+                    error_findings: count(pattern_validation::Severity::Error),
+                    warning_findings: count(pattern_validation::Severity::Warning),
+                }),
+            }
+        }
+    }
+}
+
+/// Mock trouser base re-identified into the given tenant/project/revision.
+pub fn synthetic_package(
+    tenant: TenantId,
+    project: ProjectId,
+    revision: RevisionId,
+    parent: Option<RevisionId>,
+    created_at: &str,
+) -> Result<Vec<u8>, String> {
+    let mut p = pattern_mtm::synthetic::mock_trouser_base();
+    p.tenant_id = tenant;
+    p.project_id = project;
+    p.revision_id = revision;
+    p.parent_revision_id = parent;
+    package_bytes(
+        &p,
+        &PackageExtras::default(),
+        &ToleranceProfile::synthetic_dev(),
+        &WriteOptions {
+            created_at: created_at.into(),
+        },
+    )
+    .map_err(|e| e.to_string())
+}

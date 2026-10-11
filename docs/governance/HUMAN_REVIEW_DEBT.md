@@ -22,6 +22,7 @@ migrations, or production release.
 | P1-031 | OIDC token validation, membership-scoped tenant context, PKCE | Critical | Claude Opus 5.5 | Self-review only | 26 tests incl. 15 invalid-token cases | Security reviewer | Authentication is the primary security boundary (MOI §7 high-risk) | Yes | Yes | Yes |
 | P1-032 | Role/action authorization matrix | High | Claude Opus 5.5 | Self-review only | 143 tests | Security reviewer + Product Owner | Authorization grants are a policy decision | Yes | Yes | Yes |
 | P1-033 | Project API and approval workflow | Critical | Claude Opus 5.5 | Self-review only | 7 DB integration tests incl. SoD, idempotency, synthetic block | Security reviewer; Pattern SME (workflow semantics) | Approval forgery/bypass must be impossible (M4-170) | Yes | Yes | Yes |
+| P1-034 | Content-addressed artifact storage + kernel-verified upload/download | High | Claude Opus 5.5 | Self-review only | 8 tests (store unit + DB integration: verify, idempotent replay, immutability conflict, identity mismatch, tamper, size cap, two-tenant isolation) + 3 Rust CLI tests | Security reviewer; platform/storage reviewer | Untrusted uploads, object storage and tenant isolation; filesystem store only (no SSE/lifecycle/legal hold yet) | Yes | Yes | Yes |
 
 
 ## Schema

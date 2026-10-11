@@ -2251,6 +2251,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "pattern_cli"
+version = "0.1.0"
+dependencies = [
+ "pattern_domain",
+ "pattern_mtm",
+ "pattern_pattx",
+ "pattern_validation",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "pattern_commands"
 version = "0.1.0"
 dependencies = [

@@ -51,3 +51,33 @@ def database_url() -> Iterator[str]:
     yield url
     with psycopg.connect(admin, autocommit=True) as conn:
         conn.execute(f'DROP DATABASE "{name}" WITH (FORCE)')
+
+
+@pytest.fixture(scope="session")
+def kernel_cli() -> str:
+    """Path to the `pattern-kernel` binary (crates/cli); built by CI before the DB job."""
+    path = os.environ.get("PATTERN_KERNEL_CLI") or str(ROOT / "target" / "debug" / "pattern-kernel")
+    if not os.path.isfile(path):
+        if os.environ.get("PATTERN_REQUIRE_KERNEL") == "1":
+            pytest.fail(f"kernel CLI not found at {path}")
+        pytest.skip("kernel CLI not built (cargo build -p pattern_cli)")
+    return path
+
+
+@pytest.fixture(scope="session")
+def make_package(kernel_cli: str, tmp_path_factory: pytest.TempPathFactory):  # type: ignore[no-untyped-def]
+    """Synthetic .pattx bytes re-identified into a tenant/project/revision."""
+    import subprocess  # noqa: PLC0415
+
+    d = tmp_path_factory.mktemp("pkgs")
+
+    def make(tenant: uuid.UUID, project: uuid.UUID, revision: uuid.UUID, parent: uuid.UUID | None = None) -> bytes:
+        out = d / f"{revision}.pattx"
+        args = [kernel_cli, "synthetic-package", "--tenant", str(tenant), "--project", str(project)]
+        args += ["--revision", str(revision), "--out", str(out)]
+        if parent is not None:
+            args += ["--parent", str(parent)]
+        subprocess.run(args, check=True)  # noqa: S603
+        return out.read_bytes()
+
+    return make

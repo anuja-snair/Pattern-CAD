@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Awaitable, Callable
 
 from fastapi import FastAPI, Request
@@ -12,15 +13,21 @@ from .auth import TokenVerifier
 from .db import Database
 from .db_directory import DbDirectory
 from .errors import error_response, install_error_handlers
+from .kernel import KernelVerifier
 from .membership import InMemoryDirectory, MembershipDirectory
-from .routers import context, health, projects
+from .routers import artifacts, context, health, projects
 from .settings import AuthMode, Settings
+from .storage import FilesystemObjectStore, ObjectStore
 from .tracing import trace_middleware
+
+# Routes that accept a whole .pattx package as the request body.
+PACKAGE_UPLOAD_PATHS = re.compile(r"^/v1/(projects/[0-9a-fA-F-]{36}/revisions|sync/projects/[0-9a-fA-F-]{36}/push)$")
 
 
 def create_app(
     settings: Settings | None = None,
     membership_directory: MembershipDirectory | None = None,
+    object_store: ObjectStore | None = None,
 ) -> FastAPI:
     settings = settings or Settings.from_env()
     settings.check()
@@ -47,10 +54,22 @@ def create_app(
         else None
     )
 
+    app.state.object_store = object_store or (
+        FilesystemObjectStore(settings.artifact_store_dir) if settings.artifact_store_dir else None
+    )
+    app.state.kernel_verifier = (
+        KernelVerifier(settings.kernel_cli, settings.kernel_timeout_s) if settings.kernel_cli else None
+    )
+
     @app.middleware("http")
     async def limit_body(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
         length = request.headers.get("content-length")
-        if length is not None and (not length.isdigit() or int(length) > settings.max_request_bytes):
+        cap = (
+            settings.max_artifact_bytes
+            if request.method == "POST" and PACKAGE_UPLOAD_PATHS.match(request.url.path)
+            else settings.max_request_bytes
+        )
+        if length is not None and (not length.isdigit() or int(length) > cap):
             return error_response(413, "payload_too_large", "Request body exceeds the allowed size.")
         return await call_next(request)
 
@@ -60,4 +79,5 @@ def create_app(
     app.include_router(health.router)
     app.include_router(context.router)
     app.include_router(projects.router)
+    app.include_router(artifacts.router)
     return app

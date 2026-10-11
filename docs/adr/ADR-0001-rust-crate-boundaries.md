@@ -25,6 +25,10 @@ Added `pattern_workspace` (`crates/workspace`): local document lifecycle composi
 
 Module 2 code lives in `pattern_mtm` (`crates/mtm`: measurement registry, BodyProfile, StyleSpec, block catalogue, POM service), `pattern_recipes` (DSL), `pattern_alterations` (rule ordering) and `pattern_generation` (`crates/generation`: plan validation, compile, deterministic execution, report). Allowed edges are in `crate_boundaries.toml`.
 
+## Amendment (Sprint 4, 2026-10-11)
+
+Added `pattern_cli` (`crates/cli`, binary `pattern-kernel`): the headless kernel tool services call so the SaaS control plane never parses geometry itself (M4-070). It opens packages with the same hostile-input reader as the desktop (`verify`) and writes re-identified synthetic packages for tests (`synthetic-package`). Allowed: `pattern_domain`, `pattern_validation`, `pattern_pattx`, `pattern_mtm`, `serde`, `serde_json`. No network, database or async runtime.
+
 ## Consequences
 
 Adding a dependency to a kernel crate is a reviewed change to `crate_boundaries.toml`. Geometry cannot accidentally gain I/O. The epsilon scan is lexical, so it can be bypassed by constants computed at runtime; reviewers still check tolerance use.

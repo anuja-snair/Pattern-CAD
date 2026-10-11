@@ -126,7 +126,7 @@ jobs:
         run: uv run python tools/conformance/validate_contracts.py
 
   db:
-    name: Migrations + two-tenant RLS (PostgreSQL 18 + pgvector 0.8.2)
+    name: Migrations, RLS and API integration (PostgreSQL 18 + pgvector 0.8.2)
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -140,8 +140,11 @@ jobs:
     env:
       PATTERN_TEST_DATABASE_URL: postgresql://postgres:ci-only-not-a-secret@localhost:5432/postgres
       PATTERN_REQUIRE_DB: "1"
+      PATTERN_REQUIRE_KERNEL: "1"
     steps:
       - uses: actions/checkout@v4
+      - name: Kernel verifier CLI (pinned toolchain) for upload/sync tests
+        run: rustup show && cargo build --locked -p pattern_cli
       - uses: actions/setup-python@v5
         with:
           python-version-file: ".python-version"
