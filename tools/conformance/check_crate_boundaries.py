@@ -11,14 +11,15 @@ Also scans non-test Rust source for unlabelled epsilon literals (e.g. `1e-9`)
 outside crates/domain/src/tolerance.rs (FND-040 / CGDM v0.1).
 Exit code 0 = pass, 1 = violation(s).
 """
+
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
 import subprocess
 import sys
-import os
 import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -26,7 +27,9 @@ EPSILON = re.compile(r"(?<![\w.])\d+(?:\.\d+)?[eE]-\d+")
 
 
 def main() -> int:
-    cfg_path = pathlib.Path(os.environ.get("CRATE_BOUNDARIES", ROOT / "tools/conformance/crate_boundaries.toml"))
+    cfg_path = pathlib.Path(
+        os.environ.get("CRATE_BOUNDARIES", ROOT / "tools/conformance/crate_boundaries.toml")
+    )
     cfg = tomllib.loads(cfg_path.read_text())
     declared: dict = cfg["crates"]
     forbidden = set(cfg["global"]["forbidden"])

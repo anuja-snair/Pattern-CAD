@@ -1,4 +1,8 @@
-"""Negative tests for the crate-boundary checker (P1-005). Run: python3 -m unittest discover tools/conformance"""
+"""Negative tests for the crate-boundary checker (P1-005).
+
+Run: python3 -m unittest discover -s tools/conformance
+"""
+
 import os
 import pathlib
 import subprocess
@@ -33,7 +37,9 @@ class BoundaryCheckerTest(unittest.TestCase):
         )
         r = run(cfg)
         self.assertEqual(r.returncode, 1)
-        self.assertIn("pattern_geometry: internal dependency 'pattern_domain' not allowed", r.stdout)
+        self.assertIn(
+            "pattern_geometry: internal dependency 'pattern_domain' not allowed", r.stdout
+        )
 
     def test_disallowed_external_fails(self):
         cfg = BASE.replace(
