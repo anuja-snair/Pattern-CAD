@@ -111,11 +111,17 @@ def inventory() -> dict[str, Any]:
     return out
 
 
-def verify_store(store_dir: str) -> dict[str, Any]:
+def verify_store(store_dir: str, tenant_id: str | None = None) -> dict[str, Any]:
+    """Every registered artifact (optionally one tenant's) exists in the store with its digest."""
     root = pathlib.Path(store_dir)
     missing, corrupt, ok = [], [], 0
+    sql = "SELECT tenant_id, sha256 FROM pattern.artifacts"
+    params: tuple[Any, ...] = ()
+    if tenant_id is not None:
+        sql += " WHERE tenant_id = %s"
+        params = (tenant_id,)
     with psycopg.connect(_admin()) as c:
-        for tenant, sha in c.execute("SELECT tenant_id, sha256 FROM pattern.artifacts ORDER BY tenant_id, sha256"):
+        for tenant, sha in c.execute(sql + " ORDER BY tenant_id, sha256", params):
             p = root / object_key(tenant, sha)
             if not p.exists():
                 missing.append(sha)
@@ -141,6 +147,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("inventory")
     p = sub.add_parser("verify-store")
     p.add_argument("--store-dir", required=True)
+    p.add_argument("--tenant")
     a = ap.parse_args(argv)
     if a.cmd == "migrate":
         out = migrate()
@@ -153,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "inventory":
         out = inventory()
     else:
-        out = verify_store(a.store_dir)
+        out = verify_store(a.store_dir, a.tenant)
     print(json.dumps(out, sort_keys=True))
     return 1 if out.get("passed") is False else 0
 

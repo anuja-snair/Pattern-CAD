@@ -41,9 +41,9 @@ def test_role_tenant_member_inventory_and_store(admin: str, tmp_path: pathlib.Pa
         )
     after = ops.inventory()
     assert after["artifacts"] == before["artifacts"] + 1
-    assert ops.verify_store(str(tmp_path / "objects"))["passed"] is True
+    assert ops.verify_store(str(tmp_path / "objects"), t["tenant_id"])["passed"] is True
     (tmp_path / "objects" / key).write_bytes(b"tampered")
-    v = ops.verify_store(str(tmp_path / "objects"))
+    v = ops.verify_store(str(tmp_path / "objects"), t["tenant_id"])
     assert v["passed"] is False and v["corrupt"] == [sha]
-    assert ops.main(["verify-store", "--store-dir", str(tmp_path / "objects")]) == 1
+    assert ops.main(["verify-store", "--store-dir", str(tmp_path / "objects"), "--tenant", t["tenant_id"]]) == 1
     assert '"passed": false' in capsys.readouterr().out
