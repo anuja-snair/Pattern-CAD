@@ -2324,7 +2324,10 @@ version = "0.1.0"
 dependencies = [
  "pattern_commands",
  "pattern_domain",
+ "pattern_mtm",
+ "pattern_validation",
  "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 

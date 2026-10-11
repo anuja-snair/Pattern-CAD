@@ -24,11 +24,13 @@
 //! executed exactly and safely.
 
 pub mod ast;
+pub mod compile;
 pub mod eval;
 pub mod lexer;
 pub mod parser;
 
 pub use ast::*;
+pub use compile::*;
 pub use eval::*;
 pub use parser::{parse_recipe, ParseError, RecipeLimits};
 

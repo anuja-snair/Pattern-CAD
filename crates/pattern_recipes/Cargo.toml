@@ -12,5 +12,10 @@ pattern_commands = { path = "../commands" }
 serde = { workspace = true }
 thiserror = { workspace = true }
 
+[dev-dependencies]
+pattern_mtm = { path = "../mtm" }
+pattern_validation = { path = "../validation" }
+serde_json = { workspace = true }
+
 [lints]
 workspace = true

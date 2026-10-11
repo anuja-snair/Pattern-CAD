@@ -1,0 +1,32 @@
+# SYNTHETIC_NOT_FOR_PRODUCTION
+# Pipeline test recipe for the Phase 1 mock trouser block (P1-026).
+# Every number below is an arbitrary test value with NO tailoring meaning.
+# This is not a drafting method and must never be used to cut cloth.
+recipe mock_trouser_phase1 version 1
+garment trouser
+
+input synthetic_girth_a
+input synthetic_girth_b
+input synthetic_length_a
+
+let girth_a_shift = (synthetic_girth_a - 840mm) * 0.3
+let girth_b_shift = (synthetic_girth_b - 1000mm) * 0.3
+let length_shift = synthetic_length_a - 1060mm
+let knee_shift = length_shift * 0.5
+
+assert synthetic_girth_a > 0mm
+assert synthetic_length_a > 0mm
+
+step front_waist_side: move front.waist_side by (-girth_a_shift, 0mm)
+step front_side_hip: move front.side_hip by (-girth_b_shift, 0mm)
+step front_side_knee: move front.side_knee by (0mm, -knee_shift)
+step front_inseam_knee: move front.inseam_knee by (0mm, -knee_shift)
+step front_side_hem: move front.side_hem by (0mm, -length_shift)
+step front_inseam_hem: move front.inseam_hem by (0mm, -length_shift)
+
+step back_waist_side: move back.waist_side by (-girth_a_shift, 0mm)
+step back_side_hip: move back.side_hip by (-girth_b_shift, 0mm)
+step back_side_knee: move back.side_knee by (0mm, -knee_shift)
+step back_inseam_knee: move back.inseam_knee by (0mm, -knee_shift)
+step back_side_hem: move back.side_hem by (0mm, -length_shift)
+step back_inseam_hem: move back.inseam_hem by (0mm, -length_shift)
