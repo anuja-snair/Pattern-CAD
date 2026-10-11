@@ -1,0 +1,57 @@
+{
+  "roles": {
+    "measurement_operator": [
+      "body_profile.create",
+      "body_profile.view_sensitive",
+      "project.view",
+      "style_spec.edit"
+    ],
+    "pattern_maker": [
+      "body_profile.view_sensitive",
+      "generation.run",
+      "project.create",
+      "project.edit_metadata",
+      "project.view",
+      "revision.submit",
+      "revision.upload",
+      "style_spec.edit",
+      "sync.revisions"
+    ],
+    "pattern_sme": [
+      "audit.view",
+      "body_profile.view_sensitive",
+      "catalogue.manage",
+      "fit_case.promote",
+      "knowledge.publish",
+      "project.view",
+      "revision.approve",
+      "revision.production_release",
+      "revision.reject"
+    ],
+    "production_operator": [
+      "export.dxf",
+      "project.view"
+    ],
+    "service_integration": [
+      "project.view",
+      "sync.revisions"
+    ],
+    "tenant_admin": [
+      "audit.view",
+      "membership.manage",
+      "project.create",
+      "project.edit_metadata",
+      "project.view"
+    ],
+    "viewer": [
+      "project.view"
+    ]
+  },
+  "schema_version": "role-action-matrix/0.1",
+  "sme_only": [
+    "fit_case.promote",
+    "revision.approve",
+    "revision.production_release"
+  ],
+  "status": "candidate \u2014 awaiting Product Owner and security review (D-0013)"
+}

@@ -17,6 +17,7 @@ must cite the controlling authority under which it was made.
 | D-0010 | 2026-10-11 | Pack P1-003 scope 'reproducible bootstrap and preflight commands' (not covered by the earlier P1-003 CI-skeleton commit) is delivered within P1-010 via Makefile + tools/bootstrap/bootstrap.py | Phase 1 ordered issue index; FND-020 | Avoids renumbering committed history; the gap is closed before Sprint 1 gate | — | Accepted |
 | D-0011 | 2026-10-11 | serde_json pinned with the float_roundtrip feature workspace-wide; sha2 =0.11.0 allowed in pattern_commands | MOI §4.4 determinism; FND-050 replay; FND-150 reopen without drift | Default float parsing can be 1 ULP off and broke journal replay (found by state-hash verification in P1-017) | — | Accepted |
 | D-0012 | 2026-10-11 | .pattx writer stores entries uncompressed (STORED); zip =9.0.1 with deflate (zlib-rs) only for reading third-party packages | Phase 1 .pattx writer 'stable … checksums cover exact entry bytes'; MOI §4.4 | Byte stability must not depend on compressor versions or CPU-specific paths | — | Accepted |
+| D-0013 | 2026-10-11 | Candidate role→action matrix (contracts/authz/role-action-matrix.json): approve/production-release/fit-case promotion are Pattern-SME-only; tenant_admin manages members but cannot approve patterns | M4-020, MOI §4.5 | Needed to enforce authorization now; final grants need Product Owner + security review | — | Proposed |
 
 ## Schema
 

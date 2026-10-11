@@ -20,6 +20,7 @@ migrations, or production release.
 | P1-025/026/027 | Recipe DSL, compiler, alteration precedence | High | Claude Opus 5.5 | Self-review only | 23 tests incl. hostile DSL inputs and supported-range corners | Rust reviewer; Pattern SME (semantics) | Safe expression evaluation and rule precedence are high-risk (MOI §6) | No | Yes | Yes |
 | P1-028/029/030 | POM service, fixture set, generation pipeline | High | Claude Opus 5.5 | Self-review only | POM hand-checks, 13 byte-exact fixtures, 6 slice tests | Rust reviewer; Pattern SME (pipeline semantics) | Generation pipeline is the AI/geometry boundary | No | Yes | Yes |
 | P1-031 | OIDC token validation, membership-scoped tenant context, PKCE | Critical | Claude Opus 5.5 | Self-review only | 26 tests incl. 15 invalid-token cases | Security reviewer | Authentication is the primary security boundary (MOI §7 high-risk) | Yes | Yes | Yes |
+| P1-032 | Role/action authorization matrix | High | Claude Opus 5.5 | Self-review only | 143 tests | Security reviewer + Product Owner | Authorization grants are a policy decision | Yes | Yes | Yes |
 
 
 ## Schema
