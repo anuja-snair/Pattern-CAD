@@ -14,9 +14,16 @@
 //! * Every geometric comparison takes an explicit [`tolerance::ToleranceProfile`].
 
 pub mod ids;
+pub mod model;
+pub mod piece;
 pub mod tolerance;
 pub mod units;
 
+#[cfg(test)]
+mod test_support;
+
 pub use ids::*;
+pub use model::*;
+pub use piece::*;
 pub use tolerance::{ToleranceError, ToleranceProfile, ToleranceProfileId, ToleranceRegistry};
 pub use units::{Mm, Point2, UnitError, Vector2};
