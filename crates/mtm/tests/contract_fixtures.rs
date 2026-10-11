@@ -27,3 +27,11 @@ fn body_profile_fixture() {
         &synthetic::body_profile(),
     );
 }
+
+#[test]
+fn style_spec_fixture() {
+    golden(
+        "style-spec/valid/synthetic_confirmed.json",
+        &synthetic::style_spec(),
+    );
+}

@@ -10,11 +10,13 @@
 pub mod authority;
 pub mod body;
 pub mod measurement;
+pub mod style;
 pub mod synthetic;
 
 pub use authority::*;
 pub use body::*;
 pub use measurement::*;
+pub use style::*;
 
 /// Stable crate role identifier, used by the architecture conformance check.
 pub const CRATE_ROLE: &str = "mtm";

@@ -2,7 +2,10 @@
 //! Shared by tests, contract fixtures and the Phase 1 mock trouser fixture.
 
 use crate::body::*;
-use pattern_domain::{ActorId, BodyProfileId, DeterministicIdSource, RevisionId, TenantId};
+use crate::style::*;
+use pattern_domain::{
+    ActorId, BodyProfileId, DeterministicIdSource, RevisionId, StyleSpecId, TenantId,
+};
 
 pub const SEED: &str = "mock-trouser-phase1";
 
@@ -62,5 +65,33 @@ pub fn body_profile() -> BodyProfile {
         }],
         asymmetry_present: false,
         captured_at: Some("2026-10-11T10:00:00Z".into()),
+    }
+}
+
+/// Confirmed synthetic trouser style (flat front, regular fit).
+pub fn style_spec() -> StyleSpec {
+    let mut ids = DeterministicIdSource::new("mock-trouser-style");
+    let a = |code: &str, value: &str| StyleAttribute {
+        code: code.into(),
+        value: StyleValue::Text(value.into()),
+        source_kind: StyleSourceKind::Manual,
+        confidence: 1.0,
+        evidence_ref: None,
+        confirmed: true,
+    };
+    StyleSpec {
+        style_spec_id: StyleSpecId::generate(&mut ids),
+        schema_version: STYLE_SPEC_SCHEMA_VERSION.into(),
+        revision_id: RevisionId::generate(&mut ids),
+        tenant_id: tenant(),
+        garment_family: GarmentFamily::Trouser,
+        status: StyleStatus::Confirmed,
+        attributes: vec![
+            a("front_style", "flat_front"),
+            a("fit_category", "regular"),
+            a("closure", "zip_fly"),
+        ],
+        reference_asset_ids: vec![],
+        notes: Some("SYNTHETIC_NOT_FOR_PRODUCTION".into()),
     }
 }
