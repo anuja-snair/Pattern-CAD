@@ -177,6 +177,9 @@ def store_revision(
             "error_findings": pkg.get("error_findings"),
             "warning_findings": pkg.get("warning_findings"),
             "generator": pkg.get("generator"),
+            # P1-051: the kernel's production-candidate report travels with the revision.
+            "production_candidate": bool((pkg.get("production") or {}).get("candidate", False)),
+            "production_report": pkg.get("production"),
         }
         if resolves:
             # The desktop merged these heads through domain commands; the server only records it.

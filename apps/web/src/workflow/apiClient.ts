@@ -11,6 +11,7 @@ import {
   type PlanResult,
   type Registries,
   type Revision,
+  type RevisionValidation,
   type StoredRecord,
   type TransitionResult,
   type TransitionTarget,
@@ -73,6 +74,8 @@ export function apiWorkflow(baseUrl: string, identity: ApiIdentity, f: Fetch = f
     latestStyle: (id) => orNull(call<StoredRecord>("GET", `${p(id)}/style-specs/latest`)),
     proposePlan: (id, notes) => call<PlanResult>("POST", `${p(id)}/plans`, { notes }),
     listRevisions: (id) => call<readonly Revision[]>("GET", `${p(id)}/revisions`),
+    revisionValidation: (id, rid) =>
+      call<RevisionValidation>("GET", `${p(id)}/revisions/${encodeURIComponent(rid)}/validation`),
     transition: (id, rid, to: TransitionTarget, sha, reason, key) =>
       call<TransitionResult>(
         "POST",

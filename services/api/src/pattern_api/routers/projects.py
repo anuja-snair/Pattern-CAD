@@ -274,6 +274,40 @@ def list_revisions(
     return [Revision.model_validate(r) for r in rows]
 
 
+class ValidationOut(BaseModel):
+    revision_id: uuid.UUID
+    production_candidate: bool
+    report: dict[str, object] | None
+
+
+@router.get(
+    "/{project_id}/revisions/{revision_id}/validation",
+    response_model=ValidationOut,
+    operation_id="revisions_validation",
+)
+def revision_validation(
+    project_id: uuid.UUID,
+    revision_id: uuid.UUID,
+    db: Db,
+    ctx: Annotated[TenantContext, Depends(require(Action.PROJECT_VIEW))],
+) -> ValidationOut:
+    """The stored production-candidate report computed by the kernel at upload (P1-051)."""
+    with db.tenant_tx(ctx.tenant_id, ctx.actor_id) as conn:
+        row = conn.execute(
+            "SELECT summary FROM pattern.pattern_revisions WHERE revision_id = %s AND project_id = %s",
+            (revision_id, project_id),
+        ).fetchone()
+    if row is None:
+        raise ApiError(404, "not_found", "Revision not found.")
+    summary = row["summary"] if isinstance(row["summary"], dict) else {}
+    report = summary.get("production_report")
+    return ValidationOut(
+        revision_id=revision_id,
+        production_candidate=summary.get("production_candidate") is True,
+        report=report if isinstance(report, dict) else None,
+    )
+
+
 @router.post(
     "/{project_id}/revisions/{revision_id}/transitions",
     response_model=TransitionResult,
@@ -314,7 +348,7 @@ def transition(
                 replayed=True,
             )
         rev = conn.execute(
-            "SELECT r.status, r.restriction_labels, a.sha256 FROM pattern.pattern_revisions r"
+            "SELECT r.status, r.restriction_labels, r.summary, a.sha256 FROM pattern.pattern_revisions r"
             " JOIN pattern.artifacts a ON a.tenant_id = r.tenant_id AND a.artifact_id = r.artifact_id"
             " WHERE r.revision_id = %s AND r.project_id = %s FOR UPDATE OF r",
             (revision_id, project_id),
@@ -326,6 +360,14 @@ def transition(
         labels = rev["restriction_labels"]
         if body.to == "production_ready" and isinstance(labels, list) and SYNTHETIC in labels:
             raise ApiError(409, "synthetic_restricted", "Synthetic revisions can never be production-ready.")
+        summary = rev["summary"] if isinstance(rev["summary"], dict) else {}
+        if body.to == "production_ready" and summary.get("production_candidate") is not True:
+            # P1-051: release needs a stored kernel production-candidate report with nothing blocking.
+            raise ApiError(
+                409,
+                "validation_required",
+                "The revision has no passing production-candidate validation report.",
+            )
         if body.to in ("approved", "rejected", "production_ready"):
             submitter = conn.execute(
                 "SELECT approver_id FROM pattern.approvals WHERE revision_id = %s AND decision = 'submitted'"

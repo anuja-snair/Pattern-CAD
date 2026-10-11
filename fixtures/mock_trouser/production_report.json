@@ -1,0 +1,160 @@
+{
+  "achieved_level": "production_candidate",
+  "blocking": [],
+  "candidate": true,
+  "engine_version": "<engine>",
+  "geometry": [
+    {
+      "blocks": "production_ready",
+      "message": "SYNTHETIC_NOT_FOR_PRODUCTION: pipeline test data",
+      "operator_action": "Synthetic assets can never be released for production.",
+      "piece_id": null,
+      "rule_id": "M1.RESTRICTION.SYNTHETIC",
+      "severity": "info"
+    }
+  ],
+  "poms": [
+    {
+      "assessment": "not_assessed",
+      "authority": "synthetic",
+      "code": "synthetic_front_waist_width",
+      "expected_mm": null,
+      "label": "Synthetic synthetic front waist width",
+      "piece_code": "front",
+      "tolerance_mm": null,
+      "value_mm": 245.0
+    },
+    {
+      "assessment": "not_assessed",
+      "authority": "synthetic",
+      "code": "synthetic_front_side_length",
+      "expected_mm": null,
+      "label": "Synthetic synthetic front side length",
+      "piece_code": "front",
+      "tolerance_mm": null,
+      "value_mm": 1002.1626953250073
+    },
+    {
+      "assessment": "not_assessed",
+      "authority": "synthetic",
+      "code": "synthetic_front_inseam_length",
+      "expected_mm": null,
+      "label": "Synthetic synthetic front inseam length",
+      "piece_code": "front",
+      "tolerance_mm": null,
+      "value_mm": 772.8518155754543
+    },
+    {
+      "assessment": "not_assessed",
+      "authority": "synthetic",
+      "code": "synthetic_front_hem_width",
+      "expected_mm": null,
+      "label": "Synthetic synthetic front hem width",
+      "piece_code": "front",
+      "tolerance_mm": null,
+      "value_mm": 220.0
+    },
+    {
+      "assessment": "not_assessed",
+      "authority": "synthetic",
+      "code": "synthetic_front_perimeter",
+      "expected_mm": null,
+      "label": "Synthetic synthetic front perimeter",
+      "piece_code": "front",
+      "tolerance_mm": null,
+      "value_mm": 2498.186438713219
+    },
+    {
+      "assessment": "not_assessed",
+      "authority": "synthetic",
+      "code": "synthetic_back_waist_width",
+      "expected_mm": null,
+      "label": "Synthetic synthetic back waist width",
+      "piece_code": "back",
+      "tolerance_mm": null,
+      "value_mm": 291.547594742265
+    },
+    {
+      "assessment": "not_assessed",
+      "authority": "synthetic",
+      "code": "synthetic_back_side_length",
+      "expected_mm": null,
+      "label": "Synthetic synthetic back side length",
+      "piece_code": "back",
+      "tolerance_mm": null,
+      "value_mm": 1002.3415867326701
+    },
+    {
+      "assessment": "not_assessed",
+      "authority": "synthetic",
+      "code": "synthetic_back_inseam_length",
+      "expected_mm": null,
+      "label": "Synthetic synthetic back inseam length",
+      "piece_code": "back",
+      "tolerance_mm": null,
+      "value_mm": 771.1053230535451
+    },
+    {
+      "assessment": "not_assessed",
+      "authority": "synthetic",
+      "code": "synthetic_back_hem_width",
+      "expected_mm": null,
+      "label": "Synthetic synthetic back hem width",
+      "piece_code": "back",
+      "tolerance_mm": null,
+      "value_mm": 250.0
+    },
+    {
+      "assessment": "not_assessed",
+      "authority": "synthetic",
+      "code": "synthetic_back_perimeter",
+      "expected_mm": null,
+      "label": "Synthetic synthetic back perimeter",
+      "piece_code": "back",
+      "tolerance_mm": null,
+      "value_mm": 2642.523569087067
+    }
+  ],
+  "project_id": "ac33decc-c612-55b2-8c0c-e3aee6578aef",
+  "restriction_labels": [
+    "SYNTHETIC_NOT_FOR_PRODUCTION"
+  ],
+  "revision_id": "dfb5b5c0-0537-50d0-8470-679de0f944d1",
+  "schema_version": "production-candidate-report/0.1",
+  "seams": [
+    {
+      "a_length_mm": 1002.1626953250073,
+      "a_notches": 1,
+      "a_piece": "front",
+      "assessment": "not_assessed",
+      "b_length_mm": 1002.3415867326701,
+      "b_notches": 1,
+      "b_piece": "back",
+      "code": "synthetic_outseam",
+      "difference_mm": -0.17889140766271794,
+      "label": "Synthetic outseam (front ↔ back)",
+      "notes": [],
+      "tolerance_mm": null
+    },
+    {
+      "a_length_mm": 772.8518155754543,
+      "a_notches": 1,
+      "a_piece": "front",
+      "assessment": "not_assessed",
+      "b_length_mm": 771.1053230535451,
+      "b_notches": 1,
+      "b_piece": "back",
+      "code": "synthetic_inseam",
+      "difference_mm": 1.7464925219092038,
+      "label": "Synthetic inseam (front ↔ back)",
+      "notes": [],
+      "tolerance_mm": null
+    }
+  ],
+  "tolerance_profile": "SYNTHETIC_DEV@1",
+  "warnings": [
+    "10 POM(s) measured but not assessed: no SME-approved targets (SME-0004)",
+    "2 seam pair(s) walked but not assessed: no SME-approved tolerance (SME-0001)",
+    "SYNTHETIC_NOT_FOR_PRODUCTION: can never be released to production"
+  ]
+}

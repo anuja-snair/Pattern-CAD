@@ -39,6 +39,7 @@ export function fakeWorkflow(over: Partial<WorkflowServices> = {}): WorkflowServ
     latestStyle: vi.fn(async () => null),
     proposePlan: vi.fn(async () => PLAN),
     listRevisions: vi.fn(async () => [] as Revision[]),
+    revisionValidation: vi.fn(async (_p: string, rid: string) => ({ revision_id: rid, production_candidate: false, report: null })),
     transition: vi.fn(async () => ({ revision_id: "r", status: "submitted" as const, approval_id: "a", replayed: false })),
     ...over,
   };

@@ -19,9 +19,11 @@
 pub mod fixture;
 pub mod pipeline;
 pub mod plan;
+pub mod production;
 
 pub use pipeline::*;
 pub use plan::*;
+pub use production::*;
 
 /// Stable crate role identifier, used by the architecture conformance check.
 pub const CRATE_ROLE: &str = "generation";

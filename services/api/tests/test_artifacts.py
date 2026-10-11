@@ -104,6 +104,10 @@ def test_upload_verify_store_and_download(client, make_package, database_url, st
             0
         ]
     assert n_art == 1 and n_audit == 1 and summary["package_validation"] == "kernel"
+    # P1-051: the kernel's production report is stored with the revision and served.
+    assert summary["production_candidate"] is True and len(summary["production_report"]["poms"]) == 10
+    v = client.get(f"/v1/projects/{pid}/revisions/{rid}/validation", headers=h(VIEWER, "viewer")).json()
+    assert v["production_candidate"] is True and v["report"]["schema_version"] == "production-candidate-report/0.1"
 
 
 def test_uploaded_revision_enters_the_approval_workflow(client, make_package):

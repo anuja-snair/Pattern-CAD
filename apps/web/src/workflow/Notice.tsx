@@ -13,6 +13,7 @@ export function describeError(e: unknown): { kind: string; title: string; detail
     checksum_mismatch: ["conflict", "Revision changed"],
     synthetic_restricted: ["blocked", "Synthetic — not for production"],
     inputs_not_confirmed: ["blocked", "Inputs not confirmed"],
+    validation_required: ["blocked", "Validation report required"],
     confirmation_invalid: ["blocked", "Check the highlighted values"],
     ai_disabled: ["disabled", "Assistant disabled"],
     demo_read_only: ["disabled", "Demo mode"],

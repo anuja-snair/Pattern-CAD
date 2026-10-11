@@ -5,8 +5,9 @@
  * imitating server rules in the browser.
  */
 import measurementRegistry from "../../../../fixtures/mock_trouser/measurement_registry.json";
+import productionReport from "../../../../fixtures/mock_trouser/production_report.json";
 import styleRegistry from "../../../../fixtures/mock_trouser/style_registry.json";
-import { WorkflowError, type Registries, type Revision, type WorkflowServices } from "./types.ts";
+import { WorkflowError, type ProductionReport, type Registries, type Revision, type WorkflowServices } from "./types.ts";
 
 const readOnly = (what: string) =>
   Promise.reject(
@@ -64,6 +65,9 @@ export function demoWorkflow(revisions: readonly Revision[] = []): WorkflowServi
     latestStyle: () => Promise.resolve(null),
     proposePlan: () => readOnly("Planning"),
     listRevisions: () => Promise.resolve(revisions),
+    // Kernel-generated report of the synthetic mock trouser (fixtures/mock_trouser/production_report.json).
+    revisionValidation: (_p, rid) =>
+      Promise.resolve({ revision_id: rid, production_candidate: true, report: productionReport as unknown as ProductionReport }),
     transition: () => readOnly("Approval"),
   };
 }

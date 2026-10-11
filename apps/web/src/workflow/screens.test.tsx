@@ -6,6 +6,7 @@ import { fakeWorkflow, PLAN } from "./fakes.test-util.ts";
 import { MeasurementsScreen } from "./MeasurementsScreen.tsx";
 import { PlanReviewScreen } from "./PlanReviewScreen.tsx";
 import { StyleScreen } from "./StyleScreen.tsx";
+import { ValidationScreen } from "./ValidationScreen.tsx";
 import { WorkflowError, type Revision } from "./types.ts";
 
 afterEach(cleanup);
@@ -172,5 +173,23 @@ describe("ApprovalScreen (P1-047)", () => {
     const alert = await screen.findByRole("alert");
     expect(alert.dataset.kind).toBe("forbidden");
     expect(alert.textContent).toMatch(/Separation of duties/);
+  });
+});
+
+describe("ValidationScreen (P1-051)", () => {
+  it("shows the kernel report with POMs not assessed and the synthetic restriction", async () => {
+    const rev: Revision = { ...REV, status: "working" };
+    render(<ValidationScreen projectId="p" workflow={demoWorkflow([rev])} />);
+    const report = await screen.findByTestId("report");
+    expect(report.dataset.candidate).toBe("true");
+    expect(screen.getAllByText("not assessed (no SME target)").length).toBe(12);
+    expect(screen.getByText(/can be reviewed, never released/)).toBeTruthy();
+    expect(screen.getAllByText(/SME-0004/).length).toBeGreaterThan(0);
+  });
+
+  it("says plainly when no report exists", async () => {
+    const wf = fakeWorkflow({ listRevisions: async () => [REV] });
+    render(<ValidationScreen projectId="p" workflow={wf} />);
+    expect((await screen.findByRole("alert")).textContent).toMatch(/cannot be released/);
   });
 });

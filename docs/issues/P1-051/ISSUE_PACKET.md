@@ -1,0 +1,17 @@
+# ISSUE_PACKET — P1-051
+
+1. **Objective** — One kernel report combining geometry validation, POMs, seam-pair walking with notch matching, and production metadata; stored with every uploaded revision and required for production release. Phase 1 / Sprint 6 / M2. Risk: Critical.
+2. **Controlling requirements** — M1-040 (production_candidate = geometry/POM/metadata checks pass; seam-pair mismatch and unmatched notch diagnostics; never silently repair), M2-100 (trouser POMs and seam-pair measures reported), M4-040 (production_ready needs SME approval), P1-033 deferred item (release requires a stored server-side validation report).
+3. **Dependencies** — P1-028 (POM service), P1-030 (generation), P1-043 (editing).
+4. **Allowed paths** — `crates/mtm/src/{seam.rs,lib.rs}`, `crates/generation/src/{production.rs,lib.rs}`, `crates/generation/tests/production.rs`, `crates/cli/**`, `fixtures/mock_trouser/production_report.json`, `services/api/src/pattern_api/routers/{artifacts.py,projects.py}`, `services/api/tests/{test_workflow.py,test_artifacts.py}`, `contracts/openapi/openapi.json`, `apps/web/src/workflow/**`, `apps/web/src/pages/ProjectPage.tsx`, docs/registers.
+5. **Forbidden changes** — No invented POM targets or seam tolerances (SME-0001/0004/0007); no seam allowance offset checks (seam allowance is not yet modelled); no marker legality.
+6. **Contracts and schemas** — `ProductionReport` (`production-candidate-report/0.1`): achieved_level, geometry findings, POM results {value, expected, tolerance, authority, assessment}, seam results {lengths, difference, notches, assessment}, blocking, warnings, candidate. Kernel verify output gains `package.production`; revision summary gains `production_candidate` and `production_report`; `GET /v1/projects/{id}/revisions/{rid}/validation`; transition to `production_ready` without a passing report → 409 `validation_required`.
+7. **Fixtures** — Synthetic POM catalogue (P1-028) and synthetic seam pairs (outseam, inseam) for synthetic projects only.
+8. **Implementation approach** — Assessment is `within`/`outside` only for SME-approved targets/tolerances; otherwise `not_assessed` (warning, never passed silently). Blocking: geometry below production_candidate, unmeasurable POM/seam, outside approved tolerance, unmatched notch counts, missing name/material/quantity. Non-synthetic projects get an explicit 'no catalogue' warning.
+9. **Tests** — Mock trouser is a geometry candidate with 10 unassessed POMs and 2 walked seams (golden); removing a back notch blocks; broken loop blocks; SME targets assessed within/outside; non-SME targets refused; non-synthetic 'no catalogue' warning; API: uploaded revision stores and serves the report; release without report → validation_required; web: report rendering, not-assessed labels, no-report state.
+10. **Commands that must pass** — `cargo test -p pattern_mtm -p pattern_generation -p pattern_cli`, clippy, boundaries; `pytest services/api/tests` (PG); web vitest/tsc/build; `validate_contracts.py`.
+11. **Security/privacy impact** — The release gate is server-side and uses only kernel-computed data stored at upload.
+12. **Migration impact** — None (JSON in existing `summary` column).
+13. **Rollback** — Revert commit.
+14. **Stop conditions** — Real POM/seam catalogues and tolerances are SME_REQUIRED; until then no non-synthetic revision has POM evidence beyond geometry.
+15. **Required completion evidence** — COMPLETION_REPORT.md.

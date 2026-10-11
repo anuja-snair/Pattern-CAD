@@ -48,6 +48,8 @@ pub struct PackageSummary {
     pub achieved_level: ValidationLevel,
     pub error_findings: usize,
     pub warning_findings: usize,
+    /// Production-candidate report (P1-051): geometry + POM + seams + metadata.
+    pub production: pattern_generation::ProductionReport,
 }
 
 pub fn verify(bytes: &[u8]) -> VerifyOutcome {
@@ -92,6 +94,14 @@ pub fn verify(bytes: &[u8]) -> VerifyOutcome {
                     achieved_level: p.report.achieved_level,
                     error_findings: count(pattern_validation::Severity::Error),
                     warning_findings: count(pattern_validation::Severity::Warning),
+                    production: {
+                        let registry = ToleranceRegistry::with_builtin();
+                        let tol = registry
+                            .resolve(&m.tolerance_profile)
+                            .expect("reader resolved the profile");
+                        let (poms, seams) = pattern_generation::phase1_catalogues(&p.project);
+                        pattern_generation::production_report(&p.project, tol, &poms, &seams)
+                    },
                 }),
             }
         }

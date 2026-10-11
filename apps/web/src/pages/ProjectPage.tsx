@@ -9,6 +9,7 @@ import { ApprovalScreen } from "../workflow/ApprovalScreen.tsx";
 import { MeasurementsScreen } from "../workflow/MeasurementsScreen.tsx";
 import { PlanReviewScreen } from "../workflow/PlanReviewScreen.tsx";
 import { StyleScreen } from "../workflow/StyleScreen.tsx";
+import { ValidationScreen } from "../workflow/ValidationScreen.tsx";
 import type { WorkflowServices } from "../workflow/types.ts";
 
 type StepStatus = "complete" | "warning" | "blocking" | "not_started";
@@ -95,6 +96,8 @@ export function ProjectPage({
         <StyleScreen projectId={projectId} workflow={workflow} />
       ) : workflow !== undefined && step === "generation" ? (
         <PlanReviewScreen projectId={projectId} workflow={workflow} />
+      ) : workflow !== undefined && step === "validation" ? (
+        <ValidationScreen projectId={projectId} workflow={workflow} />
       ) : workflow !== undefined && step === "approval" ? (
         <ApprovalScreen projectId={projectId} workflow={workflow} />
       ) : (

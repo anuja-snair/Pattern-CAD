@@ -23,6 +23,9 @@ fn synthetic_package_verifies_with_its_identity_and_label() {
     assert_eq!(s.parent_revision_id, Some(q.to_string()));
     assert_eq!(s.restriction_labels, vec!["SYNTHETIC_NOT_FOR_PRODUCTION"]);
     assert_eq!(s.tolerance_profile, "SYNTHETIC_DEV@1");
+    assert!(
+        s.production.candidate && s.production.poms.len() == 10 && s.production.seams.len() == 2
+    );
 }
 
 #[test]

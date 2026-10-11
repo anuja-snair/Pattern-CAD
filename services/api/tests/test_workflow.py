@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import uuid
 
 import psycopg
@@ -28,7 +29,9 @@ def h(actor: uuid.UUID, roles: str, tenant: uuid.UUID = TENANT_A) -> dict[str, s
     return {"X-Tenant-Id": str(tenant), "X-Actor-Id": str(actor), "X-Roles": roles}
 
 
-def seed_revision(database_url: str, project_id: str, synthetic: bool, tenant=TENANT_A) -> tuple[str, str]:
+def seed_revision(
+    database_url: str, project_id: str, synthetic: bool, tenant=TENANT_A, candidate: bool = True
+) -> tuple[str, str]:
     """Insert an artifact + working revision directly (upload API arrives in P1-034)."""
     rid, aid = uuid.uuid4(), uuid.uuid4()
     sha = hashlib.sha256(rid.bytes).hexdigest()
@@ -41,14 +44,15 @@ def seed_revision(database_url: str, project_id: str, synthetic: bool, tenant=TE
         )
         c.execute(
             "INSERT INTO pattern.pattern_revisions (tenant_id, revision_id, project_id, artifact_id,"
-            " restriction_labels, engine_version, tolerance_profile, created_by)"
-            " VALUES (%s,%s,%s,%s,%s,'t','SYNTHETIC_DEV@1',%s)",
+            " restriction_labels, engine_version, tolerance_profile, summary, created_by)"
+            " VALUES (%s,%s,%s,%s,%s,'t','SYNTHETIC_DEV@1',%s,%s)",
             (
                 tenant,
                 rid,
                 project_id,
                 aid,
                 ["SYNTHETIC_NOT_FOR_PRODUCTION"] if synthetic else [],
+                json.dumps({"production_candidate": candidate}),
                 MAKER,
             ),
         )
@@ -202,3 +206,14 @@ def test_db_membership_directory(database_url):
     assert m is not None and m.user_id == user and m.roles == {"pattern_maker", "viewer"}
     assert d.resolve(Principal("https://idp.test", "sub-1"), TENANT_B) is None
     assert d.resolve(Principal("https://other-idp.test", "sub-1"), TENANT_A) is None
+
+
+def test_release_requires_a_passing_production_report(client, database_url):
+    pid = create(client)["project_id"]
+    rid, sha = seed_revision(database_url, pid, synthetic=False, candidate=False)
+    move(client, pid, rid, "submitted", sha, MAKER, "pattern_maker")
+    move(client, pid, rid, "approved", sha, SME, "pattern_sme")
+    r = move(client, pid, rid, "production_ready", sha, SME2, "pattern_sme")
+    assert r.status_code == 409 and r.json()["code"] == "validation_required"
+    v = client.get(f"/v1/projects/{pid}/revisions/{rid}/validation", headers=h(VIEWER, "viewer")).json()
+    assert v["production_candidate"] is False and v["report"] is None

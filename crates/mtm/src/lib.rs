@@ -12,6 +12,7 @@ pub mod block;
 pub mod body;
 pub mod measurement;
 pub mod pom;
+pub mod seam;
 pub mod style;
 pub mod synthetic;
 

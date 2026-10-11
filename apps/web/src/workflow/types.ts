@@ -143,6 +143,49 @@ export interface TransitionResult {
   readonly replayed: boolean;
 }
 
+export interface ProductionReport {
+  readonly schema_version: "production-candidate-report/0.1";
+  readonly revision_id: string;
+  readonly tolerance_profile: string;
+  readonly restriction_labels: readonly string[];
+  readonly achieved_level: string;
+  readonly geometry: readonly { rule_id: string; severity: string; blocks: string | null; message: string; operator_action: string }[];
+  readonly poms: readonly {
+    code: string;
+    label: string;
+    piece_code: string;
+    value_mm: number | null;
+    expected_mm: number | null;
+    tolerance_mm: number | null;
+    authority: string;
+    assessment: "within" | "outside" | "not_assessed" | "failed";
+    error?: string;
+  }[];
+  readonly seams: readonly {
+    code: string;
+    label: string;
+    a_piece: string;
+    b_piece: string;
+    a_length_mm: number | null;
+    b_length_mm: number | null;
+    difference_mm: number | null;
+    a_notches: number | null;
+    b_notches: number | null;
+    tolerance_mm: number | null;
+    assessment: "within" | "outside" | "not_assessed" | "failed";
+    notes: readonly string[];
+  }[];
+  readonly blocking: readonly string[];
+  readonly warnings: readonly string[];
+  readonly candidate: boolean;
+}
+
+export interface RevisionValidation {
+  readonly revision_id: string;
+  readonly production_candidate: boolean;
+  readonly report: ProductionReport | null;
+}
+
 /** Operator workflow operations (server is the authority for every rule). */
 export interface WorkflowServices {
   readonly mode: "api" | "demo";
@@ -155,6 +198,7 @@ export interface WorkflowServices {
   latestStyle(projectId: string): Promise<StoredRecord | null>;
   proposePlan(projectId: string, notes: string): Promise<PlanResult>;
   listRevisions(projectId: string): Promise<readonly Revision[]>;
+  revisionValidation(projectId: string, revisionId: string): Promise<RevisionValidation>;
   transition(
     projectId: string,
     revisionId: string,
