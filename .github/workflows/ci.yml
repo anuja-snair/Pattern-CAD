@@ -121,7 +121,10 @@ jobs:
       - run: uv run ruff check services tests tools
       - run: uv run mypy services/api/src services/ai-orchestrator/src
       - name: Unit tests (DB tests skipped here; see db job)
-        run: uv run pytest -q services/api/tests services/ai-orchestrator/tests
+        # Separate runs: both service test packages are named `tests` (conftest collision).
+        run: |
+          uv run pytest -q services/api/tests
+          uv run pytest -q services/ai-orchestrator/tests
       - name: JSON Schema / fixtures / OpenAPI drift
         run: uv run python tools/conformance/validate_contracts.py
 
@@ -150,7 +153,9 @@ jobs:
           python-version-file: ".python-version"
       - uses: astral-sh/setup-uv@v3
       - run: uv sync --frozen --all-packages
-      - run: uv run pytest -q tests/db services/api/tests services/ai-orchestrator/tests
+      - run: uv run pytest -q tests/db
+      - run: uv run pytest -q services/api/tests
+      - run: uv run pytest -q services/ai-orchestrator/tests
         env:
           PATTERN_AI_EVAL_REPORT: ${{ github.workspace }}/ai-eval-report.json
       - name: AI evaluation report (P1-040 evidence)
