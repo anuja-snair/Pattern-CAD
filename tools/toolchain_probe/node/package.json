@@ -1,6 +1,0 @@
-{
-  "name": "@pattern-cad/toolchain-probe",
-  "version": "0.0.0",
-  "private": true,
-  "description": "P1-002 placeholder package: proves the pinned Node/pnpm toolchain resolves and locks. No application code. Superseded by apps/packages workspace members once P1-005/008/009 land."
-}

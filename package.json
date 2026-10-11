@@ -1,9 +1,14 @@
 {
   "name": "pattern-cad",
   "private": true,
-  "description": "Pattern CAD Platform v3.0 monorepo root. Workspace members are added by their owning issues (P1-005/006/008/009); P1-002 pins only the toolchain-probe placeholder.",
+  "description": "Pattern CAD Platform v3.0 monorepo root (pnpm workspace: apps/*, packages/*).",
   "packageManager": "pnpm@11.21.0",
   "engines": {
     "node": "24.18.0"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "build": "pnpm -r run build"
   }
 }

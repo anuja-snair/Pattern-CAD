@@ -12,6 +12,7 @@ must cite the controlling authority under which it was made.
 | D-0005 | 2026-10-11 | Built-in tolerance profile SYNTHETIC_DEV v1 holds numerical-robustness values only (1 µm coincidence/closure, 10 µm min segment, 1e-9 parameter/angle eps, 100 m coordinate budget); authority enum distinguishes engineering defaults from Pattern-SME-approved profiles | FND-040, MOI §4.2/§4.8 | Geometry needs explicit comparison tolerances now; garment construction tolerances remain SME_REQUIRED (SME-0001) | — | Accepted |
 | D-0006 | 2026-10-11 | Kernel crate boundaries per ADR-0001; toolchain_probe Rust crate removed as superseded | FND-010, D-0003 | Real crates now exist to lock against | — | Accepted |
 | D-0007 | 2026-10-11 | Python services share one uv workspace (root pyproject.toml + uv.lock); OpenAPI committed as JSON; P1-002 Python probe removed | FND-020, FND-080, D-0003 | One lock for all services; JSON avoids a YAML dependency | — | Accepted |
+| D-0008 | 2026-10-11 | Web shell uses a minimal in-house typed router instead of a router dependency; command registry is a separate workspace package consumed by web and desktop | FND-010 (packages/command_registry), Phase 1 dependency-churn guidance | Fewer pinned dependencies; one command source for every host | — | Accepted |
 
 ## Schema
 
