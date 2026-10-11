@@ -71,8 +71,8 @@ contracts: ## JSON Schema, fixtures and OpenAPI drift
 openapi: ## Regenerate committed OpenAPI
 	$(UV) python -m pattern_api.openapi_export contracts/openapi/openapi.json
 
-golden: ## Deterministic golden suite (P1-059)
-	@echo "golden: not available until P1-059 (complete Phase 1 golden suite)"; exit 2
+golden: ## Complete Phase 1 golden + adversarial suite → golden-report.json (needs PATTERN_TEST_DATABASE_URL)
+	$(UV) python tools/golden/run_golden.py
 
 private-up: ## Private edition in evaluation mode (localhost, dev identity) — see deploy/README.md
 	deploy/scripts/atelier.sh install --evaluation

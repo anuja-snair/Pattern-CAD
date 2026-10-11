@@ -60,3 +60,8 @@ temp/apps/desktop/src-tauri/gen/
 # Private edition runtime state (P1-054)
 deploy/compose/.env
 deploy/compose/backups/
+
+# Golden/adversarial/AI evaluation reports (CI artifacts, not sources)
+/golden-report.json
+/adversarial-report.json
+/ai-eval-report.json

@@ -166,6 +166,47 @@ jobs:
           path: ai-eval-report.json
           if-no-files-found: warn
 
+  golden:
+    name: Phase 1 golden + adversarial suite (make golden)
+    needs: [rust-kernel, db]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.2-pg18
+        env:
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PATTERN_TEST_DATABASE_URL: postgresql://postgres:ci-only-not-a-secret@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+      - run: corepack enable && corepack prepare pnpm@11.21.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: ".python-version"
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync --frozen --all-packages
+      - name: make golden
+        run: make golden
+      - name: Golden, adversarial and AI evaluation reports (P1-059 evidence)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-golden-report
+          path: |
+            golden-report.json
+            adversarial-report.json
+            ai-eval-report.json
+          if-no-files-found: warn
+
   secret-scan:
     name: Secret scan
     runs-on: ubuntu-latest

@@ -47,6 +47,7 @@ migrations, or production release.
 | P1-058 | Automated private backup/restore/upgrade/uninstall drill through real images and API | High | Claude Opus 5.5 | Self-review only | GitHub drill job | Platform reviewer | Recoverability evidence; SaaS drill blocked (R-0012) | Yes | Yes | Yes |
 | P1-056 | Windows NSIS pilot installer pipeline (signing hook, Authenticode verification, silent install, self-check, uninstall) | High | Claude Opus 5.5 | Self-review only | GitHub desktop-pilot windows job (UNSIGNED mode) | Release + security reviewer | Code signing and customer-installed software; signed artifact blocked by R-0013 | Yes | Yes | Yes |
 | P1-057 | macOS universal .app/.dmg pipeline (Developer ID signing, notarisation + stapling hooks, Gatekeeper/codesign verification, self-check) | High | Claude Opus 5.5 | Self-review only | GitHub desktop-pilot macos job (UNSIGNED mode) | Release + security reviewer | Code signing/notarisation; signed artifact blocked by R-0013 | Yes | Yes | Yes |
+| P1-059 | Complete Phase 1 golden + adversarial suite (make golden, 11 suites, 29-case kernel hostile-input corpus, golden digest manifest) | Medium | Claude Opus 5.5 | Self-review only | Local full run 11/11; CI golden job | QA/release reviewer | Gate evidence; adversarial corpus coverage should be extended by a security reviewer | No | Yes | Yes |
 
 
 ## Schema
