@@ -13,7 +13,7 @@ from collections.abc import Callable
 from enum import StrEnum
 from typing import Annotated
 
-from fastapi import Depends
+from fastapi import Depends, Request
 
 from .errors import ApiError
 from .tenancy import Tenant, TenantContext, require_tenant
@@ -130,11 +130,24 @@ def allowed(roles: frozenset[str], action: Action) -> bool:
     return False
 
 
-def require(action: Action) -> Callable[[TenantContext], TenantContext]:
+def require(action: Action) -> Callable[..., TenantContext]:
     """FastAPI dependency factory: tenant context that may perform ``action``."""
 
-    def dep(ctx: Annotated[TenantContext, Depends(require_tenant)]) -> TenantContext:
+    def dep(request: Request, ctx: Annotated[TenantContext, Depends(require_tenant)]) -> TenantContext:
         if not allowed(ctx.roles, action):
+            from . import audit  # noqa: PLC0415 - avoid import cycle at module load
+
+            audit.record_outside(
+                getattr(request.app.state, "db", None),
+                tenant_id=ctx.tenant_id,
+                actor_id=ctx.actor_id,
+                action=f"authz.{action.value}",
+                aggregate_type="tenant",
+                aggregate_id=ctx.tenant_id,
+                summary={"action_requested": action.value},
+                result="denied",
+                reason="forbidden_action",
+            )
             raise ApiError(403, "forbidden_action", f"Your role does not permit '{action.value}'.")
         return ctx
 

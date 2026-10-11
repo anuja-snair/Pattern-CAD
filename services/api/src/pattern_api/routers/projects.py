@@ -23,6 +23,7 @@ import psycopg
 from fastapi import APIRouter, Depends, Header, Query, Request, Response
 from pydantic import BaseModel, Field
 
+from .. import audit
 from ..authz import Action, require
 from ..db import Database
 from ..errors import ERROR_RESPONSES, ApiError
@@ -124,20 +125,15 @@ def _audit_and_outbox(
     aggregate_id: uuid.UUID,
     summary: dict[str, object],
 ) -> None:
-    trace = current_trace_id()
-    conn.execute(
-        "INSERT INTO pattern.audit_events (tenant_id, audit_event_id, actor_id, action,"
-        " aggregate_type, aggregate_id, trace_id, summary) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
-        (
-            ctx.tenant_id,
-            uuid.uuid4(),
-            ctx.actor_id,
-            action,
-            aggregate_type,
-            aggregate_id,
-            trace,
-            json.dumps(summary),
-        ),
+    """Audit (allowlisted, privacy-safe) + outbox event in the caller's transaction."""
+    audit.record(
+        conn,
+        tenant_id=ctx.tenant_id,
+        actor_id=ctx.actor_id,
+        action=action,
+        aggregate_type=aggregate_type,
+        aggregate_id=aggregate_id,
+        summary=summary,
     )
     conn.execute(
         "INSERT INTO pattern.outbox_events (tenant_id, event_id, schema_id, aggregate_id, revision,"
@@ -149,10 +145,25 @@ def _audit_and_outbox(
             aggregate_id,
             1,
             ctx.actor_id,
-            trace,
+            current_trace_id(),
             json.dumps(summary),
         ),
     )
+
+
+def _refuse(db: Database, ctx: TenantContext, action: str, aggregate_id: uuid.UUID, err: ApiError) -> ApiError:
+    """Record a refused decision (own transaction), then return the error to raise."""
+    audit.record_outside(
+        db,
+        tenant_id=ctx.tenant_id,
+        actor_id=ctx.actor_id,
+        action=action,
+        aggregate_type="pattern_revision",
+        aggregate_id=aggregate_id,
+        result="denied",
+        reason=err.code,
+    )
+    return err
 
 
 @router.post("", status_code=201, response_model=Project, operation_id="projects_create")
@@ -327,7 +338,13 @@ def transition(
     from ..authz import allowed
 
     if not allowed(ctx.roles, action):
-        raise ApiError(403, "forbidden_action", f"Your role does not permit '{action.value}'.")
+        raise _refuse(
+            db,
+            ctx,
+            f"revision.{body.to}",
+            revision_id,
+            ApiError(403, "forbidden_action", f"Your role does not permit '{action.value}'."),
+        )
     with db.tenant_tx(ctx.tenant_id, ctx.actor_id) as conn:
         prior = conn.execute(
             "SELECT approval_id, revision_id, decision FROM pattern.approvals WHERE idempotency_key = %s",
@@ -355,18 +372,35 @@ def transition(
         ).fetchone()
         if rev is None:
             raise ApiError(404, "not_found", "Revision not found.")
+        act = f"revision.{body.to}"
         if rev["sha256"] != body.artifact_sha256:
-            raise ApiError(409, "checksum_mismatch", "The reviewed artifact is not this revision's artifact.")
+            raise _refuse(
+                db,
+                ctx,
+                act,
+                revision_id,
+                ApiError(409, "checksum_mismatch", "The reviewed artifact is not this revision's artifact."),
+            )
         labels = rev["restriction_labels"]
         if body.to == "production_ready" and isinstance(labels, list) and SYNTHETIC in labels:
-            raise ApiError(409, "synthetic_restricted", "Synthetic revisions can never be production-ready.")
+            raise _refuse(
+                db,
+                ctx,
+                act,
+                revision_id,
+                ApiError(409, "synthetic_restricted", "Synthetic revisions can never be production-ready."),
+            )
         summary = rev["summary"] if isinstance(rev["summary"], dict) else {}
         if body.to == "production_ready" and summary.get("production_candidate") is not True:
             # P1-051: release needs a stored kernel production-candidate report with nothing blocking.
-            raise ApiError(
-                409,
-                "validation_required",
-                "The revision has no passing production-candidate validation report.",
+            raise _refuse(
+                db,
+                ctx,
+                act,
+                revision_id,
+                ApiError(
+                    409, "validation_required", "The revision has no passing production-candidate validation report."
+                ),
             )
         if body.to in ("approved", "rejected", "production_ready"):
             submitter = conn.execute(
@@ -375,10 +409,12 @@ def transition(
                 (revision_id,),
             ).fetchone()
             if submitter is not None and submitter["approver_id"] == ctx.actor_id:
-                raise ApiError(
-                    403,
-                    "separation_of_duties",
-                    "The submitter cannot decide on their own submission.",
+                raise _refuse(
+                    db,
+                    ctx,
+                    act,
+                    revision_id,
+                    ApiError(403, "separation_of_duties", "The submitter cannot decide on their own submission."),
                 )
         try:
             with conn.transaction():
@@ -387,7 +423,13 @@ def transition(
                     (body.to, revision_id),
                 )
         except psycopg.errors.RaiseException:
-            raise ApiError(409, "illegal_transition", f"Cannot move from '{rev['status']}' to '{body.to}'.") from None
+            raise _refuse(
+                db,
+                ctx,
+                act,
+                revision_id,
+                ApiError(409, "illegal_transition", f"Cannot move from '{rev['status']}' to '{body.to}'."),
+            ) from None
         approval_id = uuid.uuid4()
         conn.execute(
             "INSERT INTO pattern.approvals (tenant_id, approval_id, revision_id, decision, artifact_sha256,"

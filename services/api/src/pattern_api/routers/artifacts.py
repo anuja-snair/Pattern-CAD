@@ -29,6 +29,7 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
+from .. import audit
 from ..authz import Action, require
 from ..errors import ERROR_RESPONSES, ApiError
 from ..kernel import KernelUnavailableError, KernelVerifier, VerifyResult
@@ -292,6 +293,16 @@ def download_revision(
             " WHERE r.revision_id = %s AND r.project_id = %s",
             (revision_id, project_id),
         ).fetchone()
+        if row is not None:
+            audit.record(
+                conn,
+                tenant_id=ctx.tenant_id,
+                actor_id=ctx.actor_id,
+                action="revision.downloaded",
+                aggregate_type="pattern_revision",
+                aggregate_id=revision_id,
+                summary={"artifact_sha256": str(row["sha256"])},
+            )
     if row is None:
         raise ApiError(404, "not_found", "Revision not found.")
     sha = str(row["sha256"])

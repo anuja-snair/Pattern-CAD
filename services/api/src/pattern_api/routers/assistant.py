@@ -40,6 +40,7 @@ from pattern_ai.schemas import errors as schema_errors
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
+from .. import audit
 from ..authz import Action, require
 from ..errors import ERROR_RESPONSES, ApiError, FieldError
 from ..tenancy import TenantContext
@@ -74,6 +75,33 @@ def get_gateway(request: Request) -> Gateway:
 
 
 POLICY = TenantAiPolicy(ai_enabled=True, allowed_providers=frozenset({"mock"}))
+
+
+def _ai_audit(db: Any, ctx: TenantContext, action: str, project_id: uuid.UUID, rec: Any, status: str) -> None:
+    """Which provider received which data classes (M4-090) — no text, prompts or values."""
+    ok = next((a for a in reversed(rec.attempts) if a.outcome == "ok"), None) if rec is not None else None
+    with db.tenant_tx(ctx.tenant_id, ctx.actor_id) as conn:
+        audit.record(
+            conn,
+            tenant_id=ctx.tenant_id,
+            actor_id=ctx.actor_id,
+            action=action,
+            aggregate_type="project",
+            aggregate_id=project_id,
+            summary={
+                "status": status,
+                "provider": ok.provider if ok else None,
+                "model": f"{ok.model}@{ok.model_version}" if ok else None,
+                "template": rec.template if rec else None,
+                "call_id": rec.call_id if rec else None,
+                "input_sha256": rec.input_sha256 if rec else None,
+                "data_classes": list(rec.data_classes) if rec else [],
+                "redactions": dict(rec.redactions) if rec else {},
+            },
+            result="success" if status != "rejected" else "failed",
+        )
+
+
 Reg = Annotated[Registries, Depends(get_registries)]
 
 
@@ -181,6 +209,7 @@ def intake_measurements(
         registry=reg.measurements,
         garment_family=project.garment_family,
     )
+    _ai_audit(db, ctx, "ai.measurement_intake", project_id, out.record, out.status.value)
     return _intake(out)
 
 
@@ -195,7 +224,9 @@ def intake_style(
 ) -> IntakeResponse:
     with db.tenant_tx(ctx.tenant_id, ctx.actor_id) as conn:
         _get_project(conn, project_id)
-    return _intake(extract_style(gateway, tenant_id=ctx.tenant_id, policy=POLICY, text=body.text, registry=reg.style))
+    out = extract_style(gateway, tenant_id=ctx.tenant_id, policy=POLICY, text=body.text, registry=reg.style)
+    _ai_audit(db, ctx, "ai.style_intake", project_id, out.record, out.status.value)
+    return _intake(out)
 
 
 # ---------------------------------------------------------------- confirmation
@@ -403,6 +434,16 @@ def latest_body_profile(
     with db.tenant_tx(ctx.tenant_id, ctx.actor_id) as conn:
         _get_project(conn, project_id)
         p = _latest(conn, "body_profiles", "body_profile_id", project_id)
+        if p is not None:
+            # Sensitive-data view (M4-120): who saw which profile, never the values.
+            audit.record(
+                conn,
+                tenant_id=ctx.tenant_id,
+                actor_id=ctx.actor_id,
+                action="body_profile.viewed",
+                aggregate_type="body_profile",
+                aggregate_id=uuid.UUID(p["profile_id"]),
+            )
     if p is None:
         raise ApiError(404, "not_found", "No confirmed body profile yet.")
     return StoredRecord(record_id=p["profile_id"], revision_id=p["revision_id"], status="confirmed", payload=p)
@@ -582,6 +623,25 @@ def propose_plan(
         if out.plan is not None
         else Module2Check(available=False, valid=None, errors=[], clarifications=[], note="No plan to check.")
     )
+    plan_doc = out.plan or {}
+    _ai_audit(db, ctx, "ai.plan_proposal", project_id, out.record, out.status.value)
+    with db.tenant_tx(ctx.tenant_id, ctx.actor_id) as conn:
+        audit.record(
+            conn,
+            tenant_id=ctx.tenant_id,
+            actor_id=ctx.actor_id,
+            action="plan.proposed",
+            aggregate_type="project",
+            aggregate_id=project_id,
+            summary={
+                "status": out.status.value,
+                "plan_id": plan_doc.get("plan_id"),
+                "block_revision_id": (plan_doc.get("block") or {}).get("revision_id"),
+                "prompt_version": (plan_doc.get("provenance") or {}).get("prompt_version"),
+                "module2_valid": m2.valid,
+                "evidence_count": sum(len(b.items) for b in bundles),
+            },
+        )
     return PlanResponse(
         status=out.status.value,
         plan=out.plan,

@@ -145,7 +145,9 @@ def test_full_approval_flow_with_separation_of_duties(client, database_url):
                 (rid,),
             )
         ]
-        audits = c.execute("SELECT count(*) FROM pattern.audit_events WHERE aggregate_id = %s", (rid,)).fetchone()[0]
+        audits = c.execute(
+            "SELECT count(*) FROM pattern.audit_events WHERE aggregate_id = %s AND result = 'success'", (rid,)
+        ).fetchone()[0]
         outbox = c.execute("SELECT count(*) FROM pattern.outbox_events WHERE aggregate_id = %s", (rid,)).fetchone()[0]
     assert decisions == ["submitted", "approved", "production_ready"] and audits == outbox == 3
 
