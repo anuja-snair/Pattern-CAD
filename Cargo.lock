@@ -2183,6 +2183,9 @@ dependencies = [
  "pattern_domain",
  "pattern_geometry",
  "pattern_validation",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
