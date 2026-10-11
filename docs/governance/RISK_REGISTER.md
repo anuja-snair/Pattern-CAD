@@ -10,6 +10,7 @@ Records identified risks, their classification, and mitigation status.
 | R-0004 | Gate zero not passed — no SME-approved trouser block, ease, POM, formulas, fit evidence, or commercial rights | Authority | Certain | Critical | Does not block Phase 1 synthetic work; blocks Phase 2 production-rule development; tracked as SME_REQUIRED | Product Owner / Pattern SME | Open (Gate zero) |
 | R-0005 | Gerber 14.2 / Optitex 2022 round-trip testing is a future external-environment requirement | External | Certain | High | Documented as FUTURE requirement; not described as completed evidence; no DXF compatibility claims made without testing | M1 | Open (future) |
 | R-0006 | Tenant-isolation design is AI-authored and only self-reviewed | Security | Possible | Critical | Composite tenant FKs, forced RLS, fail-closed context, 15 negative tests; human security review required before pilot | Product Owner (appoint reviewer) | Open |
+| R-0007 | Desktop bundle identifier, code-signing identities and notarisation account not decided | Release | Certain | Medium | Placeholder identifier; bundling disabled until OWNER_REQUIRED decision (P1-056/057) | Product Owner | Open |
 
 ## Schema
 

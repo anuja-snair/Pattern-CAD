@@ -13,6 +13,7 @@ must cite the controlling authority under which it was made.
 | D-0006 | 2026-10-11 | Kernel crate boundaries per ADR-0001; toolchain_probe Rust crate removed as superseded | FND-010, D-0003 | Real crates now exist to lock against | — | Accepted |
 | D-0007 | 2026-10-11 | Python services share one uv workspace (root pyproject.toml + uv.lock); OpenAPI committed as JSON; P1-002 Python probe removed | FND-020, FND-080, D-0003 | One lock for all services; JSON avoids a YAML dependency | — | Accepted |
 | D-0008 | 2026-10-11 | Web shell uses a minimal in-house typed router instead of a router dependency; command registry is a separate workspace package consumed by web and desktop | FND-010 (packages/command_registry), Phase 1 dependency-churn guidance | Fewer pinned dependencies; one command source for every host | — | Accepted |
+| D-0009 | 2026-10-11 | Tauri crate pinned to the 2.11 line matching CLI 2.11.4/API 2.11.1, with transitive tauri-* crates pinned via Cargo.lock; desktop crate excluded from Cargo default-members | Phase 1 frozen toolchain baseline | tauri 2.11.4 does not compile against tauri-runtime 2.12; kernel crates must build without GUI libraries | — | Accepted |
 
 ## Schema
 

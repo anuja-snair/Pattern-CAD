@@ -1,0 +1,1 @@
+{"main-window":{"identifier":"main-window","description":"Least-privilege capability for the main window: only the two kernel bridge commands. No shell, filesystem, HTTP or process plugins.","local":true,"windows":["main"],"permissions":["allow-kernel-info","allow-dispatch-command"]}}

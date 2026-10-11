@@ -10,6 +10,20 @@ members = [
     "crates/alterations",
     "crates/interchange",
     "crates/marker",
+    "apps/desktop/src-tauri",
+]
+# Kernel crates build without native GUI libraries; the desktop shell is built
+# explicitly (`cargo build -p pattern-cad-desktop` / `--workspace`).
+default-members = [
+    "crates/domain",
+    "crates/geometry",
+    "crates/validation",
+    "crates/commands",
+    "crates/pattx",
+    "crates/pattern_recipes",
+    "crates/alterations",
+    "crates/interchange",
+    "crates/marker",
 ]
 
 [workspace.package]
