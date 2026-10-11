@@ -9,6 +9,7 @@ migrations, or production release.
 | Issue | Component | Risk | AI Implementer | AI Reviewer | Automated Evidence | Required Human Reviewer | Reason | Blocks Pilot | Blocks Production | Blocks GA |
 |---|---|---|---|---|---|---|---|---|---|---|
 | P1-004 | pattern_domain ids/units/tolerance | Medium | Claude Opus 5.5 | Self-review (D-0002) | 15 unit tests, clippy -D warnings | Rust technical reviewer | Core value types every crate depends on | No | Yes | Yes |
+| P1-006 | pattern_api error contract & tenant context | Medium | Claude Opus 5.5 | Self-review (D-0002) | 15 pytest, ruff, mypy strict | Security reviewer | Dev-header identity mode must never reach production; tenant context is a security boundary | No | Yes | Yes |
 
 
 ## Schema

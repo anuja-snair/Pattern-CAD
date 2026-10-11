@@ -11,6 +11,7 @@ must cite the controlling authority under which it was made.
 | D-0004 | 2026-10-11 | Product Owner instruction 'build it based on the files in the folder' accepted as approval to proceed through Sprint 1 and Sprint 2 (P1-004 → P1-020) in dependency order, one commit set per issue, on branch phase-1 | Product Owner direct instruction (2026-10-11) | MOI §14 asks for approval before implementing; the instruction gives it for the backlog in order. Each issue still gets its own packet, report and commit | — | Accepted |
 | D-0005 | 2026-10-11 | Built-in tolerance profile SYNTHETIC_DEV v1 holds numerical-robustness values only (1 µm coincidence/closure, 10 µm min segment, 1e-9 parameter/angle eps, 100 m coordinate budget); authority enum distinguishes engineering defaults from Pattern-SME-approved profiles | FND-040, MOI §4.2/§4.8 | Geometry needs explicit comparison tolerances now; garment construction tolerances remain SME_REQUIRED (SME-0001) | — | Accepted |
 | D-0006 | 2026-10-11 | Kernel crate boundaries per ADR-0001; toolchain_probe Rust crate removed as superseded | FND-010, D-0003 | Real crates now exist to lock against | — | Accepted |
+| D-0007 | 2026-10-11 | Python services share one uv workspace (root pyproject.toml + uv.lock); OpenAPI committed as JSON; P1-002 Python probe removed | FND-020, FND-080, D-0003 | One lock for all services; JSON avoids a YAML dependency | — | Accepted |
 
 ## Schema
 
