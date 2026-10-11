@@ -30,7 +30,7 @@ internal = ["pattern_domain", "pattern_validation"]
 external = ["serde", "serde_json", "thiserror", "zip", "sha2"]
 
 [crates.pattern_recipes]
-internal = ["pattern_domain", "pattern_commands"]
+internal = ["pattern_domain", "pattern_commands", "pattern_mtm"]
 external = ["serde", "serde_json", "thiserror"]
 
 [crates.pattern_alterations]

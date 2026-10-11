@@ -2324,6 +2324,8 @@ version = "0.1.0"
 dependencies = [
  "pattern_commands",
  "pattern_domain",
+ "serde",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

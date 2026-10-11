@@ -4,11 +4,13 @@ version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
-description = "Safe drafting-recipe DSL parser and compiler to allowlisted typed commands (Phase 1 Sprint 3)."
+description = "Safe drafting-recipe DSL: bounded parser, unit type checker, evaluator and compiler to allowlisted typed commands. Never evaluates free-form or model-generated code."
 
 [dependencies]
 pattern_domain = { path = "../domain" }
 pattern_commands = { path = "../commands" }
+serde = { workspace = true }
+thiserror = { workspace = true }
 
 [lints]
 workspace = true
