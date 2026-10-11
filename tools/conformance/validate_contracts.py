@@ -64,9 +64,7 @@ def check_fixtures(schemas: dict[str, dict], errors: list[str]) -> int:
         if schema is None:
             errors.append(f"fixtures/contracts/{folder.name}: no schema named {folder.name}")
             continue
-        validator = Draft202012Validator(
-            schema, format_checker=FormatChecker(), registry=registry
-        )
+        validator = Draft202012Validator(schema, format_checker=FormatChecker(), registry=registry)
         for expect in ("valid", "invalid"):
             for fx in sorted((folder / expect).glob("*.json")):
                 checked += 1
