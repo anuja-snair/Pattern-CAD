@@ -25,5 +25,8 @@ pub mod synthetic;
 pub use ids::*;
 pub use model::*;
 pub use piece::*;
-pub use tolerance::{ToleranceError, ToleranceProfile, ToleranceProfileId, ToleranceRegistry};
+pub use tolerance::{
+    ToleranceAuthority, ToleranceError, ToleranceProfile, ToleranceProfileId, ToleranceProfileRef,
+    ToleranceRegistry,
+};
 pub use units::{Mm, Point2, UnitError, Vector2};

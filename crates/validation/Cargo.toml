@@ -4,11 +4,17 @@ version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
-description = "Cross-domain validation reports (geometry subset in Phase 1) with stable rule IDs."
+description = "Validation reports with stable rule IDs, severity, affected IDs and operator action (M1-040). Never repairs geometry."
 
 [dependencies]
 pattern_domain = { path = "../domain" }
 pattern_geometry = { path = "../geometry" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+pattern_domain = { path = "../domain", features = ["test-fixtures"] }
 
 [lints]
 workspace = true

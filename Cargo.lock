@@ -2242,6 +2242,9 @@ version = "0.1.0"
 dependencies = [
  "pattern_domain",
  "pattern_geometry",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
