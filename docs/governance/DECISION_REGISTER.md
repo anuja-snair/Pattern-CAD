@@ -14,6 +14,7 @@ must cite the controlling authority under which it was made.
 | D-0007 | 2026-10-11 | Python services share one uv workspace (root pyproject.toml + uv.lock); OpenAPI committed as JSON; P1-002 Python probe removed | FND-020, FND-080, D-0003 | One lock for all services; JSON avoids a YAML dependency | — | Accepted |
 | D-0008 | 2026-10-11 | Web shell uses a minimal in-house typed router instead of a router dependency; command registry is a separate workspace package consumed by web and desktop | FND-010 (packages/command_registry), Phase 1 dependency-churn guidance | Fewer pinned dependencies; one command source for every host | — | Accepted |
 | D-0009 | 2026-10-11 | Tauri crate pinned to the 2.11 line matching CLI 2.11.4/API 2.11.1, with transitive tauri-* crates pinned via Cargo.lock; desktop crate excluded from Cargo default-members | Phase 1 frozen toolchain baseline | tauri 2.11.4 does not compile against tauri-runtime 2.12; kernel crates must build without GUI libraries | — | Accepted |
+| D-0010 | 2026-10-11 | Pack P1-003 scope 'reproducible bootstrap and preflight commands' (not covered by the earlier P1-003 CI-skeleton commit) is delivered within P1-010 via Makefile + tools/bootstrap/bootstrap.py | Phase 1 ordered issue index; FND-020 | Avoids renumbering committed history; the gap is closed before Sprint 1 gate | — | Accepted |
 
 ## Schema
 

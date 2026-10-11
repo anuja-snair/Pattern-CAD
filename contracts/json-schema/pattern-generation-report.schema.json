@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pattern-cad.local/schemas/pattern-generation-report.schema.json",
+  "title": "PatternGenerationReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["report_id", "schema_version", "tenant_id", "plan_id", "engine_version", "output_pattern_revision_id", "applied_steps", "validation_report_id", "status", "created_at"],
+  "properties": {
+    "report_id": {"type": "string", "format": "uuid"},
+    "schema_version": {"type": "string"},
+    "tenant_id": {"type": "string", "format": "uuid"},
+    "plan_id": {"type": "string", "format": "uuid"},
+    "engine_version": {"type": "string"},
+    "tolerance_profile_id": {"type": "string"},
+    "output_pattern_revision_id": {"type": "string", "format": "uuid"},
+    "applied_steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step_id", "source_ref", "status", "affected_object_ids"],
+        "properties": {
+          "step_id": {"type": "string"},
+          "source_ref": {"type": "string"},
+          "status": {"enum": ["applied", "skipped", "failed"]},
+          "affected_object_ids": {"type": "array", "items": {"type": "string"}},
+          "before_pom": {"type": "object", "additionalProperties": {"type": "number"}},
+          "after_pom": {"type": "object", "additionalProperties": {"type": "number"}},
+          "warnings": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "validation_report_id": {"type": "string", "format": "uuid"},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["failed", "working_revision_created", "review_required", "approved", "production_ready"]},
+    "approved_by": {"type": "string", "format": "uuid"},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}
+

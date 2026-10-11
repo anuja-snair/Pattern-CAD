@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pattern-cad.local/schemas/alteration-rule-manifest.schema.json",
+  "title": "AlterationRuleManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rule_id", "revision_id", "schema_version", "garment_family", "compatible_method_ids", "trigger", "required_inputs", "operation_template_id", "phase", "priority", "status", "approved_by"],
+  "properties": {
+    "rule_id": {"type": "string", "format": "uuid"},
+    "revision_id": {"type": "string", "format": "uuid"},
+    "schema_version": {"type": "string"},
+    "garment_family": {"type": "string"},
+    "compatible_method_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "trigger": {"type": "object"},
+    "required_inputs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "preconditions": {"type": "array", "items": {"type": "string"}},
+    "contraindications": {"type": "array", "items": {"type": "string"}},
+    "operation_template_id": {"type": "string"},
+    "phase": {"type": "integer", "minimum": 1, "maximum": 9},
+    "priority": {"type": "integer"},
+    "depends_on_rule_ids": {"type": "array", "items": {"type": "string", "format": "uuid"}},
+    "conflicts_with_rule_ids": {"type": "array", "items": {"type": "string", "format": "uuid"}},
+    "affected_piece_codes": {"type": "array", "items": {"type": "string"}},
+    "affected_pom_codes": {"type": "array", "items": {"type": "string"}},
+    "maximum_adjustment_mm": {"type": "number", "minimum": 0},
+    "status": {"enum": ["draft", "candidate", "approved", "disabled", "superseded"]},
+    "approved_by": {"type": "string", "format": "uuid"},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}}
+  }
+}
+

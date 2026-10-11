@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pattern-cad.local/schemas/pattern-generation-plan.schema.json",
+  "title": "PatternGenerationPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["plan_id", "schema_version", "tenant_id", "body_profile_revision_id", "style_spec_revision_id", "block", "recipe", "alterations", "status", "provenance"],
+  "properties": {
+    "plan_id": {"type": "string", "format": "uuid"},
+    "schema_version": {"type": "string"},
+    "tenant_id": {"type": "string", "format": "uuid"},
+    "body_profile_revision_id": {"type": "string", "format": "uuid"},
+    "style_spec_revision_id": {"type": "string", "format": "uuid"},
+    "block": {"$ref": "#/$defs/revisionRef"},
+    "recipe": {"$ref": "#/$defs/revisionRef"},
+    "alterations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule", "parameters", "reason", "evidence_refs"],
+        "properties": {
+          "rule": {"$ref": "#/$defs/revisionRef"},
+          "parameters": {"type": "object", "additionalProperties": {"type": ["number", "string", "boolean"]}},
+          "reason": {"type": "string", "maxLength": 1000},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "retrieved_fit_case_refs": {"type": "array", "items": {"$ref": "#/$defs/revisionRef"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["draft", "needs_clarification", "validated", "rejected"]},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_provider", "model_id", "prompt_version", "created_at"],
+      "properties": {
+        "model_provider": {"type": "string"},
+        "model_id": {"type": "string"},
+        "prompt_version": {"type": "string"},
+        "created_at": {"type": "string", "format": "date-time"}
+      }
+    }
+  },
+  "$defs": {
+    "revisionRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision_id"],
+      "properties": {
+        "id": {"type": "string", "format": "uuid"},
+        "revision_id": {"type": "string", "format": "uuid"}
+      }
+    }
+  }
+}
+

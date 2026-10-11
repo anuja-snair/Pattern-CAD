@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pattern-cad.local/schemas/events/event-envelope.schema.json",
+  "title": "DomainEventEnvelope",
+  "description": "Outbox event envelope (Phase 1 'Events'; FND-080). Payloads are privacy-safe summaries: no raw body measurements, images, retrieved text or pattern bytes. Consumers must be idempotent on event_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "schema_id", "schema_version", "tenant_id", "aggregate_type", "aggregate_id", "revision", "actor_id", "occurred_at", "trace_id", "payload"],
+  "properties": {
+    "event_id": {"type": "string", "format": "uuid"},
+    "schema_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+\\.v[0-9]+$"},
+    "schema_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+    "tenant_id": {"type": "string", "format": "uuid"},
+    "aggregate_type": {"enum": ["project", "pattern_revision", "generation_job", "approval", "artifact"]},
+    "aggregate_id": {"type": "string", "format": "uuid"},
+    "revision": {"type": "integer", "minimum": 0},
+    "actor_id": {"type": "string", "format": "uuid"},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "trace_id": {"type": "string", "pattern": "^[A-Za-z0-9-]{8,64}$"},
+    "payload": {
+      "type": "object",
+      "propertyNames": {"not": {"enum": ["measurements", "body_measurements", "image", "images", "pattx_bytes", "geometry", "retrieved_text"]}}
+    }
+  }
+}

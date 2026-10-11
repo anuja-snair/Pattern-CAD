@@ -1,20 +1,33 @@
 name: CI
 
-# P1-003 scope only. See docs/issues/P1-003/ISSUE_PACKET.md section 4 for the
-# full mapping of which Phase 1 pack PR-CI items are covered here versus
-# deferred to later issues. Do not add TypeScript/Python source lint-test-build,
-# migration/RLS, Docker Compose, or contract-structural steps here until the
-# issues that add that content (P1-005/006/007/008/009 etc.) land — a step
-# that runs against nonexistent source is not coverage, it is a false signal.
+# Phase 1 pull-request CI (P1-003 skeleton, extended by P1-010).
+# Pack PR-CI items: 1 lock/toolchain/generated drift, 2 Rust fmt/lint/tests/
+# architecture, 3 TypeScript type/test/build, 4 Python lock/Ruff/type/tests,
+# 5 JSON Schema/OpenAPI/event checks, 6 migrations + two-tenant RLS on
+# PostgreSQL 18 + pgvector, 7 Docker Compose (deferred: P1-054/P1-055),
+# 8 secret scan (dependency/licence/SBOM: P1-055).
+#
+# Third-party actions are pinned to major tags; pinning to commit SHAs is a
+# release-hardening task (P1-055) recorded in the risk register.
 
 on:
   pull_request:
   push:
     branches: ["**"]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
 jobs:
-  lock-and-toolchain-drift:
-    name: Lock/toolchain drift (${{ matrix.os }})
+  rust-kernel:
+    name: Rust kernel (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
@@ -22,43 +35,99 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-
-      # Rust toolchain is pinned in rust-toolchain.toml (1.97.1); rustup
-      # picks it up automatically once rustup itself is on PATH.
-      - name: Ensure rustup toolchain from rust-toolchain.toml
-        run: rustup show
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: ".nvmrc"
-
-      - name: Enable corepack and pin pnpm
-        run: corepack enable && corepack prepare pnpm@11.21.0 --activate
-
+      - name: Install pinned toolchain (rust-toolchain.toml) with fmt/clippy
+        run: rustup show && rustup component add rustfmt clippy
+      - name: Lock drift
+        run: cargo metadata --locked --format-version 1 > /dev/null
+        shell: bash
+      - run: cargo fmt --all --check
+      - name: Clippy (kernel crates = default-members)
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Tests (kernel crates)
+        run: cargo test --locked
       - uses: actions/setup-python@v5
         with:
           python-version-file: ".python-version"
+      - name: Crate boundary + epsilon conformance
+        run: |
+          python tools/conformance/check_crate_boundaries.py
+          python -m unittest discover -s tools/conformance -p "test_*.py"
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v3
+  desktop:
+    name: Desktop shell (${{ matrix.os }})
+    needs: rust-kernel
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux WebKitGTK prerequisites
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libxdo-dev libssl-dev libayatana-appindicator3-dev
+      - run: rustup show && rustup component add clippy
+      - run: cargo clippy -p pattern-cad-desktop --locked --all-targets -- -D warnings
+      - run: cargo test -p pattern-cad-desktop --locked
 
-      # --- Item 1 (Phase 1 pack PR-CI list): lock/toolchain drift ---
-      - name: Cargo build against committed Cargo.lock (fails on drift)
-        run: cargo build --workspace --locked
-
-      - name: pnpm install against committed pnpm-lock.yaml (fails on drift)
+  web:
+    name: TypeScript (type/test/build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+      - run: corepack enable && corepack prepare pnpm@11.21.0 --activate
+      - name: Frozen lock
         run: pnpm install --frozen-lockfile
+      - run: pnpm -r run typecheck
+      - run: pnpm -r run test
+      - run: pnpm --filter @pattern-cad/web build
 
-      - name: uv lock check against committed uv.lock (fails on drift)
-        working-directory: tools/toolchain_probe/python
+  python:
+    name: Python (lock/ruff/mypy/tests) + contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: ".python-version"
+      - uses: astral-sh/setup-uv@v3
+      - name: Lock drift
         run: uv lock --check
+      - run: uv sync --frozen --all-packages
+      - run: uv run ruff format --check services tests tools
+      - run: uv run ruff check services tests tools
+      - run: uv run mypy services/api/src
+      - name: Unit tests (DB tests skipped here; see db job)
+        run: uv run pytest -q services/api/tests
+      - name: JSON Schema / fixtures / OpenAPI drift
+        run: uv run python tools/conformance/validate_contracts.py
 
-      # --- Item 2 (partial): Rust format/lint/build on the one real crate ---
-      - name: cargo fmt --check
-        run: cargo fmt --check
-
-      - name: cargo clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+  db:
+    name: Migrations + two-tenant RLS (PostgreSQL 18 + pgvector 0.8.2)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.2-pg18
+        env:
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PATTERN_TEST_DATABASE_URL: postgresql://postgres:ci-only-not-a-secret@localhost:5432/postgres
+      PATTERN_REQUIRE_DB: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: ".python-version"
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync --frozen --all-packages
+      - run: uv run pytest -q tests/db
 
   secret-scan:
     name: Secret scan
@@ -71,11 +140,3 @@ jobs:
         uses: gitleaks/gitleaks-action@v2
         env:
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
-
-  # Deferred, not yet added — see docs/issues/P1-003/ISSUE_PACKET.md section 4:
-  #   - TypeScript install/type/lint/test/build              -> P1-005/008/009
-  #   - Python Ruff/type/tests (beyond lock drift, above)     -> P1-006/007
-  #   - JSON Schema/OpenAPI/event structural checks           -> issue that adds contracts/
-  #   - Migration + two-tenant RLS tests on Postgres+pgvector -> issue that adds migrations/
-  #   - Docker Compose config + service smoke                 -> issue that adds deploy/compose/
-  #   - Dependency/licence/SBOM scan                           -> once real (non-placeholder) deps exist

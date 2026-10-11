@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pattern-cad.local/schemas/tolerance-profile.schema.json",
+  "title": "ToleranceProfile",
+  "description": "Named, versioned geometric tolerance profile (FND-040). Source type: pattern_domain::ToleranceProfile (P1-004). Production construction tolerances require authority = pattern_sme_approved (SME-0001).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_id", "version", "authority", "point_coincidence_mm", "loop_closure_mm", "min_segment_length_mm", "parameter_epsilon", "angle_epsilon_rad", "flattening_deviation_mm", "max_abs_coordinate_mm"],
+  "properties": {
+    "profile_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,63}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "authority": {"enum": ["engineering_numeric_default", "pattern_sme_approved"]},
+    "point_coincidence_mm": {"type": "number", "exclusiveMinimum": 0},
+    "loop_closure_mm": {"type": "number", "exclusiveMinimum": 0},
+    "min_segment_length_mm": {"type": "number", "exclusiveMinimum": 0},
+    "parameter_epsilon": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+    "angle_epsilon_rad": {"type": "number", "exclusiveMinimum": 0},
+    "flattening_deviation_mm": {"type": "number", "exclusiveMinimum": 0},
+    "max_abs_coordinate_mm": {"type": "number", "exclusiveMinimum": 0}
+  }
+}

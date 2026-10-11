@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pattern-cad.local/schemas/body-profile.schema.json",
+  "title": "BodyProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_id", "schema_version", "revision_id", "tenant_id", "measurements", "observations", "status"],
+  "properties": {
+    "profile_id": {"type": "string", "format": "uuid"},
+    "schema_version": {"type": "string"},
+    "revision_id": {"type": "string", "format": "uuid"},
+    "tenant_id": {"type": "string", "format": "uuid"},
+    "status": {"enum": ["draft", "needs_confirmation", "confirmed", "superseded"]},
+    "measurements": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/measurement"}
+    },
+    "observations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/observation"}
+    },
+    "asymmetry_present": {"type": "boolean", "default": false},
+    "captured_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "confidence"],
+      "properties": {
+        "kind": {"enum": ["manual", "customer_text", "operator_dictation", "image_estimate", "scan", "approved_derivation"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence_ref": {"type": "string"},
+        "confirmed_by": {"type": "string", "format": "uuid"}
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "value_mm", "source"],
+      "properties": {
+        "code": {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,63}$"},
+        "value_mm": {"type": "number", "exclusiveMinimum": 0},
+        "side": {"enum": ["none", "left", "right"]},
+        "original_value": {"type": ["number", "string"]},
+        "original_unit": {"enum": ["mm", "cm", "in", "text"]},
+        "source": {"$ref": "#/$defs/source"}
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "value", "source"],
+      "properties": {
+        "code": {"type": "string"},
+        "value": {"type": "string"},
+        "side": {"enum": ["none", "left", "right"]},
+        "source": {"$ref": "#/$defs/source"}
+      }
+    }
+  }
+}
+

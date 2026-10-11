@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pattern-cad.local/schemas/fit-case.schema.json",
+  "title": "FitCase",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fit_case_id", "schema_version", "tenant_id", "body_profile_revision_id", "style_spec_revision_id", "source_pattern_revision_id", "final_pattern_revision_id", "corrections", "outcome", "status"],
+  "properties": {
+    "fit_case_id": {"type": "string", "format": "uuid"},
+    "schema_version": {"type": "string"},
+    "tenant_id": {"type": "string", "format": "uuid"},
+    "body_profile_revision_id": {"type": "string", "format": "uuid"},
+    "style_spec_revision_id": {"type": "string", "format": "uuid"},
+    "source_pattern_revision_id": {"type": "string", "format": "uuid"},
+    "final_pattern_revision_id": {"type": "string", "format": "uuid"},
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cause_code", "command_ref", "reason"],
+        "properties": {
+          "cause_code": {"type": "string"},
+          "command_ref": {"type": "string"},
+          "reason": {"type": "string"},
+          "affected_pom_codes": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fitting_count", "rating", "notes"],
+      "properties": {
+        "fitting_count": {"type": "integer", "minimum": 0},
+        "rating": {"enum": ["failed", "major_correction", "minor_correction", "accepted_first_fit"]},
+        "notes": {"type": "string", "maxLength": 4000}
+      }
+    },
+    "status": {"enum": ["captured", "candidate", "sme_review", "approved_for_tenant_retrieval", "rejected", "needs_more_evidence"]},
+    "approved_by": {"type": "string", "format": "uuid"},
+    "approved_at": {"type": "string", "format": "date-time"}
+  }
+}
+

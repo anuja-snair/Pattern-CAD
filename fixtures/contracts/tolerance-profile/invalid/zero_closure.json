@@ -1,0 +1,1 @@
+{"profile_id":"SYNTHETIC_DEV","version":1,"authority":"engineering_numeric_default","point_coincidence_mm":0.001,"loop_closure_mm":0,"min_segment_length_mm":0.01,"parameter_epsilon":1e-9,"angle_epsilon_rad":1e-9,"flattening_deviation_mm":0.01,"max_abs_coordinate_mm":100000.0}
