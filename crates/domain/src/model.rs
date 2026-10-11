@@ -323,7 +323,7 @@ impl PatternProject {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test_support::Fx;
+    use crate::synthetic::Fx;
 
     #[test]
     fn synthetic_project_is_valid_and_round_trips() {
@@ -412,11 +412,11 @@ mod tests {
     #[test]
     fn unknown_restriction_label_is_rejected_at_parse() {
         let p = Fx::new("f").project();
-        let json = serde_json::to_string(&p).unwrap().replacen(
-            "SYNTHETIC_NOT_FOR_PRODUCTION",
-            "SYNTHETIC_NOT_FOR_PRODUCTON",
-            1,
+        let json = serde_json::to_string(&p).unwrap().replace(
+            r#""restriction_labels":["SYNTHETIC_NOT_FOR_PRODUCTION"]"#,
+            r#""restriction_labels":["SYNTHETIC_NOT_FOR_PRODUCTON"]"#,
         );
+        assert!(json.contains("PRODUCTON"));
         assert!(serde_json::from_str::<PatternProject>(&json).is_err());
     }
 
@@ -454,5 +454,29 @@ mod tests {
         let mut p = Fx::new("i").project();
         p.pieces[0].cut_quantity = 3;
         assert!(matches!(p.check_integrity(), Err(ModelError::Piece { .. })));
+    }
+}
+
+#[cfg(test)]
+mod golden {
+    use crate::synthetic::Fx;
+
+    /// The committed contract fixture is exactly what the Rust types serialise.
+    /// Regenerate deliberately with `UPDATE_GOLDEN=1 cargo test -p pattern_domain`.
+    #[test]
+    fn synthetic_project_matches_contract_fixture() {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../fixtures/contracts/cgdm-pattern-project-0.1/valid/synthetic_two_piece.json"
+        );
+        let project = Fx::new("cgdm-golden").project();
+        let mut text = serde_json::to_string_pretty(&project).unwrap();
+        text.push('\n');
+        if std::env::var_os("UPDATE_GOLDEN").is_some() {
+            std::fs::create_dir_all(std::path::Path::new(path).parent().unwrap()).unwrap();
+            std::fs::write(path, &text).unwrap();
+        }
+        let committed = std::fs::read_to_string(path).expect("golden fixture present");
+        assert_eq!(committed, text, "golden drift: CGDM serialisation changed");
     }
 }

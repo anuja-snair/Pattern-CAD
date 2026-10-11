@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pattern-cad.local/schemas/cgdm-pattern-project-0.1.schema.json",
+  "title": "PatternProject (CGDM v0.1)",
+  "description": "Source type: pattern_domain::PatternProject (P1-011). Canonical pattern authority together with .pattx (MOI §4.1). In .pattx, pieces are stored as pieces/<piece-id>.json and omitted from model.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_id", "schema_version", "tenant_id", "revision_id", "status", "name", "garment_models", "materials", "pieces", "provenance"],
+  "properties": {
+    "project_id": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/uuid"},
+    "schema_version": {"const": "cgdm/0.1"},
+    "tenant_id": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/uuid"},
+    "revision_id": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/uuid"},
+    "parent_revision_id": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/uuid"},
+    "status": {"enum": ["working", "submitted", "approved", "production_ready", "superseded", "rejected"]},
+    "name": {"type": "string", "minLength": 1},
+    "garment_models": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["model_id", "style_code", "garment_family", "base_size", "piece_ids"],
+        "properties": {
+          "model_id": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/uuid"},
+          "style_code": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/code"},
+          "garment_family": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/code"},
+          "base_size": {"type": "string"},
+          "piece_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/uuid"}}
+        }
+      }
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["material_id", "code", "name"],
+        "properties": {
+          "material_id": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/uuid"},
+          "code": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/code"},
+          "name": {"type": "string"}
+        }
+      }
+    },
+    "pieces": {"type": "array", "items": {"$ref": "cgdm-pattern-piece-0.1.schema.json"}},
+    "provenance": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/provenance"},
+    "extensions": {"$ref": "cgdm-pattern-piece-0.1.schema.json#/$defs/extensions"}
+  }
+}

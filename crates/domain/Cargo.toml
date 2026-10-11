@@ -14,3 +14,7 @@ thiserror = { workspace = true }
 
 [lints]
 workspace = true
+
+[features]
+# Exposes synthetic fixture builders to other crates' tests (never enable in release builds).
+test-fixtures = []

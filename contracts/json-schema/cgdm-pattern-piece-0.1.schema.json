@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pattern-cad.local/schemas/cgdm-pattern-piece-0.1.schema.json",
+  "title": "PatternPiece (CGDM v0.1)",
+  "description": "Source type: pattern_domain::PatternPiece (P1-011/P1-012). Coordinates are model-space millimetres (x right, y up). Collections keyed by ID are sorted by ID. Geometric validity is checked by the Rust kernel against a named tolerance profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["piece_id", "revision_id", "name", "piece_code", "material_ref", "cut_quantity", "mirror_policy", "anchors", "segments", "sew_perimeter", "grain", "provenance"],
+  "properties": {
+    "piece_id": {"$ref": "#/$defs/uuid"},
+    "revision_id": {"$ref": "#/$defs/uuid"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 200},
+    "piece_code": {"$ref": "#/$defs/code"},
+    "material_ref": {"$ref": "#/$defs/uuid"},
+    "cut_quantity": {"type": "integer", "minimum": 1, "maximum": 65535},
+    "mirror_policy": {"enum": ["none", "pair", "on_fold"]},
+    "anchors": {"type": "array", "items": {"$ref": "#/$defs/anchor"}},
+    "segments": {"type": "array", "items": {"$ref": "#/$defs/segment"}},
+    "sew_perimeter": {"$ref": "#/$defs/curveLoop"},
+    "features": {"type": "array", "items": {"$ref": "#/$defs/feature"}},
+    "grain": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start", "end", "rotation_policy"],
+      "properties": {
+        "start": {"$ref": "#/$defs/point2"},
+        "end": {"$ref": "#/$defs/point2"},
+        "rotation_policy": {"enum": ["fixed", "allow180", "free"]}
+      }
+    },
+    "annotations": {"type": "array", "items": {"$ref": "#/$defs/annotation"}},
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "extensions": {"$ref": "#/$defs/extensions"}
+  },
+  "$defs": {
+    "uuid": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"},
+    "code": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+    "point2": {
+      "type": "object", "additionalProperties": false,
+      "required": ["x_mm", "y_mm"],
+      "properties": {"x_mm": {"type": "number"}, "y_mm": {"type": "number"}}
+    },
+    "anchor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["anchor_id", "kind", "position"],
+      "properties": {
+        "anchor_id": {"$ref": "#/$defs/uuid"},
+        "kind": {"enum": ["vertex", "named_point"]},
+        "semantic_code": {"$ref": "#/$defs/code"},
+        "position": {"$ref": "#/$defs/point2"}
+      }
+    },
+    "segment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["segment_id", "role", "start_anchor", "end_anchor", "geometry"],
+      "properties": {
+        "segment_id": {"$ref": "#/$defs/uuid"},
+        "role": {"enum": ["perimeter", "internal", "construction"]},
+        "start_anchor": {"$ref": "#/$defs/uuid"},
+        "end_anchor": {"$ref": "#/$defs/uuid"},
+        "geometry": {
+          "oneOf": [
+            {"type": "object", "additionalProperties": false, "required": ["type"], "properties": {"type": {"const": "line"}}},
+            {"type": "object", "additionalProperties": false, "required": ["type", "control_1", "control_2"],
+             "properties": {"type": {"const": "cubic_bezier"}, "control_1": {"$ref": "#/$defs/point2"}, "control_2": {"$ref": "#/$defs/point2"}}}
+          ]
+        }
+      }
+    },
+    "curveLoop": {
+      "type": "object", "additionalProperties": false,
+      "required": ["loop_id", "segment_ids", "orientation", "closure_tolerance"],
+      "properties": {
+        "loop_id": {"$ref": "#/$defs/uuid"},
+        "segment_ids": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/uuid"}},
+        "orientation": {"enum": ["counter_clockwise", "clockwise"]},
+        "closure_tolerance": {
+          "type": "object", "additionalProperties": false,
+          "required": ["profile_id", "version"],
+          "properties": {"profile_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,63}$"}, "version": {"type": "integer", "minimum": 1}}
+        }
+      }
+    },
+    "anchorRef": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["kind", "anchor_id"],
+         "properties": {"kind": {"const": "anchor"}, "anchor_id": {"$ref": "#/$defs/uuid"}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "segment_id", "t"],
+         "properties": {"kind": {"const": "segment_parameter"}, "segment_id": {"$ref": "#/$defs/uuid"}, "t": {"type": "number", "minimum": 0, "maximum": 1}}}
+      ]
+    },
+    "feature": {
+      "type": "object", "additionalProperties": false,
+      "required": ["feature_id", "kind", "semantic_code", "anchor"],
+      "properties": {
+        "feature_id": {"$ref": "#/$defs/uuid"},
+        "kind": {"enum": ["internal_line", "notch", "drill", "dart", "construction_line", "point_of_measure_anchor"]},
+        "semantic_code": {"$ref": "#/$defs/code"},
+        "anchor": {"$ref": "#/$defs/anchorRef"},
+        "segment_ids": {"type": "array", "items": {"$ref": "#/$defs/uuid"}},
+        "attributes": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/code"},
+          "additionalProperties": {"type": ["boolean", "number", "string"]}
+        }
+      }
+    },
+    "annotation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["annotation_id", "key", "value", "placement"],
+      "properties": {
+        "annotation_id": {"$ref": "#/$defs/uuid"},
+        "key": {"$ref": "#/$defs/code"},
+        "value": {"type": "string"},
+        "placement": {"$ref": "#/$defs/anchorRef"}
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "created_by", "engine_version"],
+      "properties": {
+        "source": {"enum": ["synthetic_fixture", "manual_drafting", "deterministic_generation", "import", "migration"]},
+        "created_by": {"$ref": "#/$defs/uuid"},
+        "engine_version": {"type": "string"},
+        "input_revisions": {"type": "array", "items": {"$ref": "#/$defs/uuid"}},
+        "restriction_labels": {"type": "array", "uniqueItems": true, "items": {"enum": ["SYNTHETIC_NOT_FOR_PRODUCTION"]}}
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {"pattern": "^x-[a-z][a-z0-9_]{0,63}\\.[A-Za-z0-9_-]+$"}
+    }
+  }
+}

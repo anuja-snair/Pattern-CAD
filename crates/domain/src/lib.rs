@@ -19,8 +19,8 @@ pub mod piece;
 pub mod tolerance;
 pub mod units;
 
-#[cfg(test)]
-mod test_support;
+#[cfg(any(test, feature = "test-fixtures"))]
+pub mod synthetic;
 
 pub use ids::*;
 pub use model::*;

@@ -20,6 +20,7 @@ import sys
 
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
+from referencing import Registry, Resource
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -47,15 +48,25 @@ def load_schemas(errors: list[str]) -> dict[str, dict]:
     return schemas
 
 
+def registry_for(schemas: dict[str, dict]) -> Registry:
+    """Resolve cross-file $ref by $id locally (never over the network)."""
+    return Registry().with_resources(
+        (s["$id"], Resource.from_contents(s)) for s in schemas.values() if "$id" in s
+    )
+
+
 def check_fixtures(schemas: dict[str, dict], errors: list[str]) -> int:
     checked = 0
+    registry = registry_for(schemas)
     base = ROOT / "fixtures" / "contracts"
     for folder in sorted(p for p in base.iterdir() if p.is_dir()) if base.exists() else []:
         schema = schemas.get(folder.name)
         if schema is None:
             errors.append(f"fixtures/contracts/{folder.name}: no schema named {folder.name}")
             continue
-        validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        validator = Draft202012Validator(
+            schema, format_checker=FormatChecker(), registry=registry
+        )
         for expect in ("valid", "invalid"):
             for fx in sorted((folder / expect).glob("*.json")):
                 checked += 1
