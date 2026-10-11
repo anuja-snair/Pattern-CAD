@@ -11,6 +11,7 @@ Until the Pattern Master joins, these items remain `SME_REQUIRED`.
 | ID | Issue | Component | Missing Input | Reason Human Authority Needed | Blocks Pilot | Blocks Production | Blocks GA | Status |
 |---|---|---|---|---|---|---|---|---|
 | SME-0001 | P1-004 | Tolerance profiles | Production construction / POM tolerance values (seam match, POM acceptance, notch position) | Construction tolerances are Pattern SME authority (MOI §4.5); only numeric-robustness SYNTHETIC_DEV profile exists | No | Yes | Yes | Open |
+| SME-0002 | P1-021 | Measurement ontology | Real trouser measurement definitions: codes, landmarks, procedures, plausible ranges, required/derived policy, derivations | Measurement definitions are Pattern SME authority (M2-020, MOI §4.5) | No | Yes | Yes | Open |
 
 
 ## Schema

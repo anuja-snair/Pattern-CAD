@@ -50,6 +50,11 @@ external = ["serde", "thiserror"]
 internal = ["pattern_domain", "pattern_commands", "pattern_pattx"]
 external = ["thiserror"]
 
+[crates.pattern_mtm]
+# Module 2 domain types (ADR-0001 amendment, P1-021). Geometry added by P1-028 (POM service).
+internal = ["pattern_domain"]
+external = ["serde", "serde_json", "thiserror"]
+
 [global]
 # Never allowed in any kernel crate, even if listed above by mistake.
 forbidden = ["tokio", "async-std", "reqwest", "hyper", "sqlx", "diesel", "postgres", "wasm-bindgen", "tauri", "rand"]
