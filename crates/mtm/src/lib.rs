@@ -8,9 +8,12 @@
 //! arrive from a Pattern SME through the same types (SME_REQUIRED_REGISTER).
 
 pub mod authority;
+pub mod body;
 pub mod measurement;
+pub mod synthetic;
 
 pub use authority::*;
+pub use body::*;
 pub use measurement::*;
 
 /// Stable crate role identifier, used by the architecture conformance check.

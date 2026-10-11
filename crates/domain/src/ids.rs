@@ -112,6 +112,22 @@ typed_id!(/// Annotation identity.
     AnnotationId, "annotation");
 typed_id!(/// Domain command identity (used for idempotent replay).
     CommandId, "command");
+typed_id!(/// Body profile identity (Module 2).
+    BodyProfileId, "body_profile");
+typed_id!(/// Style specification identity (Module 2).
+    StyleSpecId, "style_spec");
+typed_id!(/// Block template identity (Module 2 catalogue).
+    BlockId, "block");
+typed_id!(/// Drafting recipe identity.
+    RecipeId, "recipe");
+typed_id!(/// Alteration rule identity.
+    RuleId, "rule");
+typed_id!(/// Rights record identity.
+    RightsRecordId, "rights_record");
+typed_id!(/// Generation plan identity.
+    PlanId, "plan");
+typed_id!(/// Report identity (generation / validation).
+    ReportId, "report");
 
 /// A source of UUIDs. Implementations must never return the nil UUID.
 pub trait IdSource {
