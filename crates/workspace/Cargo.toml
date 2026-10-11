@@ -1,0 +1,21 @@
+[package]
+name = "pattern_workspace"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Local project workspace: open .pattx, journaled editing session, atomic save of new revisions, crash recovery (P1-020)."
+
+[dependencies]
+pattern_domain = { path = "../domain" }
+pattern_commands = { path = "../commands" }
+pattern_pattx = { path = "../pattx" }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+pattern_domain = { path = "../domain", features = ["test-fixtures"] }
+pattern_validation = { path = "../validation" }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

@@ -17,6 +17,10 @@ FND-010 and the Phase 1 monorepo shape require `crates/{domain,geometry,commands
 5. `unsafe_code = "forbid"` workspace-wide.
 6. `grading` and `wasm_bridge` (FND-010) are added by their owning later-phase issues.
 
+## Amendment (P1-020, 2026-10-11)
+
+Added `pattern_workspace` (`crates/workspace`): local document lifecycle composing `pattern_commands` and `pattern_pattx` (open, journaled session, atomic save of new revisions, crash recovery). Allowed: `pattern_domain`, `pattern_commands`, `pattern_pattx`, `thiserror`. `pattern_commands` may use `sha2` (journal chain, P1-017); `pattern_pattx` uses `zip` with only the zlib-rs deflate backend (D-0012).
+
 ## Consequences
 
 Adding a dependency to a kernel crate is a reviewed change to `crate_boundaries.toml`. Geometry cannot accidentally gain I/O. The epsilon scan is lexical, so it can be bypassed by constants computed at runtime; reviewers still check tolerance use.

@@ -45,6 +45,11 @@ external = ["serde", "serde_json", "thiserror"]
 internal = ["pattern_domain", "pattern_geometry"]
 external = ["serde", "thiserror"]
 
+[crates.pattern_workspace]
+# Local document lifecycle (ADR-0001 amendment, P1-020): composes commands + pattx.
+internal = ["pattern_domain", "pattern_commands", "pattern_pattx"]
+external = ["thiserror"]
+
 [global]
 # Never allowed in any kernel crate, even if listed above by mistake.
 forbidden = ["tokio", "async-std", "reqwest", "hyper", "sqlx", "diesel", "postgres", "wasm-bindgen", "tauri", "rand"]

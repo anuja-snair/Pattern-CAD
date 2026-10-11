@@ -142,6 +142,23 @@ impl<S: JournalSink> JournalWriter<S> {
         })
     }
 
+    /// Continue a journal whose header (and no records) was already written
+    /// to `sink` (e.g. created atomically via a temp file and renamed).
+    pub fn resume(sink: S, header: &JournalHeader) -> Self {
+        let line = serde_json::to_vec(header).expect("header serialises");
+        Self::resume_at(sink, 0, sha256_hex(&line))
+    }
+
+    /// Continue appending after a verified journal: `seq` of the last record
+    /// and the SHA-256 of the last complete line (see [`ParsedJournal`]).
+    pub fn resume_at(sink: S, seq: u64, last_line_sha256: String) -> Self {
+        Self {
+            sink,
+            seq,
+            prev: last_line_sha256,
+        }
+    }
+
     pub fn append(&mut self, op: JournalOp, state_sha256: String) -> Result<(), JournalError> {
         let record = JournalRecord {
             seq: self.seq + 1,
@@ -174,6 +191,10 @@ pub struct ParsedJournal {
     pub header: JournalHeader,
     pub records: Vec<JournalRecord>,
     pub truncated_tail: bool,
+    /// Byte length of the complete, verified prefix (truncate here before appending).
+    pub valid_len: usize,
+    /// SHA-256 of the last complete line (header if there are no records).
+    pub last_line_sha256: String,
 }
 
 /// Parse and verify header, sequence and hash chain.
@@ -201,6 +222,7 @@ pub fn parse_journal(bytes: &[u8]) -> Result<ParsedJournal, JournalError> {
         return Err(JournalError::BadHeader);
     }
     let mut prev = sha256_hex(first);
+    let mut valid_len = first.len() + 1;
     let mut records = Vec::with_capacity(rest.len());
     for (i, line) in rest.iter().enumerate() {
         if line.len() > MAX_JOURNAL_LINE_BYTES {
@@ -216,11 +238,14 @@ pub fn parse_journal(bytes: &[u8]) -> Result<ParsedJournal, JournalError> {
             return Err(JournalError::ChainBroken { seq: r.seq });
         }
         prev = sha256_hex(line);
+        valid_len += line.len() + 1;
         records.push(r);
     }
     Ok(ParsedJournal {
         header,
         records,
         truncated_tail,
+        valid_len,
+        last_line_sha256: prev,
     })
 }

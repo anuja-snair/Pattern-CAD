@@ -2328,6 +2328,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "pattern_workspace"
+version = "0.1.0"
+dependencies = [
+ "pattern_commands",
+ "pattern_domain",
+ "pattern_pattx",
+ "pattern_validation",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "percent-encoding"
 version = "2.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

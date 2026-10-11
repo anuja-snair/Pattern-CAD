@@ -7,6 +7,7 @@ as far as AI_IMPLEMENTED_PENDING_HUMAN_REVIEW.
 | Phase | Sprint | Gate | Evidence Type | Command | Result | Human Approval | Status |
 |---|---|---|---|---|---|---|---|
 | Phase 1 | Sprint 1 | Reproducible foundation | Local command execution (cloud container) | make preflight; pytest tests/db (PG16) | Passed with toolchain deviations A-0007/A-0008; GitHub CI not yet executed (A-0006) | None | AI_IMPLEMENTED_PENDING_HUMAN_REVIEW |
+| Phase 1 | Sprint 2 | CGDM and .pattx | Local command execution (cloud container) | cargo test (domain 37, geometry 20, validation 5, commands 21, pattx 19, workspace 8); 10k replay golden; pattx golden digest | Passed; cross-platform goldens pending CI (A-0006) | None | AI_IMPLEMENTED_PENDING_HUMAN_REVIEW |
 
 
 ## Schema

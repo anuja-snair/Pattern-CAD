@@ -55,6 +55,38 @@ impl<S: JournalSink> Session<S> {
         })
     }
 
+    /// Continue journaling into an already-initialised journal sink whose
+    /// header was written for exactly `project` (used by the workspace after
+    /// an atomic journal reset). History starts empty.
+    pub fn resume_journaled(
+        project: PatternProject,
+        tol: ToleranceProfile,
+        sink: S,
+    ) -> Result<Self, SessionError> {
+        let header = JournalHeader::for_base(&project, tol.reference());
+        Ok(Self {
+            project,
+            engine: Engine::new(tol),
+            history: History::new(DEFAULT_HISTORY_LIMIT),
+            journal: Some(JournalWriter::resume(sink, &header)),
+        })
+    }
+
+    /// Assemble a session from recovered parts (see [`recover`]).
+    pub fn from_parts(
+        project: PatternProject,
+        history: History,
+        tol: ToleranceProfile,
+        journal: Option<JournalWriter<S>>,
+    ) -> Self {
+        Self {
+            project,
+            engine: Engine::new(tol),
+            history,
+            journal,
+        }
+    }
+
     pub fn project(&self) -> &PatternProject {
         &self.project
     }
@@ -125,6 +157,9 @@ pub struct Recovered {
     pub history: History,
     pub replayed: u64,
     pub truncated_tail: bool,
+    /// Verified journal prefix length; truncate the file here before appending.
+    pub valid_len: usize,
+    pub last_line_sha256: String,
 }
 
 /// Rebuild the working state from the last saved base project and its journal.
@@ -175,5 +210,7 @@ pub fn recover(
         history,
         replayed: parsed.records.len() as u64,
         truncated_tail: parsed.truncated_tail,
+        valid_len: parsed.valid_len,
+        last_line_sha256: parsed.last_line_sha256,
     })
 }

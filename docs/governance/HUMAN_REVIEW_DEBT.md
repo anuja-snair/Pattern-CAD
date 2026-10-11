@@ -16,6 +16,7 @@ migrations, or production release.
 | P1-014 | Loop validation + validation report levels | High | Claude Opus 5.5 | Self-review only | 13 tests incl. adversarial loops | Computational-geometry reviewer; Pattern SME for level semantics | Gatekeeps reviewable/production_candidate states | No | Yes | Yes |
 | P1-015/016/017 | Command engine, move-anchor, history, journal, recovery | High | Claude Opus 5.5 | Self-review only | 21 command tests + 10k-op replay golden | Rust technical reviewer | Command transactions and recovery are high-risk (MOI §6) | No | Yes | Yes |
 | P1-018/019 | .pattx writer and hostile-input reader | High | Claude Opus 5.5 | Self-review only | 19 tests incl. 20+ hostile package variants; golden digest | Security reviewer (parser), Rust reviewer | Secure parsing of untrusted files is a security boundary; .pattx is canonical | Yes | Yes | Yes |
+| P1-020 | Workspace save/recovery lifecycle | High | Claude Opus 5.5 | Self-review only | 8 file-level E2E crash tests | Rust reviewer; desktop/release lead | Data-loss risk on crash paths | Yes | Yes | Yes |
 
 
 ## Schema
