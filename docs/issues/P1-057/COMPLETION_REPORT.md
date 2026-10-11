@@ -7,7 +7,7 @@
 ## Commands executed and results
 | Command | Result |
 |---|---|
-| GitHub `Desktop pilot installers` → `macos` | **Run on GitHub** — result in RELEASE_EVIDENCE_REGISTER.md |
+| GitHub `Desktop pilot installers` → `macos` | **Passed in UNSIGNED mode**, run 38164551438 (universal, Gatekeeper rejection asserted, DMG self-check) |
 
 macOS bundling cannot run in the Linux container; the job is verified only on GitHub's macOS runner.
 

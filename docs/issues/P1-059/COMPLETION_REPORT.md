@@ -14,7 +14,7 @@
 | — ai.eval | 50 passed |
 | — kernel.adversarial | **29/29** hostile inputs refused safely (largest: 300,000-entity DXF in 1.4 s) |
 | `ruff check tools/golden`, `ruff format --check`, `mypy --strict tools/golden` | **Passed** |
-| CI `golden` job | **Run on GitHub** — result in RELEASE_EVIDENCE_REGISTER.md |
+| CI `golden` job | **Passed**, run 38166968635 — 11/11 suites on PostgreSQL 18 + pgvector |
 
 ## Findings
 No adversarial case found a crash, hang or silent acceptance. Self-intersecting perimeters are saveable (by design, M1 integrity) but never production candidates (blocking finding). Model-integrity, path and budget refusals all name the reason.

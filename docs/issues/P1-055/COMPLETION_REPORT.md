@@ -8,7 +8,7 @@
 | Command | Result |
 |---|---|
 | YAML parse of the workflow | **Passed** |
-| Image builds | **Run on GitHub** (Docker Hub is blocked from this environment) — see the release evidence register for the run |
+| Image builds | **Passed** on GitHub, run 38166968659 (4 builds, amd64 + arm64, SBOM + provenance); Docker Hub is blocked from this environment |
 
 ## Known limitations
 No push/sign; arm64 builds use emulation (slow); production digest pinning waits for a registry.

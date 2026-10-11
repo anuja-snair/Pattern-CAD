@@ -11,7 +11,7 @@
 | `cargo test -p pattern-cad-desktop` | **Passed** (incl. self-check test) |
 | `target/release/pattern-cad-desktop --self-check out.json` (Linux release build) | **Passed** — 2 synthetic pieces, DXF round trip passed, exit 0 |
 | `tauri build --config src-tauri/tauri.pilot.conf.json --bundles deb` | **Passed** (pilot overlay valid) |
-| GitHub `Desktop pilot installers` → `windows` | **Run on GitHub** — result in RELEASE_EVIDENCE_REGISTER.md |
+| GitHub `Desktop pilot installers` → `windows` | **Passed in UNSIGNED mode**, run 38164551438 (NotSigned verified, install, self-check, uninstall) |
 
 ## Not achieved
 No signed installer: no signing certificate/provider exists (R-0013). The pipeline produces UNSIGNED verification builds only.

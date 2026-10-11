@@ -7,7 +7,7 @@
 ## Commands executed and results
 | Command | Result |
 |---|---|
-| `drill` job | **Run on GitHub** — result recorded in RELEASE_EVIDENCE_REGISTER.md |
+| `drill` job | **Passed**, run 38166968659, after follow-up fixes 293a29e, 7f95b90, 6da8e81, 8aac3f3, 071cf10, 43ad861 (executable bit, container-readable secrets, untracked .env.example, runner disk) |
 | `ruff check tools` | **Passed** |
 
 ## Known limitations
