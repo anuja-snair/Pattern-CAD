@@ -21,7 +21,20 @@ fn publish(name: &str, bytes: &[u8]) {
         std::fs::write(&path, bytes).unwrap();
     }
     let committed = std::fs::read(&path).unwrap_or_else(|_| panic!("missing fixture {name}"));
-    assert!(committed == bytes, "fixture drift: {name}");
+    if committed != bytes {
+        let at = committed
+            .iter()
+            .zip(bytes)
+            .position(|(a, b)| a != b)
+            .unwrap_or(committed.len().min(bytes.len()));
+        panic!(
+            "fixture drift: {name} committed {} bytes sha {} vs generated {} bytes sha {}; first difference at byte {at}",
+            committed.len(),
+            sha256_hex(&committed),
+            bytes.len(),
+            sha256_hex(bytes)
+        );
+    }
 }
 
 fn json(v: &impl serde::Serialize) -> Vec<u8> {
