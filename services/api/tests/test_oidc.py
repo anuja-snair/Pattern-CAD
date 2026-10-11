@@ -109,11 +109,7 @@ def test_invalid_tokens_are_rejected(make, reason):
 
 def test_alg_none_is_rejected():
     header = base64.urlsafe_b64encode(b'{"alg":"none","kid":"rsa1"}').rstrip(b"=").decode()
-    body = (
-        base64.urlsafe_b64encode(json.dumps({"iss": ISS, "aud": AUD, "sub": "x"}).encode())
-        .rstrip(b"=")
-        .decode()
-    )
+    body = base64.urlsafe_b64encode(json.dumps({"iss": ISS, "aud": AUD, "sub": "x"}).encode()).rstrip(b"=").decode()
     with pytest.raises(InvalidTokenError) as exc:
         verifier().verify(f"{header}.{body}.")
     assert exc.value.reason == "algorithm not allowed"
@@ -132,9 +128,7 @@ def client() -> TestClient:
 
 
 def test_api_resolves_membership_scoped_context():
-    r = client().get(
-        "/v1/context", headers={"Authorization": f"Bearer {token()}", "X-Tenant-Id": str(TENANT_A)}
-    )
+    r = client().get("/v1/context", headers={"Authorization": f"Bearer {token()}", "X-Tenant-Id": str(TENANT_A)})
     assert r.status_code == 200, r.text
     assert r.json() == {
         "tenant_id": str(TENANT_A),
@@ -157,9 +151,7 @@ def test_api_failures_fail_closed_without_leaks():
     assert r.status_code == 401 and r.json()["code"] == "unauthenticated"
     assert "audience" not in r.text, "rejection reason is not disclosed to the caller"
     # Non-member and nonexistent tenants are indistinguishable.
-    r1 = c.get(
-        "/v1/context", headers={"Authorization": f"Bearer {token()}", "X-Tenant-Id": str(TENANT_B)}
-    )
+    r1 = c.get("/v1/context", headers={"Authorization": f"Bearer {token()}", "X-Tenant-Id": str(TENANT_B)})
     r2 = c.get(
         "/v1/context",
         headers={"Authorization": f"Bearer {token()}", "X-Tenant-Id": str(uuid.uuid4())},
@@ -198,12 +190,8 @@ def test_pkce_s256_matches_rfc7636_example():
 
 def test_authorization_url_is_public_client_pkce():
     v = new_code_verifier()
-    url = authorization_url(
-        "https://idp.example.test/authorize", "desktop", "http://127.0.0.1:53682/cb", v, "st", "nn"
-    )
+    url = authorization_url("https://idp.example.test/authorize", "desktop", "http://127.0.0.1:53682/cb", v, "st", "nn")
     q = parse_qs(urlparse(url).query)
     assert q["code_challenge_method"] == ["S256"]
-    assert q["code_challenge"] == [
-        base64.urlsafe_b64encode(hashlib.sha256(v.encode()).digest()).rstrip(b"=").decode()
-    ]
+    assert q["code_challenge"] == [base64.urlsafe_b64encode(hashlib.sha256(v.encode()).digest()).rstrip(b"=").decode()]
     assert "client_secret" not in q and q["response_type"] == ["code"]

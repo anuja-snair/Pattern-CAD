@@ -64,9 +64,7 @@ def migrate(url: str, directory: pathlib.Path, check_only: bool = False) -> list
         for version, path, digest in migrations:
             if version in applied:
                 if applied[version] != digest:
-                    raise MigrationError(
-                        f"{path.name}: checksum differs from applied migration (immutable)"
-                    )
+                    raise MigrationError(f"{path.name}: checksum differs from applied migration (immutable)")
                 continue
             done.append(version)
             if check_only:
@@ -74,8 +72,7 @@ def migrate(url: str, directory: pathlib.Path, check_only: bool = False) -> list
             with conn.transaction():
                 conn.execute(path.read_text(encoding="utf-8"))
                 conn.execute(
-                    "INSERT INTO pattern_migrations.applied (version, filename, sha256) "
-                    "VALUES (%s, %s, %s)",
+                    "INSERT INTO pattern_migrations.applied (version, filename, sha256) VALUES (%s, %s, %s)",
                     (version, path.name, digest),
                 )
     return done

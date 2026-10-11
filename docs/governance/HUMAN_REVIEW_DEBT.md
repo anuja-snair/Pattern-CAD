@@ -21,6 +21,7 @@ migrations, or production release.
 | P1-028/029/030 | POM service, fixture set, generation pipeline | High | Claude Opus 5.5 | Self-review only | POM hand-checks, 13 byte-exact fixtures, 6 slice tests | Rust reviewer; Pattern SME (pipeline semantics) | Generation pipeline is the AI/geometry boundary | No | Yes | Yes |
 | P1-031 | OIDC token validation, membership-scoped tenant context, PKCE | Critical | Claude Opus 5.5 | Self-review only | 26 tests incl. 15 invalid-token cases | Security reviewer | Authentication is the primary security boundary (MOI §7 high-risk) | Yes | Yes | Yes |
 | P1-032 | Role/action authorization matrix | High | Claude Opus 5.5 | Self-review only | 143 tests | Security reviewer + Product Owner | Authorization grants are a policy decision | Yes | Yes | Yes |
+| P1-033 | Project API and approval workflow | Critical | Claude Opus 5.5 | Self-review only | 7 DB integration tests incl. SoD, idempotency, synthetic block | Security reviewer; Pattern SME (workflow semantics) | Approval forgery/bypass must be impossible (M4-170) | Yes | Yes | Yes |
 
 
 ## Schema

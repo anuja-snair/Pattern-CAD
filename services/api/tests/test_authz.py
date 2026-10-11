@@ -54,9 +54,6 @@ def test_dependency_enforces_action_over_http():
     app.include_router(router)
     c = TestClient(app)
     h = {"X-Tenant-Id": TENANT, "X-Actor-Id": ACTOR}
-    assert (
-        c.post("/v1/_probe/approve", headers={**h, "X-Roles": "pattern_maker"}).json()["code"]
-        == "forbidden_action"
-    )
+    assert c.post("/v1/_probe/approve", headers={**h, "X-Roles": "pattern_maker"}).json()["code"] == "forbidden_action"
     assert c.post("/v1/_probe/approve", headers={**h, "X-Roles": "pattern_sme"}).status_code == 200
     assert c.post("/v1/_probe/approve", headers=h).status_code == 403

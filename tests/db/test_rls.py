@@ -66,9 +66,7 @@ def test_rls_enabled_and_forced_everywhere(owner: psycopg.Connection) -> None:
 
 
 def test_app_role_is_not_privileged(owner: psycopg.Connection) -> None:
-    r = owner.execute(
-        "SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = 'pattern_app'"
-    ).fetchone()
+    r = owner.execute("SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = 'pattern_app'").fetchone()
     assert r == (False, False)
 
 
@@ -140,9 +138,7 @@ def test_revision_content_is_immutable(app_conn, seeded) -> None:
 def test_revision_cannot_be_deleted(owner, seeded) -> None:
     # Even the owner role is refused by the trigger.
     with pytest.raises(errors.RaiseException, match="append-only"):
-        owner.execute(
-            "DELETE FROM pattern.pattern_revisions WHERE revision_id = %s", (seeded["a"]["rev"],)
-        )
+        owner.execute("DELETE FROM pattern.pattern_revisions WHERE revision_id = %s", (seeded["a"]["rev"],))
 
 
 def test_app_role_has_no_delete_privilege(app_conn, seeded) -> None:
@@ -156,9 +152,7 @@ def test_status_transitions_and_synthetic_guard(app_conn, seeded) -> None:
 
     def set_status(s: str) -> None:
         with tenant_tx(app_conn, A):
-            app_conn.execute(
-                "UPDATE pattern.pattern_revisions SET status = %s WHERE revision_id = %s", (s, rev)
-            )
+            app_conn.execute("UPDATE pattern.pattern_revisions SET status = %s WHERE revision_id = %s", (s, rev))
 
     with pytest.raises(errors.RaiseException, match="illegal revision transition"):
         set_status("approved")  # working -> approved skips submission
@@ -196,14 +190,10 @@ def test_outbox_published_once(app_conn, seeded) -> None:
             " revision, actor_id, trace_id, payload) VALUES (%s,%s,'x.v1',%s,1,%s,'t','{}')",
             (A, ev, seeded["a"]["project"], ACTOR),
         )
-        app_conn.execute(
-            "UPDATE pattern.outbox_events SET published_at = now() WHERE event_id = %s", (ev,)
-        )
+        app_conn.execute("UPDATE pattern.outbox_events SET published_at = now() WHERE event_id = %s", (ev,))
     with pytest.raises(errors.RaiseException, match="published once"):
         with tenant_tx(app_conn, A):
-            app_conn.execute(
-                "UPDATE pattern.outbox_events SET published_at = now() WHERE event_id = %s", (ev,)
-            )
+            app_conn.execute("UPDATE pattern.outbox_events SET published_at = now() WHERE event_id = %s", (ev,))
 
 
 def test_global_catalogue_readable_not_writable(app_conn, owner, seeded) -> None:

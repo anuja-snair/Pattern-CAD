@@ -22,6 +22,8 @@ class Settings:
     environment: str = "development"
     auth_mode: AuthMode = AuthMode.NONE
     max_request_bytes: int = 1_048_576
+    # PostgreSQL DSN; the login role must be able to SET ROLE pattern_app.
+    database_url: str = ""
     oidc_issuer: str = ""
     oidc_audience: str = ""
     # JWKS document (JSON text). Production deployments load it from the issuer's
@@ -37,6 +39,7 @@ class Settings:
             environment=os.environ.get("PATTERN_API_ENV", "development"),
             auth_mode=AuthMode(os.environ.get("PATTERN_API_AUTH_MODE", AuthMode.NONE.value)),
             max_request_bytes=int(os.environ.get("PATTERN_API_MAX_REQUEST_BYTES", "1048576")),
+            database_url=os.environ.get("PATTERN_DATABASE_URL", ""),
             oidc_issuer=os.environ.get("PATTERN_OIDC_ISSUER", ""),
             oidc_audience=os.environ.get("PATTERN_OIDC_AUDIENCE", ""),
             oidc_jwks_json=_read_optional(os.environ.get("PATTERN_OIDC_JWKS_FILE")),

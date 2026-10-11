@@ -56,9 +56,7 @@ def test_method_not_allowed(client: TestClient) -> None:
 
 def test_no_default_tenant(client: TestClient) -> None:
     assert_error(client.get("/v1/context"), 400, "tenant_context_required")
-    assert_error(
-        client.get("/v1/context", headers={"X-Tenant-Id": TENANT}), 400, "tenant_context_required"
-    )
+    assert_error(client.get("/v1/context", headers={"X-Tenant-Id": TENANT}), 400, "tenant_context_required")
 
 
 @pytest.mark.parametrize(

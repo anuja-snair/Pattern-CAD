@@ -9,9 +9,11 @@ from starlette.responses import Response
 
 from . import API_VERSION, __version__
 from .auth import TokenVerifier
+from .db import Database
+from .db_directory import DbDirectory
 from .errors import error_response, install_error_handlers
 from .membership import InMemoryDirectory, MembershipDirectory
-from .routers import context, health
+from .routers import context, health, projects
 from .settings import AuthMode, Settings
 from .tracing import trace_middleware
 
@@ -29,7 +31,10 @@ def create_app(
         redoc_url=None,
     )
     app.state.settings = settings
-    app.state.membership_directory = membership_directory or InMemoryDirectory()
+    app.state.db = Database(settings.database_url) if settings.database_url else None
+    app.state.membership_directory = membership_directory or (
+        DbDirectory(app.state.db) if app.state.db is not None else InMemoryDirectory()
+    )
     app.state.token_verifier = (
         TokenVerifier(
             settings.oidc_issuer,
@@ -43,16 +48,10 @@ def create_app(
     )
 
     @app.middleware("http")
-    async def limit_body(
-        request: Request, call_next: Callable[[Request], Awaitable[Response]]
-    ) -> Response:
+    async def limit_body(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
         length = request.headers.get("content-length")
-        if length is not None and (
-            not length.isdigit() or int(length) > settings.max_request_bytes
-        ):
-            return error_response(
-                413, "payload_too_large", "Request body exceeds the allowed size."
-            )
+        if length is not None and (not length.isdigit() or int(length) > settings.max_request_bytes):
+            return error_response(413, "payload_too_large", "Request body exceeds the allowed size.")
         return await call_next(request)
 
     # Registered last so it runs first (outermost) and every response carries a trace id.
@@ -60,4 +59,5 @@ def create_app(
     install_error_handlers(app)
     app.include_router(health.router)
     app.include_router(context.router)
+    app.include_router(projects.router)
     return app

@@ -23,9 +23,7 @@ def current_trace_id() -> str:
     return value or uuid.uuid4().hex
 
 
-async def trace_middleware(
-    request: Request, call_next: Callable[[Request], Awaitable[Response]]
-) -> Response:
+async def trace_middleware(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
     incoming = request.headers.get("x-request-id", "")
     trace_id = incoming if _SAFE.match(incoming) else uuid.uuid4().hex
     token = _trace_id.set(trace_id)

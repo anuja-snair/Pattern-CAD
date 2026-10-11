@@ -27,9 +27,7 @@ EPSILON = re.compile(r"(?<![\w.])\d+(?:\.\d+)?[eE]-\d+")
 
 
 def main() -> int:
-    cfg_path = pathlib.Path(
-        os.environ.get("CRATE_BOUNDARIES", ROOT / "tools/conformance/crate_boundaries.toml")
-    )
+    cfg_path = pathlib.Path(os.environ.get("CRATE_BOUNDARIES", ROOT / "tools/conformance/crate_boundaries.toml"))
     cfg = tomllib.loads(cfg_path.read_text())
     declared: dict = cfg["crates"]
     forbidden = set(cfg["global"]["forbidden"])

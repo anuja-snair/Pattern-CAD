@@ -50,9 +50,7 @@ def load_schemas(errors: list[str]) -> dict[str, dict]:
 
 def registry_for(schemas: dict[str, dict]) -> Registry:
     """Resolve cross-file $ref by $id locally (never over the network)."""
-    return Registry().with_resources(
-        (s["$id"], Resource.from_contents(s)) for s in schemas.values() if "$id" in s
-    )
+    return Registry().with_resources((s["$id"], Resource.from_contents(s)) for s in schemas.values() if "$id" in s)
 
 
 def check_fixtures(schemas: dict[str, dict], errors: list[str]) -> int:

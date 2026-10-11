@@ -147,7 +147,7 @@ jobs:
           python-version-file: ".python-version"
       - uses: astral-sh/setup-uv@v3
       - run: uv sync --frozen --all-packages
-      - run: uv run pytest -q tests/db
+      - run: uv run pytest -q tests/db services/api/tests
 
   secret-scan:
     name: Secret scan

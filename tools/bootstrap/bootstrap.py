@@ -71,9 +71,7 @@ def main() -> int:
     mismatch = FAIL if args.strict else WARN
 
     arch = platform.machine().lower()
-    rows.append(
-        ("cpu architecture", OK if arch in {"x86_64", "amd64", "arm64", "aarch64"} else FAIL, arch)
-    )
+    rows.append(("cpu architecture", OK if arch in {"x86_64", "amd64", "arm64", "aarch64"} else FAIL, arch))
 
     checks = [
         ("rustc", ["rustc", "--version"], p["rust"], True),

@@ -37,9 +37,7 @@ class BoundaryCheckerTest(unittest.TestCase):
         )
         r = run(cfg)
         self.assertEqual(r.returncode, 1)
-        self.assertIn(
-            "pattern_geometry: internal dependency 'pattern_domain' not allowed", r.stdout
-        )
+        self.assertIn("pattern_geometry: internal dependency 'pattern_domain' not allowed", r.stdout)
 
     def test_disallowed_external_fails(self):
         cfg = BASE.replace(
