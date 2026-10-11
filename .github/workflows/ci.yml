@@ -45,6 +45,10 @@ jobs:
         run: cargo clippy --locked --all-targets -- -D warnings
       - name: Tests (kernel crates)
         run: cargo test --locked
+      - name: Fixed-seed 10,000-command replay vs cross-platform golden (M1-110)
+        run: cargo test --release --locked -p pattern_commands --test history_journal fixed_seed
+        env:
+          PATTERN_REPLAY_N: "10000"
       - uses: actions/setup-python@v5
         with:
           python-version-file: ".python-version"

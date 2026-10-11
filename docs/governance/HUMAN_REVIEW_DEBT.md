@@ -14,6 +14,7 @@ migrations, or production release.
 | P1-009 | Tauri native bridge, capability and CSP | High | Claude Opus 5.5 | Self-review only | 5 bridge tests, release build | Security reviewer | Native IPC surface between web content and local machine | Yes | Yes | Yes |
 | P1-013 | pattern_geometry curve primitives | High | Claude Opus 5.5 | Self-review only (cross-model review pending) | 12 property-style tests | Computational-geometry reviewer | Geometry is a high-risk category (MOI §6 step 6) | No | Yes | Yes |
 | P1-014 | Loop validation + validation report levels | High | Claude Opus 5.5 | Self-review only | 13 tests incl. adversarial loops | Computational-geometry reviewer; Pattern SME for level semantics | Gatekeeps reviewable/production_candidate states | No | Yes | Yes |
+| P1-015/016/017 | Command engine, move-anchor, history, journal, recovery | High | Claude Opus 5.5 | Self-review only | 21 command tests + 10k-op replay golden | Rust technical reviewer | Command transactions and recovery are high-risk (MOI §6) | No | Yes | Yes |
 
 
 ## Schema

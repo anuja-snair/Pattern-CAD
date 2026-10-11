@@ -35,9 +35,12 @@ publish = false
 # "Dependency updates require an ADR and regenerated lockfiles").
 [workspace.dependencies]
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = { version = "=1.0.152" }
+# float_roundtrip: exact f64 text round trip (default parsing may differ by 1 ULP,
+# which broke deterministic journal replay — found in P1-017).
+serde_json = { version = "=1.0.152", features = ["float_roundtrip"] }
 uuid = { version = "=1.28.0", features = ["serde", "v4", "v5"] }
 thiserror = { version = "=2.0.21" }
+sha2 = { version = "=0.11.0" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

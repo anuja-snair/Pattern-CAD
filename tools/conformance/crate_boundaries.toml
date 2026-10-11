@@ -23,7 +23,7 @@ external = ["serde", "serde_json", "thiserror"]
 
 [crates.pattern_commands]
 internal = ["pattern_domain", "pattern_geometry", "pattern_validation"]
-external = ["serde", "serde_json", "thiserror"]
+external = ["serde", "serde_json", "thiserror", "sha2"]  # sha2: journal hash chain (P1-017)
 
 [crates.pattern_pattx]
 internal = ["pattern_domain", "pattern_validation"]

@@ -19,10 +19,16 @@
 pub mod command;
 pub mod engine;
 pub mod event;
+pub mod history;
+pub mod journal;
+pub mod session;
 
 pub use command::*;
 pub use engine::*;
 pub use event::*;
+pub use history::*;
+pub use journal::*;
+pub use session::*;
 
 /// Stable crate role identifier, used by the architecture conformance check.
 pub const CRATE_ROLE: &str = "commands";
