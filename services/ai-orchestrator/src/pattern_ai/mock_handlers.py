@@ -85,3 +85,40 @@ def style_handler(req: ProviderRequest) -> dict[str, Any]:
 
 
 HANDLERS = {"measurement_extraction": measurement_handler, "style_extraction": style_handler}
+
+
+def planner_handler(req: ProviderRequest) -> dict[str, Any]:
+    """Pick the top-ranked block and its own recipe; add only rules without inputs.
+
+    Values for rule inputs are never invented — a rule needing an input is left
+    for the operator/SME to choose.
+    """
+    p = req.payload
+    blocks = [e for e in p["evidence_bundle"] if e["kind"] == "block_template"]
+    best = max(blocks, key=lambda e: (e["score"], e["code"]))
+    rules = [
+        {"rule": e["ref"], "parameters": {}, "reason": f"Selected rule {e['code']}", "evidence_refs": [e["code"]]}
+        for e in p["evidence_bundle"]
+        if e["kind"] == "alteration_rule" and not e["facts"].get("required_inputs")
+    ]
+    return {
+        "plan_id": "00000000-0000-4000-8000-000000000001",
+        "schema_version": "generation-plan/0.1",
+        "tenant_id": p["tenant_id"],
+        "body_profile_revision_id": p["body_profile_revision_id"],
+        "style_spec_revision_id": p["style_spec_revision_id"],
+        "block": best["ref"],
+        "recipe": best["facts"]["recipe_ref"],
+        "alterations": rules,
+        "warnings": [],
+        "status": "draft",
+        "provenance": {
+            "model_provider": "mock",
+            "model_id": "deterministic-mock",
+            "prompt_version": "pattern_planner@1",
+            "created_at": "2026-10-11T00:00:00Z",
+        },
+    }
+
+
+HANDLERS["pattern_planning"] = planner_handler
