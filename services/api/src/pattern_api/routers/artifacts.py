@@ -97,6 +97,7 @@ def store_revision(
     expected_parent: uuid.UUID | None = None,
     check_expected_parent: bool = False,
     audit_action: str = "revision.uploaded",
+    resolves: tuple[uuid.UUID, ...] = (),
 ) -> UploadResult:
     """Shared by upload (P1-034) and desktop sync (P1-035)."""
     pkg = result.package or {}
@@ -150,6 +151,13 @@ def store_revision(
                 ).fetchone()
                 is not None
             )
+        for other in resolves:
+            orow = conn.execute(
+                "SELECT project_id FROM pattern.pattern_revisions WHERE revision_id = %s",
+                (other,),
+            ).fetchone()
+            if orow is None or orow["project_id"] != project_id or other in (parent, revision_id):
+                raise ApiError(409, "invalid_resolution", "A resolved head must be another revision of this project.")
         art = conn.execute("SELECT artifact_id FROM pattern.artifacts WHERE sha256 = %s", (sha,)).fetchone()
         if art is None:
             _, key = store.put(ctx.tenant_id, data)  # idempotent; orphan objects are GC-able
@@ -170,6 +178,9 @@ def store_revision(
             "warning_findings": pkg.get("warning_findings"),
             "generator": pkg.get("generator"),
         }
+        if resolves:
+            # The desktop merged these heads through domain commands; the server only records it.
+            summary["resolves"] = sorted(str(r) for r in resolves)
         try:
             row = conn.execute(
                 "INSERT INTO pattern.pattern_revisions (tenant_id, revision_id, project_id, parent_revision_id,"

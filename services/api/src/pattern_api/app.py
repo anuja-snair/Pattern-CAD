@@ -15,7 +15,7 @@ from .db_directory import DbDirectory
 from .errors import error_response, install_error_handlers
 from .kernel import KernelVerifier
 from .membership import InMemoryDirectory, MembershipDirectory
-from .routers import artifacts, context, health, projects
+from .routers import artifacts, context, health, projects, sync
 from .settings import AuthMode, Settings
 from .storage import FilesystemObjectStore, ObjectStore
 from .tracing import trace_middleware
@@ -80,4 +80,5 @@ def create_app(
     app.include_router(context.router)
     app.include_router(projects.router)
     app.include_router(artifacts.router)
+    app.include_router(sync.router)
     return app
