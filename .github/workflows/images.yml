@@ -1,6 +1,7 @@
-name: Images
+name: Images and private-edition drill
 
-# P1-055: multi-architecture images with SBOM and provenance. Separate from CI because cross-architecture Rust builds
+# P1-055 (multi-architecture images, SBOM, provenance) and P1-058 (private
+# backup/restore drill). Separate from CI because cross-architecture Rust builds
 # under emulation are slow.
 on:
   push:
@@ -48,3 +49,63 @@ jobs:
           name: image-${{ matrix.image }}-${{ strategy.job-index }}
           path: out/
           retention-days: 7
+
+  drill:
+    name: Private edition install + backup/restore drill (amd64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build images for the drill
+        run: |
+          docker buildx build --load -f deploy/docker/api.Dockerfile -t pattern-cad/api:drill \
+            --cache-from type=gha,scope=api-amd64 .
+          docker buildx build --load -f deploy/docker/web.Dockerfile -t pattern-cad/web:drill \
+            --cache-from type=gha,scope=web-amd64 .
+      - name: Preflight
+        run: deploy/scripts/atelier.sh preflight
+      - name: Install (evaluation mode)
+        env:
+          PATTERN_API_IMAGE: pattern-cad/api:drill
+          PATTERN_WEB_IMAGE: pattern-cad/web:drill
+        run: deploy/scripts/atelier.sh install --evaluation
+      - name: Seed data through the API
+        run: |
+          tenant=$(docker compose --project-directory deploy/compose --env-file deploy/compose/.env run --rm --no-deps -T \
+            -e PATTERN_ADMIN_DATABASE_URL="postgresql://pattern_admin:$(cat deploy/compose/secrets/db_admin_password)@postgres:5432/pattern" \
+            --entrypoint python api -m pattern_api.ops bootstrap-tenant --slug atelier --name Atelier \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin)["tenant_id"])')
+          echo "TENANT=$tenant" >> "$GITHUB_ENV"
+          pid=$(python3 tools/drill/drill.py create-project --base http://127.0.0.1:8080 --tenant "$tenant")
+          # A synthetic package for this tenant/project, written by the kernel inside the API image.
+          docker run --rm --entrypoint pattern-kernel pattern-cad/api:drill synthetic-package \
+            --tenant "$tenant" --project "$pid" --revision "$(python3 -c 'import uuid; print(uuid.uuid4())')" \
+            --out /dev/stdout > drill.pattx
+          python3 tools/drill/drill.py seed --base http://127.0.0.1:8080 --tenant "$tenant" --project "$pid" \
+            --package drill.pattx --out drill-state.json
+      - name: Backup
+        run: |
+          deploy/scripts/atelier.sh backup
+          ls -l deploy/compose/backups/*/
+          echo "BACKUP=$(ls -d deploy/compose/backups/* | tail -n1)" >> "$GITHUB_ENV"
+      - name: Destroy everything (simulated loss)
+        run: printf 'DELETE pattern-atelier\n' | deploy/scripts/atelier.sh uninstall --delete-data
+      - name: Reinstall and restore
+        env:
+          PATTERN_API_IMAGE: pattern-cad/api:drill
+          PATTERN_WEB_IMAGE: pattern-cad/web:drill
+        run: |
+          deploy/scripts/atelier.sh install --evaluation
+          deploy/scripts/atelier.sh restore "$BACKUP"
+      - name: Verify restored data through the API
+        run: python3 tools/drill/drill.py verify --base http://127.0.0.1:8080 --tenant "$TENANT" --state drill-state.json
+      - name: Upgrade path (backup-first)
+        run: deploy/scripts/atelier.sh upgrade && python3 tools/drill/drill.py verify --base http://127.0.0.1:8080 --tenant "$TENANT" --state drill-state.json
+      - name: Uninstall keeps data by default
+        run: |
+          deploy/scripts/atelier.sh uninstall
+          docker volume ls --format '{{.Name}}' | grep -q pattern-atelier_pgdata
+      - name: Logs on failure
+        if: failure()
+        run: docker compose --project-directory deploy/compose --env-file deploy/compose/.env logs --no-color | tail -200 || true
