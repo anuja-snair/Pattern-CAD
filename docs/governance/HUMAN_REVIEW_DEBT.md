@@ -12,6 +12,7 @@ migrations, or production release.
 | P1-006 | pattern_api error contract & tenant context | Medium | Claude Opus 5.5 | Self-review (D-0002) | 15 pytest, ruff, mypy strict | Security reviewer | Dev-header identity mode must never reach production; tenant context is a security boundary | No | Yes | Yes |
 | P1-007 | PostgreSQL schema, RLS, immutability triggers, migration runner | High | Claude Opus 5.5 | Self-review only (cross-model review pending) | 15 two-tenant DB tests on PG16 | Security reviewer + DBA | Tenant isolation and destructive-migration policy are security boundaries (MOI §7 high-risk) | Yes | Yes | Yes |
 | P1-009 | Tauri native bridge, capability and CSP | High | Claude Opus 5.5 | Self-review only | 5 bridge tests, release build | Security reviewer | Native IPC surface between web content and local machine | Yes | Yes | Yes |
+| P1-013 | pattern_geometry curve primitives | High | Claude Opus 5.5 | Self-review only (cross-model review pending) | 12 property-style tests | Computational-geometry reviewer | Geometry is a high-risk category (MOI §6 step 6) | No | Yes | Yes |
 
 
 ## Schema

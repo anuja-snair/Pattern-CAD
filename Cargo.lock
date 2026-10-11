@@ -2200,6 +2200,7 @@ name = "pattern_geometry"
 version = "0.1.0"
 dependencies = [
  "pattern_domain",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

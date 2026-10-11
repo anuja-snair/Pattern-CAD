@@ -129,8 +129,10 @@ impl Vector2 {
         self.dy_mm.get()
     }
 
+    /// Euclidean length. Uses `sqrt` (IEEE-754 correctly rounded) rather than
+    /// libm `hypot`, whose last-bit results can differ between platforms.
     pub fn length(&self) -> f64 {
-        self.dx().hypot(self.dy())
+        (self.dx() * self.dx() + self.dy() * self.dy()).sqrt()
     }
 
     pub fn dot(&self, o: &Vector2) -> f64 {
