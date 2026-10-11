@@ -1,0 +1,497 @@
+{
+  "report_id": "b19fac31-ca23-5f8d-a6e7-1c0b4d8a2099",
+  "schema_version": "generation-report/0.1",
+  "tenant_id": "6184b2d1-f5de-5035-8bcc-e8e03a156aba",
+  "plan_id": "540c4704-a5a1-516d-82be-30ebb056f5f6",
+  "engine_version": "pattern-cad-kernel/0.1.0",
+  "tolerance_profile_id": "SYNTHETIC_DEV@1",
+  "output_pattern_revision_id": "d988da3b-4924-5aa7-ab2a-6b200f6bde30",
+  "applied_steps": [
+    {
+      "step_id": "front_waist_side",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "04665d6a-a6f5-593a-b2c9-7ef09c54e8af",
+        "38ba466f-c8df-50de-bb87-084563d44adf",
+        "dcb67a5d-455a-5c67-a770-a9972e1058f4"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "front_side_hip",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "61d74e36-21b7-5c58-807f-20fd3ecf3d22",
+        "3ce3f60c-8540-5095-b557-3fe6e52a6bab",
+        "dcb67a5d-455a-5c67-a770-a9972e1058f4"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "front_side_knee",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "0311ed2e-fd5a-5d27-a820-fbb07f624050",
+        "3ce3f60c-8540-5095-b557-3fe6e52a6bab",
+        "d6e4e989-ad02-580d-911d-8521617375e6"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "front_inseam_knee",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "a72b3d86-3b8f-5c04-8e69-af0ff7e4ddb6",
+        "834e366d-c853-5591-8185-9bb8c6f02058",
+        "d382bbac-db55-5cf1-80da-5c8323583c83"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "front_side_hem",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "b1b53a0f-c475-5d84-9611-4dd6d18b7d16",
+        "d6e4e989-ad02-580d-911d-8521617375e6",
+        "e2e0f4bc-7853-539a-ae8c-236b0ec25920"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "front_inseam_hem",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "b69a28e4-107e-5832-9a56-c8f1663ef967",
+        "834e366d-c853-5591-8185-9bb8c6f02058",
+        "e2e0f4bc-7853-539a-ae8c-236b0ec25920"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "back_waist_side",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "816674f5-edf1-50cc-9443-8e9f2f07d734",
+        "710127bd-3006-5bed-b28b-bc9a88ead146",
+        "a5192421-1220-5155-9fea-cafa96ba4ceb"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "back_side_hip",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "8c79fb10-0581-575f-a19a-c1ebcc07b4f6",
+        "710127bd-3006-5bed-b28b-bc9a88ead146",
+        "cde7757f-b0b6-5dcb-92ae-69ab21d426ee"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "back_side_knee",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "21c09252-8f81-592b-80e5-be73709c32ec",
+        "cde7757f-b0b6-5dcb-92ae-69ab21d426ee",
+        "e71bbcc7-80a0-54ff-beed-357853ce8b99"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "back_inseam_knee",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "920aeb9c-b548-5e97-950a-55fe916ccf52",
+        "1c63c5dd-8992-5810-aa65-7231018a2a26",
+        "d89b8e8c-7dfc-59c8-a7ee-ef213e605a1a"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "back_side_hem",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "fb1cd230-18ae-5eb5-9381-fb6da04d31c8",
+        "a1a055cb-6ef3-54a3-b24e-d717841ba288",
+        "e71bbcc7-80a0-54ff-beed-357853ce8b99"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "back_inseam_hem",
+      "source_ref": "recipe:ecf17159-2b07-51c0-9cd4-12f4eeb6026c@be156649-cd50-5e0a-8541-9a9c55852e45",
+      "status": "applied",
+      "affected_object_ids": [
+        "c981da52-233a-5144-9682-a98598f84387",
+        "1c63c5dd-8992-5810-aa65-7231018a2a26",
+        "a1a055cb-6ef3-54a3-b24e-d717841ba288"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      }
+    },
+    {
+      "step_id": "front_centre",
+      "source_ref": "rule:5b6786a0-b8d0-5d0a-871e-4f669f9956d0@41b377be-fd2f-5ac5-8c78-4ca42ac8bc1f",
+      "status": "applied",
+      "affected_object_ids": [
+        "619f4258-7521-51a0-ace9-1984a7259812",
+        "306dd00f-4036-5a09-91cf-bb4503b004b7",
+        "38ba466f-c8df-50de-bb87-084563d44adf"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2498.186438713219,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 245.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2502.1197854158727,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 249.0
+      }
+    },
+    {
+      "step_id": "back_centre",
+      "source_ref": "rule:5b6786a0-b8d0-5d0a-871e-4f669f9956d0@41b377be-fd2f-5ac5-8c78-4ca42ac8bc1f",
+      "status": "applied",
+      "affected_object_ids": [
+        "b3dac3c0-f651-5c78-85c7-13ae71737e7f",
+        "a5192421-1220-5155-9fea-cafa96ba4ceb",
+        "da88143f-f1b3-5e0d-a6bc-a71ee3519151"
+      ],
+      "before_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2642.523569087067,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 291.547594742265,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2502.1197854158727,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 249.0
+      },
+      "after_pom": {
+        "synthetic_back_hem_width": 250.0,
+        "synthetic_back_inseam_length": 771.1053230535451,
+        "synthetic_back_perimeter": 2646.3427587034953,
+        "synthetic_back_side_length": 1002.3415867326701,
+        "synthetic_back_waist_width": 295.526648544594,
+        "synthetic_front_hem_width": 220.0,
+        "synthetic_front_inseam_length": 772.8518155754543,
+        "synthetic_front_perimeter": 2502.1197854158727,
+        "synthetic_front_side_length": 1002.1626953250073,
+        "synthetic_front_waist_width": 249.0
+      }
+    }
+  ],
+  "validation_report_id": "38ecc4cf-9268-5522-9e98-3dd24c9d7bc4",
+  "warnings": [
+    "M1.RESTRICTION.SYNTHETIC: SYNTHETIC_NOT_FOR_PRODUCTION: pipeline test data",
+    "SYNTHETIC_NOT_FOR_PRODUCTION: output can never be approved for production"
+  ],
+  "status": "review_required",
+  "created_at": "2026-10-11T00:00:00Z",
+  "restriction_labels": [
+    "SYNTHETIC_NOT_FOR_PRODUCTION"
+  ]
+}

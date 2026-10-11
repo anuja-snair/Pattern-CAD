@@ -18,6 +18,7 @@ migrations, or production release.
 | P1-018/019 | .pattx writer and hostile-input reader | High | Claude Opus 5.5 | Self-review only | 19 tests incl. 20+ hostile package variants; golden digest | Security reviewer (parser), Rust reviewer | Secure parsing of untrusted files is a security boundary; .pattx is canonical | Yes | Yes | Yes |
 | P1-020 | Workspace save/recovery lifecycle | High | Claude Opus 5.5 | Self-review only | 8 file-level E2E crash tests | Rust reviewer; desktop/release lead | Data-loss risk on crash paths | Yes | Yes | Yes |
 | P1-025/026/027 | Recipe DSL, compiler, alteration precedence | High | Claude Opus 5.5 | Self-review only | 23 tests incl. hostile DSL inputs and supported-range corners | Rust reviewer; Pattern SME (semantics) | Safe expression evaluation and rule precedence are high-risk (MOI §6) | No | Yes | Yes |
+| P1-028/029/030 | POM service, fixture set, generation pipeline | High | Claude Opus 5.5 | Self-review only | POM hand-checks, 13 byte-exact fixtures, 6 slice tests | Rust reviewer; Pattern SME (pipeline semantics) | Generation pipeline is the AI/geometry boundary | No | Yes | Yes |
 
 
 ## Schema

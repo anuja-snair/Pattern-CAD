@@ -10,9 +10,18 @@
 //!   -> deterministic kernel execution (POM before/after every step)
 //!   -> validation report
 //!   -> PatternGenerationReport (max status `review_required`)
+//!   -> working .pattx revision carrying plan + report
 //! ```
+//!
+//! The output is never approved here: approval is a separate, human, Pattern
+//! SME workflow (P1-033/P1-047), and synthetic output can never be approved.
 
 pub mod fixture;
+pub mod pipeline;
+pub mod plan;
+
+pub use pipeline::*;
+pub use plan::*;
 
 /// Stable crate role identifier, used by the architecture conformance check.
 pub const CRATE_ROLE: &str = "generation";

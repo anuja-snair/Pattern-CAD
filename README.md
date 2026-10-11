@@ -1,6 +1,6 @@
 # Pattern CAD Platform v3.0
 
-**Status:** Phase 1 — Sprints 1–2 implemented (P1-001 → P1-020), `AI_IMPLEMENTED_PENDING_HUMAN_REVIEW`. Next: Sprint 3 (P1-021).
+**Status:** Phase 1 — Sprints 1–3 implemented (P1-001 → P1-030), `AI_IMPLEMENTED_PENDING_HUMAN_REVIEW`. Next: Sprint 4 (P1-031).
 
 This repository is the source code and governance home for the Pattern CAD Platform v3.0,
 an independent apparel pattern CAD / made-to-measure / AI-assisted pattern engineering
@@ -36,13 +36,16 @@ make desktop-dev # Tauri desktop shell
 - `crates/` — Rust kernel: `domain` (CGDM v0.1, ids, mm units, tolerance profiles),
   `geometry` (curves, loop validation), `validation` (levels, rule IDs), `commands`
   (transactions, move-anchor, undo/redo, journal), `pattx` (writer, secure reader),
-  `workspace` (atomic save, crash recovery), plus Sprint 3+ skeletons.
+  `workspace` (atomic save, crash recovery), `mtm` (measurement registry, body profile,
+  style, block catalogue, POMs), `pattern_recipes` (safe recipe DSL), `alterations`
+  (rule precedence), `generation` (plan validation and deterministic generation).
 - `apps/web/` — React workspace shell; `apps/desktop/` — Tauri shell and native bridge.
 - `packages/command_registry/` — command IDs, permissions, shortcut profiles, dispatcher.
 - `services/api/` — FastAPI control plane (error contract, tenant context).
 - `migrations/` — PostgreSQL schema with forced row-level security; `tests/db/` RLS tests.
 - `contracts/` — JSON Schemas (Phase 0 boundary + CGDM + events), OpenAPI.
 - `fixtures/contracts/` — valid/invalid contract fixtures (synthetic only).
+- `fixtures/mock_trouser/` — SYNTHETIC_NOT_FOR_PRODUCTION pipeline fixture set and generated outputs.
 - `tools/` — bootstrap, conformance (crate boundaries, contracts), DB migration runner.
 - `docs/governance/` — authority order, decision register, SME-required register,
   risk register, assumption register, release-evidence register, human-review-debt

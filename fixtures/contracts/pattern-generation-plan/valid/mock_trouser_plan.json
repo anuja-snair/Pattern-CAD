@@ -1,0 +1,35 @@
+{
+  "plan_id": "540c4704-a5a1-516d-82be-30ebb056f5f6",
+  "schema_version": "generation-plan/0.1",
+  "tenant_id": "6184b2d1-f5de-5035-8bcc-e8e03a156aba",
+  "body_profile_revision_id": "e6340498-7ae0-55d1-a8b3-3b28b9d95822",
+  "style_spec_revision_id": "b9c70108-6238-5cc2-a30c-50a60b0905c9",
+  "block": {
+    "id": "cf48b995-b610-5a8c-a2ab-2c1865883b63",
+    "revision_id": "e53f5165-41c8-5fe0-897d-45762f85bc50"
+  },
+  "recipe": {
+    "id": "ecf17159-2b07-51c0-9cd4-12f4eeb6026c",
+    "revision_id": "be156649-cd50-5e0a-8541-9a9c55852e45"
+  },
+  "alterations": [
+    {
+      "rule": {
+        "id": "5b6786a0-b8d0-5d0a-871e-4f669f9956d0",
+        "revision_id": "41b377be-fd2f-5ac5-8c78-4ca42ac8bc1f"
+      },
+      "parameters": {
+        "shift": 4.0
+      },
+      "reason": "SYNTHETIC: exercises rule ordering and limits",
+      "evidence_refs": []
+    }
+  ],
+  "status": "validated",
+  "provenance": {
+    "model_provider": "none",
+    "model_id": "deterministic",
+    "prompt_version": "none",
+    "created_at": "2026-10-11T00:00:00Z"
+  }
+}
