@@ -13,6 +13,7 @@ The Phase 1 pack requires the synthetic fixture to be "marked synthetic in manif
 Add **optional** properties only:
 
 - `block-template-manifest`: `restriction_labels` (enum `SYNTHETIC_NOT_FOR_PRODUCTION`), `base_pattx_sha256` (hex SHA-256 of the base package).
+- `alteration-rule-manifest`: `restriction_labels` (same enum) — added by P1-027.
 - `pattern-generation-report`: `restriction_labels` (same enum) — added by P1-030.
 
 No existing property, requirement or enum changes.
@@ -29,4 +30,4 @@ Backward compatible: every document valid before remains valid. Producers that o
 ## References
 
 - Controlling specification: Phase 1 "Mock Trouser Block and Synthetic Fixtures"; FND-001; FND-070
-- Related issues: P1-024, P1-030
+- Related issues: P1-024, P1-027, P1-030

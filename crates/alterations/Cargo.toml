@@ -4,11 +4,14 @@ version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
-description = "Alteration-rule manifest ordering and conflict validation (Phase 1 Sprint 3)."
+description = "Alteration-rule manifests, operation templates and precedence/conflict validation. Rule content is Pattern SME authority; this crate only orders and checks."
 
 [dependencies]
 pattern_domain = { path = "../domain" }
 pattern_recipes = { path = "../pattern_recipes" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
 
 [lints]
 workspace = true
