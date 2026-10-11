@@ -1,0 +1,84 @@
+# Pattern CAD private "Atelier" edition (P1-054). Managed by deploy/scripts/atelier.sh.
+# Development tags are readable; production manifests pin digests (P1-055 release job).
+name: ${PATTERN_COMPOSE_PROJECT:-pattern-atelier}
+
+x-api-env: &api-env
+  PATTERN_API_ENV: ${PATTERN_API_ENV:-production}
+  PATTERN_API_AUTH_MODE: ${PATTERN_API_AUTH_MODE:-oidc}
+  PATTERN_OIDC_ISSUER: ${PATTERN_OIDC_ISSUER:-}
+  PATTERN_OIDC_AUDIENCE: ${PATTERN_OIDC_AUDIENCE:-}
+  PATTERN_OIDC_JWKS_FILE: ${PATTERN_OIDC_JWKS_FILE:-}
+  PATTERN_AI_MODE: ${PATTERN_AI_MODE:-disabled}
+  PATTERN_DB_HOST: postgres
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.2-pg18
+    environment:
+      POSTGRES_USER: pattern_admin
+      POSTGRES_DB: pattern
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    secrets: [db_admin_password]
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pattern_admin -d pattern"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+    networks: [internal]
+
+  migrate:
+    image: ${PATTERN_API_IMAGE:-pattern-cad/api:dev}
+    depends_on:
+      postgres: { condition: service_healthy }
+    secrets: [db_admin_password, db_api_password]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        export PATTERN_ADMIN_DATABASE_URL="postgresql://pattern_admin:$$(cat /run/secrets/db_admin_password)@postgres:5432/pattern" &&
+        python -m pattern_api.ops migrate &&
+        python -m pattern_api.ops ensure-api-role --password-file /run/secrets/db_api_password &&
+        python -m pattern_api.ops bootstrap-tenant --slug "$${PATTERN_TENANT_SLUG}" --name "$${PATTERN_TENANT_NAME}"
+    environment:
+      PATTERN_TENANT_SLUG: ${PATTERN_TENANT_SLUG:-atelier}
+      PATTERN_TENANT_NAME: ${PATTERN_TENANT_NAME:-Atelier}
+    restart: "no"
+    networks: [internal]
+
+  api:
+    image: ${PATTERN_API_IMAGE:-pattern-cad/api:dev}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    secrets: [db_api_password]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        export PATTERN_DATABASE_URL="postgresql://pattern_api:$$(cat /run/secrets/db_api_password)@postgres:5432/pattern" &&
+        exec uvicorn pattern_api.app:create_app --factory --host 0.0.0.0 --port 8000 --proxy-headers
+    environment: *api-env
+    volumes:
+      - artifacts:/data/artifacts
+      - ${PATTERN_OIDC_JWKS_HOST_FILE:-./secrets/jwks.json}:/run/config/jwks.json:ro
+    restart: unless-stopped
+    networks: [internal]
+
+  web:
+    image: ${PATTERN_WEB_IMAGE:-pattern-cad/web:dev}
+    depends_on:
+      api: { condition: service_healthy }
+    ports:
+      - "${PATTERN_BIND_ADDRESS:-127.0.0.1}:${PATTERN_HTTP_PORT:-8080}:8080"
+    restart: unless-stopped
+    networks: [internal]
+
+secrets:
+  db_admin_password: { file: ./secrets/db_admin_password }
+  db_api_password: { file: ./secrets/db_api_password }
+
+volumes:
+  pgdata: {}
+  artifacts: {}
+
+networks:
+  internal: {}

@@ -74,5 +74,11 @@ openapi: ## Regenerate committed OpenAPI
 golden: ## Deterministic golden suite (P1-059)
 	@echo "golden: not available until P1-059 (complete Phase 1 golden suite)"; exit 2
 
-private-up private-down compose-check: ## Private Docker edition (P1-054)
-	@echo "$@: not available until P1-054 (private Atelier install scripts)"; exit 2
+private-up: ## Private edition in evaluation mode (localhost, dev identity) — see deploy/README.md
+	deploy/scripts/atelier.sh install --evaluation
+
+private-down: ## Stop the private edition (keeps data)
+	deploy/scripts/atelier.sh uninstall
+
+compose-check: ## Validate the private-edition Compose file
+	docker compose -f deploy/compose/docker-compose.yml --env-file deploy/compose/.env.example config --quiet

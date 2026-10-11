@@ -56,3 +56,7 @@ logs/
 *.temp
 tmp/
 temp/apps/desktop/src-tauri/gen/
+
+# Private edition runtime state (P1-054)
+deploy/compose/.env
+deploy/compose/backups/
