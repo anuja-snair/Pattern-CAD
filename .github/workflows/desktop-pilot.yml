@@ -126,3 +126,100 @@ jobs:
           path: out/
           retention-days: 30
 
+  macos:
+    name: macOS app + dmg (universal)
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+      - run: corepack enable && corepack prepare pnpm@11.21.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - run: rustup show && rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Signing mode
+        id: mode
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          notarise=""
+          if [ -n "$APPLE_API_KEY" ] && [ -n "$APPLE_API_ISSUER" ] && [ -n "$APPLE_API_KEY_P8" ]; then notarise=api
+          elif [ -n "$APPLE_ID" ] && [ -n "$APPLE_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then notarise=id; fi
+          if [ -n "$APPLE_CERTIFICATE" ] && [ -n "$APPLE_SIGNING_IDENTITY" ] && [ -n "$notarise" ]; then
+            echo "mode=signed" >> "$GITHUB_OUTPUT"
+            # Only non-empty values reach Tauri's environment.
+            for v in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY; do echo "$v=${!v}" >> "$GITHUB_ENV"; done
+            if [ "$notarise" = api ]; then
+              key="$RUNNER_TEMP/AuthKey.p8"; echo "$APPLE_API_KEY_P8" | base64 --decode > "$key"
+              { echo "APPLE_API_KEY=$APPLE_API_KEY"; echo "APPLE_API_ISSUER=$APPLE_API_ISSUER"; echo "APPLE_API_KEY_PATH=$key"; } >> "$GITHUB_ENV"
+            else
+              for v in APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do echo "$v=${!v}" >> "$GITHUB_ENV"; done
+            fi
+            echo '{}' > sign.conf.json
+          else
+            echo "mode=UNSIGNED" >> "$GITHUB_OUTPUT"
+            # Ad-hoc signature only: lets the arm64 slice run for the smoke test; not trusted by Gatekeeper.
+            echo '{"bundle":{"macOS":{"signingIdentity":"-"}}}' > sign.conf.json
+            if [ "$REQUIRE_SIGNED" = "true" ]; then
+              echo "::error::Signed + notarised pilot build requested but Apple signing/notarisation material is not configured (stop condition R-0013)."; exit 1
+            fi
+            echo "::warning::No Apple signing material configured — producing an UNSIGNED (ad-hoc) verification build (not a pilot artifact)."
+          fi
+      - name: Build app + dmg
+        working-directory: apps/desktop
+        run: pnpm exec tauri build --ci --target universal-apple-darwin --config src-tauri/tauri.pilot.conf.json --config ../../sign.conf.json --bundles app,dmg
+      - name: Verify signature/notarisation, mount, self-check
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          b=target/universal-apple-darwin/release/bundle
+          dmg=$(ls "$b"/dmg/*.dmg | head -1)
+          mnt=$(mktemp -d)
+          hdiutil attach -nobrowse -readonly -mountpoint "$mnt" "$dmg"
+          app=$(ls -d "$mnt"/*.app | head -1)
+          dest=$(mktemp -d); cp -R "$app" "$dest/"; hdiutil detach "$mnt"
+          app="$dest/$(basename "$app")"
+          exe=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")
+          archs=$(lipo -archs "$app/Contents/MacOS/$exe"); echo "Architectures: $archs"
+          case "$archs" in *x86_64*arm64*|*arm64*x86_64*) ;; *) echo "::error::not a universal binary: $archs"; exit 1;; esac
+          codesign --verify --deep --strict --verbose=2 "$app"
+          signer=$(codesign -dvv "$app" 2>&1 | grep '^Authority=' | head -1 || true)
+          if [ "$MODE" = signed ]; then
+            spctl --assess --type execute --verbose=4 "$app"
+            xcrun stapler validate "$app"
+            gatekeeper=accepted; stapled=yes
+          else
+            gatekeeper=$(spctl --assess --type execute "$app" >/dev/null 2>&1 && echo accepted || echo rejected)
+            [ "$gatekeeper" = rejected ] || { echo "::error::UNSIGNED build unexpectedly accepted by Gatekeeper"; exit 1; }
+            stapled=no
+          fi
+          "$app/Contents/MacOS/$exe" --self-check "$PWD/out/self-check-macos.json"
+          cat out/self-check-macos.json
+          cp "$dmg" out/
+          python3 - "$MODE" "$(basename "$dmg")" "$archs" "$gatekeeper" "$stapled" "$signer" <<'PY'
+          import json, os, sys
+          mode, dmg, archs, gk, stapled, signer = sys.argv[1:7]
+          json.dump({"schema_version": "desktop-artifact-report/0.1", "platform": "macos-universal", "mode": mode,
+                     "dmg": dmg, "architectures": archs.split(), "gatekeeper": gk, "notarisation_stapled": stapled == "yes",
+                     "signer": signer.removeprefix("Authority="), "commit": os.environ["GITHUB_SHA"], "self_check": "passed"},
+                    open("out/artifact-report-macos.json", "w"), indent=2)
+          PY
+      - name: Checksums
+        run: cd out && shasum -a 256 *.dmg *.json > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.mode.outputs.mode == 'signed' && 'pilot' || 'UNSIGNED' }}-desktop-macos-universal
+          path: out/
+          retention-days: 30
