@@ -32,7 +32,8 @@ deploy/scripts/atelier.sh uninstall            # keeps data, secrets and backups
 deploy/scripts/atelier.sh uninstall --delete-data   # typed confirmation required
 ```
 
-Secrets are generated locally into `deploy/compose/secrets/` (mode 0600) and never
+Secrets are generated locally into `deploy/compose/secrets/` (directory 0700; files
+0644 so the non-root containers can read their bind mounts) and never
 printed. The script never installs software or uses `sudo`. On Windows use WSL 2 with
 Docker Desktop.
 

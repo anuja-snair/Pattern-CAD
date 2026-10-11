@@ -96,10 +96,16 @@ random_secret() { # 48 url-safe characters
   else head -c 64 /dev/urandom | base64 | tr -d '\n/+=' | cut -c1-48; fi
 }
 
+# Compose (non-swarm) secrets are bind mounts that keep host ownership and mode,
+# and the containers run as their own non-root users (postgres, uid 10001). The
+# files are therefore world-readable *inside* a 0700 directory owned by the
+# installing user: other host users cannot traverse the directory, containers
+# can read the mounted file.
 write_secrets() {
   mkdir -p "$COMPOSE_DIR/secrets"; chmod 700 "$COMPOSE_DIR/secrets"
   for s in db_admin_password db_api_password; do
-    if [ ! -s "$COMPOSE_DIR/secrets/$s" ]; then random_secret > "$COMPOSE_DIR/secrets/$s"; chmod 600 "$COMPOSE_DIR/secrets/$s"; log "generated secret $s"; fi
+    if [ ! -s "$COMPOSE_DIR/secrets/$s" ]; then random_secret > "$COMPOSE_DIR/secrets/$s"; log "generated secret $s"; fi
+    chmod 644 "$COMPOSE_DIR/secrets/$s"
   done
   [ -f "$COMPOSE_DIR/secrets/jwks.json" ] || { printf '{"keys": []}\n' > "$COMPOSE_DIR/secrets/jwks.json"; chmod 644 "$COMPOSE_DIR/secrets/jwks.json"; }
 }

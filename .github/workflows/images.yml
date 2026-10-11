@@ -108,4 +108,13 @@ jobs:
           docker volume ls --format '{{.Name}}' | grep -q pattern-atelier_pgdata
       - name: Logs on failure
         if: failure()
-        run: docker compose --project-directory deploy/compose --env-file deploy/compose/.env logs --no-color | tail -200 || true
+        # Job logs are not always retrievable; also surface the tail as one annotation per service.
+        run: |
+          c="docker compose --project-directory deploy/compose --env-file deploy/compose/.env"
+          $c ps -a || true
+          $c logs --no-color | tail -200 || true
+          for svc in postgres migrate api web; do
+            out=$($c logs --no-color --tail 25 "$svc" 2>&1 | cut -c1-300 || true)
+            out="${out//'%'/'%25'}"; out="${out//$'\r'/}"; out="${out//$'\n'/'%0A'}"
+            echo "::error title=$svc logs::${out:-no output}"
+          done
