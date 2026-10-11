@@ -35,3 +35,11 @@ fn style_spec_fixture() {
         &synthetic::style_spec(),
     );
 }
+
+#[test]
+fn block_manifest_fixture() {
+    golden(
+        "block-template-manifest/valid/synthetic_mock_trouser.json",
+        &synthetic::block_manifest(),
+    );
+}

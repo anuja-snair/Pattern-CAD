@@ -4,54 +4,170 @@
   "title": "BlockTemplateManifest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["block_id", "revision_id", "schema_version", "tenant_scope", "garment_family", "drafting_method", "required_measurements", "recipe_ref", "status", "rights_record_id"],
+  "required": [
+    "block_id",
+    "revision_id",
+    "schema_version",
+    "tenant_scope",
+    "garment_family",
+    "drafting_method",
+    "required_measurements",
+    "recipe_ref",
+    "status",
+    "rights_record_id"
+  ],
   "properties": {
-    "block_id": {"type": "string", "format": "uuid"},
-    "revision_id": {"type": "string", "format": "uuid"},
-    "schema_version": {"type": "string"},
-    "tenant_scope": {"type": "string"},
-    "garment_family": {"enum": ["trouser", "shirt", "waistcoat", "jacket", "other"]},
-    "component": {"type": "string"},
+    "block_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "revision_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "tenant_scope": {
+      "type": "string"
+    },
+    "garment_family": {
+      "enum": [
+        "trouser",
+        "shirt",
+        "waistcoat",
+        "jacket",
+        "other"
+      ]
+    },
+    "component": {
+      "type": "string"
+    },
     "drafting_method": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["method_id", "version"],
+      "required": [
+        "method_id",
+        "version"
+      ],
       "properties": {
-        "method_id": {"type": "string"},
-        "version": {"type": "string"}
+        "method_id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
       }
     },
-    "supported_measurement_ranges": {"type": "object", "additionalProperties": {"$ref": "#/$defs/range"}},
-    "required_measurements": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-    "optional_measurements": {"type": "array", "items": {"type": "string"}},
-    "fit_category": {"type": "string"},
-    "ease_policy_id": {"type": "string"},
-    "fabric_assumptions": {"type": "array", "items": {"type": "string"}},
-    "recipe_ref": {"$ref": "#/$defs/revisionRef"},
-    "compatible_rule_set_refs": {"type": "array", "items": {"$ref": "#/$defs/revisionRef"}},
-    "pom_codes": {"type": "array", "items": {"type": "string"}},
-    "status": {"enum": ["draft", "candidate", "approved", "deprecated", "superseded"]},
-    "rights_record_id": {"type": "string", "format": "uuid"}
+    "supported_measurement_ranges": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/range"
+      }
+    },
+    "required_measurements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "optional_measurements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fit_category": {
+      "type": "string"
+    },
+    "ease_policy_id": {
+      "type": "string"
+    },
+    "fabric_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recipe_ref": {
+      "$ref": "#/$defs/revisionRef"
+    },
+    "compatible_rule_set_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/revisionRef"
+      }
+    },
+    "pom_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "candidate",
+        "approved",
+        "deprecated",
+        "superseded"
+      ]
+    },
+    "rights_record_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "restriction_labels": {
+      "description": "Additive (ADR-0002). Phase 1 synthetic assets carry SYNTHETIC_NOT_FOR_PRODUCTION.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "SYNTHETIC_NOT_FOR_PRODUCTION"
+        ]
+      }
+    },
+    "base_pattx_sha256": {
+      "description": "Additive (ADR-0002). SHA-256 of the base .pattx package.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
   },
   "$defs": {
     "range": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["minimum_mm", "maximum_mm"],
+      "required": [
+        "minimum_mm",
+        "maximum_mm"
+      ],
       "properties": {
-        "minimum_mm": {"type": "number"},
-        "maximum_mm": {"type": "number"}
+        "minimum_mm": {
+          "type": "number"
+        },
+        "maximum_mm": {
+          "type": "number"
+        }
       }
     },
     "revisionRef": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "revision_id"],
+      "required": [
+        "id",
+        "revision_id"
+      ],
       "properties": {
-        "id": {"type": "string", "format": "uuid"},
-        "revision_id": {"type": "string", "format": "uuid"}
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision_id": {
+          "type": "string",
+          "format": "uuid"
+        }
       }
     }
   }
 }
-

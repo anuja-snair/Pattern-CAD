@@ -8,12 +8,14 @@
 //! arrive from a Pattern SME through the same types (SME_REQUIRED_REGISTER).
 
 pub mod authority;
+pub mod block;
 pub mod body;
 pub mod measurement;
 pub mod style;
 pub mod synthetic;
 
 pub use authority::*;
+pub use block::*;
 pub use body::*;
 pub use measurement::*;
 pub use style::*;

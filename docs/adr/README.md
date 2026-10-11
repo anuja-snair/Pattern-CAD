@@ -9,6 +9,7 @@ Platform v3.0.
 |---|---|---|---|
 | ADR-0000 | ADR process (reserved) | — | — |
 | ADR-0001 | Rust kernel crate boundaries and naming | Proposed | 2026-10-11 |
+| ADR-0002 | Additive fields on Phase 0 boundary schemas | Proposed | 2026-10-11 |
 
 
 ## Creating an ADR

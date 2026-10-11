@@ -1,0 +1,44 @@
+{
+  "block_id": "cf48b995-b610-5a8c-a2ab-2c1865883b63",
+  "revision_id": "e53f5165-41c8-5fe0-897d-45762f85bc50",
+  "schema_version": "block-template/0.1",
+  "tenant_scope": "global",
+  "garment_family": "trouser",
+  "component": "trouser_pair",
+  "drafting_method": {
+    "method_id": "synthetic_mock_method",
+    "version": "0.1"
+  },
+  "supported_measurement_ranges": {
+    "synthetic_girth_a": {
+      "minimum_mm": 700.0,
+      "maximum_mm": 1100.0
+    },
+    "synthetic_girth_b": {
+      "minimum_mm": 800.0,
+      "maximum_mm": 1300.0
+    },
+    "synthetic_length_a": {
+      "minimum_mm": 900.0,
+      "maximum_mm": 1200.0
+    }
+  },
+  "required_measurements": [
+    "synthetic_girth_a",
+    "synthetic_girth_b",
+    "synthetic_length_a"
+  ],
+  "optional_measurements": [
+    "synthetic_length_b"
+  ],
+  "fit_category": "regular",
+  "recipe_ref": {
+    "id": "ecf17159-2b07-51c0-9cd4-12f4eeb6026c",
+    "revision_id": "be156649-cd50-5e0a-8541-9a9c55852e45"
+  },
+  "status": "candidate",
+  "rights_record_id": "6a8fac9f-b17c-51ed-a14f-26744b9d30d1",
+  "restriction_labels": [
+    "SYNTHETIC_NOT_FOR_PRODUCTION"
+  ]
+}
