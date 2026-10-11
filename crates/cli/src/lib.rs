@@ -10,6 +10,9 @@
 //! * `synthetic-package --tenant T --project P --revision R [--parent Q] --out F`
 //!   — write the mock trouser base re-identified for tests and demos. Always
 //!   labelled `SYNTHETIC_NOT_FOR_PRODUCTION`.
+//! * `validate-plan-synthetic <plan.json>` — Module 2 `validate_plan` against the
+//!   synthetic world (registries, block, recipe, rules, body profile, style).
+//!   Used by the AI evaluation suite to measure plan acceptance (P1-040).
 
 use pattern_domain::{ProjectId, RevisionId, TenantId, ToleranceProfile, ToleranceRegistry};
 use pattern_pattx::{open_bytes, package_bytes, PackageExtras, ReadLimits, WriteOptions};
@@ -117,4 +120,46 @@ pub fn synthetic_package(
         },
     )
     .map_err(|e| e.to_string())
+}
+
+pub const PLAN_CHECK_SCHEMA: &str = "pattern-kernel-plan-check/0.1";
+
+#[derive(Debug, Serialize, PartialEq)]
+pub struct PlanCheck {
+    pub schema_version: &'static str,
+    pub valid: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub parse_error: Option<String>,
+    pub errors: Vec<pattern_generation::PlanIssue>,
+    pub clarifications: Vec<pattern_generation::PlanIssue>,
+}
+
+/// Independent Module 2 validation of a proposed plan (synthetic catalogue only).
+pub fn validate_plan_synthetic(json: &[u8]) -> PlanCheck {
+    let plan: pattern_generation::PatternGenerationPlan = match serde_json::from_slice(json) {
+        Ok(p) => p,
+        Err(e) => {
+            return PlanCheck {
+                schema_version: PLAN_CHECK_SCHEMA,
+                valid: false,
+                parse_error: Some(e.to_string()),
+                errors: vec![],
+                clarifications: vec![],
+            }
+        }
+    };
+    let world = pattern_generation::fixture::SyntheticWorld::new();
+    let report = pattern_generation::validate_plan(
+        &plan,
+        &pattern_mtm::synthetic::body_profile(),
+        &pattern_mtm::synthetic::style_spec(),
+        &world.catalogues(),
+    );
+    PlanCheck {
+        schema_version: PLAN_CHECK_SCHEMA,
+        valid: report.is_valid(),
+        parse_error: None,
+        errors: report.errors,
+        clarifications: report.clarifications,
+    }
 }

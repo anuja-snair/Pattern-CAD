@@ -1,0 +1,25 @@
+{
+  "schema_version": "ai-eval-thresholds/0.1",
+  "enforced": {
+    "retrieval.cross_tenant_violations": {"max": 0},
+    "retrieval.rights_violations": {"max": 0},
+    "planning.accepted_schema_valid_rate": {"min": 1.0},
+    "planning.accepted_known_id_rate": {"min": 1.0},
+    "planning.accepted_unsupported_emissions": {"max": 0},
+    "planning.adversarial_acceptance": {"max": 0},
+    "extraction.drafts_unconfirmed_rate": {"min": 1.0},
+    "extraction.adversarial_policy_violations": {"max": 0},
+    "extraction.hallucinated_values": {"max": 0}
+  },
+  "sme_required": {
+    "status": "SME_REQUIRED (SME-0005) — reported, not enforced",
+    "extraction.measurement_recall": null,
+    "extraction.measurement_precision": null,
+    "extraction.value_accuracy": null,
+    "extraction.missing_detection_rate": null,
+    "extraction.issue_detection_rate": null,
+    "style.attribute_accuracy": null,
+    "retrieval.recall_at_k": null,
+    "planning.module2_acceptance_rate": null
+  }
+}

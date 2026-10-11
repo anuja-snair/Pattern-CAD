@@ -34,9 +34,8 @@ def sreg() -> StyleRegistry:
     return StyleRegistry.load(FIX / "style_registry.json")
 
 
-@pytest.fixture(scope="session")
-def database_url():  # type: ignore[no-untyped-def]
-    """Fresh migrated database (skips without a server; required in CI)."""
+def fresh_database(prefix: str):  # type: ignore[no-untyped-def]
+    """Create a migrated database; yields its URL and drops it afterwards."""
     import os
     import sys
 
@@ -51,7 +50,7 @@ def database_url():  # type: ignore[no-untyped-def]
     sys.path.insert(0, str(ROOT / "tools" / "db"))
     import migrate  # noqa: PLC0415
 
-    name = f"pattern_ai_{uuid.uuid4().hex[:12]}"
+    name = f"{prefix}_{uuid.uuid4().hex[:12]}"
     with psycopg.connect(admin, autocommit=True) as conn:
         conn.execute(f'CREATE DATABASE "{name}"')
     params = conninfo_to_dict(admin)
@@ -61,3 +60,9 @@ def database_url():  # type: ignore[no-untyped-def]
     yield url
     with psycopg.connect(admin, autocommit=True) as conn:
         conn.execute(f'DROP DATABASE "{name}" WITH (FORCE)')
+
+
+@pytest.fixture(scope="session")
+def database_url():  # type: ignore[no-untyped-def]
+    """Fresh migrated database (skips without a server; required in CI)."""
+    yield from fresh_database("pattern_ai")

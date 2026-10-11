@@ -51,3 +51,21 @@ fn checked_in_fixture_verifies() {
     .unwrap();
     assert!(verify(&bytes).ok);
 }
+
+#[test]
+fn module2_accepts_the_deterministic_plan_and_rejects_a_fabricated_block() {
+    let plan = std::fs::read(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../fixtures/mock_trouser/generation/plan.json"
+    ))
+    .unwrap();
+    let ok = pattern_cli::validate_plan_synthetic(&plan);
+    assert!(ok.valid, "{ok:?}");
+    let mut v: serde_json::Value = serde_json::from_slice(&plan).unwrap();
+    v["block"]["id"] = "11111111-1111-4111-8111-111111111111".into();
+    let bad = pattern_cli::validate_plan_synthetic(&serde_json::to_vec(&v).unwrap());
+    assert!(!bad.valid && !bad.errors.is_empty());
+    v["x"] = 1.into();
+    let unknown = pattern_cli::validate_plan_synthetic(&serde_json::to_vec(&v).unwrap());
+    assert!(unknown.parse_error.is_some());
+}

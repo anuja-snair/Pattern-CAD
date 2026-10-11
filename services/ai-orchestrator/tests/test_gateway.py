@@ -124,3 +124,14 @@ def test_cost_limit_and_template_immutability():
         pass
     else:
         raise AssertionError("re-registering a template version must fail")
+
+
+def test_phone_at_sentence_end_is_redacted_but_decimals_are_not():
+    """Regression found by the P1-040 evaluation suite."""
+    from collections import Counter
+
+    from pattern_ai.redaction import redact_text
+
+    c: Counter[str] = Counter()
+    out = redact_text("Call +44 20 7946 0958. Girth 84.5 cm, ratio 1234567.891", c)
+    assert "[REDACTED_PHONE]." in out and "84.5" in out and c["phone"] == 1

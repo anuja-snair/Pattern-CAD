@@ -27,7 +27,7 @@ Module 2 code lives in `pattern_mtm` (`crates/mtm`: measurement registry, BodyPr
 
 ## Amendment (Sprint 4, 2026-10-11)
 
-Added `pattern_cli` (`crates/cli`, binary `pattern-kernel`): the headless kernel tool services call so the SaaS control plane never parses geometry itself (M4-070). It opens packages with the same hostile-input reader as the desktop (`verify`) and writes re-identified synthetic packages for tests (`synthetic-package`). Allowed: `pattern_domain`, `pattern_validation`, `pattern_pattx`, `pattern_mtm`, `serde`, `serde_json`. No network, database or async runtime.
+Added `pattern_cli` (`crates/cli`, binary `pattern-kernel`): the headless kernel tool services call so the SaaS control plane never parses geometry itself (M4-070). It opens packages with the same hostile-input reader as the desktop (`verify`) and writes re-identified synthetic packages for tests (`synthetic-package`). Allowed: `pattern_domain`, `pattern_validation`, `pattern_pattx`, `pattern_mtm`, `serde`, `serde_json`. No network, database or async runtime. P1-040 adds the `pattern_generation` edge so `validate-plan-synthetic` can run Module 2 plan validation independently of the AI service (M3-140 'Module 2 independently validates every executable plan').
 
 ## Consequences
 

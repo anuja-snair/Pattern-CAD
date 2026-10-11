@@ -151,6 +151,15 @@ jobs:
       - uses: astral-sh/setup-uv@v3
       - run: uv sync --frozen --all-packages
       - run: uv run pytest -q tests/db services/api/tests services/ai-orchestrator/tests
+        env:
+          PATTERN_AI_EVAL_REPORT: ${{ github.workspace }}/ai-eval-report.json
+      - name: AI evaluation report (P1-040 evidence)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-eval-report
+          path: ai-eval-report.json
+          if-no-files-found: warn
 
   secret-scan:
     name: Secret scan

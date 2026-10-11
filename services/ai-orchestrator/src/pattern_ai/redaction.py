@@ -16,7 +16,8 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     "secret": re.compile(r"\b(?:sk|pk|api|key|token)[-_][A-Za-z0-9]{12,}\b", re.IGNORECASE),
     # Phone-like: 8+ digits possibly separated; checked after measurements are unlikely to match
     # (measurements are short numbers with units).
-    "phone": re.compile(r"(?<![\w.])\+?\d[\d\s().-]{7,}\d(?![\w.])"),
+    # A sentence-ending full stop may follow; a decimal point ("1.5") may not (found by P1-040).
+    "phone": re.compile(r"(?<![\w.])\+?\d[\d\s().-]{7,}\d(?!\w)(?!\.\d)"),
 }
 
 

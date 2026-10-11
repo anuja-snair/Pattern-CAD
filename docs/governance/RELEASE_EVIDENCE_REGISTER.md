@@ -11,6 +11,7 @@ as far as AI_IMPLEMENTED_PENDING_HUMAN_REVIEW.
 | Phase 1 | Sprint 3 | Deterministic mock generation | Local command execution + committed byte-exact fixtures | cargo test -p pattern_mtm/recipes/alterations/generation; validate_contracts.py | Passed; generated package SHA-256 9958570d…a49d reproducible | None | AI_IMPLEMENTED_PENDING_HUMAN_REVIEW |
 | Phase 1 | Sprint 1 | Reproducible foundation (CI) | GitHub Actions run 38137125335 | Linux+macOS kernel, PostgreSQL 18 + pgvector 0.8.2 two-tenant RLS, web, python, contracts, secret scan | Passed except Windows kernel tests (fix pushed in 8693c60) | None | AI_IMPLEMENTED_PENDING_HUMAN_REVIEW |
 | Phase 1 | Sprints 1–3 | Cross-platform CI | GitHub Actions run 38138844436 (commit f805d6e) | All 10 jobs: kernel + 10k-op replay golden on Linux/Windows/macOS, desktop shell on 3 OS, PostgreSQL 18 RLS, web, python, contracts, secret scan | Passed — cross-platform byte-identical goldens confirmed | None | AI_IMPLEMENTED_PENDING_HUMAN_REVIEW |
+| Phase 1 | Sprint 4 | SaaS, retrieval and AI plan | Local command execution (cloud container, PG 16) + CI | pytest services/api services/ai-orchestrator tests/db; cargo test -p pattern_cli; AI eval report (enforced gates) | Passed locally: OIDC/authz negative tests, approval workflow, kernel-verified uploads, sync/branches, two-tenant retrieval with zero violations, plans with 100% known IDs and zero coordinate/formula emission, Module 2 acceptance 1.0 on synthetic set. Accuracy gates SME_REQUIRED (SME-0005) | None | AI_IMPLEMENTED_PENDING_HUMAN_REVIEW |
 
 
 ## Schema

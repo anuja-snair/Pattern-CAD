@@ -1,7 +1,7 @@
 use pattern_cli::{synthetic_package, verify};
 use std::process::ExitCode;
 
-const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
+const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json>\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
 // Hard ceiling before reading; the reader applies its own budgets afterwards.
 const MAX_FILE_BYTES: u64 = 256 << 20;
 
@@ -34,6 +34,20 @@ fn main() -> ExitCode {
             };
             println!("{}", serde_json::to_string(&outcome).expect("serialisable"));
             if outcome.ok {
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::from(2)
+            }
+        }
+        Some("validate-plan-synthetic") if args.len() == 2 => {
+            let bytes = match std::fs::metadata(&args[1]) {
+                Ok(m) if m.len() > 1 << 20 => return usage(),
+                Ok(_) => std::fs::read(&args[1]).unwrap_or_default(),
+                Err(_) => return usage(),
+            };
+            let check = pattern_cli::validate_plan_synthetic(&bytes);
+            println!("{}", serde_json::to_string(&check).expect("serialisable"));
+            if check.valid {
                 ExitCode::SUCCESS
             } else {
                 ExitCode::from(2)
