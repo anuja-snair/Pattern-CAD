@@ -1,0 +1,50 @@
+name: Images
+
+# P1-055: multi-architecture images with SBOM and provenance. Separate from CI because cross-architecture Rust builds
+# under emulation are slow.
+on:
+  push:
+    branches: [phase-1, main]
+    paths: ["deploy/**", "services/**", "crates/**", "apps/web/**", "packages/**", "migrations/**", "Cargo.lock", "uv.lock", "pnpm-lock.yaml", ".github/workflows/images.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: images-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build ${{ matrix.image }} (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, web]
+        platform: [linux/amd64, linux/arm64]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Build OCI image with SBOM and provenance
+        run: |
+          arch="${{ matrix.platform }}"; arch="${arch#linux/}"
+          docker buildx build \
+            --platform "${{ matrix.platform }}" \
+            --file deploy/docker/${{ matrix.image }}.Dockerfile \
+            --sbom=true --provenance=mode=max \
+            --cache-from type=gha,scope=${{ matrix.image }}-$arch \
+            --cache-to type=gha,mode=max,scope=${{ matrix.image }}-$arch \
+            --output type=oci,dest=${{ matrix.image }}-$arch.oci.tar \
+            --metadata-file ${{ matrix.image }}-$arch.metadata.json \
+            .
+          mkdir -p out && mv ${{ matrix.image }}-$arch.* out/
+          sha256sum out/* | tee out/SHA256SUMS-${{ matrix.image }}-$arch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-${{ matrix.image }}-${{ strategy.job-index }}
+          path: out/
+          retention-days: 7
