@@ -10,7 +10,7 @@ dependencies = []
 package = false
 
 [tool.uv.workspace]
-members = ["services/api"]
+members = ["services/api", "services/ai-orchestrator"]
 
 [dependency-groups]
 dev = [
@@ -37,9 +37,14 @@ ignore = ["S101"]  # assert is used in tests
 "tools/**" = ["S603", "S607"]
 
 [tool.pytest.ini_options]
-testpaths = ["services/api/tests", "tests"]
+testpaths = ["services/api/tests", "services/ai-orchestrator/tests", "tests"]
 addopts = "--import-mode=importlib"
 
 [tool.mypy]
 strict = true
 python_version = "3.13"
+
+[[tool.mypy.overrides]]
+# jsonschema ships no type information; types-jsonschema is not in the pinned lock.
+module = ["jsonschema", "jsonschema.*"]
+ignore_missing_imports = true
