@@ -20,6 +20,9 @@ MIN_MEMORY_MB="${PATTERN_MIN_MEMORY_MB:-4096}"
 MIN_DISK_MB="${PATTERN_MIN_DISK_MB:-10240}"
 HEALTH_TIMEOUT_S="${PATTERN_HEALTH_TIMEOUT_S:-180}"
 
+# Optional operator log (never contains secrets: only log/die messages and tool stderr).
+if [ -n "${PATTERN_ATELIER_LOG:-}" ]; then exec 2> >(tee -a "$PATTERN_ATELIER_LOG" >&2); fi
+
 log() { printf '[atelier] %s\n' "$*" >&2; }
 die() { printf '[atelier] ERROR: %s\n' "$*" >&2; exit 1; }
 

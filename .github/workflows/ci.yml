@@ -153,11 +153,15 @@ jobs:
           python-version-file: ".python-version"
       - uses: astral-sh/setup-uv@v3
       - run: uv sync --frozen --all-packages
-      - run: uv run pytest -q tests/db
-      - run: uv run pytest -q services/api/tests
-      - run: uv run pytest -q services/ai-orchestrator/tests
+      - run: uv run pytest -q tests/db 2>&1 | tee -a pytest-output.txt
+      - run: uv run pytest -q services/api/tests 2>&1 | tee -a pytest-output.txt
+      - run: uv run pytest -q services/ai-orchestrator/tests 2>&1 | tee -a pytest-output.txt
         env:
           PATTERN_AI_EVAL_REPORT: ${{ github.workspace }}/ai-eval-report.json
+      - name: Surface pytest failures as annotations
+        if: failure()
+        run: |
+          grep -E "^(FAILED|ERROR) |^E  " pytest-output.txt | head -40 | cut -c1-400 | sed 's/^/::error::/' || true
       - name: AI evaluation report (P1-040 evidence)
         if: always()
         uses: actions/upload-artifact@v4
