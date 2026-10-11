@@ -1,0 +1,32 @@
+# ADR-0001: Rust kernel crate boundaries and naming
+
+## Status
+
+Proposed (AI-authored; awaiting human technical review — no human architect exists yet, MOI §9)
+
+## Context
+
+FND-010 and the Phase 1 monorepo shape require `crates/{domain,geometry,commands,pattx,validation,pattern_recipes,alterations,interchange,marker}`. M1-001 forbids hidden module-specific unit/tolerance systems and any non-Rust production geometry. Boundaries must be machine-checked, not just documented.
+
+## Decision
+
+1. Directory names follow the spec; package names are prefixed `pattern_` (`pattern_domain`, `pattern_geometry`, …) to avoid collisions with public crates.io names.
+2. Allowed dependency direction: `domain ← geometry ← validation ← commands ← pattern_recipes ← alterations`; `pattx → {domain, validation}`; `interchange → {domain, geometry, validation}`; `marker → {domain, geometry}`.
+3. Each crate has an explicit third-party allowlist. Async runtimes, network, database, WASM-bindgen, Tauri and `rand` are globally forbidden in kernel crates (determinism and offline execution).
+4. `tools/conformance/check_crate_boundaries.py` enforces (2)–(3) from `cargo metadata` and also rejects unlabelled epsilon literals outside `crates/domain/src/tolerance.rs`.
+5. `unsafe_code = "forbid"` workspace-wide.
+6. `grading` and `wasm_bridge` (FND-010) are added by their owning later-phase issues.
+
+## Consequences
+
+Adding a dependency to a kernel crate is a reviewed change to `crate_boundaries.toml`. Geometry cannot accidentally gain I/O. The epsilon scan is lexical, so it can be bypassed by constants computed at runtime; reviewers still check tolerance use.
+
+## Alternatives considered
+
+- `cargo-deny` bans only: covers third-party crates but not internal direction; may be added later for licence scanning.
+- A single monolithic crate: rejected — loses enforceable boundaries.
+
+## References
+
+- Controlling specification: FND-010, FND-040, FND-090, M1-001, Phase 1 "Exact Repository Bootstrap"
+- Related issues: P1-005

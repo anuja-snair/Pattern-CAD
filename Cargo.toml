@@ -1,6 +1,16 @@
 [workspace]
 resolver = "2"
-members = ["crates/domain", "tools/toolchain_probe/rust"]
+members = [
+    "crates/domain",
+    "crates/geometry",
+    "crates/validation",
+    "crates/commands",
+    "crates/pattx",
+    "crates/pattern_recipes",
+    "crates/alterations",
+    "crates/interchange",
+    "crates/marker",
+]
 
 [workspace.package]
 edition = "2021"
@@ -14,3 +24,9 @@ serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = { version = "=1.0.152" }
 uuid = { version = "=1.28.0", features = ["serde", "v4", "v5"] }
 thiserror = { version = "=2.0.21" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+float_cmp = "warn"

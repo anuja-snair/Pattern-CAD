@@ -8,9 +8,8 @@ Platform v3.0.
 | ID | Title | Status | Date |
 |---|---|---|---|
 | ADR-0000 | ADR process (reserved) | — | — |
+| ADR-0001 | Rust kernel crate boundaries and naming | Proposed | 2026-10-11 |
 
-*No technical ADRs have been decided yet. P1-001 reserves ADR-0000 for the ADR
-process itself.*
 
 ## Creating an ADR
 

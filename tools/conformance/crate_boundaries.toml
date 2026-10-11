@@ -1,0 +1,52 @@
+# Rust crate dependency boundaries (P1-005; FND-010; M1-001).
+#
+# `internal` lists the only workspace crates a crate may depend on (normal and
+# build dependencies; dev-dependencies are checked against `internal_dev`).
+# `external` lists the only third-party crates allowed. Anything not listed is
+# a boundary violation. Changing this file requires an ADR.
+#
+# Direction: domain <- geometry <- validation <- commands <- recipes <- alterations
+#                                 \- pattx, interchange, marker
+# No kernel crate may depend on network, async runtime, database or UI crates.
+
+[crates.pattern_domain]
+internal = []
+external = ["serde", "serde_json", "uuid", "thiserror"]
+
+[crates.pattern_geometry]
+internal = ["pattern_domain"]
+external = ["serde", "thiserror"]
+
+[crates.pattern_validation]
+internal = ["pattern_domain", "pattern_geometry"]
+external = ["serde", "serde_json", "thiserror"]
+
+[crates.pattern_commands]
+internal = ["pattern_domain", "pattern_geometry", "pattern_validation"]
+external = ["serde", "serde_json", "thiserror"]
+
+[crates.pattern_pattx]
+internal = ["pattern_domain", "pattern_validation"]
+external = ["serde", "serde_json", "thiserror", "zip", "sha2"]
+
+[crates.pattern_recipes]
+internal = ["pattern_domain", "pattern_commands"]
+external = ["serde", "serde_json", "thiserror"]
+
+[crates.pattern_alterations]
+internal = ["pattern_domain", "pattern_recipes"]
+external = ["serde", "serde_json", "thiserror"]
+
+[crates.pattern_interchange]
+internal = ["pattern_domain", "pattern_geometry", "pattern_validation"]
+external = ["serde", "serde_json", "thiserror"]
+
+[crates.pattern_marker]
+internal = ["pattern_domain", "pattern_geometry"]
+external = ["serde", "thiserror"]
+
+[global]
+# Never allowed in any kernel crate, even if listed above by mistake.
+forbidden = ["tokio", "async-std", "reqwest", "hyper", "sqlx", "diesel", "postgres", "wasm-bindgen", "tauri", "rand"]
+# Workspace crates that are not kernel crates (e.g. native shells) are exempt.
+exempt = ["pattern-cad-desktop"]

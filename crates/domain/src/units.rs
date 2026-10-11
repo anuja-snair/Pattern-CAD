@@ -203,6 +203,7 @@ pub mod boundary {
 }
 
 #[cfg(test)]
+#[allow(clippy::float_cmp)] // exact conversions are asserted deliberately
 mod tests {
     use super::boundary::*;
     use super::*;

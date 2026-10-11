@@ -85,6 +85,23 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "pattern_alterations"
+version = "0.1.0"
+dependencies = [
+ "pattern_domain",
+ "pattern_recipes",
+]
+
+[[package]]
+name = "pattern_commands"
+version = "0.1.0"
+dependencies = [
+ "pattern_domain",
+ "pattern_geometry",
+ "pattern_validation",
+]
+
+[[package]]
 name = "pattern_domain"
 version = "0.1.0"
 dependencies = [
@@ -92,6 +109,54 @@ dependencies = [
  "serde_json",
  "thiserror",
  "uuid",
+]
+
+[[package]]
+name = "pattern_geometry"
+version = "0.1.0"
+dependencies = [
+ "pattern_domain",
+]
+
+[[package]]
+name = "pattern_interchange"
+version = "0.1.0"
+dependencies = [
+ "pattern_domain",
+ "pattern_geometry",
+ "pattern_validation",
+]
+
+[[package]]
+name = "pattern_marker"
+version = "0.1.0"
+dependencies = [
+ "pattern_domain",
+ "pattern_geometry",
+]
+
+[[package]]
+name = "pattern_pattx"
+version = "0.1.0"
+dependencies = [
+ "pattern_domain",
+ "pattern_validation",
+]
+
+[[package]]
+name = "pattern_recipes"
+version = "0.1.0"
+dependencies = [
+ "pattern_commands",
+ "pattern_domain",
+]
+
+[[package]]
+name = "pattern_validation"
+version = "0.1.0"
+dependencies = [
+ "pattern_domain",
+ "pattern_geometry",
 ]
 
 [[package]]
@@ -215,10 +280,6 @@ dependencies = [
  "quote",
  "syn",
 ]
-
-[[package]]
-name = "toolchain_probe"
-version = "0.0.0"
 
 [[package]]
 name = "unicode-ident"

@@ -1,0 +1,15 @@
+[package]
+name = "pattern_commands"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Domain command envelope, atomic transactions, undo/redo, events and recovery journal."
+
+[dependencies]
+pattern_domain = { path = "../domain" }
+pattern_geometry = { path = "../geometry" }
+pattern_validation = { path = "../validation" }
+
+[lints]
+workspace = true

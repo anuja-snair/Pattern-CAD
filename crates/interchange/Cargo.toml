@@ -1,0 +1,15 @@
+[package]
+name = "pattern_interchange"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Neutral interchange model and DXF adapters (Phase 1 Sprint 5)."
+
+[dependencies]
+pattern_domain = { path = "../domain" }
+pattern_geometry = { path = "../geometry" }
+pattern_validation = { path = "../validation" }
+
+[lints]
+workspace = true

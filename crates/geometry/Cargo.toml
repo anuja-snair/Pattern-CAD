@@ -1,0 +1,13 @@
+[package]
+name = "pattern_geometry"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Deterministic 2D geometry over CGDM types: evaluation, length, intersection, loop validation. The only production geometry engine."
+
+[dependencies]
+pattern_domain = { path = "../domain" }
+
+[lints]
+workspace = true
