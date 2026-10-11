@@ -21,9 +21,11 @@
 //! `float_roundtrip`, so reopen is bit-exact.
 
 pub mod manifest;
+pub mod reader;
 pub mod writer;
 
 pub use manifest::*;
+pub use reader::*;
 pub use writer::*;
 
 /// Stable crate role identifier, used by the architecture conformance check.
