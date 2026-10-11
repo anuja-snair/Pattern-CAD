@@ -7,6 +7,7 @@ import mockTrouser from "../../../../fixtures/view/mock_trouser_display_list.jso
 import { isTauri } from "../nativeBridge.ts";
 import { isDisplayList, type DisplayList } from "./displayList.ts";
 import type { EditorBridge, EditorState, Inspector, PointerPhase } from "./editor.ts";
+import type { InspectionReport, InterchangeBridge, RoundTripReport } from "../interchange/types.ts";
 
 export interface CadKernel {
   readonly kind: "desktop" | "fixture";
@@ -14,6 +15,8 @@ export interface CadKernel {
   displayList(zoom: number): Promise<DisplayList>;
   /** Present only when a Rust kernel can edit (desktop). */
   readonly editor?: EditorBridge;
+  /** DXF inspection/export in the kernel (desktop). */
+  readonly interchange?: InterchangeBridge;
 }
 
 export function fixtureKernel(): CadKernel {
@@ -43,11 +46,19 @@ export function desktopEditor(): EditorBridge {
   };
 }
 
+export function desktopInterchange(): InterchangeBridge {
+  return {
+    inspect: (text, units) => call<InspectionReport>("interchange_inspect", { text, units }),
+    export: () => call<{ dxf: string; report: RoundTripReport }>("interchange_export"),
+  };
+}
+
 export function desktopKernel(): CadKernel {
   return {
     kind: "desktop",
     label: "Desktop kernel",
     editor: desktopEditor(),
+    interchange: desktopInterchange(),
     async displayList(zoom) {
       const { invoke } = await import("@tauri-apps/api/core");
       const v: unknown = await invoke("view_display_list", { zoom });

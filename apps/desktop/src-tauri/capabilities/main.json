@@ -14,6 +14,8 @@
     "allow-editor-accept",
     "allow-editor-cancel",
     "allow-editor-state",
-    "allow-editor-inspector"
+    "allow-editor-inspector",
+    "allow-interchange-inspect",
+    "allow-interchange-export"
   ]
 }

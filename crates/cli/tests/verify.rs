@@ -69,3 +69,17 @@ fn module2_accepts_the_deterministic_plan_and_rejects_a_fabricated_block() {
     let unknown = pattern_cli::validate_plan_synthetic(&serde_json::to_vec(&v).unwrap());
     assert!(unknown.parse_error.is_some());
 }
+
+#[test]
+fn dxf_export_and_inspect_round_trip_the_fixture() {
+    let pattx = std::fs::read(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../fixtures/mock_trouser/mock_trouser_phase1.pattx"
+    ))
+    .unwrap();
+    let (dxf, report) = pattern_cli::dxf_export(&pattx).unwrap();
+    assert!(report.passed);
+    let r = pattern_cli::dxf_inspect(&dxf, None).unwrap();
+    assert!(r.importable && r.pieces.len() == 2);
+    assert!(pattern_cli::dxf_inspect(b"garbage", None).is_err());
+}

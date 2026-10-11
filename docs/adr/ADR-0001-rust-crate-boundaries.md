@@ -31,7 +31,7 @@ Added `pattern_cli` (`crates/cli`, binary `pattern-kernel`): the headless kernel
 
 ## Amendment (Sprint 5, 2026-10-11)
 
-Added `pattern_view` (`crates/view`): viewport camera and transient display/pick projections for the CAD canvas (P1-041..P1-043). Allowed: `pattern_domain`, `pattern_geometry`, `pattern_validation`, `serde`, `serde_json`, `thiserror`; `pattern_mtm` for tests only. Projections are never persisted and never mutate CGDM. Added `pattern_editor` (`crates/editor`): the interactive editor session (selection mode, selection, tool state machines) over `pattern_commands`; allowed `pattern_domain`, `pattern_geometry`, `pattern_commands`, `pattern_view`, `pattern_validation`, `serde`, `thiserror`. Only an accepted tool step produces a `DomainCommand`.
+Added `pattern_view` (`crates/view`): viewport camera and transient display/pick projections for the CAD canvas (P1-041..P1-043). Allowed: `pattern_domain`, `pattern_geometry`, `pattern_validation`, `serde`, `serde_json`, `thiserror`; `pattern_mtm` for tests only. Projections are never persisted and never mutate CGDM. Added `pattern_editor` (`crates/editor`): the interactive editor session (selection mode, selection, tool state machines) over `pattern_commands`; allowed `pattern_domain`, `pattern_geometry`, `pattern_commands`, `pattern_view`, `pattern_validation`, `serde`, `thiserror`. Only an accepted tool step produces a `DomainCommand`. `pattern_interchange` gains `serde`, `serde_json`, `thiserror` and `sha2` (export checksums) for the DXF parser, inspector and export (P1-048..P1-050); `pattern_cli` may depend on it.
 
 ## Consequences
 

@@ -15,6 +15,7 @@ Until the Pattern Master joins, these items remain `SME_REQUIRED`.
 | SME-0003 | P1-023 | Trouser style vocabulary | Confirmation of style options (front style, fit category, closure, waistband, hem finish, pockets, belt loops) and which affect geometry | Style taxonomy and its geometric consequences are domain authority | No | Yes | Yes | Open |
 | SME-0004 | P1-028 | POM definitions | Real trouser POM list, measurement methods, expected values and acceptance tolerances | POM definitions and construction tolerances are Pattern SME authority (M2-100, MOI §4.5) | No | Yes | Yes | Open |
 | SME-0005 | P1-037/P1-040 | Text intake acceptance | Accuracy thresholds for measurement/style extraction, the body vs finished-garment vs ease distinction wording, and real (non-synthetic) intake examples with expected outputs | M3-140 requires 'Pattern SME-agreed accuracy'; tailoring language and plausibility ranges are domain judgements | Yes | Yes | Yes | Open |
+| SME-0006 | P1-048..P1-050 | DXF compatibility profiles | Layer/category mapping, piece-name/code conventions, quantity and material conventions, curve approximation acceptance and loss classification sign-off for each real customer workflow (Gerber/Optitex/other) | M1-051 forbids generic compatibility claims; mappings and acceptance tolerances are domain/customer decisions (MOI: do not invent DXF mappings) | Yes | Yes | Yes | Open |
 
 
 ## Schema

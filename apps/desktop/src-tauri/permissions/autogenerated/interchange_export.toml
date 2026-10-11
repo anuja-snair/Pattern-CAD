@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-interchange-export"
+description = "Enables the interchange_export command without any pre-configured scope."
+commands.allow = ["interchange_export"]
+
+[[permission]]
+identifier = "deny-interchange-export"
+description = "Denies the interchange_export command without any pre-configured scope."
+commands.deny = ["interchange_export"]

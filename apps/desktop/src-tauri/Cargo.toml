@@ -27,6 +27,7 @@ pattern_view = { path = "../../../crates/view" }
 pattern_mtm = { path = "../../../crates/mtm" }
 pattern_editor = { path = "../../../crates/editor" }
 pattern_geometry = { path = "../../../crates/geometry" }
+pattern_interchange = { path = "../../../crates/interchange" }
 
 [lints]
 workspace = true

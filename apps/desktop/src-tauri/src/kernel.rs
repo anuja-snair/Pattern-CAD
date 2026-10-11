@@ -3,9 +3,14 @@
 //! positions in model mm, typed deltas); it never sends geometry as truth.
 
 use crate::bridge::BridgeError;
+use pattern_domain::units::boundary::LengthUnit;
 use pattern_domain::{ActorId, DeterministicIdSource, RandomIdSource, ToleranceProfile};
 use pattern_editor::{EditorError, EditorSession, EditorState, PointerInput};
 use pattern_geometry::V2;
+use pattern_interchange::{
+    inspect, parse, pcad_neutral, round_trip, DxfLimits, Grouping, ImportPolicy, InspectionReport,
+    RoundTripReport,
+};
 use pattern_view::{DisplayList, Inspector, SelectionMode, MAX_ZOOM, MIN_ZOOM};
 use serde::Deserialize;
 
@@ -118,6 +123,58 @@ impl KernelState {
     pub fn inspector(&self) -> Option<Inspector> {
         self.editor.inspector()
     }
+
+    /// Inspect untrusted DXF text under an explicit units policy (P1-049).
+    pub fn inspect_dxf(
+        &self,
+        text: &str,
+        units: Option<&str>,
+    ) -> Result<InspectionReport, BridgeError> {
+        if text.len() > MAX_DXF_BYTES {
+            return Err(BridgeError::PayloadTooLarge);
+        }
+        let units = match units {
+            None => None,
+            Some("mm") => Some(LengthUnit::Millimetre),
+            Some("cm") => Some(LengthUnit::Centimetre),
+            Some("m") => Some(LengthUnit::Metre),
+            Some("in") => Some(LengthUnit::Inch),
+            Some(_) => return Err(BridgeError::InvalidArgument("units".into())),
+        };
+        let doc = parse(text.as_bytes(), &DxfLimits::default())
+            .map_err(|e| BridgeError::Refused(e.to_string()))?;
+        Ok(inspect(
+            &doc,
+            ImportPolicy {
+                units,
+                grouping: Grouping::ByBlock,
+            },
+            &pcad_neutral(),
+        ))
+    }
+
+    /// Export the open document with PCAD-NEUTRAL and verify by round trip (P1-050).
+    pub fn export_dxf(&self) -> Result<DxfExport, BridgeError> {
+        let (bytes, report) = round_trip(
+            self.editor.project(),
+            &ToleranceProfile::synthetic_dev(),
+            &pcad_neutral(),
+        )
+        .map_err(|e| BridgeError::Refused(e.to_string()))?;
+        Ok(DxfExport {
+            dxf: String::from_utf8_lossy(&bytes).into_owned(),
+            report,
+        })
+    }
+}
+
+/// Upper bound for DXF text received over IPC.
+pub const MAX_DXF_BYTES: usize = 32 << 20;
+
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct DxfExport {
+    pub dxf: String,
+    pub report: RoundTripReport,
 }
 
 #[cfg(test)]
@@ -162,6 +219,23 @@ mod tests {
             Err(BridgeError::NotYetWired(_))
         ));
         assert!(matches!(k.accept(), Err(BridgeError::Refused(_))));
+    }
+
+    #[test]
+    fn dxf_export_then_inspect() {
+        let k = KernelState::synthetic_demo();
+        let out = k.export_dxf().unwrap();
+        assert!(out.report.passed);
+        let r = k.inspect_dxf(&out.dxf, None).unwrap();
+        assert!(r.importable);
+        assert!(matches!(
+            k.inspect_dxf(&out.dxf, Some("furlong")),
+            Err(BridgeError::InvalidArgument(_))
+        ));
+        assert!(matches!(
+            k.inspect_dxf("nonsense", None),
+            Err(BridgeError::Refused(_))
+        ));
     }
 
     #[test]

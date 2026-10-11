@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-interchange-inspect"
+description = "Enables the interchange_inspect command without any pre-configured scope."
+commands.allow = ["interchange_inspect"]
+
+[[permission]]
+identifier = "deny-interchange-inspect"
+description = "Denies the interchange_inspect command without any pre-configured scope."
+commands.deny = ["interchange_inspect"]

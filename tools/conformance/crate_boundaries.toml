@@ -38,8 +38,10 @@ internal = ["pattern_domain", "pattern_recipes"]
 external = ["serde", "serde_json", "thiserror"]
 
 [crates.pattern_interchange]
+# Neutral model, bounded DXF parser, inspector, export (P1-048..050); sha2 for export checksums.
 internal = ["pattern_domain", "pattern_geometry", "pattern_validation"]
-external = ["serde", "serde_json", "thiserror"]
+external = ["serde", "serde_json", "thiserror", "sha2"]
+internal_dev = ["pattern_mtm"]
 
 [crates.pattern_marker]
 internal = ["pattern_domain", "pattern_geometry"]
@@ -62,7 +64,7 @@ external = ["serde", "serde_json", "thiserror"]
 
 [crates.pattern_cli]
 # Headless kernel tool for services (ADR-0001 Sprint 4 amendment; P1-034). No network/DB.
-internal = ["pattern_domain", "pattern_validation", "pattern_pattx", "pattern_mtm", "pattern_generation"]
+internal = ["pattern_domain", "pattern_validation", "pattern_pattx", "pattern_mtm", "pattern_generation", "pattern_interchange"]
 external = ["serde", "serde_json"]
 
 [crates.pattern_view]

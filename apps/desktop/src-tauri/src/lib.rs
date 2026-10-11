@@ -80,6 +80,22 @@ fn editor_state(kernel: Kernel<'_>) -> Result<pattern_editor::EditorState, Bridg
     Ok(lock(&kernel)?.state())
 }
 
+/// Pattern Interchange Inspector: untrusted DXF text + explicit units choice (P1-049).
+#[tauri::command]
+fn interchange_inspect(
+    text: String,
+    units: Option<String>,
+    kernel: Kernel<'_>,
+) -> Result<pattern_interchange::InspectionReport, BridgeError> {
+    lock(&kernel)?.inspect_dxf(&text, units.as_deref())
+}
+
+/// DXF export with loss report and semantic round trip (P1-050).
+#[tauri::command]
+fn interchange_export(kernel: Kernel<'_>) -> Result<kernel::DxfExport, BridgeError> {
+    lock(&kernel)?.export_dxf()
+}
+
 #[tauri::command]
 fn editor_inspector(kernel: Kernel<'_>) -> Result<Option<pattern_view::Inspector>, BridgeError> {
     Ok(lock(&kernel)?.inspector())
@@ -97,7 +113,9 @@ pub fn run() {
             editor_accept,
             editor_cancel,
             editor_state,
-            editor_inspector
+            editor_inspector,
+            interchange_inspect,
+            interchange_export
         ])
         .run(tauri::generate_context!())
         .expect("error while running Pattern CAD desktop");

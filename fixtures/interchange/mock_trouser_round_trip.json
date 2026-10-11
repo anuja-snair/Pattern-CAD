@@ -1,0 +1,301 @@
+{
+  "checks": [
+    {
+      "actual": "Millimetre",
+      "check": "units",
+      "expected": "Millimetre",
+      "ok": true,
+      "piece_code": "*"
+    },
+    {
+      "actual": "2",
+      "check": "piece_count",
+      "expected": "2",
+      "ok": true,
+      "piece_code": "*"
+    },
+    {
+      "actual": "true",
+      "check": "importable",
+      "expected": "true",
+      "ok": true,
+      "piece_code": "*"
+    },
+    {
+      "actual": "Mock trouser front (synthetic)",
+      "check": "piece_name",
+      "expected": "Mock trouser front (synthetic)",
+      "ok": true,
+      "piece_code": "front"
+    },
+    {
+      "actual": "front",
+      "check": "piece_code",
+      "expected": "front",
+      "ok": true,
+      "piece_code": "front"
+    },
+    {
+      "actual": "2",
+      "check": "cut_quantity",
+      "expected": "2",
+      "ok": true,
+      "piece_code": "front"
+    },
+    {
+      "actual": "pair",
+      "check": "mirror",
+      "expected": "pair",
+      "ok": true,
+      "piece_code": "front"
+    },
+    {
+      "actual": "2",
+      "check": "notches",
+      "expected": "2",
+      "ok": true,
+      "piece_code": "front"
+    },
+    {
+      "actual": "0",
+      "check": "drills",
+      "expected": "0",
+      "ok": true,
+      "piece_code": "front"
+    },
+    {
+      "actual": "1",
+      "check": "grain",
+      "expected": "1",
+      "ok": true,
+      "piece_code": "front"
+    },
+    {
+      "actual": "0",
+      "check": "internal_lines",
+      "expected": "0",
+      "ok": true,
+      "piece_code": "front"
+    },
+    {
+      "actual": "true",
+      "check": "perimeter_closed",
+      "expected": "true",
+      "ok": true,
+      "piece_code": "front"
+    },
+    {
+      "actual": "9",
+      "check": "perimeter_vertices",
+      "expected": "9",
+      "ok": true,
+      "piece_code": "front"
+    },
+    {
+      "actual": "true",
+      "check": "perimeter_points_exact",
+      "expected": "true",
+      "ok": true,
+      "piece_code": "front"
+    },
+    {
+      "actual": "Mock trouser back (synthetic)",
+      "check": "piece_name",
+      "expected": "Mock trouser back (synthetic)",
+      "ok": true,
+      "piece_code": "back"
+    },
+    {
+      "actual": "back",
+      "check": "piece_code",
+      "expected": "back",
+      "ok": true,
+      "piece_code": "back"
+    },
+    {
+      "actual": "2",
+      "check": "cut_quantity",
+      "expected": "2",
+      "ok": true,
+      "piece_code": "back"
+    },
+    {
+      "actual": "pair",
+      "check": "mirror",
+      "expected": "pair",
+      "ok": true,
+      "piece_code": "back"
+    },
+    {
+      "actual": "2",
+      "check": "notches",
+      "expected": "2",
+      "ok": true,
+      "piece_code": "back"
+    },
+    {
+      "actual": "0",
+      "check": "drills",
+      "expected": "0",
+      "ok": true,
+      "piece_code": "back"
+    },
+    {
+      "actual": "1",
+      "check": "grain",
+      "expected": "1",
+      "ok": true,
+      "piece_code": "back"
+    },
+    {
+      "actual": "0",
+      "check": "internal_lines",
+      "expected": "0",
+      "ok": true,
+      "piece_code": "back"
+    },
+    {
+      "actual": "true",
+      "check": "perimeter_closed",
+      "expected": "true",
+      "ok": true,
+      "piece_code": "back"
+    },
+    {
+      "actual": "9",
+      "check": "perimeter_vertices",
+      "expected": "9",
+      "ok": true,
+      "piece_code": "back"
+    },
+    {
+      "actual": "true",
+      "check": "perimeter_points_exact",
+      "expected": "true",
+      "ok": true,
+      "piece_code": "back"
+    }
+  ],
+  "export": {
+    "curve_approximation_mm": 0.01,
+    "engine_version": "<engine>",
+    "losses": [
+      {
+        "classification": "exact",
+        "detail": "straight segments exported exactly",
+        "feature": "perimeter",
+        "piece_code": "front"
+      },
+      {
+        "classification": "unsupported",
+        "detail": "anchor IDs and semantic codes are not represented in DXF; .pattx stays canonical",
+        "feature": "anchor identities",
+        "piece_code": "front"
+      },
+      {
+        "classification": "exact",
+        "detail": "straight segments exported exactly",
+        "feature": "perimeter",
+        "piece_code": "back"
+      },
+      {
+        "classification": "unsupported",
+        "detail": "anchor IDs and semantic codes are not represented in DXF; .pattx stays canonical",
+        "feature": "anchor identities",
+        "piece_code": "back"
+      }
+    ],
+    "piece_count": 2,
+    "profile": "PCAD-NEUTRAL@1",
+    "restriction_labels": [
+      "SYNTHETIC_NOT_FOR_PRODUCTION"
+    ],
+    "schema_version": "interchange-export/0.1",
+    "sha256": "0ef2cfd85c37e0774423c7d5c4ef055b666636c4eee3f089d0a2152ed706820f",
+    "source_project_id": "ac33decc-c612-55b2-8c0c-e3aee6578aef",
+    "source_revision_id": "dfb5b5c0-0537-50d0-8470-679de0f944d1",
+    "tolerance_profile": "SYNTHETIC_DEV@1",
+    "units": "mm"
+  },
+  "inspection": {
+    "ambiguities": [],
+    "importable": true,
+    "pieces": [
+      {
+        "annotations": [],
+        "block": "PCAD_FRONT",
+        "code": "front",
+        "counts": {
+          "drill": 0,
+          "grain": 1,
+          "internal": 0,
+          "notch": 2,
+          "text": 6
+        },
+        "cut_quantity": "2",
+        "inserts": 1,
+        "material": "self_fabric",
+        "mirror": "pair",
+        "name": "Mock trouser front (synthetic)",
+        "perimeter": {
+          "closed": true,
+          "has_arcs": false,
+          "length_mm": 2498.186438713219,
+          "vertex_count": 9
+        },
+        "piece_id": "1f39465a-f552-553f-b2f1-6db897c0c28c",
+        "unclassified_layers": {}
+      },
+      {
+        "annotations": [],
+        "block": "PCAD_BACK",
+        "code": "back",
+        "counts": {
+          "drill": 0,
+          "grain": 1,
+          "internal": 0,
+          "notch": 2,
+          "text": 6
+        },
+        "cut_quantity": "2",
+        "inserts": 1,
+        "material": "self_fabric",
+        "mirror": "pair",
+        "name": "Mock trouser back (synthetic)",
+        "perimeter": {
+          "closed": true,
+          "has_arcs": false,
+          "length_mm": 2642.523569087067,
+          "vertex_count": 9
+        },
+        "piece_id": "7d346c89-84ab-5f84-89e2-be6ce6bf8dd7",
+        "unclassified_layers": {}
+      }
+    ],
+    "policy": {
+      "grouping": "by_block",
+      "units": null
+    },
+    "profile": "PCAD-NEUTRAL@1",
+    "schema_version": "interchange-inspection/0.1",
+    "units": {
+      "header_insunits": 4,
+      "resolved": "millimetre",
+      "source": "header"
+    },
+    "unsupported_entities": {},
+    "warnings": []
+  },
+  "passed": true,
+  "perimeter_length_delta_mm": [
+    [
+      "front",
+      0.0
+    ],
+    [
+      "back",
+      0.0
+    ]
+  ],
+  "schema_version": "interchange-round-trip/0.1"
+}

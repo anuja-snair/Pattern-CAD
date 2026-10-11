@@ -176,3 +176,37 @@ pub fn validate_plan_synthetic_with(json: &[u8], inputs: Option<(&[u8], &[u8])>)
         clarifications: report.clarifications,
     }
 }
+
+/// `dxf-inspect`: parse untrusted DXF and inspect it under an explicit policy.
+pub fn dxf_inspect(
+    bytes: &[u8],
+    units: Option<pattern_domain::units::boundary::LengthUnit>,
+) -> Result<pattern_interchange::InspectionReport, String> {
+    let doc = pattern_interchange::parse(bytes, &pattern_interchange::DxfLimits::default())
+        .map_err(|e| e.to_string())?;
+    Ok(pattern_interchange::inspect(
+        &doc,
+        pattern_interchange::ImportPolicy {
+            units,
+            grouping: pattern_interchange::Grouping::ByBlock,
+        },
+        &pattern_interchange::pcad_neutral(),
+    ))
+}
+
+/// `dxf-export`: open a `.pattx` (kernel reader), export with PCAD-NEUTRAL and
+/// verify by round trip. Returns the DXF bytes and the round-trip report.
+pub fn dxf_export(pattx: &[u8]) -> Result<(Vec<u8>, pattern_interchange::RoundTripReport), String> {
+    let opened = open_bytes(
+        pattx,
+        &ReadLimits::default(),
+        &ToleranceRegistry::with_builtin(),
+    )
+    .map_err(|e| e.to_string())?;
+    let registry = ToleranceRegistry::with_builtin();
+    let tol = registry
+        .resolve(&opened.manifest.tolerance_profile)
+        .map_err(|e| e.to_string())?;
+    pattern_interchange::round_trip(&opened.project, tol, &pattern_interchange::pcad_neutral())
+        .map_err(|e| e.to_string())
+}

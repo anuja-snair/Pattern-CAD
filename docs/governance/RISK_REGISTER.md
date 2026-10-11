@@ -14,6 +14,7 @@ Records identified risks, their classification, and mitigation status.
 | R-0008 | CI actions pinned by major tag, not commit SHA (supply-chain) | Security | Possible | Medium | Pin to SHAs with Dependabot in P1-055 release hardening | M5 | Open |
 | R-0009 | Identity provider not chosen (Keycloak/Entra/Auth0/…); client registrations and MFA policy undefined | Security | Certain | High | API validates any standards-compliant OIDC IdP; OWNER_REQUIRED decision before pilot | Product Owner | Open |
 | R-0010 | No production AI provider selected (DeepSeek/Qwen/GLM/other); region, retention and data-processing terms undefined | Privacy | Certain | High | Gateway is provider-neutral; only the deterministic mock exists; tenant policy defaults to no-retention, local region; AI is optional and deterministic CAD works without it | Product Owner + privacy/legal | Open |
+| R-0011 | No real Gerber 14.2 / Optitex 2022 sample exports, settings or customer DXF workflows are available; vendor DXF compatibility cannot be specified or tested (Phase 1 'DXF validation'; M1-054 piece-name regression on real files) | Interoperability | Certain | High | Only the documented PCAD-NEUTRAL profile ships; no compatibility is claimed; inspector refuses to guess units/grouping/layers; synthetic round trip passes with names preserved | M5 lab + Product Owner (obtain samples and signed loss classifications) | Open |
 
 ## Schema
 

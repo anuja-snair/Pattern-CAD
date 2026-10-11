@@ -4,6 +4,7 @@ import { Workspace } from "../cad/Workspace.tsx";
 import { PROJECT_STEPS, type ProjectStep, type Route } from "../routes.ts";
 import { SYNTHETIC_LABEL, type ProjectSummary, type Services, type TenantSummary } from "../services.ts";
 import { EmptyState, LoadingState, SyntheticBanner } from "../shell/StateViews.tsx";
+import { InterchangeScreen } from "../interchange/InterchangeScreen.tsx";
 import { ApprovalScreen } from "../workflow/ApprovalScreen.tsx";
 import { MeasurementsScreen } from "../workflow/MeasurementsScreen.tsx";
 import { PlanReviewScreen } from "../workflow/PlanReviewScreen.tsx";
@@ -86,6 +87,8 @@ export function ProjectPage({
       </nav>
       {step === "pattern" ? (
         <Workspace ctx={ctx} run={run} kernel={services.cadKernel} />
+      ) : step === "export" ? (
+        <InterchangeScreen bridge={services.cadKernel?.interchange} />
       ) : workflow !== undefined && step === "measurements" ? (
         <MeasurementsScreen projectId={projectId} workflow={workflow} />
       ) : workflow !== undefined && step === "style" ? (

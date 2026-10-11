@@ -108,3 +108,9 @@ li.required[data-ok="false"] span:first-child { font-weight: 600; }
 .stepper button[data-status="complete"]::after { content: " ✓"; }
 .stepper button[data-status="blocking"]::after { content: " •"; color: #8a2a16; }
 .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.losses, .screen table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.losses td, .losses th { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.losses tr[data-class="unsupported"] td:nth-child(3), .losses tr[data-class="ambiguous"] td:nth-child(3) { color: #8a2a16; }
+.checks { columns: 2; font-size: 13px; padding-left: 16px; }
+.checks .bad { color: #8a2a16; font-weight: 600; }
+.ambiguities .sev-error { color: #8a2a16; }

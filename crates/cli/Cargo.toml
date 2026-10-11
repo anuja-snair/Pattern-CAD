@@ -4,7 +4,7 @@ version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
-description = "Headless kernel command-line tool used by services: authoritative .pattx verification (P1-034) synthetic test packages, and Module 2 plan validation against the synthetic catalogue (P1-040). No network, no database."
+description = "Headless kernel command-line tool used by services: authoritative .pattx verification (P1-034) synthetic test packages, Module 2 plan validation against the synthetic catalogue (P1-040), and DXF inspection/export (P1-049/P1-050). No network, no database."
 
 [[bin]]
 name = "pattern-kernel"
@@ -16,6 +16,7 @@ pattern_validation = { path = "../validation" }
 pattern_pattx = { path = "../pattx" }
 pattern_mtm = { path = "../mtm" }
 pattern_generation = { path = "../generation" }
+pattern_interchange = { path = "../interchange" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 

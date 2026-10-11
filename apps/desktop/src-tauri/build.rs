@@ -1,4 +1,4 @@
-const APP_COMMANDS: [&str; 9] = [
+const APP_COMMANDS: [&str; 11] = [
     "kernel_info",
     "dispatch_command",
     "view_display_list",
@@ -8,6 +8,8 @@ const APP_COMMANDS: [&str; 9] = [
     "editor_cancel",
     "editor_state",
     "editor_inspector",
+    "interchange_inspect",
+    "interchange_export",
 ];
 
 fn main() {

@@ -1,7 +1,7 @@
 use pattern_cli::{synthetic_package, verify};
 use std::process::ExitCode;
 
-const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json> [<body-profile.json> <style-spec.json>]\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
+const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json> [<body-profile.json> <style-spec.json>]\n  pattern-kernel dxf-inspect <file.dxf> [mm|cm|m|in]\n  pattern-kernel dxf-export <file.pattx> --out <file.dxf>\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
 // Hard ceiling before reading; the reader applies its own budgets afterwards.
 const MAX_FILE_BYTES: u64 = 256 << 20;
 
@@ -61,6 +61,59 @@ fn main() -> ExitCode {
                 ExitCode::SUCCESS
             } else {
                 ExitCode::from(2)
+            }
+        }
+        Some("dxf-inspect") if args.len() == 2 || args.len() == 3 => {
+            use pattern_domain::units::boundary::LengthUnit;
+            let units = match args.get(2).map(String::as_str) {
+                None => None,
+                Some("mm") => Some(LengthUnit::Millimetre),
+                Some("cm") => Some(LengthUnit::Centimetre),
+                Some("m") => Some(LengthUnit::Metre),
+                Some("in") => Some(LengthUnit::Inch),
+                Some(_) => return usage(),
+            };
+            let bytes = match std::fs::metadata(&args[1]) {
+                Ok(m) if m.len() <= 32 << 20 => std::fs::read(&args[1]).unwrap_or_default(),
+                _ => return usage(),
+            };
+            match pattern_cli::dxf_inspect(&bytes, units) {
+                Ok(r) => {
+                    println!("{}", serde_json::to_string(&r).expect("serialisable"));
+                    if r.importable {
+                        ExitCode::SUCCESS
+                    } else {
+                        ExitCode::from(2)
+                    }
+                }
+                Err(e) => {
+                    println!("{}", serde_json::json!({"error": e}));
+                    ExitCode::from(2)
+                }
+            }
+        }
+        Some("dxf-export") if args.len() == 4 && args[2] == "--out" => {
+            let bytes = match std::fs::metadata(&args[1]) {
+                Ok(m) if m.len() <= MAX_FILE_BYTES => std::fs::read(&args[1]).unwrap_or_default(),
+                _ => return usage(),
+            };
+            match pattern_cli::dxf_export(&bytes) {
+                Ok((dxf, report)) => {
+                    if let Err(e) = std::fs::write(&args[3], dxf) {
+                        eprintln!("{e}");
+                        return ExitCode::from(1);
+                    }
+                    println!("{}", serde_json::to_string(&report).expect("serialisable"));
+                    if report.passed {
+                        ExitCode::SUCCESS
+                    } else {
+                        ExitCode::from(2)
+                    }
+                }
+                Err(e) => {
+                    println!("{}", serde_json::json!({"error": e}));
+                    ExitCode::from(2)
+                }
             }
         }
         Some("synthetic-package") => {
