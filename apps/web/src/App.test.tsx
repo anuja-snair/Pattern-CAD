@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import { App } from "./App.tsx";
 import { parseRoute, routePath } from "./routes.ts";
-import { demoServices } from "./services.ts";
+import { demoServices, PROTOTYPE_PROJECT_ID } from "./services.ts";
 
 const PROJECT = "5f0c4a8e-7c1b-4d2e-9f3a-1b2c3d4e5f60";
 
@@ -42,6 +42,15 @@ describe("shell", () => {
     expect(steps.map((s) => s.textContent)).toEqual([
       "Brief", "Measurements", "Style", "Generate", "Pattern", "Validate", "Approve", "Export", "Fit Case",
     ]);
+    expect(screen.getByLabelText("Model-space canvas")).toBeTruthy();
+  });
+
+  it("shows the internal-prototype draft project with its own kernel projection", async () => {
+    render(<App services={demoServices()} initialPath={`/projects/${PROTOTYPE_PROJECT_ID}/pattern`} />);
+    await enterTenant();
+    expect(await screen.findByRole("heading", { name: /Pleated pants — internal prototype draft/ })).toBeTruthy();
+    expect(screen.getByText(/SYNTHETIC — NOT FOR PRODUCTION/)).toBeTruthy();
+    expect(await screen.findByText(/pleated-pants internal prototype draft/)).toBeTruthy();
     expect(screen.getByLabelText("Model-space canvas")).toBeTruthy();
   });
 

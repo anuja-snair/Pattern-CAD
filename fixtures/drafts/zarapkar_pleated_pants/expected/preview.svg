@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="881.5mm" height="1221.4mm" viewBox="0 0 881.479 1221.386">
+<style>
+.outline{fill:#f4efe6;stroke:#1d1d1f;stroke-width:1.2}
+.internal{fill:none;stroke:#2f6f4e;stroke-width:0.8;stroke-dasharray:8 5}
+.dart{fill:none;stroke:#b3261e;stroke-width:1}
+.grain{fill:none;stroke:#2b59c3;stroke-width:0.9}
+.notch{fill:#b3261e}
+.pt{fill:#1d1d1f}
+.lbl{font:9px sans-serif;fill:#444}
+.title{font:bold 18px sans-serif;fill:#1d1d1f}
+.notice{font:bold 12px sans-serif;fill:#b3261e}
+.name{font:14px sans-serif;fill:#1d1d1f}
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text class="title" x="40" y="46">zarapkar_pleated_pants v1</text>
+<text class="notice" x="40" y="66">INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME</text>
+<path class="outline" d="M101.67 141.39 L101.67 271.39 C101.67 306.85 89.76 342.23 74.56 374.28 C68.29 387.51 54.64 401.39 40.00 401.39 C58.70 505.41 70.85 610.83 76.32 716.39 L98.33 1141.39 L313.33 1141.39 L335.35 716.39 C342.13 585.45 364.66 455.65 371.67 324.72 C375.11 260.35 373.44 195.50 366.67 131.39 L318.75 131.39 L293.75 131.39 L245.83 131.39 L205.83 131.39 C170.95 131.39 135.91 134.75 101.67 141.39 Z"/>
+<line class="internal" x1="205.83" y1="131.39" x2="205.83" y2="1141.39"/>
+<circle class="notch" cx="293.75" cy="131.39" r="3"/>
+<circle class="notch" cx="318.75" cy="131.39" r="3"/>
+<circle class="notch" cx="245.83" cy="131.39" r="3"/>
+<circle class="notch" cx="205.83" cy="131.39" r="3"/>
+<line class="grain" x1="205.83" y1="1081.39" x2="205.83" y2="191.39"/><path class="grain" d="M211.83 205.39 L205.83 191.39 L199.83 205.39 M199.83 1067.39 L205.83 1081.39 L211.83 1067.39"/>
+<circle class="pt" cx="101.67" cy="141.39" r="1.6"/><text class="lbl" x="104.67" y="138.39">21</text>
+<circle class="pt" cx="371.67" cy="324.72" r="1.6"/><text class="lbl" x="374.67" y="321.72">7</text>
+<circle class="pt" cx="205.83" cy="1141.39" r="1.6"/><text class="lbl" x="208.83" y="1138.39">14</text>
+<circle class="pt" cx="205.83" cy="131.39" r="1.6"/><text class="lbl" x="208.83" y="128.39">20</text>
+<circle class="pt" cx="98.33" cy="1141.39" r="1.6"/><text class="lbl" x="101.33" y="1138.39">17</text>
+<circle class="pt" cx="76.32" cy="716.39" r="1.6"/><text class="lbl" x="79.32" y="713.39">15</text>
+<circle class="pt" cx="366.67" cy="131.39" r="1.6"/><text class="lbl" x="369.67" y="128.39">8</text>
+<circle class="pt" cx="293.75" cy="131.39" r="1.6"/><text class="lbl" x="296.75" y="128.39">23a</text>
+<circle class="pt" cx="313.33" cy="1141.39" r="1.6"/><text class="lbl" x="316.33" y="1138.39">18</text>
+<circle class="pt" cx="318.75" cy="131.39" r="1.6"/><text class="lbl" x="321.75" y="128.39">23b</text>
+<circle class="pt" cx="101.67" cy="271.39" r="1.6"/><text class="lbl" x="104.67" y="268.39">10</text>
+<circle class="pt" cx="74.56" cy="374.28" r="1.6"/><text class="lbl" x="77.56" y="371.28">11</text>
+<circle class="pt" cx="245.83" cy="131.39" r="1.6"/><text class="lbl" x="248.83" y="128.39">22</text>
+<circle class="pt" cx="40.00" cy="401.39" r="1.6"/><text class="lbl" x="43.00" y="398.39">9</text>
+<circle class="pt" cx="335.35" cy="716.39" r="1.6"/><text class="lbl" x="338.35" y="713.39">16</text>
+<text class="name" x="207.56" y="1167.39" text-anchor="middle">Front - pleated pants (prototype) × 2</text>
+<path class="outline" d="M613.63 100.00 L574.28 246.39 C556.67 311.90 522.96 411.39 455.11 411.39 C494.94 507.70 518.54 612.30 523.93 716.39 L545.95 1141.39 L785.95 1141.39 L807.96 716.39 C818.07 521.33 829.24 326.32 841.48 131.39 L750.67 118.88 L613.63 100.00 Z"/>
+<line class="dart" x1="750.67" y1="118.88" x2="738.39" y2="208.04"/>
+<line class="grain" x1="678.45" y1="1081.39" x2="678.45" y2="191.39"/><path class="grain" d="M684.45 205.39 L678.45 191.39 L672.45 205.39 M672.45 1067.39 L678.45 1081.39 L684.45 1067.39"/>
+<circle class="pt" cx="545.95" cy="1141.39" r="1.6"/><text class="lbl" x="548.95" y="1138.39">29</text>
+<circle class="pt" cx="574.28" cy="246.39" r="1.6"/><text class="lbl" x="577.28" y="243.39">30</text>
+<circle class="pt" cx="613.63" cy="100.00" r="1.6"/><text class="lbl" x="616.63" y="97.00">32</text>
+<circle class="pt" cx="455.11" cy="411.39" r="1.6"/><text class="lbl" x="458.11" y="408.39">33</text>
+<circle class="pt" cx="750.67" cy="118.88" r="1.6"/><text class="lbl" x="753.67" y="115.88">35</text>
+<circle class="pt" cx="807.96" cy="716.39" r="1.6"/><text class="lbl" x="810.96" y="713.39">16</text>
+<circle class="pt" cx="841.48" cy="131.39" r="1.6"/><text class="lbl" x="844.48" y="128.39">34</text>
+<circle class="pt" cx="785.95" cy="1141.39" r="1.6"/><text class="lbl" x="788.95" y="1138.39">18</text>
+<circle class="pt" cx="523.93" cy="716.39" r="1.6"/><text class="lbl" x="526.93" y="713.39">28</text>
+<circle class="pt" cx="738.39" cy="208.04" r="1.6"/><text class="lbl" x="741.39" y="205.04">36</text>
+<text class="name" x="648.30" y="1167.39" text-anchor="middle">Back - pleated pants (prototype) × 2</text>
+<line x1="40" y1="1205.3857682590829" x2="140" y2="1205.3857682590829" stroke="#1d1d1f" stroke-width="2"/><text class="lbl" x="146" y="1208.3857682590829">100 mm</text>
+</svg>

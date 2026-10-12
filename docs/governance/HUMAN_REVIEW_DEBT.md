@@ -49,6 +49,7 @@ migrations, or production release.
 | P1-057 | macOS universal .app/.dmg pipeline (Developer ID signing, notarisation + stapling hooks, Gatekeeper/codesign verification, self-check) | High | Claude Opus 5.5 | Self-review only | GitHub desktop-pilot macos job (UNSIGNED mode) | Release + security reviewer | Code signing/notarisation; signed artifact blocked by R-0013 | Yes | Yes | Yes |
 | P1-059 | Complete Phase 1 golden + adversarial suite (make golden, 11 suites, 29-case kernel hostile-input corpus, golden digest manifest) | Medium | Claude Opus 5.5 | Self-review only | Local full run 11/11; CI golden job | QA/release reviewer | Gate evidence; adversarial corpus coverage should be extended by a security reviewer | No | Yes | Yes |
 | P1-060 | Pattern SME handoff package and Phase 2 input template (no decisions made) | Critical | Claude Opus 5.5 | Self-review only | Documentation | Pattern SME + Product Owner | Authority: acceptance and authorisation are human-only | Yes | Yes | Yes |
+| SPIKE-001 | pattern_draft runtime + pleated-pants internal prototype | High | Claude Opus 5.5 | Self-review (D-0002) | 13 crate tests, 5 CLI tests (byte-exact goldens, 18-case robustness sweep, DXF round trip), 8 adversarial draft cases, boundaries check | Pattern SME + Legal | Draft interpretations and curves need SME review (SME-0009); method rights unconfirmed (R-0015) | Yes | Yes | Yes |
 
 
 ## Schema

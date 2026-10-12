@@ -16,6 +16,7 @@ thiserror = { workspace = true }
 
 [dev-dependencies]
 pattern_mtm = { path = "../mtm" }
+pattern_draft = { path = "../draft" }
 
 [lints]
 workspace = true

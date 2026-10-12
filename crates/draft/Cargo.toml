@@ -1,0 +1,18 @@
+[package]
+name = "pattern_draft"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Garment-neutral drafting runtime: a bounded, line-oriented draft language (measurement inputs, dimension-checked expressions, point constructions, curves through points) evaluated deterministically into CGDM pieces. Holds no tailoring values; drafts are data."
+
+[dependencies]
+pattern_domain = { path = "../domain" }
+pattern_geometry = { path = "../geometry" }
+pattern_validation = { path = "../validation" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

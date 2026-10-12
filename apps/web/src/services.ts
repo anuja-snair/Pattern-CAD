@@ -4,7 +4,8 @@
  * implementations (API client P1-033, Tauri bridge P1-009) are injected.
  */
 import type { CommandInvocation } from "@pattern-cad/command-registry";
-import { defaultKernel, type CadKernel } from "./cad/kernel.ts";
+import { defaultKernel, prototypeDraftKernel, type CadKernel } from "./cad/kernel.ts";
+import { isTauri } from "./nativeBridge.ts";
 import { demoWorkflow } from "./workflow/demo.ts";
 import type { WorkflowServices } from "./workflow/types.ts";
 
@@ -28,11 +29,15 @@ export interface Services {
   sendCommand(invocation: CommandInvocation): void;
   /** Source of canvas projections (desktop kernel or the synthetic fixture). */
   readonly cadKernel?: CadKernel;
+  /** Per-project projection source; falls back to `cadKernel`. */
+  readonly cadKernelFor?: (projectId: string) => CadKernel | undefined;
   /** Operator workflow API for the selected tenant (explicit tenant context). */
   readonly workflow?: (tenant: TenantSummary) => WorkflowServices;
 }
 
 export const SYNTHETIC_LABEL = "SYNTHETIC_NOT_FOR_PRODUCTION";
+/** SPIKE-001 internal-prototype draft project (browser demo only). */
+export const PROTOTYPE_PROJECT_ID = "9d2b7c40-5a1e-4f3b-8c6d-2e7f1a0b3c94";
 
 export function demoServices(sink: (i: CommandInvocation) => void = () => {}): Services {
   const tenants: TenantSummary[] = [
@@ -46,13 +51,22 @@ export function demoServices(sink: (i: CommandInvocation) => void = () => {}): S
       revisionStatus: "working",
       restrictionLabels: [SYNTHETIC_LABEL],
     },
+    {
+      projectId: PROTOTYPE_PROJECT_ID,
+      name: "Pleated pants — internal prototype draft (not for production)",
+      garmentFamily: "trouser",
+      revisionStatus: "working",
+      restrictionLabels: [SYNTHETIC_LABEL],
+    },
   ];
+  const prototype = isTauri() ? undefined : prototypeDraftKernel();
   return {
     listTenants: () => Promise.resolve(tenants),
     listProjects: (tenantId) =>
       Promise.resolve(tenants.some((t) => t.tenantId === tenantId) ? projects : []),
     sendCommand: sink,
     cadKernel: defaultKernel(),
+    cadKernelFor: (projectId) => (projectId === PROTOTYPE_PROJECT_ID ? prototype : undefined),
     workflow: () =>
       demoWorkflow([
         {

@@ -37,6 +37,10 @@ Added `pattern_view` (`crates/view`): viewport camera and transient display/pick
 
 Added `pattern_sync` (`crates/sync`): desktop offline cache (content-addressed `.pattx` objects) and durable sync queue (P1-053). Allowed: `pattern_domain`, `pattern_pattx`, `serde`, `serde_json`, `thiserror`, `sha2`. It performs no network I/O; hosts (desktop UI, `pattern-kernel sync`) do HTTP and report outcomes. `pattern_cli` may depend on it. `pattern_generation` gains a production-candidate report module (P1-051) using existing edges.
 
+## Amendment (SPIKE-001, 2026-10-12)
+
+Added `pattern_draft` (`crates/draft`): the garment-neutral drafting runtime (draft language, dimension-checked expressions, point constructions, curves through points → CGDM pieces; D-0020). Allowed: `pattern_domain`, `pattern_geometry`, `pattern_validation`, `serde`, `serde_json`, `thiserror`. It contains no garment vocabulary or tailoring values; drafts are data. `pattern_cli` may depend on it (`pattern-kernel draft`). To be reconciled with the Phase 2 v2 expression/recipe crates (P2V2-021..026).
+
 ## Consequences
 
 Adding a dependency to a kernel crate is a reviewed change to `crate_boundaries.toml`. Geometry cannot accidentally gain I/O. The epsilon scan is lexical, so it can be bypassed by constants computed at runtime; reviewers still check tolerance use.

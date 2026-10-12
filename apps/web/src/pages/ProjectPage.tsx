@@ -55,6 +55,7 @@ export function ProjectPage({
 }) {
   const [project, setProject] = useState<ProjectSummary | null | undefined>(undefined);
   const [workflow] = useState(() => services.workflow?.(tenant));
+  const kernel = services.cadKernelFor?.(projectId) ?? services.cadKernel;
   const status = useStepStatus(workflow, projectId, step);
   useEffect(() => {
     services
@@ -87,9 +88,9 @@ export function ProjectPage({
         </ol>
       </nav>
       {step === "pattern" ? (
-        <Workspace ctx={ctx} run={run} kernel={services.cadKernel} />
+        <Workspace ctx={ctx} run={run} kernel={kernel} />
       ) : step === "export" ? (
-        <InterchangeScreen bridge={services.cadKernel?.interchange} />
+        <InterchangeScreen bridge={kernel?.interchange} />
       ) : workflow !== undefined && step === "measurements" ? (
         <MeasurementsScreen projectId={projectId} workflow={workflow} />
       ) : workflow !== undefined && step === "style" ? (

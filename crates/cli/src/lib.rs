@@ -14,6 +14,8 @@
 //!   synthetic world (registries, block, recipe, rules, body profile, style).
 //!   Used by the AI evaluation suite to measure plan acceptance (P1-040).
 
+pub mod draft;
+
 use pattern_domain::{ProjectId, RevisionId, TenantId, ToleranceProfile, ToleranceRegistry};
 use pattern_pattx::{open_bytes, package_bytes, PackageExtras, ReadLimits, WriteOptions};
 use pattern_validation::ValidationLevel;

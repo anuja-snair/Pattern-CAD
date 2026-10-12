@@ -135,6 +135,60 @@ fn mock_trouser_display_list_golden_and_fit() {
     );
 }
 
+/// SPIKE-001: projection of the internal-prototype draft for the web demo.
+#[test]
+fn prototype_draft_display_list_golden() {
+    let dir = root().join("fixtures/drafts/zarapkar_pleated_pants");
+    let src = std::fs::read_to_string(dir.join("pleated_pants.draft")).unwrap();
+    let inputs =
+        pattern_draft::parse_inputs(&std::fs::read(dir.join("inputs_book_example.json")).unwrap())
+            .unwrap();
+    let (mut project, _) =
+        pattern_draft::run(&src, &inputs, &pattern_draft::Identity::default()).unwrap();
+    // Place the back beside the front for viewing (the draft overlays them, as on paper).
+    // Display-only: the canonical package keeps draft coordinates.
+    let tol = ToleranceProfile::synthetic_dev();
+    let shift = 120.0 + {
+        let list = display_list(&project, &tol, 1.0);
+        let front = list
+            .pieces
+            .iter()
+            .find(|p| p.piece_code == "front")
+            .unwrap();
+        let back = list.pieces.iter().find(|p| p.piece_code == "back").unwrap();
+        let f = piece_bounds(&list, &front.piece_id).unwrap();
+        let b = piece_bounds(&list, &back.piece_id).unwrap();
+        f.max.x - b.min.x
+    };
+    for piece in project.pieces.iter_mut().filter(|p| p.piece_code == "back") {
+        let mv = |p: &mut pattern_domain::Point2| {
+            *p = pattern_domain::Point2::new(p.x() + shift, p.y()).unwrap();
+        };
+        for a in &mut piece.anchors {
+            mv(&mut a.position);
+        }
+        for s in &mut piece.segments {
+            if let pattern_domain::SegmentGeometry::CubicBezier {
+                control_1,
+                control_2,
+            } = &mut s.geometry
+            {
+                mv(control_1);
+                mv(control_2);
+            }
+        }
+        mv(&mut piece.grain.start);
+        mv(&mut piece.grain.end);
+    }
+    let list = display_list(&project, &tol, 1.0);
+    assert!(list.synthetic && list.pieces.len() == 2);
+    assert!(list.pieces.iter().all(|p| p.unresolved.is_empty()));
+    check_golden(
+        "fixtures/view/zarapkar_prototype_display_list.json",
+        &serde_json::to_value(&list).unwrap(),
+    );
+}
+
 #[test]
 fn projection_never_changes_the_project() {
     let project = pattern_mtm::synthetic::mock_trouser_base();

@@ -1,0 +1,110 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p0 = point 0, p23a/p23b = pleat
+# edges). Every interpretation of the text or diagram is listed in README.md.
+# Units: x to the right, y up; "left" is towards centre front.
+
+draft zarapkar_pleated_pants version 1
+garment trouser
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Pleated Pants, pp. 125-126"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input full_length
+input inside_leg
+input waist
+input seat
+input bottom
+input belt_width
+
+# The method gives these as ranges; the value is chosen per case (no default).
+param back_fork_extension range 5cm..6.5cm
+param back_rise_extension range 2.5cm..4cm
+
+# Method value; the text says to increase it for an erect figure and reduce it
+# for a stooping figure (posture rule is an SME open item).
+let seat_angle = 2.5cm
+
+# ---------- Front ----------
+point p0 = origin
+point p1 = p0 down full_length - belt_width + 1cm
+point p2 = p1 up inside_leg + 1cm
+point p3 = p2 down inside_leg / 2 - 5cm
+point p4 = p2 left seat / 4 + 4cm
+point p5 = p0 left dist(p2, p4)
+point p6 = p4 up seat / 12
+point p7 = p2 up dist(p4, p6)
+point p8 = p5 right waist / 4 + 7.5cm
+point p9 = p4 left seat / 12 - 1.5cm
+point p10 = p4 up seat / 8 + 1.5cm
+point p11 = bisector p10 p4 p9 dist(p9, p4) / 2 + 0.75cm
+point p12 = midpoint p9 p2
+point p13 = xy p12 p3
+point p14 = xy p12 p1
+point p17 = p14 left bottom / 4
+point p18 = p14 right bottom / 4
+point p19 = p9 right 2cm
+point p15 = intersect p19 p17 p3 p13
+point p16 = p13 right dist(p15, p13)
+point p20 = xy p12 p0
+point p21 = p5 down 1cm
+point p22 = p20 right 4cm
+point p23 = midpoint p22 p8
+point p23a = p23 left 1.25cm
+point p23b = p23 right 1.25cm
+
+# ---------- Back (drawn over the front) ----------
+point p27 = p9 left back_fork_extension
+point p28 = p15 left 2.5cm
+point p29 = p17 left 2.5cm
+point p30 = p10 up seat_angle
+point p31 = intersect p19 p30 p5 p0
+point p32 = extend p19 p31 back_rise_extension
+point p33 = p27 down 1cm
+point p34 = circle_line p32 waist / 4 + 4cm p5 p0
+point p35 = along p34 p32 seat / 12 + 1.5cm
+point p36 = normal p34 p32 p35 9cm
+
+piece front "Front - pleated pants (prototype)" quantity 2 mirror pair
+  line p21 p10
+  curve p10 p11 p9 start down end left
+  curve p9 p15 end toward p17
+  line p15 p17
+  line p17 p18
+  line p18 p16
+  curve p16 p7 p8 start along p18 p16
+  line p8 p23b
+  line p23b p23a
+  line p23a p22
+  line p22 p20
+  curve p20 p21 start left
+  internal crease p20 p14
+  notch pleat_1_fold p20
+  notch pleat_1_edge p22
+  notch pleat_2_a p23a
+  notch pleat_2_b p23b
+  grain p14 p20 fixed
+end
+
+piece back "Back - pleated pants (prototype)" quantity 2 mirror pair
+  line p32 p30
+  curve p30 p33 start along p32 p30 end left
+  curve p33 p28 end toward p29
+  line p28 p29
+  line p29 p18
+  line p18 p16
+  curve p16 p34 start along p18 p16
+  line p34 p35
+  line p35 p32
+  dart back_dart p35 p36
+  grain p14 p20 fixed
+end
+
+measure front_rise front p21 p9
+measure front_inseam front p9 p17
+measure front_side_seam front p18 p8
+measure front_waist front p8 p21
+measure back_rise back p32 p33
+measure back_inseam back p33 p29
+measure back_side_seam back p18 p34
+measure back_waist back p34 p32

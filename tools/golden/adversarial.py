@@ -103,6 +103,29 @@ def _plan(name: str, data: Callable[[], bytes]) -> Callable[[pathlib.Path], list
     return lambda d: ["validate-plan-synthetic", _write(d, name, data())]
 
 
+DRAFT_DIR = FIX / "drafts" / "zarapkar_pleated_pants"
+
+
+def _draft(
+    name: str, src: Callable[[], bytes], inputs: Callable[[], bytes] | None = None
+) -> Callable[[pathlib.Path], list[str]]:
+    def build(d: pathlib.Path) -> list[str]:
+        data = inputs() if inputs else (DRAFT_DIR / "inputs_book_example.json").read_bytes()
+        return [
+            "draft",
+            _write(d, name + ".draft", src()),
+            _write(d, name + ".json", data),
+            "--out",
+            str(d / (name + ".pattx")),
+        ]
+
+    return build
+
+
+def _proto() -> bytes:
+    return (DRAFT_DIR / "pleated_pants.draft").read_bytes()
+
+
 def _zip_bomb() -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
@@ -379,6 +402,83 @@ def cases() -> list[Case]:
             "resource",
             "300,000 LINE entities",
             _dxf("flood.dxf", lambda: _dxf_lines(300_000)),
+            refused,
+            REFUSE,
+        ),
+        # Drafts (SPIKE-001)
+        Case(
+            "draft.line_flood",
+            "resource",
+            "Draft with 100,000 lines",
+            _draft("flood", lambda: b"let z = 1mm\n" * 100_000),
+            refused,
+            REFUSE,
+        ),
+        Case(
+            "draft.oversize",
+            "resource",
+            "Draft source of 1 MiB",
+            _draft("big", lambda: b"#" * (1 << 20)),
+            refused,
+            REFUSE,
+        ),
+        Case(
+            "draft.deep_expression",
+            "parser",
+            "Expression nested 150 levels",
+            _draft(
+                "deep",
+                lambda: _proto().replace(
+                    b"let seat_angle = 2.5cm", b"let seat_angle = " + b"(" * 150 + b"2.5cm" + b")" * 150
+                ),
+            ),
+            refused,
+            REFUSE,
+        ),
+        Case(
+            "draft.numeric_overflow",
+            "numeric",
+            "Values multiply past f64 range (1e450 mm)",
+            _draft(
+                "overflow",
+                lambda: _proto().replace(
+                    b"let seat_angle = 2.5cm", b"let k = 1" + b"0" * 150 + b"\nlet seat_angle = k * k * k * 1mm"
+                ),
+            ),
+            refused,
+            REFUSE,
+        ),
+        Case(
+            "draft.production_status",
+            "policy",
+            "Draft claims production status",
+            _draft("prod", lambda: _proto().replace(b"status internal_prototype", b"status production")),
+            refused,
+            REFUSE,
+        ),
+        Case(
+            "draft.forward_reference",
+            "model",
+            "Point used before it is defined",
+            _draft("fwd", lambda: _proto().replace(b"point p0 = origin", b"point p0 = midpoint p1 p2")),
+            refused,
+            REFUSE,
+        ),
+        Case(
+            "draft.inputs_not_number",
+            "schema",
+            "Measurement given as 1e999 (not representable)",
+            _draft(
+                "inf", _proto, lambda: (DRAFT_DIR / "inputs_book_example.json").read_bytes().replace(b"920", b"1e999")
+            ),
+            refused,
+            REFUSE,
+        ),
+        Case(
+            "draft.inputs_oversize",
+            "resource",
+            "Inputs file of 1 MiB",
+            _draft("biginputs", _proto, lambda: b" " * (1 << 20)),
             refused,
             REFUSE,
         ),

@@ -1,0 +1,416 @@
+{
+  "schema_version": "pattern-draft-report/0.1",
+  "engine_version": "pattern_draft/0.1.0",
+  "draft": "zarapkar_pleated_pants",
+  "draft_version": 1,
+  "garment": "trouser",
+  "status": "internal_prototype",
+  "notice": "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Pleated Pants, pp. 125-126",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "points": [
+    {
+      "name": "p0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p1",
+      "x_mm": 0.0,
+      "y_mm": -1010.0
+    },
+    {
+      "name": "p2",
+      "x_mm": 0.0,
+      "y_mm": -270.0
+    },
+    {
+      "name": "p3",
+      "x_mm": 0.0,
+      "y_mm": -585.0
+    },
+    {
+      "name": "p4",
+      "x_mm": -270.0,
+      "y_mm": -270.0
+    },
+    {
+      "name": "p5",
+      "x_mm": -270.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p6",
+      "x_mm": -270.0,
+      "y_mm": -193.33333333333331
+    },
+    {
+      "name": "p7",
+      "x_mm": 0.0,
+      "y_mm": -193.33333333333331
+    },
+    {
+      "name": "p8",
+      "x_mm": -5.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p9",
+      "x_mm": -331.6666666666667,
+      "y_mm": -270.0
+    },
+    {
+      "name": "p10",
+      "x_mm": -270.0,
+      "y_mm": -140.0
+    },
+    {
+      "name": "p11",
+      "x_mm": -297.10575994548435,
+      "y_mm": -242.89424005451568
+    },
+    {
+      "name": "p12",
+      "x_mm": -165.83333333333334,
+      "y_mm": -270.0
+    },
+    {
+      "name": "p13",
+      "x_mm": -165.83333333333334,
+      "y_mm": -585.0
+    },
+    {
+      "name": "p14",
+      "x_mm": -165.83333333333334,
+      "y_mm": -1010.0
+    },
+    {
+      "name": "p17",
+      "x_mm": -273.33333333333337,
+      "y_mm": -1010.0
+    },
+    {
+      "name": "p18",
+      "x_mm": -58.33333333333334,
+      "y_mm": -1010.0
+    },
+    {
+      "name": "p19",
+      "x_mm": -311.6666666666667,
+      "y_mm": -270.0
+    },
+    {
+      "name": "p15",
+      "x_mm": -295.34909909909913,
+      "y_mm": -585.0
+    },
+    {
+      "name": "p16",
+      "x_mm": -36.31756756756755,
+      "y_mm": -585.0
+    },
+    {
+      "name": "p20",
+      "x_mm": -165.83333333333334,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p21",
+      "x_mm": -270.0,
+      "y_mm": -10.0
+    },
+    {
+      "name": "p22",
+      "x_mm": -125.83333333333334,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p23",
+      "x_mm": -65.41666666666667,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p23a",
+      "x_mm": -77.91666666666667,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p23b",
+      "x_mm": -52.91666666666667,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p27",
+      "x_mm": -389.1666666666667,
+      "y_mm": -270.0
+    },
+    {
+      "name": "p28",
+      "x_mm": -320.34909909909913,
+      "y_mm": -585.0
+    },
+    {
+      "name": "p29",
+      "x_mm": -298.33333333333337,
+      "y_mm": -1010.0
+    },
+    {
+      "name": "p30",
+      "x_mm": -270.0,
+      "y_mm": -115.0
+    },
+    {
+      "name": "p31",
+      "x_mm": -239.08602150537632,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p32",
+      "x_mm": -230.64898702712824,
+      "y_mm": 31.385768259082855
+    },
+    {
+      "name": "p33",
+      "x_mm": -389.1666666666667,
+      "y_mm": -280.0
+    },
+    {
+      "name": "p34",
+      "x_mm": -2.800498880317946,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p35",
+      "x_mm": -93.60967893882928,
+      "y_mm": 12.508820682967803
+    },
+    {
+      "name": "p36",
+      "x_mm": -105.8910665184704,
+      "y_mm": -76.64928337447968
+    }
+  ],
+  "pieces": [
+    {
+      "code": "front",
+      "name": "Front - pleated pants (prototype)",
+      "perimeter_mm": 2519.4392709117956,
+      "area_mm2": 265867.245600342,
+      "edges": [
+        {
+          "from": "p21",
+          "to": "p10",
+          "kind": "line",
+          "length_mm": 130.0
+        },
+        {
+          "from": "p10",
+          "to": "p11",
+          "kind": "curve",
+          "length_mm": 107.27525550725701
+        },
+        {
+          "from": "p11",
+          "to": "p9",
+          "kind": "curve",
+          "length_mm": 46.07984864678619
+        },
+        {
+          "from": "p9",
+          "to": "p15",
+          "kind": "curve",
+          "length_mm": 317.29641140878937
+        },
+        {
+          "from": "p15",
+          "to": "p17",
+          "kind": "line",
+          "length_mm": 425.5698461383902
+        },
+        {
+          "from": "p17",
+          "to": "p18",
+          "kind": "line",
+          "length_mm": 215.00000000000003
+        },
+        {
+          "from": "p18",
+          "to": "p16",
+          "kind": "line",
+          "length_mm": 425.5698461383902
+        },
+        {
+          "from": "p16",
+          "to": "p7",
+          "kind": "curve",
+          "length_mm": 393.40930723325107
+        },
+        {
+          "from": "p7",
+          "to": "p8",
+          "kind": "curve",
+          "length_mm": 193.60051547949632
+        },
+        {
+          "from": "p8",
+          "to": "p23b",
+          "kind": "line",
+          "length_mm": 47.91666666666667
+        },
+        {
+          "from": "p23b",
+          "to": "p23a",
+          "kind": "line",
+          "length_mm": 25.0
+        },
+        {
+          "from": "p23a",
+          "to": "p22",
+          "kind": "line",
+          "length_mm": 47.91666666666667
+        },
+        {
+          "from": "p22",
+          "to": "p20",
+          "kind": "line",
+          "length_mm": 40.0
+        },
+        {
+          "from": "p20",
+          "to": "p21",
+          "kind": "curve",
+          "length_mm": 104.80490702610203
+        }
+      ]
+    },
+    {
+      "code": "back",
+      "name": "Back - pleated pants (prototype)",
+      "perimeter_mm": 2590.0402921655987,
+      "area_mm2": 288237.5242533081,
+      "edges": [
+        {
+          "from": "p32",
+          "to": "p30",
+          "kind": "line",
+          "length_mm": 151.5826354527227
+        },
+        {
+          "from": "p30",
+          "to": "p33",
+          "kind": "curve",
+          "length_mm": 217.1917802404122
+        },
+        {
+          "from": "p33",
+          "to": "p28",
+          "kind": "curve",
+          "length_mm": 314.1638766603957
+        },
+        {
+          "from": "p28",
+          "to": "p29",
+          "kind": "line",
+          "length_mm": 425.5698461383902
+        },
+        {
+          "from": "p29",
+          "to": "p18",
+          "kind": "line",
+          "length_mm": 240.00000000000003
+        },
+        {
+          "from": "p18",
+          "to": "p16",
+          "kind": "line",
+          "length_mm": 425.5698461383902
+        },
+        {
+          "from": "p16",
+          "to": "p34",
+          "kind": "curve",
+          "length_mm": 585.9623075352879
+        },
+        {
+          "from": "p34",
+          "to": "p35",
+          "kind": "line",
+          "length_mm": 91.66666666666666
+        },
+        {
+          "from": "p35",
+          "to": "p32",
+          "kind": "line",
+          "length_mm": 138.33333333333337
+        }
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "code": "front_rise",
+      "piece": "front",
+      "from": "p21",
+      "to": "p9",
+      "length_mm": 283.3551041540432
+    },
+    {
+      "code": "front_inseam",
+      "piece": "front",
+      "from": "p9",
+      "to": "p17",
+      "length_mm": 742.8662575471795
+    },
+    {
+      "code": "front_side_seam",
+      "piece": "front",
+      "from": "p18",
+      "to": "p8",
+      "length_mm": 1012.5796688511375
+    },
+    {
+      "code": "front_waist",
+      "piece": "front",
+      "from": "p8",
+      "to": "p21",
+      "length_mm": 265.6382403594354
+    },
+    {
+      "code": "back_rise",
+      "piece": "back",
+      "from": "p32",
+      "to": "p33",
+      "length_mm": 368.7744156931349
+    },
+    {
+      "code": "back_inseam",
+      "piece": "back",
+      "from": "p33",
+      "to": "p29",
+      "length_mm": 739.733722798786
+    },
+    {
+      "code": "back_side_seam",
+      "piece": "back",
+      "from": "p18",
+      "to": "p34",
+      "length_mm": 1011.5321536736781
+    },
+    {
+      "code": "back_waist",
+      "piece": "back",
+      "from": "p34",
+      "to": "p32",
+      "length_mm": 230.00000000000003
+    }
+  ],
+  "open_items": [
+    "back: dart 'back_dart' is drawn as its centre line only; the dart width is not given by the draft (SME_REQUIRED)"
+  ],
+  "validation_level": "production_candidate",
+  "validation_findings": [
+    "M1.RESTRICTION.SYNTHETIC"
+  ]
+}

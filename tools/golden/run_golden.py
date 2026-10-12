@@ -154,9 +154,23 @@ def cli_suite() -> tuple[str, str, list[str]]:
         _kernel("synthetic-package", *ids, "--out", str(b))
         if not a.exists() or a.read_bytes() != b.read_bytes():
             problems.append("synthetic-package is not deterministic")
+        # SPIKE-001 internal-prototype draft: CLI output is byte-identical to the goldens.
+        dr = fx / "drafts" / "zarapkar_pleated_pants"
+        pkg, rep, drawing = (pathlib.Path(tmp) / n for n in ("d.pattx", "d.json", "d.svg"))
+        cmds.append("pattern-kernel draft pleated_pants.draft inputs_book_example.json --out … --report … --svg …")
+        code, _ = _kernel("draft", str(dr / "pleated_pants.draft"), str(dr / "inputs_book_example.json"),
+                          "--out", str(pkg), "--report", str(rep), "--svg", str(drawing))  # fmt: skip
+        expected = dr / "expected"
+        if code != 0 or not pkg.exists():
+            problems.append(f"draft command failed (exit {code})")
+        else:
+            for got, want in ((pkg, "pleated_pants.pattx"), (rep, "report.json"), (drawing, "preview.svg")):
+                if got.read_bytes() != (expected / want).read_bytes():
+                    problems.append(f"draft output differs from fixtures/drafts/zarapkar_pleated_pants/expected/{want}")
     return (
         ("failed" if problems else "passed"),
-        "; ".join(problems) or "verify, production report, DXF bytes, round trip and package determinism match goldens",
+        "; ".join(problems)
+        or "verify, production report, DXF bytes, round trip, package determinism and draft prototype match goldens",
         cmds,
     )
 

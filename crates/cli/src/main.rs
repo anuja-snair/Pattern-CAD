@@ -1,7 +1,7 @@
 use pattern_cli::{synthetic_package, verify};
 use std::process::ExitCode;
 
-const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json> [<body-profile.json> <style-spec.json>]\n  pattern-kernel dxf-inspect <file.dxf> [mm|cm|m|in]\n  pattern-kernel dxf-export <file.pattx> --out <file.dxf>\n  pattern-kernel sync <state-dir> <tenant> <project> enqueue <file.pattx> [<resolves,...>] | next <out.pattx> | complete <revision> <outcome.json> | remote <state.json> | cache <revision> <file.pattx> | status\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
+const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json> [<body-profile.json> <style-spec.json>]\n  pattern-kernel dxf-inspect <file.dxf> [mm|cm|m|in]\n  pattern-kernel dxf-export <file.pattx> --out <file.dxf>\n  pattern-kernel sync <state-dir> <tenant> <project> enqueue <file.pattx> [<resolves,...>] | next <out.pattx> | complete <revision> <outcome.json> | remote <state.json> | cache <revision> <file.pattx> | status\n  pattern-kernel draft <file.draft> <inputs.json> --out <file.pattx> [--report <report.json>] [--svg <drawing.svg>] [--created-at <rfc3339>]\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
 // Hard ceiling before reading; the reader applies its own budgets afterwards.
 const MAX_FILE_BYTES: u64 = 256 << 20;
 
@@ -167,6 +167,73 @@ fn main() -> ExitCode {
                 Err(e) => {
                     eprintln!("{e}");
                     ExitCode::from(1)
+                }
+            }
+        }
+        Some("draft") if args.len() >= 5 && args.len() % 2 == 1 => {
+            let mut flags = std::collections::BTreeMap::new();
+            for pair in args[3..].chunks(2) {
+                if !matches!(
+                    pair[0].as_str(),
+                    "--out" | "--report" | "--svg" | "--created-at"
+                ) || flags.insert(pair[0].as_str(), pair[1].as_str()).is_some()
+                {
+                    return usage();
+                }
+            }
+            let Some(out) = flags.get("--out") else {
+                return usage();
+            };
+            let read = |p: &str, max: u64| match std::fs::metadata(p) {
+                Ok(m) if m.len() <= max => std::fs::read(p).ok(),
+                _ => None,
+            };
+            let (Some(src), Some(inputs)) = (read(&args[1], 256 << 10), read(&args[2], 64 << 10))
+            else {
+                println!(
+                    "{}",
+                    serde_json::json!({"ok": false, "error": "draft or inputs file is missing or exceeds its size budget"})
+                );
+                return ExitCode::from(2);
+            };
+            let created = flags
+                .get("--created-at")
+                .copied()
+                .unwrap_or("2026-10-12T00:00:00Z");
+            match pattern_cli::draft::draft(&src, &inputs, created) {
+                Ok(o) => {
+                    let report = serde_json::to_string_pretty(&o.report).expect("serialisable");
+                    let mut writes = vec![(out.to_string(), o.pattx)];
+                    if let Some(p) = flags.get("--report") {
+                        writes.push((p.to_string(), format!("{report}\n").into_bytes()));
+                    }
+                    if let Some(p) = flags.get("--svg") {
+                        let title = format!("{} v{}", o.report.draft, o.report.draft_version);
+                        let svg =
+                            pattern_cli::draft::svg(&o.project, &title, o.report.notice, true);
+                        writes.push((p.to_string(), svg.into_bytes()));
+                    }
+                    for (p, bytes) in writes {
+                        if let Err(e) = std::fs::write(&p, bytes) {
+                            eprintln!("{p}: {e}");
+                            return ExitCode::from(1);
+                        }
+                    }
+                    println!(
+                        "{}",
+                        serde_json::json!({
+                            "ok": true,
+                            "draft": o.report.draft,
+                            "pieces": o.report.pieces.len(),
+                            "validation_findings": o.report.validation_findings,
+                            "open_items": o.report.open_items.len(),
+                        })
+                    );
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    println!("{}", serde_json::json!({"ok": false, "error": e}));
+                    ExitCode::from(2)
                 }
             }
         }

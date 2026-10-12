@@ -4,6 +4,7 @@
  * Rust-generated golden projection of the synthetic mock trouser.
  */
 import mockTrouser from "../../../../fixtures/view/mock_trouser_display_list.json";
+import prototypeDraft from "../../../../fixtures/view/zarapkar_prototype_display_list.json";
 import { isTauri } from "../nativeBridge.ts";
 import { isDisplayList, type DisplayList } from "./displayList.ts";
 import type { EditorBridge, EditorState, Inspector, PointerPhase } from "./editor.ts";
@@ -25,6 +26,17 @@ export function fixtureKernel(): CadKernel {
   return {
     kind: "fixture",
     label: "Kernel projection fixture (mock trouser, 100 % flattening) — SYNTHETIC",
+    displayList: () => Promise.resolve(list),
+  };
+}
+
+/** SPIKE-001: Rust projection of the internal-prototype draft (rights pending, not for production). */
+export function prototypeDraftKernel(): CadKernel {
+  const list = prototypeDraft as unknown;
+  if (!isDisplayList(list)) throw new Error("fixture is not a display-list/0.1");
+  return {
+    kind: "fixture",
+    label: "Drafted by the kernel from the pleated-pants internal prototype draft (book example measurements) — NOT FOR PRODUCTION",
     displayList: () => Promise.resolve(list),
   };
 }

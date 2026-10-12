@@ -64,14 +64,14 @@ external = ["serde", "serde_json", "thiserror"]
 
 [crates.pattern_cli]
 # Headless kernel tool for services (ADR-0001 Sprint 4 amendment; P1-034). No network/DB.
-internal = ["pattern_domain", "pattern_validation", "pattern_pattx", "pattern_mtm", "pattern_generation", "pattern_interchange", "pattern_sync"]
+internal = ["pattern_domain", "pattern_validation", "pattern_pattx", "pattern_mtm", "pattern_generation", "pattern_interchange", "pattern_sync", "pattern_draft"]
 external = ["serde", "serde_json"]
 
 [crates.pattern_view]
 # Viewport camera + transient display/pick projections (ADR-0001 Sprint 5 amendment; P1-041..043).
 internal = ["pattern_domain", "pattern_geometry", "pattern_validation"]
 external = ["serde", "serde_json", "thiserror"]
-internal_dev = ["pattern_mtm"]
+internal_dev = ["pattern_mtm", "pattern_draft"]
 
 [crates.pattern_editor]
 # Interactive editor session: selection + tool state machines over the command engine (ADR-0001 Sprint 5; P1-042/043).
@@ -84,6 +84,12 @@ internal_dev = ["pattern_mtm"]
 internal = ["pattern_domain", "pattern_pattx"]
 external = ["serde", "serde_json", "thiserror", "sha2"]
 internal_dev = ["pattern_mtm"]
+
+[crates.pattern_draft]
+# Garment-neutral drafting runtime (SPIKE-001, ADR-0001 amendment): draft language,
+# point constructions and curves through points -> CGDM. Holds no tailoring values.
+internal = ["pattern_domain", "pattern_geometry", "pattern_validation"]
+external = ["serde", "serde_json", "thiserror"]
 
 [global]
 # Never allowed in any kernel crate, even if listed above by mistake.
