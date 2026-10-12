@@ -200,6 +200,20 @@ jobs:
       - run: uv sync --frozen --all-packages
       - name: make golden
         run: make golden
+      - name: Surface failed golden suites as annotations
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("golden-report.json")
+          if not p.exists():
+              print("::error::golden-report.json was not written")
+          else:
+              for s in json.loads(p.read_text())["suites"]:
+                  if s["status"] != "passed":
+                      detail = " | ".join(s.get("detail", "").splitlines()[-12:])[:1800]
+                      print(f"::error title=golden {s['suite_id']} {s['status']}::{detail}")
+          PY
       - name: Golden, adversarial and AI evaluation reports (P1-059 evidence)
         if: always()
         uses: actions/upload-artifact@v4
