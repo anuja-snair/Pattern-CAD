@@ -10,6 +10,7 @@ use pattern_domain::{
     ToleranceProfile,
 };
 use pattern_geometry::loops::{flatten_loop, loop_curves};
+use pattern_geometry::offset::cut_line;
 use pattern_geometry::{Curve, V2};
 use pattern_validation::{validate_project, ValidationLevel};
 use serde::Serialize;
@@ -222,6 +223,22 @@ pub fn export_dxf(
                 "straight segments exported exactly".into()
             },
         });
+        // Derived cutting line (ADR-0003): geometry only; widths are not carried.
+        if let Some(cut) =
+            cut_line(piece, tol).map_err(|e| ExportError::Piece(code.clone(), e.to_string()))?
+        {
+            let pts: Vec<XY> = cut.into_iter().map(to_units).collect();
+            w.polyline(profile.layer(LayerClass::Cut), &pts, true);
+            losses.push(Loss {
+                piece_code: code.clone(),
+                feature: "cut_line".into(),
+                classification: LossClass::Approximated,
+                detail: format!(
+                    "cutting line derived from seam allowances, as a polyline within {} mm; the allowance widths themselves are not written",
+                    tol.flattening_deviation_mm
+                ),
+            });
+        }
         // Internal lines (production); construction is never production output.
         let perimeter: BTreeSet<_> = piece.sew_perimeter.segment_ids.iter().collect();
         for seg in piece
@@ -524,6 +541,14 @@ pub fn round_trip(
             g.counts.drill.to_string(),
         );
         add(code, "grain", "1".into(), g.counts.grain.to_string());
+        if !piece.seam_allowances.is_empty() || g.counts.cut > 0 {
+            add(
+                code,
+                "cut_line",
+                usize::from(!piece.seam_allowances.is_empty()).to_string(),
+                g.counts.cut.to_string(),
+            );
+        }
         let internal = piece
             .segments
             .iter()

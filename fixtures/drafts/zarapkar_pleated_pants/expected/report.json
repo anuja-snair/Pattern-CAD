@@ -2,7 +2,7 @@
   "schema_version": "pattern-draft-report/0.1",
   "engine_version": "pattern_draft/0.1.0",
   "draft": "zarapkar_pleated_pants",
-  "draft_version": 1,
+  "draft_version": 2,
   "garment": "trouser",
   "status": "internal_prototype",
   "notice": "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME",
@@ -196,154 +196,307 @@
     {
       "code": "front",
       "name": "Front - pleated pants (prototype)",
-      "perimeter_mm": 2519.4392709117956,
-      "area_mm2": 265867.245600342,
+      "perimeter_mm": 2457.619552227626,
+      "area_mm2": 243034.77630440446,
+      "cut_perimeter_mm": 2651.0997819754143,
+      "cut_area_mm2": 280659.98791832436,
       "edges": [
         {
           "from": "p21",
           "to": "p10",
           "kind": "line",
-          "length_mm": 130.0
+          "length_mm": 121.68785060152612,
+          "allowance_mm": 10.0
         },
         {
           "from": "p10",
+          "to": "p10_s1",
+          "kind": "curve",
+          "length_mm": 28.167290985276168,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p10_s1",
+          "to": "p10_s2",
+          "kind": "curve",
+          "length_mm": 28.062228778130265,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p10_s2",
           "to": "p11",
           "kind": "curve",
-          "length_mm": 107.27525550725701
+          "length_mm": 55.473340296939654,
+          "allowance_mm": 10.0
         },
         {
           "from": "p11",
+          "to": "p11_s1",
+          "kind": "curve",
+          "length_mm": 6.68682703975865,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s1",
+          "to": "p11_s2",
+          "kind": "curve",
+          "length_mm": 6.876047533629016,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s2",
+          "to": "p11_s3",
+          "kind": "curve",
+          "length_mm": 7.017408721452185,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s3",
+          "to": "p11_s4",
+          "kind": "curve",
+          "length_mm": 7.115952522925237,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s4",
+          "to": "p11_s5",
+          "kind": "curve",
+          "length_mm": 7.195854916747395,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s5",
+          "to": "p11_s6",
+          "kind": "curve",
+          "length_mm": 7.295906157093489,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s6",
           "to": "p9",
           "kind": "curve",
-          "length_mm": 46.07984864678619
+          "length_mm": 3.364953687166307,
+          "allowance_mm": 10.0
         },
         {
           "from": "p9",
           "to": "p15",
           "kind": "curve",
-          "length_mm": 317.29641140878937
+          "length_mm": 308.6275193620422,
+          "allowance_mm": 10.0
         },
         {
           "from": "p15",
           "to": "p17",
           "kind": "line",
-          "length_mm": 425.5698461383902
+          "length_mm": 426.08786415640816,
+          "allowance_mm": 10.0
         },
         {
           "from": "p17",
           "to": "p18",
           "kind": "line",
-          "length_mm": 215.00000000000003
+          "length_mm": 194.9731837111346,
+          "allowance_mm": 70.0
         },
         {
           "from": "p18",
           "to": "p16",
           "kind": "line",
-          "length_mm": 425.5698461383902
+          "length_mm": 426.08786415640816,
+          "allowance_mm": 10.0
         },
         {
           "from": "p16",
           "to": "p7",
           "kind": "curve",
-          "length_mm": 393.40930723325107
+          "length_mm": 393.42659244319447,
+          "allowance_mm": 10.0
         },
         {
           "from": "p7",
           "to": "p8",
           "kind": "curve",
-          "length_mm": 193.60051547949632
+          "length_mm": 183.01810097270416,
+          "allowance_mm": 10.0
         },
         {
           "from": "p8",
           "to": "p23b",
           "kind": "line",
-          "length_mm": 47.91666666666667
+          "length_mm": 38.88335979530413,
+          "allowance_mm": 10.0
         },
         {
           "from": "p23b",
           "to": "p23a",
           "kind": "line",
-          "length_mm": 25.0
+          "length_mm": 25.0,
+          "allowance_mm": 10.0
         },
         {
           "from": "p23a",
           "to": "p22",
           "kind": "line",
-          "length_mm": 47.91666666666667
+          "length_mm": 47.91666666666667,
+          "allowance_mm": 10.0
         },
         {
           "from": "p22",
           "to": "p20",
           "kind": "line",
-          "length_mm": 40.0
+          "length_mm": 40.0,
+          "allowance_mm": 10.0
         },
         {
           "from": "p20",
+          "to": "p20_s1",
+          "kind": "curve",
+          "length_mm": 51.4455326620407,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p20_s1",
           "to": "p21",
           "kind": "curve",
-          "length_mm": 104.80490702610203
+          "length_mm": 43.20920706107901,
+          "allowance_mm": 10.0
         }
       ]
     },
     {
       "code": "back",
       "name": "Back - pleated pants (prototype)",
-      "perimeter_mm": 2590.0402921655987,
-      "area_mm2": 288237.5242533081,
+      "perimeter_mm": 2523.5827624542417,
+      "area_mm2": 264974.3593007518,
+      "cut_perimeter_mm": 2721.1358244841217,
+      "cut_area_mm2": 304779.57117762795,
       "edges": [
         {
           "from": "p32",
           "to": "p30",
           "kind": "line",
-          "length_mm": 151.5826354527227
+          "length_mm": 142.7669685738335,
+          "allowance_mm": 10.0
         },
         {
           "from": "p30",
+          "to": "p30_s1",
+          "kind": "curve",
+          "length_mm": 56.7714359040137,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p30_s1",
+          "to": "p30_s2",
+          "kind": "curve",
+          "length_mm": 60.71820601265978,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p30_s2",
+          "to": "p30_s3",
+          "kind": "curve",
+          "length_mm": 29.303093333059692,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p30_s3",
+          "to": "p30_s4",
+          "kind": "curve",
+          "length_mm": 14.174074537549226,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p30_s4",
+          "to": "p30_s5",
+          "kind": "curve",
+          "length_mm": 13.886593622750446,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p30_s5",
+          "to": "p30_s6",
+          "kind": "curve",
+          "length_mm": 13.693772082636773,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p30_s6",
+          "to": "p30_s7",
+          "kind": "curve",
+          "length_mm": 13.65468762491785,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p30_s7",
+          "to": "p30_s8",
+          "kind": "curve",
+          "length_mm": 6.8757373669488855,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p30_s8",
           "to": "p33",
           "kind": "curve",
-          "length_mm": 217.1917802404122
+          "length_mm": 6.812585506171014,
+          "allowance_mm": 10.0
         },
         {
           "from": "p33",
+          "to": "p33_s1",
+          "kind": "curve",
+          "length_mm": 145.30590251447515,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p33_s1",
           "to": "p28",
           "kind": "curve",
-          "length_mm": 314.1638766603957
+          "length_mm": 158.78271726250117,
+          "allowance_mm": 10.0
         },
         {
           "from": "p28",
           "to": "p29",
           "kind": "line",
-          "length_mm": 425.5698461383902
+          "length_mm": 426.08786415640816,
+          "allowance_mm": 10.0
         },
         {
           "from": "p29",
           "to": "p18",
           "kind": "line",
-          "length_mm": 240.00000000000003
+          "length_mm": 219.9731837111346,
+          "allowance_mm": 70.0
         },
         {
           "from": "p18",
           "to": "p16",
           "kind": "line",
-          "length_mm": 425.5698461383902
+          "length_mm": 426.08786415640816,
+          "allowance_mm": 10.0
         },
         {
           "from": "p16",
           "to": "p34",
           "kind": "curve",
-          "length_mm": 585.9623075352879
+          "length_mm": 576.7873486529088,
+          "allowance_mm": 10.0
         },
         {
           "from": "p34",
           "to": "p35",
           "kind": "line",
-          "length_mm": 91.66666666666666
+          "length_mm": 82.38306098142029,
+          "allowance_mm": 10.0
         },
         {
           "from": "p35",
           "to": "p32",
           "kind": "line",
-          "length_mm": 138.33333333333337
+          "length_mm": 129.51766645444414,
+          "allowance_mm": 10.0
         }
       ]
     }
@@ -354,58 +507,59 @@
       "piece": "front",
       "from": "p21",
       "to": "p9",
-      "length_mm": 283.3551041540432
+      "length_mm": 278.9436612406445
     },
     {
       "code": "front_inseam",
       "piece": "front",
       "from": "p9",
       "to": "p17",
-      "length_mm": 742.8662575471795
+      "length_mm": 734.7153835184504
     },
     {
       "code": "front_side_seam",
       "piece": "front",
       "from": "p18",
       "to": "p8",
-      "length_mm": 1012.5796688511375
+      "length_mm": 1002.5325575723068
     },
     {
       "code": "front_waist",
       "piece": "front",
       "from": "p8",
       "to": "p21",
-      "length_mm": 265.6382403594354
+      "length_mm": 246.4547661850905
     },
     {
       "code": "back_rise",
       "piece": "back",
       "from": "p32",
       "to": "p33",
-      "length_mm": 368.7744156931349
+      "length_mm": 358.6571545645409
     },
     {
       "code": "back_inseam",
       "piece": "back",
       "from": "p33",
       "to": "p29",
-      "length_mm": 739.733722798786
+      "length_mm": 730.1764839333845
     },
     {
       "code": "back_side_seam",
       "piece": "back",
       "from": "p18",
       "to": "p34",
-      "length_mm": 1011.5321536736781
+      "length_mm": 1002.875212809317
     },
     {
       "code": "back_waist",
       "piece": "back",
       "from": "p34",
       "to": "p32",
-      "length_mm": 230.00000000000003
+      "length_mm": 211.90072743586444
     }
   ],
+  "allowance_offset_max_error_mm": 0.009329519278265863,
   "open_items": [
     "back: dart 'back_dart' is drawn as its centre line only; the dart width is not given by the draft (SME_REQUIRED)"
   ],

@@ -51,6 +51,13 @@ pub struct Counts {
     pub notch: usize,
     pub drill: usize,
     pub text: usize,
+    /// Closed cutting-line polylines (`PCAD_CUT`); absent when zero.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub cut: usize,
+}
+
+fn is_zero(n: &usize) -> bool {
+    *n == 0
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -249,6 +256,9 @@ pub fn inspect(doc: &NeutralDocument, policy: ImportPolicy, profile: &Profile) -
                     NeutralEntity::Polyline { .. } | NeutralEntity::Line { .. },
                 ) => p.counts.internal += 1,
                 (Some(LayerClass::Grain), NeutralEntity::Line { .. }) => p.counts.grain += 1,
+                (Some(LayerClass::Cut), NeutralEntity::Polyline { closed: true, .. }) => {
+                    p.counts.cut += 1;
+                }
                 (Some(LayerClass::Notch), NeutralEntity::Point { .. }) => p.counts.notch += 1,
                 (Some(LayerClass::Drill), NeutralEntity::Point { .. }) => p.counts.drill += 1,
                 (Some(LayerClass::Annotation), NeutralEntity::Text { text, .. }) => {

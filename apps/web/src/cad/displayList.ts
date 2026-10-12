@@ -28,6 +28,8 @@ export interface DisplayPiece {
   readonly anchors: readonly DisplayAnchor[];
   readonly features: readonly DisplayFeature[];
   readonly grain: readonly [Pt, Pt];
+  /** Derived cutting line (closed) when the piece carries seam allowances. */
+  readonly cut_line?: readonly Pt[];
   readonly unresolved?: readonly string[];
 }
 export interface DisplayList {

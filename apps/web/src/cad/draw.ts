@@ -4,6 +4,7 @@ import type { DisplayList, DisplayPiece } from "./displayList.ts";
 
 export interface Palette {
   readonly perimeter: string;
+  readonly cut: string;
   readonly internal: string;
   readonly construction: string;
   readonly anchor: string;
@@ -14,6 +15,7 @@ export interface Palette {
 
 export const LIGHT: Palette = {
   perimeter: "#1d2433",
+  cut: "#1d2433",
   internal: "#3d5a99",
   construction: "#8a93a6",
   anchor: "#1d2433",
@@ -57,12 +59,24 @@ export function draw(ctx: Ctx, list: DisplayList, v: Viewport, dpr: number, hi: 
   const px = 1 / a; // one CSS pixel in model millimetres
   for (const piece of list.pieces) {
     const pieceHi = hi.pieceId === piece.piece_id;
+    const hasCut = piece.cut_line !== undefined && piece.cut_line.length > 2;
+    if (hasCut) {
+      // Cutting line solid; the sewing line (perimeter) is then drawn dashed.
+      ctx.beginPath();
+      piece.cut_line?.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+      ctx.closePath();
+      ctx.setLineDash([]);
+      ctx.lineWidth = 1.5 * (pieceHi ? 2 : 1) * px;
+      ctx.strokeStyle = pieceHi ? pal.selected : pal.cut;
+      ctx.stroke();
+    }
     for (const s of piece.segments) {
       const segHi = hi.segmentId === s.segment_id;
       ctx.beginPath();
       s.points.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
-      ctx.setLineDash(s.role === "construction" ? [4 * px, 3 * px] : s.role === "internal" ? [8 * px, 3 * px] : []);
-      ctx.lineWidth = (s.on_perimeter ? 1.5 : 1) * (segHi || pieceHi ? 2 : 1) * px;
+      const sewDash = hasCut && s.on_perimeter ? [6 * px, 4 * px] : [];
+      ctx.setLineDash(s.role === "construction" ? [4 * px, 3 * px] : s.role === "internal" ? [8 * px, 3 * px] : sewDash);
+      ctx.lineWidth = (s.on_perimeter && !hasCut ? 1.5 : 1) * (segHi || pieceHi ? 2 : 1) * px;
       ctx.strokeStyle = segHi || pieceHi ? pal.selected : pal[s.role];
       ctx.stroke();
     }

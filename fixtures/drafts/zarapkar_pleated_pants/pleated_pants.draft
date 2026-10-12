@@ -4,7 +4,7 @@
 # edges). Every interpretation of the text or diagram is listed in README.md.
 # Units: x to the right, y up; "left" is towards centre front.
 
-draft zarapkar_pleated_pants version 1
+draft zarapkar_pleated_pants version 2
 garment trouser
 status internal_prototype
 source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Pleated Pants, pp. 125-126"
@@ -20,6 +20,12 @@ input belt_width
 # The method gives these as ranges; the value is chosen per case (no default).
 param back_fork_extension range 5cm..6.5cm
 param back_rise_extension range 2.5cm..4cm
+# Hem inturn kept below the bottom line (p. 124: 5 to 9 cm for inturns).
+param hem_inturn range 5cm..9cm
+
+# p. 24, note 6: 1 cm seam allowance is included in all the drafts; only
+# inlays and inturns are added outside the diagram.
+let seam_allowance = 1cm
 
 # Method value; the text says to increase it for an erect figure and reduce it
 # for a stooping figure (posture rule is an SME open item).
@@ -78,7 +84,12 @@ piece front "Front - pleated pants (prototype)" quantity 2 mirror pair
   line p23a p22
   line p22 p20
   curve p20 p21 start left
+  allowance p21 p17 seam_allowance included
+  allowance p17 p18 hem_inturn added
+  allowance p18 p21 seam_allowance included
   internal crease p20 p14
+  mark pocket_top p8 back 3cm
+  mark pocket_bottom p8 back 3cm + seat / 6
   notch pleat_1_fold p20
   notch pleat_1_edge p22
   notch pleat_2_a p23a
@@ -96,6 +107,9 @@ piece back "Back - pleated pants (prototype)" quantity 2 mirror pair
   curve p16 p34 start along p18 p16
   line p34 p35
   line p35 p32
+  allowance p32 p29 seam_allowance included
+  allowance p29 p18 hem_inturn added
+  allowance p18 p32 seam_allowance included
   dart back_dart p35 p36
   grain p14 p20 fixed
 end

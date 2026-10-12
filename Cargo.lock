@@ -2262,6 +2262,7 @@ dependencies = [
  "pattern_domain",
  "pattern_draft",
  "pattern_generation",
+ "pattern_geometry",
  "pattern_interchange",
  "pattern_mtm",
  "pattern_pattx",

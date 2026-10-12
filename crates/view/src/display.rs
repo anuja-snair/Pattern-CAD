@@ -54,6 +54,9 @@ pub struct DisplayPiece {
     pub anchors: Vec<DisplayAnchor>,
     pub features: Vec<DisplayFeature>,
     pub grain: [Pt; 2],
+    /// Derived cutting line (closed), when the piece carries seam allowances (ADR-0003).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cut_line: Option<Vec<Pt>>,
     /// IDs that could not be projected (dangling references); shown, never hidden.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub unresolved: Vec<String>,
@@ -146,6 +149,17 @@ fn project_piece(piece: &PatternPiece, tol: &ToleranceProfile) -> DisplayPiece {
     ];
     include(V2::from(piece.grain.start));
     include(V2::from(piece.grain.end));
+    let cut_line = match pattern_geometry::offset::cut_line(piece, tol) {
+        Ok(Some(c)) => {
+            c.iter().for_each(|p| include(*p));
+            Some(c.into_iter().map(pt).collect())
+        }
+        Ok(None) => None,
+        Err(_) => {
+            unresolved.push(format!("cut_line:{}", piece.sew_perimeter.loop_id));
+            None
+        }
+    };
     let bounds = bb.map_or([0.0; 4], |b| bb_arr(&b));
     DisplayPiece {
         piece_id: piece.piece_id.to_string(),
@@ -156,6 +170,7 @@ fn project_piece(piece: &PatternPiece, tol: &ToleranceProfile) -> DisplayPiece {
         anchors,
         features,
         grain,
+        cut_line,
         unresolved,
     }
 }

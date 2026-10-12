@@ -68,8 +68,8 @@ fn prototype_is_deterministic() {
     assert_eq!(a.pattx, b.pattx);
 }
 
-/// Every measurement varied by ±10 % (singly and together) and both parameter
-/// range ends: the geometry stays valid (no self-intersection, closed loops).
+/// Every measurement varied by ±10 % (singly and together) and every parameter
+/// range end: the geometry stays valid (no self-intersection, closed loops).
 /// This is a robustness check of the encoding, not a fit claim.
 #[test]
 fn prototype_stays_valid_over_varied_inputs() {
@@ -93,6 +93,11 @@ fn prototype_stays_valid_over_varied_inputs() {
         c.params_mm.insert("back_rise_extension".into(), rise);
         cases.push(c);
     }
+    for hem in [50.0, 90.0] {
+        let mut c = base.clone();
+        c.params_mm.insert("hem_inturn".into(), hem);
+        cases.push(c);
+    }
     let src = String::from_utf8(source()).unwrap();
     for (i, c) in cases.iter().enumerate() {
         let (_, report) = pattern_draft::run(&src, c, &pattern_draft::Identity::default())
@@ -112,6 +117,15 @@ fn prototype_exports_to_dxf_with_round_trip() {
     let (dxf, report) = pattern_cli::dxf_export(&out.pattx).unwrap();
     assert!(report.passed);
     assert!(!dxf.is_empty());
+    // Both pieces carry a cutting line on PCAD_CUT, and it survives the re-read.
+    let cut_checks: Vec<_> = report
+        .checks
+        .iter()
+        .filter(|c| c.check == "cut_line")
+        .collect();
+    assert_eq!(cut_checks.len(), 2);
+    assert!(cut_checks.iter().all(|c| c.ok && c.actual == "1"));
+    assert!(String::from_utf8_lossy(&dxf).contains("PCAD_CUT"));
 }
 
 #[test]

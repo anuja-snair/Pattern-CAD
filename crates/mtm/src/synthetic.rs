@@ -217,6 +217,7 @@ fn mock_piece(
             orientation: Orientation::CounterClockwise,
             closure_tolerance: ToleranceProfile::synthetic_dev().reference(),
         },
+        seam_allowances: vec![],
         features,
         grain: GrainDefinition {
             start: p2(dx + 130.0, 100.0),

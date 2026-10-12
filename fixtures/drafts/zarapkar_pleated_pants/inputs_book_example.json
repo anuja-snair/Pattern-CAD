@@ -10,6 +10,7 @@
   },
   "params_mm": {
     "back_fork_extension": 57.5,
-    "back_rise_extension": 32.5
+    "back_rise_extension": 32.5,
+    "hem_inturn": 70
   }
 }

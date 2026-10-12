@@ -15,7 +15,10 @@
     "fixtures/contracts/body-profile/invalid/smuggled_field.json": "f3c6a73df744dc883844fb9bc2922c8b2ff7151c45cb249356b64b6507337bda",
     "fixtures/contracts/body-profile/invalid/zero_value.json": "bd248f362a77cfb00f1018e7c1348d512a5479570003b3a65d687b0cca854b54",
     "fixtures/contracts/body-profile/valid/synthetic_confirmed.json": "3a23c5f1794cdb0232cdfda93ba9ade39dfde17cbaca16a1eefb253d85c6236b",
+    "fixtures/contracts/cgdm-pattern-piece-0.1/invalid/negative_seam_allowance.json": "4c9bd1c8cfa601d3ed318e99073a9f07f8b50c8083cc33480a5905a9e2ba06c5",
+    "fixtures/contracts/cgdm-pattern-piece-0.1/invalid/unknown_seam_allowance_field.json": "57e0748a78b76bf505e3b96b91dca0548171902d31177f4db583653c8e6207e0",
     "fixtures/contracts/cgdm-pattern-piece-0.1/valid/synthetic_piece.json": "55ba7403112eb719f944eb38b23f212781b00bfe1d4bc4e57fc9fbf6b4b75820",
+    "fixtures/contracts/cgdm-pattern-piece-0.1/valid/synthetic_piece_with_seam_allowances.json": "ea5f7991c4e813d63325894b4a399f6e12ede5217229dae752732047f30607d9",
     "fixtures/contracts/cgdm-pattern-project-0.1/invalid/pixel_coordinate.json": "a7567426af3a9a025baab1b206bc8bada14dcc4e83a8d91ac67f3c25384cf042",
     "fixtures/contracts/cgdm-pattern-project-0.1/invalid/unknown_restriction.json": "03419aea614d3994b7203eb9a22105e467fa7ccf205766d871c3ba3146842a23",
     "fixtures/contracts/cgdm-pattern-project-0.1/invalid/unsupported_segment_type.json": "0566d818a7a737e9fc0a0f0d74a5e275d50c154e5cc28d0e0f50dca60306805c",
@@ -32,12 +35,12 @@
     "fixtures/contracts/tolerance-profile/invalid/self_approved_pixels.json": "66dd5dc31b3a5c5f19104906926fb1093e529ad70f4e4dda35e0a16861dc42e0",
     "fixtures/contracts/tolerance-profile/invalid/zero_closure.json": "d9801bc27487fe0ab85bcf190052fd2ec8caca6310d25d3eed1ce490287d44c3",
     "fixtures/contracts/tolerance-profile/valid/synthetic_dev_v1.json": "fe0a07ec5035f3595ea3b9155adadec9b888a840b6316b09fa349cb6683a0fac",
-    "fixtures/drafts/zarapkar_pleated_pants/README.md": "3ff7c4cdb9bfd01d85388411d7e6301ce115ae6ff417b1a57ef0a2a950bee571",
-    "fixtures/drafts/zarapkar_pleated_pants/expected/pleated_pants.pattx": "ca26fa9efe62b1e44bee4416f96e65a491a084b524889463d3144815692aaf8d",
-    "fixtures/drafts/zarapkar_pleated_pants/expected/preview.svg": "d61e8c98ce27412a388f1b7ce33397c62bf5dd8ea2251888c725ab07dcde2301",
-    "fixtures/drafts/zarapkar_pleated_pants/expected/report.json": "e2d8b05dd42a62924f9bc7eec97dc388d66339884f9293855a0143c4c1ab41bf",
-    "fixtures/drafts/zarapkar_pleated_pants/inputs_book_example.json": "c89209d956c53e48ea98a9780a38c9a9e37846b245649d462082853fd9c6cdaf",
-    "fixtures/drafts/zarapkar_pleated_pants/pleated_pants.draft": "e8cfe2a7bd83242147f80f0abadb8ccdfea365479107de38e6e5ef538f882113",
+    "fixtures/drafts/zarapkar_pleated_pants/README.md": "f8234acca0bc33ec8f991454a454d7a2fb0dbbc3c9a97d48b93e3c7879a02db0",
+    "fixtures/drafts/zarapkar_pleated_pants/expected/pleated_pants.pattx": "1724e5effa1d68b1c838fb72f5f2e4515d309d40a0b0805be60340f4f58db94f",
+    "fixtures/drafts/zarapkar_pleated_pants/expected/preview.svg": "8b2cf970f47115eff0f3bbcd2df17a05971024decc5307b63362fdecc1682a9d",
+    "fixtures/drafts/zarapkar_pleated_pants/expected/report.json": "c4b81cbfea07ed70ab2f37921840400c2d46ca6fd6db86e6f215943cb331cb6d",
+    "fixtures/drafts/zarapkar_pleated_pants/inputs_book_example.json": "3fb633bffd2b7a4191ca71c6a63838e6eec857f676de6ac37f8d9c75c0a1c327",
+    "fixtures/drafts/zarapkar_pleated_pants/pleated_pants.draft": "ecfcace544726aede6f8f620d22aa16ab71ae055f687e3909ba577e1436b2992",
     "fixtures/interchange/mock_trouser_pcad_neutral.dxf": "0ef2cfd85c37e0774423c7d5c4ef055b666636c4eee3f089d0a2152ed706820f",
     "fixtures/interchange/mock_trouser_round_trip.json": "8b0742da98bbfdcb05aa2a38ec7fcaf5e39fcc0a35fbd879ed30680d473f9fc5",
     "fixtures/mock_trouser/README.md": "1382462c2d2ef7cbd1b7e090cba5c642e9b68fb69e064cfed3e4df378a69fe73",
@@ -60,6 +63,6 @@
     "fixtures/mock_trouser/style_spec.json": "a557398f96da2244815bdc7b6aab66e2c24de6bce05dc5b0b628eb095713f6e2",
     "fixtures/view/mock_trouser_display_list.json": "97f07d6835d3ded80bafaf820a0717a87bd505b00b88638123515b90578ad28a",
     "fixtures/view/viewport_golden.json": "9e96247ebf44ea14e8200de3dae9c872adac0226cf86da6a563c55c20fb77003",
-    "fixtures/view/zarapkar_prototype_display_list.json": "9fc53a460d72b27457d01d0a90e0f82e3ba7aa7aa73976cbd80ea1ac199c301c"
+    "fixtures/view/zarapkar_prototype_display_list.json": "b212798600b05a9450b117c1d39ec481be5352ef24d40b4c08ef68dbdaf6f914"
   }
 }

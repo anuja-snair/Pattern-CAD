@@ -160,8 +160,30 @@ fn geometry_finding(piece: &PatternPiece, e: &GeometryError) -> Finding {
 }
 
 fn piece_findings(piece: &PatternPiece, tol: &ToleranceProfile, out: &mut Vec<Finding>) {
-    for e in validate_loop(piece, &piece.sew_perimeter, tol) {
+    let loop_errors = validate_loop(piece, &piece.sew_perimeter, tol);
+    let loop_ok = loop_errors.is_empty();
+    for e in loop_errors {
         out.push(geometry_finding(piece, &e));
+    }
+    // Derived cutting line (ADR-0003): only meaningful on a valid sewing line.
+    if loop_ok {
+        let cut = pattern_geometry::offset::cut_line(piece, tol).and_then(|c| {
+            c.map(|c| pattern_geometry::offset::polygon_self_intersects(&c))
+                .transpose()
+        });
+        match cut {
+            Ok(Some(true)) => out.push(Finding {
+                rule_id: "M1.CUT_LINE.SELF_INTERSECTION",
+                severity: Severity::Error,
+                blocks: Some(ValidationLevel::Reviewable),
+                piece_id: Some(piece.piece_id.to_string()),
+                affected_ids: vec![piece.sew_perimeter.loop_id.to_string()],
+                message: "the cutting line derived from the seam allowances crosses itself".into(),
+                operator_action: "Reduce the seam allowance where the cutting line folds over (tight inward curves or sharp corners).",
+            }),
+            Ok(_) => {}
+            Err(e) => out.push(geometry_finding(piece, &e)),
+        }
     }
     let g = &piece.grain;
     let grain_len = (V2::from(g.end) - V2::from(g.start)).norm();
@@ -276,6 +298,59 @@ mod tests {
             .iter()
             .any(|f| f.rule_id == "M1.RESTRICTION.SYNTHETIC"));
         assert_eq!(r.blocking(ValidationLevel::ProductionCandidate).count(), 0);
+    }
+
+    fn with_allowance(p: &mut PatternProject, w: f64) {
+        for piece in &mut p.pieces {
+            piece.seam_allowances = piece
+                .sew_perimeter
+                .segment_ids
+                .iter()
+                .map(|s| pattern_domain::SeamAllowance {
+                    segment_id: *s,
+                    width_mm: w,
+                })
+                .collect();
+            piece.normalise();
+            piece.check_integrity().unwrap();
+        }
+    }
+
+    #[test]
+    fn seam_allowances_produce_a_valid_enclosing_cut_line() {
+        let mut p = Fx::new("val-sa").project();
+        with_allowance(&mut p, 10.0);
+        let r = validate_project(&p, &tol());
+        assert_eq!(
+            r.achieved_level,
+            ValidationLevel::ProductionCandidate,
+            "{:?}",
+            r.findings
+        );
+        let piece = &p.pieces[0];
+        let cut = pattern_geometry::offset::cut_line(piece, &tol())
+            .unwrap()
+            .unwrap();
+        let sew = pattern_geometry::loops::loop_signed_area(piece, &piece.sew_perimeter, &tol())
+            .unwrap()
+            .abs();
+        let cut_area = pattern_geometry::offset::polygon_area(&cut);
+        // Outward offset of a convex-ish 300 x 1000 panel by 10 mm adds roughly perimeter x 10.
+        assert!(
+            cut_area > sew + 20_000.0 && cut_area < sew + 30_000.0,
+            "{sew} {cut_area}"
+        );
+        // Zero allowance reproduces the sewing line area.
+        with_allowance(&mut p, 0.0);
+        let cut0 = pattern_geometry::offset::cut_line(&p.pieces[0], &tol())
+            .unwrap()
+            .unwrap();
+        assert!((pattern_geometry::offset::polygon_area(&cut0) - sew).abs() < 50.0);
+        // No allowances: no cut line.
+        let q = Fx::new("val-sa").project();
+        assert!(pattern_geometry::offset::cut_line(&q.pieces[0], &tol())
+            .unwrap()
+            .is_none());
     }
 
     #[test]

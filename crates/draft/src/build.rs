@@ -1,16 +1,20 @@
 //! Turn an evaluated draft into a CGDM project plus a geometry-only report.
 
 use crate::eval::{axis_vec, env_from, Evaluated};
-use crate::lang::{Dir, Draft, Edge, GrainPolicy, Mirror, PieceDef};
+use crate::lang::{AllowanceKind, Dir, Draft, Edge, GrainPolicy, MarkDef, Mirror, PieceDef};
 use crate::DraftError;
 use pattern_domain::*;
-use pattern_geometry::loops::loop_signed_area;
+use pattern_geometry::loops::{loop_signed_area, polygon_signed_area};
 use pattern_geometry::{Curve, V2};
 use pattern_validation::{validate_project, ValidationLevel};
 use serde::Serialize;
 use std::collections::BTreeMap;
 
 pub const REPORT_SCHEMA: &str = "pattern-draft-report/0.1";
+/// Sub-curves examined on each side of a corner when trimming inset edges.
+pub const MAX_JOIN_SEARCH: usize = 16;
+/// Largest sewing-line segment count per piece after offsetting.
+pub const MAX_OUTLINE_SEGMENTS: usize = 4_000;
 pub const ENGINE_VERSION: &str = concat!("pattern_draft/", env!("CARGO_PKG_VERSION"));
 /// The only status the runtime accepts until the Phase 2 approval path exists.
 pub const STATUS_INTERNAL_PROTOTYPE: &str = "internal_prototype";
@@ -30,14 +34,23 @@ pub struct EdgeRow {
     pub to: String,
     pub kind: &'static str,
     pub length_mm: f64,
+    /// Seam allowance outside this sewing-line edge (when the piece declares allowances).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub allowance_mm: Option<f64>,
 }
 
 #[derive(Debug, Clone, Serialize, PartialEq)]
 pub struct PieceRow {
     pub code: String,
     pub name: String,
+    /// Sewing-line perimeter and area.
     pub perimeter_mm: f64,
     pub area_mm2: f64,
+    /// Derived cutting line (when the piece declares allowances).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cut_perimeter_mm: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cut_area_mm2: Option<f64>,
     pub edges: Vec<EdgeRow>,
 }
 
@@ -63,6 +76,9 @@ pub struct DraftReport {
     pub points: Vec<PointRow>,
     pub pieces: Vec<PieceRow>,
     pub measures: Vec<MeasureRow>,
+    /// Largest deviation (mm) of a fitted sewing-line offset from the exact offset;
+    /// bounded by the profile's flattening deviation.
+    pub allowance_offset_max_error_mm: f64,
     /// Open questions the draft leaves to a Pattern SME (e.g. unspecified dart widths).
     pub open_items: Vec<String>,
     pub validation_level: ValidationLevel,
@@ -141,6 +157,21 @@ struct PieceBuilder<'a> {
 }
 
 impl PieceBuilder<'_> {
+    /// Outline anchor at an explicit (possibly offset) position.
+    fn anchor_at(&mut self, line: usize, name: &str, p: V2) -> Result<AnchorId, DraftError> {
+        if let Some(id) = self.by_name.get(name) {
+            return Ok(*id);
+        }
+        let id = AnchorId::generate(self.ids);
+        self.anchors.push(Anchor {
+            anchor_id: id,
+            kind: AnchorKind::Vertex,
+            semantic_code: Some(name.to_string()),
+            position: pt(line, p)?,
+        });
+        self.by_name.insert(name.to_string(), id);
+        Ok(id)
+    }
     fn anchor(
         &mut self,
         line: usize,
@@ -225,6 +256,382 @@ fn dir_vec(
 struct BuiltPiece {
     piece: PatternPiece,
     open_items: Vec<String>,
+    offset_error: f64,
+}
+
+/// One outline segment between two named points.
+#[derive(Debug, Clone)]
+struct OutlineSeg {
+    line: usize,
+    from: String,
+    to: String,
+    curve: Curve,
+}
+
+/// A final sew-perimeter segment with its cut allowance (if allowances are declared).
+#[derive(Debug, Clone)]
+struct FinalSeg {
+    line: usize,
+    from: String,
+    to: String,
+    curve: Curve,
+    cut_width: Option<f64>,
+}
+
+fn point_of(points: &BTreeMap<String, V2>, line: usize, n: &str) -> Result<V2, DraftError> {
+    points.get(n).copied().ok_or_else(|| DraftError::Reference {
+        line,
+        message: format!("point '{n}' is not defined"),
+    })
+}
+
+fn signed_area(segs: &[OutlineSeg], tol: &ToleranceProfile) -> f64 {
+    let mut pts = Vec::new();
+    for s in segs {
+        let f = s.curve.flatten(tol);
+        pts.extend_from_slice(&f[..f.len() - 1]);
+    }
+    polygon_signed_area(&pts)
+}
+
+fn move_start(c: &mut Curve, to: V2) {
+    match c {
+        Curve::Line([a, _]) => *a = to,
+        Curve::Cubic([a, c1, _, _]) => {
+            let d = to - *a;
+            *a = to;
+            *c1 = *c1 + d;
+        }
+    }
+}
+
+fn move_end(c: &mut Curve, to: V2) {
+    match c {
+        Curve::Line([_, b]) => *b = to,
+        Curve::Cubic([_, _, c2, b]) => {
+            let d = to - *b;
+            *b = to;
+            *c2 = *c2 + d;
+        }
+    }
+}
+
+/// Assign allowances to outline segments, offset `included` ones inward to the
+/// sewing line, and re-join neighbours at corners. Without allowance statements
+/// the drafted outline is returned unchanged (no cut widths).
+fn apply_allowances(
+    def: &PieceDef,
+    drafted: &[OutlineSeg],
+    tol: &ToleranceProfile,
+) -> Result<(Vec<FinalSeg>, f64), DraftError> {
+    let rerr = |line: usize, m: String| DraftError::Reference { line, message: m };
+    if def.allowances.is_empty() {
+        return Ok((
+            drafted
+                .iter()
+                .map(|d| FinalSeg {
+                    line: d.line,
+                    from: d.from.clone(),
+                    to: d.to.clone(),
+                    curve: d.curve,
+                    cut_width: None,
+                })
+                .collect(),
+            0.0,
+        ));
+    }
+    let n = drafted.len();
+    let mut assigned: Vec<Option<(f64, AllowanceKind)>> = vec![None; n];
+    for a in &def.allowances {
+        let w = a.width_mm.expect("evaluated");
+        let start = drafted
+            .iter()
+            .position(|d| d.from == a.from)
+            .ok_or_else(|| {
+                rerr(
+                    a.line,
+                    format!(
+                        "allowance: '{}' does not start an outline edge of '{}'",
+                        a.from, def.code
+                    ),
+                )
+            })?;
+        let mut k = start;
+        loop {
+            if assigned[k].is_some() {
+                return Err(rerr(
+                    a.line,
+                    format!(
+                        "allowance: edge {} → {} already has an allowance",
+                        drafted[k].from, drafted[k].to
+                    ),
+                ));
+            }
+            assigned[k] = Some((w, a.kind));
+            if drafted[k].to == a.to {
+                break;
+            }
+            k = (k + 1) % n;
+            if k == start {
+                return Err(rerr(
+                    a.line,
+                    format!(
+                        "allowance: '{}' is not on the outline of '{}'",
+                        a.to, def.code
+                    ),
+                ));
+            }
+        }
+    }
+    if let Some(k) = assigned.iter().position(Option::is_none) {
+        return Err(rerr(
+            def.line,
+            format!(
+                "piece '{}': edge {} → {} has no allowance (every edge needs one when any is declared; 0mm is allowed)",
+                def.code, drafted[k].from, drafted[k].to
+            ),
+        ));
+    }
+    // An inset must leave a piece: refuse allowances wider than half the piece.
+    let mut lo = V2::new(f64::INFINITY, f64::INFINITY);
+    let mut hi = V2::new(f64::NEG_INFINITY, f64::NEG_INFINITY);
+    for d in drafted {
+        for q in d.curve.control_points() {
+            lo = V2::new(lo.x.min(q.x), lo.y.min(q.y));
+            hi = V2::new(hi.x.max(q.x), hi.y.max(q.y));
+        }
+    }
+    let span = (hi.x - lo.x).min(hi.y - lo.y);
+    for a in &def.allowances {
+        if a.kind == AllowanceKind::Included && 2.0 * a.width_mm.expect("evaluated") >= span {
+            return Err(DraftError::Evaluation {
+                line: a.line,
+                message: format!("allowance is wider than half of piece '{}'", def.code),
+            });
+        }
+    }
+    // Inward = left of travel for a counter-clockwise outline.
+    let inward = if signed_area(drafted, tol) >= 0.0 {
+        1.0
+    } else {
+        -1.0
+    };
+    let mut max_err = 0.0_f64;
+    let mut groups: Vec<Vec<FinalSeg>> = Vec::with_capacity(n);
+    let mut insets: Vec<f64> = Vec::with_capacity(n);
+    for (d, a) in drafted.iter().zip(&assigned) {
+        let (w, kind) = a.expect("checked");
+        let inset = if kind == AllowanceKind::Included {
+            w
+        } else {
+            0.0
+        };
+        insets.push(inset);
+        let (parts, err) = if inset == 0.0 {
+            (vec![d.curve], 0.0)
+        } else {
+            pattern_geometry::offset::offset_curve(&d.curve, inward * inset, tol).map_err(|e| {
+                DraftError::Evaluation {
+                    line: d.line,
+                    message: format!("offset {} → {}: {e}", d.from, d.to),
+                }
+            })?
+        };
+        max_err = max_err.max(err);
+        let k = parts.len();
+        let name = |i: usize| -> String {
+            if i == 0 {
+                d.from.clone()
+            } else if i == k {
+                d.to.clone()
+            } else {
+                format!("{}_s{i}", d.from)
+            }
+        };
+        groups.push(
+            parts
+                .into_iter()
+                .enumerate()
+                .map(|(i, c)| FinalSeg {
+                    line: d.line,
+                    from: name(i),
+                    to: name(i + 1),
+                    curve: c,
+                    cut_width: Some(w),
+                })
+                .collect(),
+        );
+    }
+    // Re-join consecutive groups at each outline vertex: trim where the inset
+    // curves overlap (convex corners), extend along the tangents where they gap.
+    for g in 0..n {
+        let h = (g + 1) % n;
+        let vertex = drafted[h].from.clone();
+        let join_err = |m: &str| DraftError::Evaluation {
+            line: drafted[h].line,
+            message: format!("allowance: cannot join the sewing line at '{vertex}' ({m})"),
+        };
+        let ea = groups[g].last().expect("non-empty").curve.end();
+        let sb = groups[h][0].curve.start();
+        if (ea - sb).norm() <= tol.point_coincidence_mm {
+            let m = (ea + sb) * 0.5;
+            move_end(&mut groups[g].last_mut().expect("non-empty").curve, m);
+            move_start(&mut groups[h][0].curve, m);
+            continue;
+        }
+        // Overlap: search the incoming chain backwards and the outgoing chain forwards.
+        let mut cut: Option<(usize, usize, f64, f64, V2)> = None;
+        let (gl, hl) = (groups[g].len(), groups[h].len());
+        'search: for i in (gl.saturating_sub(MAX_JOIN_SEARCH)..gl).rev() {
+            for j in 0..hl.min(MAX_JOIN_SEARCH) {
+                if let Some((ta, tb, x)) = pattern_geometry::offset::curve_crossing(
+                    &groups[g][i].curve,
+                    &groups[h][j].curve,
+                )
+                .map_err(|e| join_err(&e.to_string()))?
+                {
+                    cut = Some((i, j, ta, tb, x));
+                    break 'search;
+                }
+            }
+        }
+        if let Some((i, j, ta, tb, x)) = cut {
+            let end_name = groups[g].last().expect("non-empty").to.clone();
+            let start_name = groups[h][0].from.clone();
+            groups[g].truncate(i + 1);
+            groups[h].drain(..j);
+            let last = groups[g].last_mut().expect("non-empty");
+            let (keep, _) = last.curve.split(ta).map_err(|e| join_err(&e.to_string()))?;
+            last.curve = keep;
+            last.to = end_name;
+            move_end(&mut last.curve, x);
+            let first = &mut groups[h][0];
+            let (_, keep) = first
+                .curve
+                .split(tb)
+                .map_err(|e| join_err(&e.to_string()))?;
+            first.curve = keep;
+            first.from = start_name;
+            move_start(&mut first.curve, x);
+            continue;
+        }
+        // Gap: extend both along their end tangents to where they meet.
+        let ta = groups[g]
+            .last()
+            .expect("non-empty")
+            .curve
+            .tangent(1.0, tol)
+            .map_err(|e| join_err(&e.to_string()))?;
+        let tb = groups[h][0]
+            .curve
+            .tangent(0.0, tol)
+            .map_err(|e| join_err(&e.to_string()))?;
+        let x = pattern_geometry::offset::line_intersection(ea, ta, sb, tb, tol).ok_or_else(|| {
+            join_err("the allowance changes across a smooth join; give both sides the same allowance or make it a corner")
+        })?;
+        // A join may slide each end along its tangent by at most the mitre reach.
+        let reach =
+            pattern_geometry::offset::MITER_LIMIT * insets[g].max(insets[h]) + tol.loop_closure_mm;
+        if (x - ea).norm() > reach || (x - sb).norm() > reach {
+            return Err(join_err(
+                "the inset edges meet too far from the corner; reduce the allowance",
+            ));
+        }
+        move_end(&mut groups[g].last_mut().expect("non-empty").curve, x);
+        move_start(&mut groups[h][0].curve, x);
+    }
+    if groups.iter().map(Vec::len).sum::<usize>() > MAX_OUTLINE_SEGMENTS {
+        return Err(DraftError::Budget(format!(
+            "piece '{}' needs too many outline segments",
+            def.code
+        )));
+    }
+    for f in groups.iter().flatten() {
+        if f.from.len() > 64 {
+            return Err(rerr(
+                f.line,
+                format!(
+                    "generated point name '{}' is longer than 64 characters",
+                    f.from
+                ),
+            ));
+        }
+    }
+    Ok((groups.into_iter().flatten().collect(), max_err))
+}
+
+/// Position of a `mark`: `distance` along the sewing line from point `at`,
+/// forward (loop order) or back.
+fn mark_position(
+    finals: &[FinalSeg],
+    curves: &[(SegmentId, Curve)],
+    m: &MarkDef,
+    tol: &ToleranceProfile,
+) -> Result<AnchorRef, DraftError> {
+    let rerr = |msg: String| DraftError::Reference {
+        line: m.line,
+        message: msg,
+    };
+    let geo = |e: pattern_geometry::GeometryError| DraftError::Evaluation {
+        line: m.line,
+        message: e.to_string(),
+    };
+    let n = finals.len();
+    let d = m.distance_mm.expect("evaluated");
+    let lens: Vec<f64> = curves
+        .iter()
+        .map(|(_, c)| c.length(tol))
+        .collect::<Result<_, _>>()
+        .map_err(geo)?;
+    let total: f64 = lens.iter().sum();
+    if d > total {
+        return Err(rerr(format!(
+            "mark '{}' is further than the outline length",
+            m.code
+        )));
+    }
+    let mut remaining = d;
+    if m.forward {
+        let mut k = finals.iter().position(|f| f.from == m.at).ok_or_else(|| {
+            rerr(format!(
+                "mark '{}': '{}' is not an outline point",
+                m.code, m.at
+            ))
+        })?;
+        for _ in 0..=n {
+            if remaining <= lens[k] {
+                let t = curves[k].1.param_at_length(remaining, tol).map_err(geo)?;
+                return Ok(AnchorRef::SegmentParameter {
+                    segment_id: curves[k].0,
+                    t,
+                });
+            }
+            remaining -= lens[k];
+            k = (k + 1) % n;
+        }
+    } else {
+        let mut k = finals.iter().position(|f| f.to == m.at).ok_or_else(|| {
+            rerr(format!(
+                "mark '{}': '{}' is not an outline point",
+                m.code, m.at
+            ))
+        })?;
+        for _ in 0..=n {
+            if remaining <= lens[k] {
+                let t = curves[k]
+                    .1
+                    .param_at_length(lens[k] - remaining, tol)
+                    .map_err(geo)?;
+                return Ok(AnchorRef::SegmentParameter {
+                    segment_id: curves[k].0,
+                    t,
+                });
+            }
+            remaining -= lens[k];
+            k = (k + n - 1) % n;
+        }
+    }
+    Err(rerr(format!("mark '{}' could not be placed", m.code)))
 }
 
 fn build_piece(
@@ -260,20 +667,19 @@ fn build_piece(
             ));
         }
     }
-    let mut b = PieceBuilder {
-        ids,
-        points,
-        anchors: vec![],
-        by_name: BTreeMap::new(),
-        segments: vec![],
-    };
-    let piece_id = PieceId::generate(b.ids);
-    let revision_id = RevisionId::generate(b.ids);
-    let mut loop_ids = Vec::new();
+    // 1. Drafted outline as curves, in loop order.
+    let mut drafted: Vec<OutlineSeg> = Vec::new();
     for (l, e) in &def.outline {
         match e {
             Edge::Line(a, c) => {
-                loop_ids.push(b.segment(*l, a, c, SegmentRole::Perimeter, SegmentGeometry::Line)?)
+                let pa = point_of(points, *l, a)?;
+                let pc = point_of(points, *l, c)?;
+                drafted.push(OutlineSeg {
+                    line: *l,
+                    from: a.clone(),
+                    to: c.clone(),
+                    curve: Curve::Line([pa, pc]),
+                });
             }
             Edge::Curve {
                 points: names,
@@ -282,12 +688,7 @@ fn build_piece(
             } => {
                 let pts: Vec<V2> = names
                     .iter()
-                    .map(|n| {
-                        points
-                            .get(n)
-                            .copied()
-                            .ok_or_else(|| rerr(*l, format!("point '{n}' is not defined")))
-                    })
+                    .map(|n| point_of(points, *l, n))
                     .collect::<Result<_, _>>()?;
                 let s = start
                     .as_ref()
@@ -303,20 +704,67 @@ fn build_piece(
                 })?;
                 for i in 0..pts.len() - 1 {
                     let h = (pts[i + 1] - pts[i]).norm() / 3.0;
-                    let geometry = SegmentGeometry::CubicBezier {
-                        control_1: pt(*l, pts[i] + tg[i] * h)?,
-                        control_2: pt(*l, pts[i + 1] - tg[i + 1] * h)?,
-                    };
-                    loop_ids.push(b.segment(
-                        *l,
-                        &names[i],
-                        &names[i + 1],
-                        SegmentRole::Perimeter,
-                        geometry,
-                    )?);
+                    drafted.push(OutlineSeg {
+                        line: *l,
+                        from: names[i].clone(),
+                        to: names[i + 1].clone(),
+                        curve: Curve::Cubic([
+                            pts[i],
+                            pts[i] + tg[i] * h,
+                            pts[i + 1] - tg[i + 1] * h,
+                            pts[i + 1],
+                        ]),
+                    });
                 }
             }
         }
+    }
+    for d in &drafted {
+        if d.from == d.to {
+            return Err(rerr(d.line, format!("segment from '{}' to itself", d.from)));
+        }
+    }
+    // 2. Seam allowances: sewing line + cut widths (ADR-0003).
+    let (finals, offset_error) = apply_allowances(def, &drafted, tol)?;
+    // 3. Anchors and segments.
+    let mut b = PieceBuilder {
+        ids,
+        points,
+        anchors: vec![],
+        by_name: BTreeMap::new(),
+        segments: vec![],
+    };
+    let piece_id = PieceId::generate(b.ids);
+    let revision_id = RevisionId::generate(b.ids);
+    let mut loop_ids = Vec::new();
+    let mut seam_allowances = Vec::new();
+    let mut loop_curves: Vec<(SegmentId, Curve)> = Vec::new();
+    for f in &finals {
+        let s = b.anchor_at(f.line, &f.from, f.curve.start())?;
+        let e = b.anchor_at(f.line, &f.to, f.curve.end())?;
+        let geometry = match f.curve {
+            Curve::Line(_) => SegmentGeometry::Line,
+            Curve::Cubic([_, c1, c2, _]) => SegmentGeometry::CubicBezier {
+                control_1: pt(f.line, c1)?,
+                control_2: pt(f.line, c2)?,
+            },
+        };
+        let id = SegmentId::generate(b.ids);
+        b.segments.push(CurveSegment {
+            segment_id: id,
+            role: SegmentRole::Perimeter,
+            start_anchor: s,
+            end_anchor: e,
+            geometry,
+        });
+        if let Some(w) = f.cut_width {
+            seam_allowances.push(SeamAllowance {
+                segment_id: id,
+                width_mm: w,
+            });
+        }
+        loop_ids.push(id);
+        loop_curves.push((id, f.curve));
     }
     let mut features = Vec::new();
     let mut open_items = Vec::new();
@@ -377,6 +825,17 @@ fn build_piece(
             anchor: AnchorRef::Anchor {
                 anchor_id: b.by_name[a],
             },
+            segment_ids: vec![],
+            attributes: BTreeMap::new(),
+        });
+    }
+    for m in &def.marks {
+        let anchor = mark_position(&finals, &loop_curves, m, tol)?;
+        features.push(PatternFeature {
+            feature_id: FeatureId::generate(b.ids),
+            kind: FeatureKind::Notch,
+            semantic_code: m.code.clone(),
+            anchor,
             segment_ids: vec![],
             attributes: BTreeMap::new(),
         });
@@ -443,6 +902,7 @@ fn build_piece(
             orientation: Orientation::CounterClockwise,
             closure_tolerance: tol.reference(),
         },
+        seam_allowances,
         features,
         grain,
         annotations,
@@ -462,7 +922,11 @@ fn build_piece(
     piece
         .check_integrity()
         .map_err(|e| rerr(line, format!("piece '{}': {e}", def.code)))?;
-    Ok(BuiltPiece { piece, open_items })
+    Ok(BuiltPiece {
+        piece,
+        open_items,
+        offset_error,
+    })
 }
 
 fn piece_row(piece: &PatternPiece, tol: &ToleranceProfile) -> Result<PieceRow, DraftError> {
@@ -493,6 +957,7 @@ fn piece_row(piece: &PatternPiece, tol: &ToleranceProfile) -> Result<PieceRow, D
                 SegmentGeometry::CubicBezier { .. } => "curve",
             },
             length_mm: len,
+            allowance_mm: piece.seam_allowance(*sid),
         });
     }
     let area = loop_signed_area(piece, &piece.sew_perimeter, tol)
@@ -501,11 +966,26 @@ fn piece_row(piece: &PatternPiece, tol: &ToleranceProfile) -> Result<PieceRow, D
             message: e.to_string(),
         })?
         .abs();
+    let cut =
+        pattern_geometry::offset::cut_line(piece, tol).map_err(|e| DraftError::Evaluation {
+            line: 0,
+            message: e.to_string(),
+        })?;
+    let (cut_perimeter_mm, cut_area_mm2) = match cut {
+        Some(c) => {
+            let n = c.len();
+            let per: f64 = (0..n).map(|i| (c[(i + 1) % n] - c[i]).norm()).sum();
+            (Some(per), Some(pattern_geometry::offset::polygon_area(&c)))
+        }
+        None => (None, None),
+    };
     Ok(PieceRow {
         code: piece.piece_code.clone(),
         name: piece.name.clone(),
         perimeter_mm: perimeter,
         area_mm2: area,
+        cut_perimeter_mm,
+        cut_area_mm2,
         edges,
     })
 }
@@ -551,6 +1031,7 @@ pub fn build(
     let points: BTreeMap<String, V2> = ev.points.iter().cloned().collect();
     let mut pieces = Vec::new();
     let mut open_items = Vec::new();
+    let mut offset_error = 0.0_f64;
     for def in &ev.pieces {
         let bp = build_piece(
             &mut ids,
@@ -562,6 +1043,7 @@ pub fn build(
             tol,
         )?;
         open_items.extend(bp.open_items);
+        offset_error = offset_error.max(bp.offset_error);
         pieces.push(bp.piece);
     }
     let tenant = identity
@@ -608,6 +1090,20 @@ pub fn build(
             message: e.to_string(),
         })?;
     let validation = validate_project(&project, tol);
+    if !validation.passes(ValidationLevel::Reviewable) {
+        let mut rules: Vec<&str> = validation
+            .findings
+            .iter()
+            .filter(|f| f.blocks.is_some_and(|b| b <= ValidationLevel::Reviewable))
+            .map(|f| f.rule_id)
+            .collect();
+        rules.sort_unstable();
+        rules.dedup();
+        return Err(DraftError::Geometry(format!(
+            "the drafted pieces are not reviewable: {}",
+            rules.join(", ")
+        )));
+    }
     let mut rows = Vec::new();
     for def in &ev.pieces {
         let p = project
@@ -660,6 +1156,7 @@ pub fn build(
             .collect(),
         pieces: rows,
         measures,
+        allowance_offset_max_error_mm: offset_error,
         open_items,
         validation_level: validation.achieved_level,
         validation_findings: validation.findings.iter().map(|f| f.rule_id).collect(),

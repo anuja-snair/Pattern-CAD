@@ -6,6 +6,7 @@ use pattern_domain::{
     AnchorRef, FeatureKind, PatternPiece, PatternProject, SegmentGeometry, SegmentRole,
     ToleranceProfile,
 };
+use pattern_geometry::{offset::cut_line, Curve};
 use pattern_pattx::{open_bytes, package_bytes, PackageExtras, ReadLimits, WriteOptions};
 use std::fmt::Write as _;
 
@@ -71,6 +72,11 @@ fn piece_bounds(p: &PatternPiece) -> Bounds {
     for a in &p.anchors {
         add(a.position.x(), a.position.y());
     }
+    if let Ok(Some(cut)) = cut_line(p, &ToleranceProfile::synthetic_dev()) {
+        for q in cut {
+            add(q.x, q.y);
+        }
+    }
     for s in &p.segments {
         if let SegmentGeometry::CubicBezier {
             control_1,
@@ -82,6 +88,12 @@ fn piece_bounds(p: &PatternPiece) -> Bounds {
         }
     }
     b
+}
+
+/// Sub-points created by the engine when fitting offsets (`<point>_s<n>`).
+fn is_generated(code: Option<&str>) -> bool {
+    code.and_then(|c| c.rsplit_once("_s"))
+        .is_some_and(|(_, n)| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
 }
 
 fn esc(s: &str) -> String {
@@ -96,7 +108,17 @@ pub fn svg(project: &PatternProject, title: &str, notice: &str, labels: bool) ->
     const MARGIN: f64 = 40.0;
     const GAP: f64 = 80.0;
     const HEADER: f64 = 60.0;
-    let bounds: Vec<Bounds> = project.pieces.iter().map(piece_bounds).collect();
+    // Garment-model order (the draft's order), not ID order.
+    let mut pieces: Vec<&PatternPiece> = project.pieces.iter().collect();
+    if let Some(m) = project.garment_models.first() {
+        pieces.sort_by_key(|p| {
+            m.piece_ids
+                .iter()
+                .position(|id| *id == p.piece_id)
+                .unwrap_or(usize::MAX)
+        });
+    }
+    let bounds: Vec<Bounds> = pieces.iter().map(|p| piece_bounds(p)).collect();
     // One vertical datum for all pieces so shared construction levels line up.
     let max_y = bounds
         .iter()
@@ -119,6 +141,8 @@ pub fn svg(project: &PatternProject, title: &str, notice: &str, labels: bool) ->
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="{w:.1}mm" height="{h:.1}mm" viewBox="0 0 {w:.3} {h:.3}">
 <style>
 .outline{{fill:#f4efe6;stroke:#1d1d1f;stroke-width:1.2}}
+.cut{{fill:#f4efe6;stroke:#1d1d1f;stroke-width:1.4}}
+.sew{{fill:none;stroke:#6b6b6b;stroke-width:0.8;stroke-dasharray:6 4}}
 .internal{{fill:none;stroke:#2f6f4e;stroke-width:0.8;stroke-dasharray:8 5}}
 .dart{{fill:none;stroke:#b3261e;stroke-width:1}}
 .grain{{fill:none;stroke:#2b59c3;stroke-width:0.9}}
@@ -141,7 +165,7 @@ pub fn svg(project: &PatternProject, title: &str, notice: &str, labels: bool) ->
         title = esc(title),
         notice = esc(notice),
     );
-    for (i, p) in project.pieces.iter().enumerate() {
+    for (i, p) in pieces.iter().copied().enumerate() {
         let b = bounds[i];
         let ox = offsets[i];
         let map = |x: f64, y: f64| (x + ox, top + (max_y - y));
@@ -173,7 +197,20 @@ pub fn svg(project: &PatternProject, title: &str, notice: &str, labels: bool) ->
                 }
             }
         }
-        let _ = writeln!(s, r#"<path class="outline" d="{d}Z"/>"#);
+        match cut_line(p, &ToleranceProfile::synthetic_dev()) {
+            Ok(Some(cut)) => {
+                let mut c = String::new();
+                for (k, q) in cut.iter().enumerate() {
+                    let (x, y) = map(q.x, q.y);
+                    let _ = write!(c, "{}{x:.2} {y:.2} ", if k == 0 { "M" } else { "L" });
+                }
+                let _ = writeln!(s, r#"<path class="cut" d="{c}Z"/>"#);
+                let _ = writeln!(s, r#"<path class="sew" d="{d}Z"/>"#);
+            }
+            _ => {
+                let _ = writeln!(s, r#"<path class="outline" d="{d}Z"/>"#);
+            }
+        }
         for seg in p
             .segments
             .iter()
@@ -192,8 +229,15 @@ pub fn svg(project: &PatternProject, title: &str, notice: &str, labels: bool) ->
             );
         }
         for f in p.features.iter().filter(|f| f.kind == FeatureKind::Notch) {
-            if let AnchorRef::Anchor { anchor_id } = f.anchor {
-                let (nx, ny) = pos(anchor_id);
+            let at = match f.anchor {
+                AnchorRef::Anchor { anchor_id } => Some(pos(anchor_id)),
+                AnchorRef::SegmentParameter { segment_id, t } => p
+                    .segment(segment_id)
+                    .and_then(|seg| Curve::from_segment(p, seg).ok())
+                    .and_then(|c| c.eval(t).ok())
+                    .map(|q| map(q.x, q.y)),
+            };
+            if let Some((nx, ny)) = at {
                 let _ = writeln!(
                     s,
                     r#"<circle class="notch" cx="{nx:.2}" cy="{ny:.2}" r="3"/>"#
@@ -232,7 +276,11 @@ pub fn svg(project: &PatternProject, title: &str, notice: &str, labels: bool) ->
             head(gx1, gy1, -ux, -uy)
         );
         if labels {
-            for a in &p.anchors {
+            for a in p
+                .anchors
+                .iter()
+                .filter(|a| !is_generated(a.semantic_code.as_deref()))
+            {
                 let (ax, ay) = map(a.position.x(), a.position.y());
                 let _ = writeln!(
                     s,

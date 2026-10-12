@@ -81,6 +81,17 @@ pub struct CurveSegment {
     pub geometry: SegmentGeometry,
 }
 
+/// Seam allowance of one sew-perimeter segment (CGDM 0.1 additive field, ADR-0003).
+///
+/// The sew perimeter is the sewing line; the cut line is derived by offsetting
+/// each segment outward by `width_mm` (0 = cut on the sewing line, e.g. a fold).
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SeamAllowance {
+    pub segment_id: SegmentId,
+    pub width_mm: f64,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Orientation {
@@ -182,6 +193,10 @@ pub struct PatternPiece {
     /// Sorted by `segment_id`.
     pub segments: Vec<CurveSegment>,
     pub sew_perimeter: CurveLoop,
+    /// Optional per-segment seam allowances, sorted by `segment_id`. Empty = the
+    /// piece carries no allowance information (cut line not defined).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub seam_allowances: Vec<SeamAllowance>,
     /// Sorted by `feature_id`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub features: Vec<PatternFeature>,
@@ -246,6 +261,15 @@ impl PatternPiece {
         self.segments.sort_by_key(|s| s.segment_id);
         self.features.sort_by_key(|f| f.feature_id);
         self.annotations.sort_by_key(|a| a.annotation_id);
+        self.seam_allowances.sort_by_key(|a| a.segment_id);
+    }
+
+    /// Seam allowance width of a segment, if the piece defines allowances.
+    pub fn seam_allowance(&self, segment: SegmentId) -> Option<f64> {
+        self.seam_allowances
+            .binary_search_by_key(&segment, |a| a.segment_id)
+            .ok()
+            .map(|i| self.seam_allowances[i].width_mm)
     }
 
     fn check_ref(&self, r: &AnchorRef, owner: &str) -> Result<(), String> {
@@ -383,6 +407,32 @@ impl PatternPiece {
             check_code("annotation.key", &a.key).map_err(|e| e.to_string())?;
             self.check_ref(&a.placement, &format!("annotation {}", a.annotation_id))?;
         }
+        if !self.seam_allowances.is_empty() {
+            sorted_unique(
+                &self.seam_allowances,
+                |a| a.segment_id,
+                "seam allowance segment",
+            )?;
+            for a in &self.seam_allowances {
+                if !self.sew_perimeter.segment_ids.contains(&a.segment_id) {
+                    return Err(format!(
+                        "seam allowance references segment {} which is not on the sew perimeter",
+                        a.segment_id
+                    ));
+                }
+                if !(a.width_mm.is_finite() && a.width_mm >= 0.0) {
+                    return Err(format!(
+                        "seam allowance of segment {} must be a finite, non-negative width",
+                        a.segment_id
+                    ));
+                }
+            }
+            if self.seam_allowances.len() != self.sew_perimeter.segment_ids.len() {
+                return Err(
+                    "seam allowances must cover every sew-perimeter segment (0 is allowed)".into(),
+                );
+            }
+        }
         Ok(())
     }
 }
@@ -491,6 +541,45 @@ mod tests {
             .attributes
             .insert("depth_mm".into(), AttributeValue::Number(f64::INFINITY));
         assert!(err(&p).contains("finite"));
+    }
+
+    #[test]
+    fn seam_allowances_must_cover_the_perimeter_and_be_valid() {
+        let (_, mut p) = piece();
+        let ids = p.sew_perimeter.segment_ids.clone();
+        p.seam_allowances = ids
+            .iter()
+            .map(|s| SeamAllowance {
+                segment_id: *s,
+                width_mm: 10.0,
+            })
+            .collect();
+        p.normalise();
+        p.check_integrity().unwrap();
+        assert_eq!(p.seam_allowance(ids[0]), Some(10.0));
+        let full = p.clone();
+        p.seam_allowances.pop();
+        assert!(err(&p).contains("cover every"));
+        let mut q = full.clone();
+        q.seam_allowances[0].width_mm = -1.0;
+        assert!(err(&q).contains("non-negative"));
+        let mut q = full.clone();
+        q.seam_allowances[0].width_mm = f64::NAN;
+        assert!(err(&q).contains("non-negative"));
+        let mut q = full.clone();
+        q.seam_allowances[0].segment_id =
+            SegmentId::generate(&mut crate::ids::DeterministicIdSource::new("x"));
+        q.normalise();
+        assert!(err(&q).contains("not on the sew perimeter"));
+        // Serialised only when present; round-trips.
+        let json = serde_json::to_string(&full).unwrap();
+        assert!(json.contains("seam_allowances"));
+        let back: PatternPiece = serde_json::from_str(&json).unwrap();
+        assert_eq!(back, full);
+        let (_, plain) = piece();
+        assert!(!serde_json::to_string(&plain)
+            .unwrap()
+            .contains("seam_allowances"));
     }
 
     #[test]

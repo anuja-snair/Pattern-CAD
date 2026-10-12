@@ -340,3 +340,163 @@ fn evaluation_is_deterministic() {
     );
     assert_eq!(a.1, b.1);
 }
+
+// ---------------------------------------------------------------- allowances (SPIKE-002)
+
+fn sq_with(piece_extra: &str) -> String {
+    square("").replace(
+        "  grain a d fixed\n",
+        &format!("{piece_extra}  grain a d fixed\n"),
+    )
+}
+
+fn area_of(project: &pattern_domain::PatternProject) -> (f64, f64) {
+    let tol = pattern_domain::ToleranceProfile::synthetic_dev();
+    let p = &project.pieces[0];
+    let sew = pattern_geometry::loops::loop_signed_area(p, &p.sew_perimeter, &tol)
+        .unwrap()
+        .abs();
+    let cut = pattern_geometry::offset::cut_line(p, &tol)
+        .unwrap()
+        .unwrap();
+    (sew, pattern_geometry::offset::polygon_area(&cut))
+}
+
+#[test]
+fn included_allowance_moves_the_sewing_line_inside_the_drafted_line() {
+    let src = sq_with("  allowance a a 10mm included\n");
+    let (project, report) = run(&src, &inputs(&[("w", 100.0)], &[]), &Identity::default()).unwrap();
+    let (sew, cut) = area_of(&project);
+    assert!((sew - 6400.0).abs() < 1e-6, "{sew}");
+    assert!((cut - 10000.0).abs() < 1e-6, "{cut}");
+    assert_eq!(
+        report.pieces[0].cut_perimeter_mm.map(f64::round),
+        Some(400.0)
+    );
+    assert!(report.pieces[0]
+        .edges
+        .iter()
+        .all(|e| e.allowance_mm == Some(10.0)));
+    assert_eq!(report.validation_findings, vec!["M1.RESTRICTION.SYNTHETIC"]);
+}
+
+#[test]
+fn added_allowance_keeps_the_sewing_line_and_grows_the_cut() {
+    let src = sq_with("  allowance a c 10mm added\n  allowance c a 0mm added\n");
+    let (project, _) = run(&src, &inputs(&[("w", 100.0)], &[]), &Identity::default()).unwrap();
+    let (sew, cut) = area_of(&project);
+    assert!((sew - 10000.0).abs() < 1e-6);
+    // Two edges grow by 10 mm: 110 x 110.
+    assert!((cut - 12100.0).abs() < 1e-6, "{cut}");
+}
+
+#[test]
+fn curved_outline_offsets_within_tolerance_and_validates() {
+    let src = format!(
+        "{HEAD}input w\npoint a = origin\npoint b = a right w\npoint c = b up w\npoint d = a up w\npoint m = midpoint a b\npoint n = m down 3cm\n\
+piece panel \"Panel\" quantity 1 mirror none\n  curve a n b start down end up\n  line b c\n  line c d\n  line d a\n  allowance a a 1cm included\n  grain a d fixed\nend\n"
+    );
+    let (project, report) = run(&src, &inputs(&[("w", 100.0)], &[]), &Identity::default()).unwrap();
+    assert!(
+        report.allowance_offset_max_error_mm <= 0.01,
+        "{}",
+        report.allowance_offset_max_error_mm
+    );
+    assert_eq!(report.validation_findings, vec!["M1.RESTRICTION.SYNTHETIC"]);
+    // Every sewing-line anchor is 10 mm inside the drafted outline (here: from the square sides or the curve).
+    let tol = pattern_domain::ToleranceProfile::synthetic_dev();
+    let p = &project.pieces[0];
+    let cut = pattern_geometry::offset::cut_line(p, &tol)
+        .unwrap()
+        .unwrap();
+    for a in &p.anchors {
+        let q = pattern_geometry::V2::from(a.position);
+        let n = cut.len();
+        let d = (0..n)
+            .map(|i| {
+                let (u, v) = (cut[i], cut[(i + 1) % n]);
+                let t = ((q - u).dot(v - u) / (v - u).dot(v - u)).clamp(0.0, 1.0);
+                (u + (v - u) * t - q).norm()
+            })
+            .fold(f64::INFINITY, f64::min);
+        assert!((d - 10.0).abs() < 0.05, "{:?} {d}", a.semantic_code);
+    }
+}
+
+#[test]
+fn allowances_must_cover_every_edge_once() {
+    let i = inputs(&[("w", 100.0)], &[]);
+    let e = err(&sq_with("  allowance a c 10mm included\n"), &i);
+    assert!(e.to_string().contains("has no allowance"), "{e}");
+    let e = err(
+        &sq_with("  allowance a a 10mm included\n  allowance b c 1mm included\n"),
+        &i,
+    );
+    assert!(e.to_string().contains("already has an allowance"), "{e}");
+    let e = err(&sq_with("  allowance a a -1mm included\n"), &i);
+    assert!(e.to_string().contains("negative"), "{e}");
+    let e = err(&sq_with("  allowance a a 10mm\n"), &i);
+    assert!(e.to_string().contains("'included'"), "{e}");
+    let e = err(&sq_with("  allowance q a 10mm included\n"), &i);
+    assert!(
+        e.to_string().contains("does not start an outline edge"),
+        "{e}"
+    );
+    let e = err(&sq_with("  allowance a a 1 included\n"), &i);
+    assert!(e.to_string().contains("expected a length"), "{e}");
+}
+
+#[test]
+fn allowance_change_across_a_smooth_join_is_refused() {
+    let src = format!(
+        "{HEAD}input w\npoint a = origin\npoint b = a right w\npoint c = b up w\npoint d = a up w\npoint m = midpoint a b\n\
+piece panel \"Panel\" quantity 1 mirror none\n  line a m\n  line m b\n  line b c\n  line c d\n  line d a\n  allowance a m 10mm included\n  allowance m a 5mm included\n  grain a d fixed\nend\n"
+    );
+    let e = err(&src, &inputs(&[("w", 100.0)], &[]));
+    assert!(e.to_string().contains("smooth join"), "{e}");
+}
+
+#[test]
+fn marks_are_placed_by_distance_along_the_sewing_line() {
+    let src = sq_with("  mark fwd a forward 25mm\n  mark bwd a back 130mm\n");
+    let (project, _) = run(&src, &inputs(&[("w", 100.0)], &[]), &Identity::default()).unwrap();
+    let p = &project.pieces[0];
+    let at = |code: &str| {
+        let f = p.features.iter().find(|f| f.semantic_code == code).unwrap();
+        match f.anchor {
+            pattern_domain::AnchorRef::SegmentParameter { segment_id, t } => {
+                let c = pattern_geometry::Curve::from_segment(p, p.segment(segment_id).unwrap())
+                    .unwrap();
+                let q = c.eval(t).unwrap();
+                (q.x, q.y)
+            }
+            pattern_domain::AnchorRef::Anchor { .. } => panic!("expected a segment parameter"),
+        }
+    };
+    close(at("fwd"), (25.0, 0.0));
+    // Back from a: along d->a (100 mm) then 30 mm more along c->d.
+    close(at("bwd"), (30.0, 100.0));
+    let i = inputs(&[("w", 100.0)], &[]);
+    assert!(err(&sq_with("  mark x a forward 401mm\n"), &i)
+        .to_string()
+        .contains("further than"));
+    assert!(err(&sq_with("  mark x q forward 1mm\n"), &i)
+        .to_string()
+        .contains("not an outline point"));
+    assert!(err(&sq_with("  mark x a sideways 1mm\n"), &i)
+        .to_string()
+        .contains("forward"));
+}
+
+#[test]
+fn allowances_wider_than_the_piece_are_refused() {
+    let i = inputs(&[("w", 100.0)], &[]);
+    let e = err(&sq_with("  allowance a a 50mm included\n"), &i);
+    assert!(e.to_string().contains("wider than half"), "{e}");
+    run(
+        &sq_with("  allowance a a 40mm included\n"),
+        &i,
+        &Identity::default(),
+    )
+    .unwrap();
+}

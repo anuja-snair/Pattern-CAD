@@ -121,6 +121,7 @@ impl Fx {
                 orientation: Orientation::CounterClockwise,
                 closure_tolerance: ToleranceProfile::synthetic_dev().reference(),
             },
+            seam_allowances: vec![],
             features: vec![notch, pom],
             grain: GrainDefinition {
                 start: p(dx + 150.0, 100.0),

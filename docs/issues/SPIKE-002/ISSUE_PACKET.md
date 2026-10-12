@@ -1,0 +1,17 @@
+# ISSUE_PACKET — SPIKE-002
+
+1. **Objective** — Model seam allowances (sewing line vs cutting line) end to end — CGDM, geometry, validation, view, SVG, DXF and the draft language — and correct the pleated-pants prototype, whose source includes 1 cm seam allowance in the drafted line (Zarapkar p. 24 note 6). Add hem inturns and pocket marks from the source. Risk: High (shared contract, geometry).
+2. **Controlling requirements** — Product Owner instruction 2026-10-12 ("continue"); ADR-0003 (new); FND-040 (mm, named tolerance profile); Phase 2 v2 §04; MOI §4.5 (no invented allowance values).
+3. **Dependencies** — SPIKE-001.
+4. **Allowed paths** — `crates/domain/src/{piece.rs,synthetic.rs}`, `crates/mtm/src/synthetic.rs`, `crates/geometry/src/{offset.rs,lib.rs}`, `crates/validation/src/lib.rs`, `crates/draft/**`, `crates/view/src/display.rs`, `crates/interchange/src/{profile.rs,inspect.rs,export.rs}`, `crates/cli/**`, `apps/web/src/cad/{displayList.ts,draw.ts,CadCanvas.test.tsx}`, `contracts/json-schema/cgdm-pattern-piece-0.1.schema.json`, `fixtures/contracts/cgdm-pattern-piece-0.1/**`, `fixtures/drafts/**`, `fixtures/view/zarapkar_prototype_display_list.json`, `tools/golden/adversarial.py`, `tools/conformance/crate_boundaries.toml`, docs, registers.
+5. **Forbidden changes** — No allowance values in platform code (values only in draft data from the source or explicit per-case parameters); no change to existing documents' bytes (field and layer additive, absent when unused); the cutting line is never stored.
+6. **Contracts and schemas** — CGDM piece `seam_allowances` (optional; ADR-0003); display-list `cut_line` (optional); PCAD-NEUTRAL v1 `PCAD_CUT` layer (additive); draft language `allowance`, `mark`.
+7. **Fixtures** — Schema fixtures (valid with allowances; invalid negative / unknown field); pleated-pants draft v2 + regenerated goldens; prototype display list.
+8. **Implementation approach** — Domain field with full-coverage integrity; `offset_curve` (exact for lines; Tiller–Hanson fit for cubics with adaptive subdivision to the profile's flattening deviation); `cut_line` (flattened sewing line offset outward per edge, mitre/bevel); `curve_crossing` for corner trimming. Draft builder: drafted outline → allowance assignment (every edge once) → inset of `included` edges → corner join by real crossing (overlap) or tangent extension within mitre reach (gap) → CGDM with allowances; marks by arc length along the sewing line. Drafts whose pieces are not reviewable are refused.
+9. **Tests** — Domain/schema, geometry offset accuracy, validation cut line, draft language (included/added areas, curved offset accuracy at every anchor, coverage errors, smooth-join refusal, marks, oversize allowance), CLI goldens + DXF `cut_line` round-trip check, robustness sweep incl. hem range ends, web canvas cut-line test, 2 adversarial cases.
+10. **Commands that must pass** — as SPIKE-001.
+11. **Security/privacy impact** — New bounded geometry paths (allowance ≤ half piece span, ≤ 16 sub-curves searched per corner side, ≤ 4,000 segments per piece, ≤ 6,000 cut-line points checked).
+12. **Migration impact** — None; additive optional field.
+13. **Rollback** — Revert the commit.
+14. **Stop conditions** — STOP before production use: ADR-0003 needs architecture review; the allowance reading of the source needs the Pattern SME (SME-0010).
+15. **Required completion evidence** — COMPLETION_REPORT.md; CI run; registers D-0021, SME-0010, human-review debt row.

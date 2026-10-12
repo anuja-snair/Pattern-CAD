@@ -465,6 +465,22 @@ def cases() -> list[Case]:
             REFUSE,
         ),
         Case(
+            "draft.allowance_overrun",
+            "model",
+            "Seam allowance (5 m) wider than the piece",
+            _draft("overrun", lambda: _proto().replace(b"let seam_allowance = 1cm", b"let seam_allowance = 5000mm")),
+            refused,
+            REFUSE,
+        ),
+        Case(
+            "draft.allowance_gap",
+            "model",
+            "One outline edge left without an allowance",
+            _draft("gap", lambda: _proto().replace(b"  allowance p17 p18 hem_inturn added\n", b"")),
+            refused,
+            REFUSE,
+        ),
+        Case(
             "draft.inputs_not_number",
             "schema",
             "Measurement given as 1e999 (not representable)",

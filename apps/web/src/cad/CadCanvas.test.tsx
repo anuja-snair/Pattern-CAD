@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CadCanvas, VIEW_EVENT } from "./CadCanvas.tsx";
 import { draw } from "./draw.ts";
-import { fixtureKernel, type CadKernel } from "./kernel.ts";
+import { fixtureKernel, prototypeDraftKernel, type CadKernel } from "./kernel.ts";
 import { newViewport } from "./camera.ts";
 
 function canvas() {
@@ -72,5 +72,29 @@ describe("CadCanvas", () => {
     expect(calls.filter((c) => c.startsWith("setTransform"))).toHaveLength(2);
     const segs = list.pieces.reduce((n, p) => n + p.segments.length, 0);
     expect(calls.filter((c) => c === "stroke(0)").length).toBe(segs + list.pieces.length);
+  });
+
+  it("draws the kernel's cutting line, closed, when a piece carries seam allowances", async () => {
+    const list = await prototypeDraftKernel().displayList(1);
+    expect(list.pieces.every((p) => (p.cut_line?.length ?? 0) > 2)).toBe(true);
+    const calls: string[] = [];
+    const ctx = new Proxy(
+      { lineWidth: 0, strokeStyle: "", fillStyle: "" },
+      {
+        get(t, k: string) {
+          if (k in t) return t[k as keyof typeof t];
+          return (...args: unknown[]) => calls.push(`${k}(${args.length})`);
+        },
+        set(t, k: string, v) {
+          (t as Record<string, unknown>)[k] = v;
+          return true;
+        },
+      },
+    );
+    draw(ctx as never, list, newViewport(800, 600), 2);
+    expect(calls.filter((c) => c === "closePath(0)")).toHaveLength(list.pieces.length);
+    const segs = list.pieces.reduce((n, p) => n + p.segments.length, 0);
+    // Segments + grain + cutting line per piece.
+    expect(calls.filter((c) => c === "stroke(0)").length).toBe(segs + 2 * list.pieces.length);
   });
 });

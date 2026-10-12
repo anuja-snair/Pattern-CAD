@@ -19,6 +19,7 @@ pattern_generation = { path = "../generation" }
 pattern_interchange = { path = "../interchange" }
 pattern_sync = { path = "../sync" }
 pattern_draft = { path = "../draft" }
+pattern_geometry = { path = "../geometry" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 

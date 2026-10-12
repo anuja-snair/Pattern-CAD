@@ -361,7 +361,25 @@ pub fn evaluate(
                         message: format!("piece '{}' is defined twice", p.code),
                     });
                 }
-                pieces.push(p.clone());
+                let mut p = p.clone();
+                for a in &mut p.allowances {
+                    let w = length(&env, a.line, &a.width)?;
+                    if w < 0.0 {
+                        return Err(eval_err(a.line, "seam allowance must not be negative"));
+                    }
+                    a.width_mm = Some(w);
+                }
+                for m in &mut p.marks {
+                    let d = length(&env, m.line, &m.distance)?;
+                    if d < 0.0 {
+                        return Err(eval_err(
+                            m.line,
+                            "mark distance must not be negative (use forward/back)",
+                        ));
+                    }
+                    m.distance_mm = Some(d);
+                }
+                pieces.push(p);
             }
             Stmt::Measure {
                 code,

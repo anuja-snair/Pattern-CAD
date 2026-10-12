@@ -18,7 +18,23 @@ draft language.
 not a real person.
 
 `expected/` holds byte-exact goldens: the `.pattx` package, the geometry report
-and a 1:1 SVG preview (prints true to size at 100 %; check the 100 mm bar).
+and a 1:1 SVG preview (prints true to size at 100 %; check the 100 mm bar). In
+the preview the **solid** outline is the cutting line and the **dashed** line
+is the sewing line.
+
+## Seam allowance (version 2 of the draft, SPIKE-002)
+
+The book states (p. 24, "Points to remember when drafting", note 6) that **1 cm
+seam allowance is included in all the drafts** and that nothing extra is kept
+outside the diagram except inlays and inturns. Version 1 of this draft treated
+the drafted outline as the sewing line ("net pieces") — **that was wrong**.
+Version 2 encodes the book's rule:
+
+- every seam edge: `allowance … 1cm included` — the drafted line is the
+  cutting line, and the engine computes the sewing line 1 cm inside it;
+- the bottom (hem) edge: `allowance … hem_inturn added` — the drafted bottom
+  line is the finished hem line, and the inturn (p. 124: 5–9 cm) is added
+  below it. The example uses 7 cm; every case must choose.
 
 ```
 pattern-kernel draft pleated_pants.draft inputs_book_example.json \
@@ -47,6 +63,9 @@ Each is a reading of the text or diagram, not a tailoring decision made by softw
 | 13 | 35–34, "36 squared down from 35" | 35 along the waist line from 34; 36 perpendicular to the waist line, 9 cm | Dart width is not given (drawn as a centre line) |
 | 14 | "Draw side-seam 34-16-18" | curve 16→34 leaving 16 along 18→16; straight 16→18 | The diagram suggests the back hip may follow the 0–1 line near 2 — confirm the curve |
 | 15 | "shape" curves generally | cubic Béziers through the named points; interior tangents from neighbouring points, end tangents from the adjoining straight lines (A-0009) | Accept against a 1:1 paper draft? |
+| 16 | p. 24 note 6, 1 cm included | applied to every edge except the hem, including the waist edge (joined to the waistband) and centre front/back | Does it apply to the waist and the centre-back seam? Is a back-seam inlay wanted (p. 24 mentions inlays)? |
+| 17 | Bottom line and inturns (p. 124) | the drafted bottom line is the finished hem; the inturn is added below it, continuing the inseam/side-seam lines | Should the inturn be shaped to mirror the leg (folded-back angle) rather than continue the taper? |
+| 18 | "Mark pocket at a distance of 3 cm below 8. Pocket opening = one-sixth seat." | two marks on the front side seam: 3 cm and 3 cm + ⅙ seat back from 8, measured along the **sewing** line | Measured along the sewing line or the drafted (cutting) line? |
 
 Parameter choices in `inputs_book_example.json`: the book gives ranges for 27–9
 (5–6.5 cm) and 32–31 (2.5–4 cm, flat to prominent seat). The example uses the
@@ -55,19 +74,25 @@ recommendation. The draft has no defaults — every run must choose them.
 
 ## Not encoded (yet)
 
-Pocket position/opening (3 cm below 8, opening ⅙ seat), fly (p. 124), waistband
-(p. 117), turn-ups (24–26) and back turn-up allowance, point 37, hem inturns
-(5–9 cm), seam allowances, knee notches and any notch other than the pleat marks.
-The draft produces net (sewing-line) pieces only.
+Fly (p. 124 — refers to the shorts fork curve on p. 110), waistband (p. 126
+refers to the p. 117 belt, whose canvas/cloth construction is ambiguous in the
+scan), turn-ups (24–26) as an alternative to inturns, point 37, inlays, knee
+notches, and any notch other than the pleat and pocket marks. These need the
+Pattern SME's reading of the source.
 
 ## Result with the book example (from `expected/report.json`)
 
+Measured on the **sewing** line:
+
 | Measure | Front (mm) | Back (mm) |
 |---|---:|---:|
-| Inseam (fork point → hem) | 742.9 | 739.7 |
-| Side seam (hem → waist) | 1012.6 | 1011.5 |
-| Rise (waist → fork point) | 283.4 | 368.8 |
-| Waist line (incl. pleats / to dart) | 265.6 | 230.0 |
+| Inseam (fork point → hem) | 734.7 | 730.2 |
+| Side seam (hem → waist) | 1002.5 | 1002.9 |
+| Rise (waist → fork point) | 278.9 | 358.7 |
+| Waist line (incl. pleats / to dart) | 246.5 | 211.9 |
+| Sewing-line perimeter | 2457.6 | 2523.6 |
+| Cutting-line perimeter | 2651.1 | 2721.1 |
 
-Front and back inseams differ by 3.2 mm and side seams by 1.1 mm. These are
-reported for review; acceptance limits are SME_REQUIRED (SME-0007).
+Front and back inseams differ by 4.5 mm and side seams by 0.4 mm. These are
+reported for review; acceptance limits are SME_REQUIRED (SME-0007). The fitted
+sewing-line curves are within 0.0094 mm of the exact 1 cm offset.

@@ -41,6 +41,8 @@ pub enum DraftError {
     Status(String),
     #[error("budget: {0}")]
     Budget(String),
+    #[error("geometry: {0}")]
+    Geometry(String),
 }
 
 /// Parse inputs JSON (bounded) — values never appear in error messages.

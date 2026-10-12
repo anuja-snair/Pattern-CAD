@@ -17,6 +17,18 @@
     "anchors": {"type": "array", "items": {"$ref": "#/$defs/anchor"}},
     "segments": {"type": "array", "items": {"$ref": "#/$defs/segment"}},
     "sew_perimeter": {"$ref": "#/$defs/curveLoop"},
+    "seam_allowances": {
+      "description": "Optional (additive, ADR-0003). One entry per sew-perimeter segment, sorted by segment_id. The sew perimeter is the sewing line; the cutting line is derived by offsetting each segment outward by width_mm (0 = cut on the line).",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["segment_id", "width_mm"],
+        "properties": {
+          "segment_id": {"$ref": "#/$defs/uuid"},
+          "width_mm": {"type": "number", "minimum": 0}
+        }
+      }
+    },
     "features": {"type": "array", "items": {"$ref": "#/$defs/feature"}},
     "grain": {
       "type": "object", "additionalProperties": false,

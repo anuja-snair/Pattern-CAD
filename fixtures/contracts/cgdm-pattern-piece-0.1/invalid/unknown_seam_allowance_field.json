@@ -1,0 +1,186 @@
+{
+  "piece_id": "c7809077-7a84-523a-857d-df11a7559e00",
+  "revision_id": "edc93ad1-2881-5d0f-a8b8-0e2945a0f05f",
+  "name": "Synthetic front",
+  "piece_code": "front",
+  "material_ref": "4951b735-7b30-5943-851c-19fb9061b056",
+  "cut_quantity": 2,
+  "mirror_policy": "pair",
+  "anchors": [
+    {
+      "anchor_id": "36a76f7e-a241-557d-98e6-4decef5d9fcb",
+      "kind": "named_point",
+      "semantic_code": "pom_station_1",
+      "position": {
+        "x_mm": 150.0,
+        "y_mm": 500.0
+      }
+    },
+    {
+      "anchor_id": "9f7e13df-bf7e-54eb-b028-e9175752adb5",
+      "kind": "vertex",
+      "semantic_code": "corner_a",
+      "position": {
+        "x_mm": 0.0,
+        "y_mm": 0.0
+      }
+    },
+    {
+      "anchor_id": "b206064e-c5ec-55a5-83e3-1b7b00f1fae9",
+      "kind": "vertex",
+      "semantic_code": "corner_d",
+      "position": {
+        "x_mm": -10.0,
+        "y_mm": 1000.0
+      }
+    },
+    {
+      "anchor_id": "b58bbad1-79f8-5f25-bdba-762d4963a40a",
+      "kind": "vertex",
+      "semantic_code": "corner_b",
+      "position": {
+        "x_mm": 300.0,
+        "y_mm": 0.0
+      }
+    },
+    {
+      "anchor_id": "f9d7baf3-40e8-5553-a43d-9c3b8f1c1019",
+      "kind": "vertex",
+      "semantic_code": "corner_c",
+      "position": {
+        "x_mm": 320.0,
+        "y_mm": 1000.0
+      }
+    }
+  ],
+  "segments": [
+    {
+      "segment_id": "1bf4c49d-b031-5537-a48c-8949acd25590",
+      "role": "perimeter",
+      "start_anchor": "b58bbad1-79f8-5f25-bdba-762d4963a40a",
+      "end_anchor": "f9d7baf3-40e8-5553-a43d-9c3b8f1c1019",
+      "geometry": {
+        "type": "line"
+      }
+    },
+    {
+      "segment_id": "4f15cce5-d0cf-5adc-bf40-8efb54fdd4e5",
+      "role": "perimeter",
+      "start_anchor": "b206064e-c5ec-55a5-83e3-1b7b00f1fae9",
+      "end_anchor": "9f7e13df-bf7e-54eb-b028-e9175752adb5",
+      "geometry": {
+        "type": "line"
+      }
+    },
+    {
+      "segment_id": "b58d1879-cb19-5784-b3e3-1776739f95a0",
+      "role": "perimeter",
+      "start_anchor": "f9d7baf3-40e8-5553-a43d-9c3b8f1c1019",
+      "end_anchor": "b206064e-c5ec-55a5-83e3-1b7b00f1fae9",
+      "geometry": {
+        "type": "cubic_bezier",
+        "control_1": {
+          "x_mm": 220.0,
+          "y_mm": 1040.0
+        },
+        "control_2": {
+          "x_mm": 90.0,
+          "y_mm": 1040.0
+        }
+      }
+    },
+    {
+      "segment_id": "e660484c-d519-5fec-b29d-54802deaa567",
+      "role": "perimeter",
+      "start_anchor": "9f7e13df-bf7e-54eb-b028-e9175752adb5",
+      "end_anchor": "b58bbad1-79f8-5f25-bdba-762d4963a40a",
+      "geometry": {
+        "type": "line"
+      }
+    }
+  ],
+  "sew_perimeter": {
+    "loop_id": "5a17089b-3c08-51ea-be04-a263100f355a",
+    "segment_ids": [
+      "e660484c-d519-5fec-b29d-54802deaa567",
+      "1bf4c49d-b031-5537-a48c-8949acd25590",
+      "b58d1879-cb19-5784-b3e3-1776739f95a0",
+      "4f15cce5-d0cf-5adc-bf40-8efb54fdd4e5"
+    ],
+    "orientation": "counter_clockwise",
+    "closure_tolerance": {
+      "profile_id": "SYNTHETIC_DEV",
+      "version": 1
+    }
+  },
+  "seam_allowances": [
+    {
+      "segment_id": "1bf4c49d-b031-5537-a48c-8949acd25590",
+      "width_mm": 10.0,
+      "offset_mm": 3
+    },
+    {
+      "segment_id": "4f15cce5-d0cf-5adc-bf40-8efb54fdd4e5",
+      "width_mm": 10.0
+    },
+    {
+      "segment_id": "b58d1879-cb19-5784-b3e3-1776739f95a0",
+      "width_mm": 10.0
+    },
+    {
+      "segment_id": "e660484c-d519-5fec-b29d-54802deaa567",
+      "width_mm": 10.0
+    }
+  ],
+  "features": [
+    {
+      "feature_id": "1d0b884c-3e3a-526c-a753-d383965db59b",
+      "kind": "notch",
+      "semantic_code": "side_notch",
+      "anchor": {
+        "kind": "segment_parameter",
+        "segment_id": "1bf4c49d-b031-5537-a48c-8949acd25590",
+        "t": 0.5
+      }
+    },
+    {
+      "feature_id": "31d3d87e-d156-5e3c-b571-85cca78ae4fe",
+      "kind": "point_of_measure_anchor",
+      "semantic_code": "pom_station_1",
+      "anchor": {
+        "kind": "anchor",
+        "anchor_id": "36a76f7e-a241-557d-98e6-4decef5d9fcb"
+      }
+    }
+  ],
+  "grain": {
+    "start": {
+      "x_mm": 150.0,
+      "y_mm": 100.0
+    },
+    "end": {
+      "x_mm": 150.0,
+      "y_mm": 900.0
+    },
+    "rotation_policy": "allow180"
+  },
+  "annotations": [
+    {
+      "annotation_id": "07d822df-c03c-5f4d-b64e-e7a4f06b62de",
+      "key": "restriction",
+      "value": "SYNTHETIC_NOT_FOR_PRODUCTION",
+      "placement": {
+        "kind": "anchor",
+        "anchor_id": "36a76f7e-a241-557d-98e6-4decef5d9fcb"
+      }
+    }
+  ],
+  "provenance": {
+    "source": "synthetic_fixture",
+    "created_by": "72c0a2d9-82db-514e-bc07-7e5e6904bfc9",
+    "engine_version": "synthetic",
+    "restriction_labels": [
+      "SYNTHETIC_NOT_FOR_PRODUCTION"
+    ]
+  }
+}

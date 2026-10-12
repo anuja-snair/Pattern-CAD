@@ -48,6 +48,8 @@ piece <code> "<display name>" quantity <n> mirror none|pair|on_fold
   internal <code> A B             # internal production line
   dart <code> A B                 # dart centre line (width SME_REQUIRED)
   notch <code> A                  # A must be on the outline
+  mark <code> A forward|back <len> # notch at a distance along the sewing line from A
+  allowance A B <len> included|added
   grain A B fixed|allow_180
 end
 
@@ -55,6 +57,24 @@ measure <code> <piece> A B        # length along the outline from A to B
 ```
 
 The outline edges must chain end-to-start and close. Orientation is detected.
+
+### Seam allowances (ADR-0003)
+
+`allowance A B w included|added` applies to the outline edges from A to B in
+outline order. If a piece declares any allowance, **every** edge must have
+exactly one (write `0mm` where there is none) — there are no defaults.
+
+- `included` — the drafted line is the **cutting** line (e.g. methods that
+  include seam allowance in the draft). The sewing line is computed `w` inside
+  it; the cutting line stays where it was drafted.
+- `added` — the drafted line is the **sewing** line (e.g. a hem fold line); `w`
+  is added outside for cutting.
+
+The stored perimeter is always the sewing line; the cutting line is derived.
+Where the allowance changes, the edges must meet at a corner (a change across a
+smooth join is refused). Curved edges are offset within the tolerance profile's
+flattening deviation; the report states the largest fitting error.
+Sub-points created by the offset are named `<point>_s<n>`.
 
 ## Constructions
 

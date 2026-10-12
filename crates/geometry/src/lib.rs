@@ -17,6 +17,7 @@
 pub mod curve;
 pub mod error;
 pub mod loops;
+pub mod offset;
 pub mod vec2;
 
 pub use curve::{BoundingBox, Curve};

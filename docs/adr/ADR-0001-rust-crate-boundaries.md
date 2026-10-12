@@ -41,6 +41,10 @@ Added `pattern_sync` (`crates/sync`): desktop offline cache (content-addressed `
 
 Added `pattern_draft` (`crates/draft`): the garment-neutral drafting runtime (draft language, dimension-checked expressions, point constructions, curves through points → CGDM pieces; D-0020). Allowed: `pattern_domain`, `pattern_geometry`, `pattern_validation`, `serde`, `serde_json`, `thiserror`. It contains no garment vocabulary or tailoring values; drafts are data. `pattern_cli` may depend on it (`pattern-kernel draft`). To be reconciled with the Phase 2 v2 expression/recipe crates (P2V2-021..026).
 
+## Amendment (SPIKE-002, 2026-10-12)
+
+`pattern_geometry` gains `offset` (curve offsets, derived cutting line, polygon self-intersection; ADR-0003). `pattern_cli` may depend on `pattern_geometry` (SVG cutting line and marks). `pattern_view` projects the derived cutting line. No new external crates.
+
 ## Consequences
 
 Adding a dependency to a kernel crate is a reviewed change to `crate_boundaries.toml`. Geometry cannot accidentally gain I/O. The epsilon scan is lexical, so it can be bypassed by constants computed at runtime; reviewers still check tolerance use.

@@ -13,6 +13,8 @@ pub enum LayerClass {
     Notch,
     Drill,
     Annotation,
+    /// Derived cutting line (pieces with seam allowances, ADR-0003).
+    Cut,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -21,7 +23,7 @@ pub struct Profile {
     pub version: u32,
     /// Units written to `$INSUNITS` and used for coordinates on export.
     pub export_units: LengthUnit,
-    pub layers: [(LayerClass, &'static str); 6],
+    pub layers: [(LayerClass, &'static str); 7],
     /// Metadata TEXT prefix (`KEY:value`) on the annotation layer.
     pub metadata_keys: [&'static str; 7],
     /// Curves are approximated by polylines with the *active tolerance
@@ -50,6 +52,7 @@ pub fn pcad_neutral() -> Profile {
             (LayerClass::Notch, "PCAD_NOTCH"),
             (LayerClass::Drill, "PCAD_DRILL"),
             (LayerClass::Annotation, "PCAD_TEXT"),
+            (LayerClass::Cut, "PCAD_CUT"),
         ],
         metadata_keys: [
             KEY_PIECE_ID,

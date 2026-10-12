@@ -179,6 +179,37 @@ pub enum GrainPolicy {
     Allow180,
 }
 
+/// How a seam allowance relates to the drafted outline.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AllowanceKind {
+    /// The drafted line is the cutting line; the sewing line lies `width` inside.
+    Included,
+    /// The drafted line is the sewing line; `width` is added outside for cutting.
+    Added,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct AllowanceDef {
+    pub line: usize,
+    pub from: String,
+    pub to: String,
+    pub width: Expr,
+    pub kind: AllowanceKind,
+    /// Filled in by evaluation (mm).
+    pub width_mm: Option<f64>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct MarkDef {
+    pub line: usize,
+    pub code: String,
+    pub at: String,
+    pub forward: bool,
+    pub distance: Expr,
+    /// Filled in by evaluation (mm).
+    pub distance_mm: Option<f64>,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct PieceDef {
     pub line: usize,
@@ -190,6 +221,8 @@ pub struct PieceDef {
     pub internals: Vec<(String, String, String)>,
     pub darts: Vec<(String, String, String)>,
     pub notches: Vec<(String, String)>,
+    pub allowances: Vec<AllowanceDef>,
+    pub marks: Vec<MarkDef>,
     pub grain: Option<(String, String, GrainPolicy)>,
 }
 
@@ -576,6 +609,50 @@ pub fn parse(src: &str) -> Result<Draft, DraftError> {
                 "internal" => p.internals.push((c.name()?, c.name()?, c.name()?)),
                 "dart" => p.darts.push((c.name()?, c.name()?, c.name()?)),
                 "notch" => p.notches.push((c.name()?, c.name()?)),
+                "allowance" => {
+                    let from = c.name()?;
+                    let to = c.name()?;
+                    let width = c.expr()?;
+                    let kind = match c.next() {
+                        Some(Tok::Ident(s)) if s == "included" => AllowanceKind::Included,
+                        Some(Tok::Ident(s)) if s == "added" => AllowanceKind::Added,
+                        other => {
+                            return Err(c.err(format!(
+                                "allowance needs 'included' (drafted line is the cutting line) or 'added' (drafted line is the sewing line), found {other:?}"
+                            )))
+                        }
+                    };
+                    p.allowances.push(AllowanceDef {
+                        line,
+                        from,
+                        to,
+                        width,
+                        kind,
+                        width_mm: None,
+                    });
+                }
+                "mark" => {
+                    let code = c.name()?;
+                    let at = c.name()?;
+                    let forward = match c.next() {
+                        Some(Tok::Ident(s)) if s == "forward" => true,
+                        Some(Tok::Ident(s)) if s == "back" => false,
+                        other => {
+                            return Err(
+                                c.err(format!("expected 'forward' or 'back', found {other:?}"))
+                            )
+                        }
+                    };
+                    let distance = c.expr()?;
+                    p.marks.push(MarkDef {
+                        line,
+                        code,
+                        at,
+                        forward,
+                        distance,
+                        distance_mm: None,
+                    });
+                }
                 "grain" => {
                     if p.grain.is_some() {
                         return Err(c.err("a piece has exactly one grain line"));
@@ -682,6 +759,8 @@ pub fn parse(src: &str) -> Result<Draft, DraftError> {
                     internals: vec![],
                     darts: vec![],
                     notches: vec![],
+                    allowances: vec![],
+                    marks: vec![],
                     grain: None,
                 });
             }

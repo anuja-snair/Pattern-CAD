@@ -26,6 +26,7 @@ Optitex or AAMA/ASTM profile and claims no compatibility with any vendor system
 | `PCAD_NOTCH` | notch positions | `POINT` |
 | `PCAD_DRILL` | drill positions | `POINT` |
 | `PCAD_TEXT` | metadata and annotations | `TEXT` |
+| `PCAD_CUT` | derived cutting line — only for pieces with seam allowances (ADR-0003) | closed `POLYLINE` (at most one per piece) |
 
 Construction geometry is never written (it is not production output).
 
@@ -41,6 +42,10 @@ Coordinates are written as shortest round-trip decimal text, so re-reading yield
 bit-identical values. Cubic Béziers are written as polylines within the **active
 tolerance profile's** `flattening_deviation_mm`; the profile defines no tolerance
 of its own. Each such curve is reported as `approximated`.
+
+Seam allowance widths are not written as data; the cutting line is written as
+geometry and reported as `approximated`. The round trip checks one `PCAD_CUT`
+polyline per piece that has allowances.
 
 ## Losses always reported
 
