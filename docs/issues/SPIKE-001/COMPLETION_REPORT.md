@@ -12,6 +12,9 @@
 - `make golden`: CLI suite checks the draft outputs byte-for-byte; 8 new adversarial draft cases (37/37 refused safely).
 - Docs: `docs/drafting/DRAFT_LANGUAGE.md`; ADR-0001 amendment; D-0020, R-0015, SME-0009, A-0009, human-review debt row.
 
+## CI evidence
+- GitHub Actions CI run 38204999985 on commit 17c5551: all jobs passed, incl. Rust kernel on ubuntu/windows/macos (prototype goldens byte-identical across platforms), `make golden` suite, Python + contracts, PostgreSQL integration, web, desktop shell ×3. Images and private-edition drill run 38204999969: passed.
+
 ## Evidence (local, cloud container, Rust 1.97.0 with --ignore-rust-version — A-0007)
 - `cargo test --workspace`: 234 passed, 0 failed (incl. 12 language tests, 1 prototype test, 5 CLI draft tests, view projection golden).
 - `cargo clippy --all-targets -D warnings`, `cargo fmt --check`: clean. Crate boundaries: PASS (18 crates).
@@ -23,7 +26,7 @@
 ## Not achieved / out of scope
 - Pocket, fly, waistband, turn-ups, seam allowances, hem inturns; dart width (not in the source).
 - Commercial use: blocked on R-0015. Production use: blocked on SME-0009 and the Phase 2 pack approval path.
-- Contracts/OpenAPI check not run locally (no matching Python 3.13.15 environment); unchanged by this spike — verified in CI.
+- Contracts/OpenAPI check not run locally (no matching Python 3.13.15 environment); passed in CI.
 
 ## Recommended next step
 Pattern SME drafts the same pleated pants on paper at 1:1 from the book example, overlays the printed `expected/preview.svg`, and answers the 15 questions in the fixture README.
