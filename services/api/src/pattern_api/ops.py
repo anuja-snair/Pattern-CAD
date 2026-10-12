@@ -4,7 +4,7 @@ usage: python -m pattern_api.ops <command> [options]   (admin DSN in PATTERN_ADM
 
   migrate                         apply pending migrations (immutable ledger)
   ensure-api-role --password-file  create/update the least-privilege login role
-  bootstrap-tenant --slug --name   create the single private-edition organisation (idempotent)
+  bootstrap-tenant --slug --name [--tenant-id]   create the single private-edition organisation (idempotent)
   add-member --tenant --issuer --subject --name --roles   map an OIDC identity to roles
   inventory                       counts + digest of revisions/artifacts/approvals (drill comparison)
   verify-store --store-dir         every artifact row has its object with the right SHA-256
@@ -60,12 +60,12 @@ def ensure_api_role(password_file: str, role: str = "pattern_api") -> dict[str, 
     return {"role": role, "created": not exists}
 
 
-def bootstrap_tenant(slug: str, name: str) -> dict[str, Any]:
+def bootstrap_tenant(slug: str, name: str, tenant_id: str | None = None) -> dict[str, Any]:
     with psycopg.connect(_admin(), autocommit=True) as c:
         row = c.execute("SELECT tenant_id FROM pattern.tenants WHERE slug = %s", (slug,)).fetchone()
         if row is not None:
             return {"tenant_id": str(row[0]), "created": False}
-        tid = uuid.uuid4()
+        tid = uuid.UUID(tenant_id) if tenant_id else uuid.uuid4()
         c.execute("INSERT INTO pattern.tenants (tenant_id, slug, display_name) VALUES (%s,%s,%s)", (tid, slug, name))
         return {"tenant_id": str(tid), "created": True}
 
@@ -141,6 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("bootstrap-tenant")
     p.add_argument("--slug", required=True)
     p.add_argument("--name", required=True)
+    p.add_argument("--tenant-id", help="fixed organisation ID (evaluation installs); random if omitted")
     p = sub.add_parser("add-member")
     for flag in ("--tenant", "--issuer", "--subject", "--name", "--roles"):
         p.add_argument(flag, required=True)
@@ -154,7 +155,7 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "ensure-api-role":
         out = ensure_api_role(a.password_file)
     elif a.cmd == "bootstrap-tenant":
-        out = bootstrap_tenant(a.slug, a.name)
+        out = bootstrap_tenant(a.slug, a.name, a.tenant_id)
     elif a.cmd == "add-member":
         out = add_member(a.tenant, a.issuer, a.subject, a.name, [r for r in a.roles.split(",") if r])
     elif a.cmd == "inventory":

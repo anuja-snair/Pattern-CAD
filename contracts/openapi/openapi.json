@@ -422,6 +422,41 @@
         "title": "ErrorBody",
         "type": "object"
       },
+      "EvaluationIdentity": {
+        "properties": {
+          "actor_id": {
+            "format": "uuid",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "notice": {
+            "title": "Notice",
+            "type": "string"
+          },
+          "roles": {
+            "title": "Roles",
+            "type": "string"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "display_name",
+          "actor_id",
+          "roles",
+          "notice"
+        ],
+        "title": "EvaluationIdentity",
+        "type": "object"
+      },
       "EvidenceOut": {
         "properties": {
           "code": {
@@ -2255,6 +2290,57 @@
         "summary": "Get Context",
         "tags": [
           "context"
+        ]
+      }
+    },
+    "/v1/evaluation/identity": {
+      "get": {
+        "operationId": "evaluation_identity",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationIdentity"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "bad_request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "unauthenticated"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "validation_failed"
+          }
+        },
+        "summary": "Evaluation Identity",
+        "tags": [
+          "evaluation"
         ]
       }
     },

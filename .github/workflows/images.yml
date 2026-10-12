@@ -90,6 +90,8 @@ jobs:
             --out /dev/stdout > drill.pattx
           python3 tools/drill/drill.py seed --base http://127.0.0.1:8080 --tenant "$tenant" --project "$pid" \
             --package drill.pattx --out drill-state.json
+      - name: Evaluation UI flow (SPIKE-004)
+        run: python3 tools/drill/drill.py evaluation --base http://127.0.0.1:8080 --tenant "$TENANT" --drafts fixtures/drafts
       - name: Backup
         run: |
           deploy/scripts/atelier.sh backup
@@ -105,7 +107,10 @@ jobs:
           deploy/scripts/atelier.sh install --evaluation
           deploy/scripts/atelier.sh restore "$BACKUP"
       - name: Verify restored data through the API
-        run: python3 tools/drill/drill.py verify --base http://127.0.0.1:8080 --tenant "$TENANT" --state drill-state.json
+        run: |
+          python3 tools/drill/drill.py verify --base http://127.0.0.1:8080 --tenant "$TENANT" --state drill-state.json
+          # The evaluation UI follows the restored organisation.
+          python3 tools/drill/drill.py evaluation --base http://127.0.0.1:8080 --tenant "$TENANT" --drafts fixtures/drafts
       - name: Upgrade path (backup-first)
         run: deploy/scripts/atelier.sh upgrade && python3 tools/drill/drill.py verify --base http://127.0.0.1:8080 --tenant "$TENANT" --state drill-state.json
       - name: Uninstall keeps data by default

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import uuid
 from dataclasses import dataclass
 from datetime import date
 from enum import StrEnum
@@ -44,6 +45,9 @@ class Settings:
     ai_mode: str = "disabled"
     # Directory with measurement_registry.json and style_registry.json (Module 2 registries).
     registry_dir: str = ""
+    # Evaluation installs only (localhost, dev_header identity): the single organisation the
+    # web UI acts in, published at GET /v1/evaluation/identity. Empty everywhere else.
+    evaluation_tenant_id: str = ""
     # Garment drafts catalogue (SPIKE-003): directory of */garment.json + draft files.
     drafts_dir: str = ""
     # Requests to the garment-intake endpoint may carry an image (≤ 5 MB, base64).
@@ -67,6 +71,7 @@ class Settings:
             ai_mode=os.environ.get("PATTERN_AI_MODE", "disabled"),
             registry_dir=os.environ.get("PATTERN_REGISTRY_DIR", ""),
             drafts_dir=os.environ.get("PATTERN_DRAFTS_DIR", ""),
+            evaluation_tenant_id=os.environ.get("PATTERN_EVALUATION_TENANT_ID", ""),
         )
         s.check()
         return s
@@ -78,6 +83,15 @@ class Settings:
             raise ValueError("max_request_bytes must be positive")
         if not (0 < self.max_artifact_bytes <= 256 * 1_048_576):
             raise ValueError("max_artifact_bytes must be in (0, 256 MiB] (kernel reader budget)")
+        if self.evaluation_tenant_id and (
+            self.environment != "evaluation" or self.auth_mode is not AuthMode.DEV_HEADER
+        ):
+            raise ValueError("evaluation_tenant_id is only allowed in evaluation installs with dev_header identity")
+        if self.evaluation_tenant_id:
+            try:
+                uuid.UUID(self.evaluation_tenant_id)
+            except ValueError:
+                raise ValueError("evaluation_tenant_id must be a UUID") from None
         if self.ai_mode not in ("disabled", "mock"):
             raise ValueError("ai_mode must be 'disabled' or 'mock'")
         if self.environment == "production" and self.today_override is not None:

@@ -27,6 +27,8 @@ COPY migrations migrations
 COPY tools/db/migrate.py tools/db/migrate.py
 COPY contracts/json-schema contracts/json-schema
 COPY fixtures/mock_trouser/measurement_registry.json fixtures/mock_trouser/style_registry.json fixtures/registry/
+# Garment drafts catalogue (SPIKE-003): data, internal prototypes, production-blocked.
+COPY fixtures/drafts fixtures/drafts
 COPY --from=kernel /usr/local/bin/pattern-kernel /usr/local/bin/pattern-kernel
 RUN useradd --system --uid 10001 --home /app pattern \
  && mkdir -p /data/artifacts && chown pattern /data/artifacts
@@ -35,7 +37,8 @@ ENV PATH=/app/.venv/bin:$PATH \
     PATTERN_CONTRACTS_DIR=/app/contracts/json-schema \
     PATTERN_KERNEL_CLI=/usr/local/bin/pattern-kernel \
     PATTERN_ARTIFACT_STORE_DIR=/data/artifacts \
-    PATTERN_REGISTRY_DIR=/app/fixtures/registry
+    PATTERN_REGISTRY_DIR=/app/fixtures/registry \
+    PATTERN_DRAFTS_DIR=/app/fixtures/drafts
 USER pattern
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --retries=12 \

@@ -1,0 +1,14 @@
+# Build the images from this checkout instead of pulling released ones
+# (SPIKE-004 laptop evaluation; atelier-eval.ps1 / atelier.sh build).
+# Use together with docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+services:
+  migrate:
+    build: { context: ../.., dockerfile: deploy/docker/api.Dockerfile }
+    pull_policy: build
+  api:
+    build: { context: ../.., dockerfile: deploy/docker/api.Dockerfile }
+    pull_policy: build
+  web:
+    build: { context: ../.., dockerfile: deploy/docker/web.Dockerfile }
+    pull_policy: build

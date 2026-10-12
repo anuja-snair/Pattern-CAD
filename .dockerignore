@@ -1,0 +1,10 @@
+# Image build context (deploy/docker/*.Dockerfile copy only what they name).
+.git
+**/node_modules
+**/target
+**/dist
+**/__pycache__
+**/.venv
+deploy/compose/.env
+deploy/compose/secrets
+deploy/compose/backups

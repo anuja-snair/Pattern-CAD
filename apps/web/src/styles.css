@@ -129,3 +129,7 @@ li.required[data-ok="false"] span:first-child { font-weight: 600; }
 .describe .result img { width: 100%; height: auto; display: block; }
 .describe .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .describe .issue { color: var(--warn-ink); font-size: 12px; }
+.new-project { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 8px 0 20px; }
+.new-project label { display: grid; gap: 4px; font-weight: 600; }
+.new-project input, .new-project select { font: inherit; font-weight: 400; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 14em; }
+.new-project [role="alert"] { flex-basis: 100%; margin: 0; color: var(--warn-ink); }

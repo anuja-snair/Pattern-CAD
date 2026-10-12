@@ -9,6 +9,7 @@ x-api-env: &api-env
   PATTERN_OIDC_AUDIENCE: ${PATTERN_OIDC_AUDIENCE:-}
   PATTERN_OIDC_JWKS_FILE: ${PATTERN_OIDC_JWKS_FILE:-}
   PATTERN_AI_MODE: ${PATTERN_AI_MODE:-disabled}
+  PATTERN_EVALUATION_TENANT_ID: ${PATTERN_EVALUATION_TENANT_ID:-}
   PATTERN_DB_HOST: postgres
 
 services:
@@ -39,10 +40,11 @@ services:
         export PATTERN_ADMIN_DATABASE_URL="postgresql://pattern_admin:$$(cat /run/secrets/db_admin_password)@postgres:5432/pattern" &&
         python -m pattern_api.ops migrate &&
         python -m pattern_api.ops ensure-api-role --password-file /run/secrets/db_api_password &&
-        python -m pattern_api.ops bootstrap-tenant --slug "$${PATTERN_TENANT_SLUG}" --name "$${PATTERN_TENANT_NAME}"
+        python -m pattern_api.ops bootstrap-tenant --slug "$${PATTERN_TENANT_SLUG}" --name "$${PATTERN_TENANT_NAME}" $${PATTERN_EVALUATION_TENANT_ID:+--tenant-id "$${PATTERN_EVALUATION_TENANT_ID}"}
     environment:
       PATTERN_TENANT_SLUG: ${PATTERN_TENANT_SLUG:-atelier}
       PATTERN_TENANT_NAME: ${PATTERN_TENANT_NAME:-Atelier}
+      PATTERN_EVALUATION_TENANT_ID: ${PATTERN_EVALUATION_TENANT_ID:-}
     restart: "no"
     networks: [internal]
 

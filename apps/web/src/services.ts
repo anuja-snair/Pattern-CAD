@@ -34,6 +34,13 @@ export interface Services {
   readonly cadKernelFor?: (projectId: string) => CadKernel | undefined;
   /** Operator workflow API for the selected tenant (explicit tenant context). */
   readonly workflow?: (tenant: TenantSummary) => WorkflowServices;
+  /** Create a project (live control plane only; absent in the browser demo). */
+  readonly createProject?: (tenantId: string, input: NewProject) => Promise<ProjectSummary>;
+}
+
+export interface NewProject {
+  readonly name: string;
+  readonly garmentFamily: string;
 }
 
 export const SYNTHETIC_LABEL = "SYNTHETIC_NOT_FOR_PRODUCTION";
@@ -94,6 +101,8 @@ export interface DevApiConfig {
   readonly tenantId: string;
   readonly actorId: string;
   readonly roles: string;
+  /** Shown as the organisation name (defaults to the development label). */
+  readonly displayName?: string;
 }
 
 export function devApiServices(cfg: DevApiConfig, sink: (i: CommandInvocation) => void = () => {}): Services {
@@ -101,21 +110,78 @@ export function devApiServices(cfg: DevApiConfig, sink: (i: CommandInvocation) =
   const wf = apiWorkflow(cfg.baseUrl, { tenantId: cfg.tenantId, bearer: null, devHeaders });
   const base = cfg.baseUrl.replace(/\/+$/, "");
   return {
-    listTenants: () => Promise.resolve([{ tenantId: cfg.tenantId, displayName: "Development tenant (local API)" }]),
+    listTenants: () =>
+      Promise.resolve([{ tenantId: cfg.tenantId, displayName: cfg.displayName ?? "Development tenant (local API)" }]),
     listProjects: async (tenantId) => {
       const res = await fetch(`${base}/v1/projects`, { headers: { "X-Tenant-Id": tenantId, ...devHeaders } });
-      if (!res.ok) return [];
-      const page = (await res.json()) as { items: { project_id: string; name: string; garment_family: string; restriction_labels: string[] }[] };
-      return page.items.map((p) => ({
-        projectId: p.project_id,
-        name: p.name,
-        garmentFamily: p.garment_family,
-        revisionStatus: "working" as const,
-        restrictionLabels: p.restriction_labels,
-      }));
+      if (!res.ok) throw new Error(`projects: HTTP ${res.status}`);
+      const page = (await res.json()) as { items: ApiProject[] };
+      return page.items.map(toSummary);
+    },
+    createProject: async (tenantId, input) => {
+      const res = await fetch(`${base}/v1/projects`, {
+        method: "POST",
+        headers: { "X-Tenant-Id": tenantId, "Content-Type": "application/json", ...devHeaders },
+        body: JSON.stringify({ name: input.name, garment_family: input.garmentFamily }),
+      });
+      if (!res.ok) throw new Error(`create project: HTTP ${res.status}`);
+      return toSummary((await res.json()) as ApiProject);
     },
     sendCommand: sink,
     cadKernel: defaultKernel(),
     workflow: () => wf,
   };
+}
+
+interface ApiProject {
+  project_id: string;
+  name: string;
+  garment_family: string;
+  restriction_labels: string[];
+}
+
+function toSummary(p: ApiProject): ProjectSummary {
+  return {
+    projectId: p.project_id,
+    name: p.name,
+    garmentFamily: p.garment_family,
+    revisionStatus: "working",
+    restrictionLabels: p.restriction_labels,
+  };
+}
+
+/** What `GET /v1/evaluation/identity` returns on a private evaluation install. */
+export interface EvaluationIdentity {
+  readonly tenant_id: string;
+  readonly display_name: string;
+  readonly actor_id: string;
+  readonly roles: string;
+  readonly notice: string;
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * SPIKE-004: a web UI served by a private evaluation install (localhost,
+ * development identity) runs the live workflow; anywhere else the endpoint is
+ * absent (404) and the read-only demo is used. Never throws.
+ */
+export async function detectEvaluation(f: typeof fetch = fetch): Promise<EvaluationIdentity | null> {
+  try {
+    const res = await f("/v1/evaluation/identity", { headers: { Accept: "application/json" } });
+    if (!res.ok) return null;
+    const body = (await res.json()) as Partial<EvaluationIdentity>;
+    if (typeof body.tenant_id !== "string" || !UUID.test(body.tenant_id)) return null;
+    if (typeof body.actor_id !== "string" || !UUID.test(body.actor_id)) return null;
+    if (typeof body.roles !== "string" || typeof body.display_name !== "string") return null;
+    return {
+      tenant_id: body.tenant_id,
+      actor_id: body.actor_id,
+      roles: body.roles,
+      display_name: body.display_name,
+      notice: typeof body.notice === "string" ? body.notice : "",
+    };
+  } catch {
+    return null;
+  }
 }

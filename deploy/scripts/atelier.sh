@@ -26,7 +26,12 @@ if [ -n "${PATTERN_ATELIER_LOG:-}" ]; then exec 2> >(tee -a "$PATTERN_ATELIER_LO
 log() { printf '[atelier] %s\n' "$*" >&2; }
 die() { printf '[atelier] ERROR: %s\n' "$*" >&2; exit 1; }
 
-compose() { docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_DIR/docker-compose.yml" --env-file "$COMPOSE_DIR/.env" "$@"; }
+# PATTERN_BUILD_FROM_SOURCE=1 builds the images from this checkout (no registry needed).
+compose() {
+  local files=(-f "$COMPOSE_DIR/docker-compose.yml")
+  [ "${PATTERN_BUILD_FROM_SOURCE:-0}" = "1" ] && files+=(-f "$COMPOSE_DIR/docker-compose.build.yml")
+  docker compose --project-directory "$COMPOSE_DIR" "${files[@]}" --env-file "$COMPOSE_DIR/.env" "$@"
+}
 
 env_get() { # read KEY from .env without sourcing it
   local key="$1"
@@ -47,6 +52,9 @@ usage: atelier.sh <command> [options]
   restore <backup-dir>      verify a backup, then replace current data with it
   upgrade                   verified backup, then pull/build images, migrate, restart
   uninstall [--delete-data] stop services; data and secrets are kept unless --delete-data
+
+  PATTERN_BUILD_FROM_SOURCE=1 builds the images from this checkout instead of pulling them.
+  Windows: deploy/scripts/atelier-eval.ps1 (evaluation install, builds from source).
 EOF
 }
 
@@ -124,6 +132,25 @@ wait_healthy() {
   die "services did not become healthy within ${HEALTH_TIMEOUT_S}s"
 }
 
+new_uuid() {
+  if [ -r /proc/sys/kernel/random/uuid ]; then cat /proc/sys/kernel/random/uuid
+  elif command -v uuidgen >/dev/null 2>&1; then uuidgen | tr 'A-Z' 'a-z'
+  else python3 -c 'import uuid; print(uuid.uuid4())'; fi
+}
+
+# Evaluation installs: the web UI acts in the organisation named by
+# PATTERN_EVALUATION_TENANT_ID. After a restore the database's organisation is
+# the backed-up one, so point the setting at it (looked up by slug).
+repoint_evaluation_tenant() {
+  [ -n "$(env_get PATTERN_EVALUATION_TENANT_ID)" ] || return 0
+  local slug; slug="$(env_get PATTERN_TENANT_SLUG)"; slug="${slug:-atelier}"
+  local tid; tid="$(ops bootstrap-tenant --slug "$slug" --name "$slug" | sed -n 's/.*"tenant_id": *"\([0-9a-f-]*\)".*/\1/p')"
+  [ -n "$tid" ] || die "could not find the restored organisation"
+  sed -i.bak "s/^PATTERN_EVALUATION_TENANT_ID=.*/PATTERN_EVALUATION_TENANT_ID=${tid}/" "$COMPOSE_DIR/.env"
+  rm -f "$COMPOSE_DIR/.env.bak"
+  log "evaluation organisation set to the restored one"
+}
+
 install() {
   local evaluation=0
   [ "${1:-}" = "--evaluation" ] && evaluation=1
@@ -137,7 +164,9 @@ install() {
       sed -i.bak -e 's/^PATTERN_API_ENV=.*/PATTERN_API_ENV=evaluation/' \
                  -e 's/^PATTERN_API_AUTH_MODE=.*/PATTERN_API_AUTH_MODE=dev_header/' \
                  -e 's/^PATTERN_OIDC_JWKS_FILE=.*/PATTERN_OIDC_JWKS_FILE=/' \
-                 -e 's/^PATTERN_BIND_ADDRESS=.*/PATTERN_BIND_ADDRESS=127.0.0.1/' "$COMPOSE_DIR/.env"
+                 -e 's/^PATTERN_BIND_ADDRESS=.*/PATTERN_BIND_ADDRESS=127.0.0.1/' \
+                 -e 's/^PATTERN_AI_MODE=.*/PATTERN_AI_MODE=mock/' \
+                 -e "s/^PATTERN_EVALUATION_TENANT_ID=.*/PATTERN_EVALUATION_TENANT_ID=$(new_uuid)/" "$COMPOSE_DIR/.env"
       rm -f "$COMPOSE_DIR/.env.bak"
     else
       [ -n "${PATTERN_OIDC_ISSUER:-}" ] && [ -n "${PATTERN_OIDC_AUDIENCE:-}" ] && [ -n "${PATTERN_OIDC_JWKS_HOST_FILE:-}" ] \
@@ -214,6 +243,7 @@ restore() {
   local want; want="$(sed -n 's/.*"content_digest": "\([0-9a-f]*\)".*/\1/p' "$dir/inventory.json")"
   printf '%s' "$now" | grep -q "\"content_digest\": \"$want\"" || die "restored inventory differs from the backup"
   ops verify-store --store-dir /data/artifacts >/dev/null || die "restored objects failed verification"
+  repoint_evaluation_tenant
   compose up -d
   wait_healthy
   log "restore verified: inventory and object checksums match the backup"
