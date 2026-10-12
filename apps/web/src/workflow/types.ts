@@ -186,9 +186,90 @@ export interface RevisionValidation {
   readonly report: ProductionReport | null;
 }
 
+/** SPIKE-003: garment drafts (data) and the prompt → pattern flow. */
+export interface GarmentField {
+  readonly code: string;
+  readonly label: string;
+  readonly help: string;
+  readonly range_mm?: readonly [number, number] | null;
+}
+export interface GarmentDraft {
+  readonly draft_id: string;
+  readonly draft_version: number;
+  readonly garment_family: string;
+  readonly display_name: string;
+  readonly description: string;
+  readonly status: string;
+  readonly rights_status: string;
+  readonly source: string;
+  readonly pieces: readonly string[];
+  readonly measurements: readonly GarmentField[];
+  readonly parameters: readonly GarmentField[];
+}
+export interface IntakeValue {
+  readonly code: string;
+  readonly label: string;
+  readonly value_mm: number;
+  readonly original_value: number;
+  readonly original_unit: "mm" | "cm" | "in";
+  readonly evidence: string;
+  readonly status: "unconfirmed";
+}
+export interface GarmentIntake {
+  readonly status: "rejected" | "needs_garment" | "needs_information" | "ready_to_confirm";
+  readonly draft: GarmentDraft | null;
+  readonly measurements: readonly IntakeValue[];
+  readonly parameters: readonly IntakeValue[];
+  readonly missing_measurements: readonly GarmentField[];
+  readonly missing_parameters: readonly GarmentField[];
+  readonly style_notes: readonly { note: string; source: "text" | "image" }[];
+  readonly questions: readonly string[];
+  readonly issues: readonly string[];
+  readonly image: { readonly received: boolean; readonly analysed: boolean; readonly note?: string | null };
+  readonly provider: string | null;
+  readonly template: string | null;
+}
+export interface ImageUpload {
+  readonly media_type: "image/jpeg" | "image/png" | "image/webp";
+  readonly data_base64: string;
+}
+export interface DraftPatternRequest {
+  readonly draft_id: string;
+  readonly measurements_mm: Readonly<Record<string, number>>;
+  readonly params_mm: Readonly<Record<string, number>>;
+  readonly confirmed: true;
+}
+export interface DraftReportPiece {
+  readonly code: string;
+  readonly name: string;
+  readonly perimeter_mm: number;
+  readonly area_mm2: number;
+  readonly cut_perimeter_mm?: number;
+  readonly cut_area_mm2?: number;
+}
+export interface DraftPatternResult {
+  readonly draft_id: string;
+  readonly draft_version: number;
+  readonly status: string;
+  readonly report: {
+    readonly notice: string;
+    readonly pieces: readonly DraftReportPiece[];
+    readonly measures: readonly { code: string; piece: string; length_mm: number }[];
+    readonly open_items: readonly string[];
+    readonly validation_findings: readonly string[];
+  };
+  readonly svg: string;
+  readonly package: { readonly sha256: string; readonly size_bytes: number; readonly data_base64: string };
+  /** Demo only: a recorded kernel result rather than a live run. */
+  readonly recorded?: boolean;
+}
+
 /** Operator workflow operations (server is the authority for every rule). */
 export interface WorkflowServices {
   readonly mode: "api" | "demo";
+  garmentDrafts(): Promise<readonly GarmentDraft[]>;
+  garmentIntake(projectId: string, text: string, image?: ImageUpload): Promise<GarmentIntake>;
+  draftPattern(projectId: string, request: DraftPatternRequest): Promise<DraftPatternResult>;
   registries(projectId: string): Promise<Registries>;
   intakeMeasurements(projectId: string, text: string): Promise<IntakeResult>;
   confirmMeasurements(projectId: string, items: readonly ConfirmMeasurement[]): Promise<StoredRecord>;

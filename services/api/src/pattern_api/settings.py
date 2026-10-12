@@ -44,6 +44,10 @@ class Settings:
     ai_mode: str = "disabled"
     # Directory with measurement_registry.json and style_registry.json (Module 2 registries).
     registry_dir: str = ""
+    # Garment drafts catalogue (SPIKE-003): directory of */garment.json + draft files.
+    drafts_dir: str = ""
+    # Requests to the garment-intake endpoint may carry an image (≤ 5 MB, base64).
+    max_intake_bytes: int = 8 * 1_048_576
     # Tests only: fixed "today" for rights effective-date filtering.
     today_override: date | None = None
 
@@ -62,6 +66,7 @@ class Settings:
             max_artifact_bytes=int(os.environ.get("PATTERN_MAX_ARTIFACT_BYTES", str(64 * 1_048_576))),
             ai_mode=os.environ.get("PATTERN_AI_MODE", "disabled"),
             registry_dir=os.environ.get("PATTERN_REGISTRY_DIR", ""),
+            drafts_dir=os.environ.get("PATTERN_DRAFTS_DIR", ""),
         )
         s.check()
         return s

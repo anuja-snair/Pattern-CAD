@@ -311,6 +311,79 @@
         "title": "ContextEcho",
         "type": "object"
       },
+      "DraftPatternRequest": {
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "draft_id": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "title": "Draft Id",
+            "type": "string"
+          },
+          "measurements_mm": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Measurements Mm",
+            "type": "object"
+          },
+          "params_mm": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Params Mm",
+            "type": "object"
+          }
+        },
+        "required": [
+          "draft_id",
+          "measurements_mm",
+          "confirmed"
+        ],
+        "title": "DraftPatternRequest",
+        "type": "object"
+      },
+      "DraftPatternResponse": {
+        "properties": {
+          "draft_id": {
+            "title": "Draft Id",
+            "type": "string"
+          },
+          "draft_version": {
+            "title": "Draft Version",
+            "type": "integer"
+          },
+          "package": {
+            "$ref": "#/components/schemas/PackageOut"
+          },
+          "report": {
+            "additionalProperties": true,
+            "title": "Report",
+            "type": "object"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "svg": {
+            "title": "Svg",
+            "type": "string"
+          }
+        },
+        "required": [
+          "draft_id",
+          "draft_version",
+          "status",
+          "report",
+          "svg",
+          "package"
+        ],
+        "title": "DraftPatternResponse",
+        "type": "object"
+      },
       "ErrorBody": {
         "properties": {
           "code": {
@@ -458,6 +531,270 @@
         "title": "FieldError",
         "type": "object"
       },
+      "FieldOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "help": {
+            "title": "Help",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "range_mm": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Range Mm"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "help"
+        ],
+        "title": "FieldOut",
+        "type": "object"
+      },
+      "GarmentDraftOut": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "draft_id": {
+            "title": "Draft Id",
+            "type": "string"
+          },
+          "draft_version": {
+            "title": "Draft Version",
+            "type": "integer"
+          },
+          "garment_family": {
+            "title": "Garment Family",
+            "type": "string"
+          },
+          "measurements": {
+            "items": {
+              "$ref": "#/components/schemas/FieldOut"
+            },
+            "title": "Measurements",
+            "type": "array"
+          },
+          "parameters": {
+            "items": {
+              "$ref": "#/components/schemas/FieldOut"
+            },
+            "title": "Parameters",
+            "type": "array"
+          },
+          "pieces": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pieces",
+            "type": "array"
+          },
+          "rights_status": {
+            "title": "Rights Status",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "draft_id",
+          "draft_version",
+          "garment_family",
+          "display_name",
+          "description",
+          "status",
+          "rights_status",
+          "source",
+          "pieces",
+          "measurements",
+          "parameters"
+        ],
+        "title": "GarmentDraftOut",
+        "type": "object"
+      },
+      "GarmentDraftsOut": {
+        "properties": {
+          "drafts": {
+            "items": {
+              "$ref": "#/components/schemas/GarmentDraftOut"
+            },
+            "title": "Drafts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "drafts"
+        ],
+        "title": "GarmentDraftsOut",
+        "type": "object"
+      },
+      "GarmentIntakeRequest": {
+        "properties": {
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "GarmentIntakeRequest",
+        "type": "object"
+      },
+      "GarmentIntakeResponse": {
+        "properties": {
+          "draft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GarmentDraftOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image": {
+            "$ref": "#/components/schemas/ImageStatusOut"
+          },
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "measurements": {
+            "items": {
+              "$ref": "#/components/schemas/ValueOut"
+            },
+            "title": "Measurements",
+            "type": "array"
+          },
+          "missing_measurements": {
+            "items": {
+              "$ref": "#/components/schemas/FieldOut"
+            },
+            "title": "Missing Measurements",
+            "type": "array"
+          },
+          "missing_parameters": {
+            "items": {
+              "$ref": "#/components/schemas/FieldOut"
+            },
+            "title": "Missing Parameters",
+            "type": "array"
+          },
+          "parameters": {
+            "items": {
+              "$ref": "#/components/schemas/ValueOut"
+            },
+            "title": "Parameters",
+            "type": "array"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider"
+          },
+          "questions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "rejected",
+              "needs_garment",
+              "needs_information",
+              "ready_to_confirm"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "style_notes": {
+            "items": {
+              "$ref": "#/components/schemas/StyleNoteOut"
+            },
+            "title": "Style Notes",
+            "type": "array"
+          },
+          "template": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template"
+          }
+        },
+        "required": [
+          "status",
+          "draft",
+          "measurements",
+          "parameters",
+          "missing_measurements",
+          "missing_parameters",
+          "style_notes",
+          "questions",
+          "issues",
+          "image",
+          "provider",
+          "template"
+        ],
+        "title": "GarmentIntakeResponse",
+        "type": "object"
+      },
       "Health": {
         "properties": {
           "api_version": {
@@ -486,6 +823,59 @@
           "api_version"
         ],
         "title": "Health",
+        "type": "object"
+      },
+      "ImageIn": {
+        "properties": {
+          "data_base64": {
+            "maxLength": 6990514,
+            "title": "Data Base64",
+            "type": "string"
+          },
+          "media_type": {
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "title": "Media Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "media_type",
+          "data_base64"
+        ],
+        "title": "ImageIn",
+        "type": "object"
+      },
+      "ImageStatusOut": {
+        "properties": {
+          "analysed": {
+            "title": "Analysed",
+            "type": "boolean"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "received": {
+            "title": "Received",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "received",
+          "analysed"
+        ],
+        "title": "ImageStatusOut",
         "type": "object"
       },
       "IntakeRequest": {
@@ -698,6 +1088,35 @@
           "note"
         ],
         "title": "Module2Check",
+        "type": "object"
+      },
+      "PackageOut": {
+        "properties": {
+          "data_base64": {
+            "title": "Data Base64",
+            "type": "string"
+          },
+          "media_type": {
+            "const": "application/vnd.pattern-cad.pattx+zip",
+            "default": "application/vnd.pattern-cad.pattx+zip",
+            "title": "Media Type",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "title": "Size Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sha256",
+          "size_bytes",
+          "data_base64"
+        ],
+        "title": "PackageOut",
         "type": "object"
       },
       "PlanRequest": {
@@ -1161,6 +1580,28 @@
         "title": "StyleDefOut",
         "type": "object"
       },
+      "StyleNoteOut": {
+        "properties": {
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "text",
+              "image"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "note",
+          "source"
+        ],
+        "title": "StyleNoteOut",
+        "type": "object"
+      },
       "SyncRevision": {
         "properties": {
           "artifact_sha256": {
@@ -1456,6 +1897,55 @@
           "report"
         ],
         "title": "ValidationOut",
+        "type": "object"
+      },
+      "ValueOut": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "original_unit": {
+            "enum": [
+              "mm",
+              "cm",
+              "in"
+            ],
+            "title": "Original Unit",
+            "type": "string"
+          },
+          "original_value": {
+            "title": "Original Value",
+            "type": "number"
+          },
+          "status": {
+            "const": "unconfirmed",
+            "title": "Status",
+            "type": "string"
+          },
+          "value_mm": {
+            "title": "Value Mm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "value_mm",
+          "original_value",
+          "original_unit",
+          "evidence",
+          "status"
+        ],
+        "title": "ValueOut",
         "type": "object"
       }
     }
@@ -1765,6 +2255,123 @@
         "summary": "Get Context",
         "tags": [
           "context"
+        ]
+      }
+    },
+    "/v1/garment-drafts": {
+      "get": {
+        "operationId": "garment_drafts_list",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-tenant-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Tenant-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-roles",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Roles"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GarmentDraftsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "bad_request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "unauthenticated"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "validation_failed"
+          }
+        },
+        "summary": "List Garment Drafts",
+        "tags": [
+          "garments"
         ]
       }
     },
@@ -2337,6 +2944,143 @@
         ]
       }
     },
+    "/v1/projects/{project_id}/assistant/garment-intake": {
+      "post": {
+        "operationId": "garment_intake",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-tenant-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Tenant-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-roles",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Roles"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GarmentIntakeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GarmentIntakeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "bad_request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "unauthenticated"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "validation_failed"
+          }
+        },
+        "summary": "Garment Intake",
+        "tags": [
+          "garments"
+        ]
+      }
+    },
     "/v1/projects/{project_id}/body-profiles": {
       "post": {
         "operationId": "body_profile_confirm",
@@ -2872,6 +3616,143 @@
         "summary": "Intake Style",
         "tags": [
           "assistant"
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/patterns/draft": {
+      "post": {
+        "operationId": "pattern_draft",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-tenant-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Tenant-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-roles",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Roles"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftPatternRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftPatternResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "bad_request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "unauthenticated"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "validation_failed"
+          }
+        },
+        "summary": "Draft Pattern",
+        "tags": [
+          "garments"
         ]
       }
     },

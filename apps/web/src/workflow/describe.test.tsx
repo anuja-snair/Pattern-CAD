@@ -1,0 +1,109 @@
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { DescribeScreen, fieldProblem } from "./DescribeScreen.tsx";
+import { demoGarmentDrafts, demoWorkflow } from "./demo.ts";
+import { fakeWorkflow } from "./fakes.test-util.ts";
+import type { DraftPatternResult, GarmentIntake } from "./types.ts";
+
+afterEach(cleanup);
+
+const skirt = demoGarmentDrafts().find((d) => d.draft_id === "zarapkar_four_gore_skirt")!;
+
+const INTAKE: GarmentIntake = {
+  status: "needs_information",
+  draft: skirt,
+  measurements: [
+    { code: "waist", label: "Waist", value_mm: 660, original_value: 66, original_unit: "cm", evidence: "waist 66 cm", status: "unconfirmed" },
+  ],
+  parameters: [],
+  missing_measurements: skirt.measurements.filter((m) => m.code !== "waist"),
+  missing_parameters: skirt.parameters,
+  style_notes: [{ note: "mentions 'four gore'", source: "text" }],
+  questions: ["What is the full length?"],
+  issues: [],
+  image: { received: false, analysed: false },
+  provider: "mock/deterministic-mock",
+  template: "garment_intake@1",
+};
+
+const RESULT: DraftPatternResult = {
+  draft_id: skirt.draft_id,
+  draft_version: 1,
+  status: "internal_prototype",
+  report: {
+    notice: "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING",
+    pieces: [],
+    measures: [{ code: "side_seam", piece: "gore", length_mm: 462.8 }],
+    open_items: [],
+    validation_findings: ["M1.RESTRICTION.SYNTHETIC"],
+  },
+  svg: "<svg xmlns='http://www.w3.org/2000/svg'/>",
+  package: { sha256: "ab", size_bytes: 2, data_base64: "AAA=" },
+};
+
+describe("DescribeScreen", () => {
+  it("reads the description, keeps every value unconfirmed until the person fills and confirms them", async () => {
+    const wf = fakeWorkflow({
+      garmentIntake: vi.fn(async () => INTAKE),
+      draftPattern: vi.fn(async () => RESULT),
+    });
+    render(<DescribeScreen projectId="p1" workflow={wf} />);
+    await userEvent.type(screen.getByLabelText("Description"), "four gore skirt, waist 66 cm");
+    await userEvent.click(screen.getByRole("button", { name: "Read description" }));
+    expect(await screen.findByText("What is the full length?")).toBeTruthy();
+    expect((screen.getByLabelText("Garment draft") as HTMLSelectElement).value).toBe(skirt.draft_id);
+    expect((screen.getByLabelText("Waist") as HTMLInputElement).value).toBe("66");
+    expect(screen.getByText("from your text: “waist 66 cm”")).toBeTruthy();
+    // Missing values block confirmation and drafting.
+    const draftBtn = screen.getByRole("button", { name: "Draft pattern" });
+    expect((draftBtn as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByLabelText(/I have checked/) as HTMLInputElement).disabled).toBe(true);
+    await userEvent.type(screen.getByLabelText("Full length"), "50");
+    await userEvent.type(screen.getByLabelText("Seat"), "92");
+    await userEvent.type(screen.getByLabelText("Belt width"), "4");
+    await userEvent.type(screen.getByLabelText("Belt overlap"), "9");
+    expect(screen.getByText("must be 4–5 cm")).toBeTruthy();
+    await userEvent.clear(screen.getByLabelText("Belt overlap"));
+    await userEvent.type(screen.getByLabelText("Belt overlap"), "4.5");
+    await userEvent.click(screen.getByLabelText(/I have checked/));
+    await userEvent.click(screen.getByRole("button", { name: "Draft pattern" }));
+    expect(await screen.findByAltText("Drafted pattern preview")).toBeTruthy();
+    expect(wf.draftPattern).toHaveBeenCalledWith("p1", {
+      draft_id: skirt.draft_id,
+      measurements_mm: { waist: 660, full_length: 500, seat: 920, belt_width: 40 },
+      params_mm: { belt_extension: 45 },
+      confirmed: true,
+    });
+    expect(screen.getByRole("button", { name: "Download pattern (.pattx)" })).toBeTruthy();
+  });
+
+  it("browser demo: the assistant is read-only but the recorded book example can be replayed", async () => {
+    render(<DescribeScreen projectId="p1" workflow={demoWorkflow()} />);
+    await userEvent.type(screen.getByLabelText("Description"), "skirt");
+    await userEvent.click(screen.getByRole("button", { name: "Read description" }));
+    expect((await screen.findByRole("alert")).textContent).toContain("Demo mode");
+    await waitFor(() => expect(screen.getAllByRole("option").length).toBe(3));
+    await userEvent.selectOptions(screen.getByLabelText("Garment draft"), skirt.draft_id);
+    await userEvent.click(screen.getByRole("button", { name: "Fill with the book's example values" }));
+    expect(screen.getAllByText("book example").length).toBe(5);
+    await userEvent.click(screen.getByLabelText(/I have checked/));
+    await userEvent.click(screen.getByRole("button", { name: "Draft pattern" }));
+    expect(await screen.findByText(/recorded kernel output/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Download pattern (.pattx)" })).toBeNull();
+    // Own measurements in the demo: refused, not imitated.
+    await userEvent.clear(screen.getByLabelText("Waist"));
+    await userEvent.type(screen.getByLabelText("Waist"), "70");
+    await userEvent.click(screen.getByLabelText(/I have checked/));
+    await userEvent.click(screen.getByRole("button", { name: "Draft pattern" }));
+    expect((await screen.findByRole("alert")).textContent).toContain("needs the control plane");
+  });
+
+  it("checks ranges and required values", () => {
+    const p = skirt.parameters[0]!;
+    expect(fieldProblem(p, undefined)).toBe("required");
+    expect(fieldProblem(p, { text: "4.2", origin: "manual" })).toBeNull();
+    expect(fieldProblem(p, { text: "3", origin: "manual" })).toBe("must be 4–5 cm");
+    expect(fieldProblem(p, { text: "x", origin: "manual" })).toBe("required");
+  });
+});

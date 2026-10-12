@@ -6,6 +6,7 @@
 import type { CommandInvocation } from "@pattern-cad/command-registry";
 import { defaultKernel, prototypeDraftKernel, type CadKernel } from "./cad/kernel.ts";
 import { isTauri } from "./nativeBridge.ts";
+import { apiWorkflow } from "./workflow/apiClient.ts";
 import { demoWorkflow } from "./workflow/demo.ts";
 import type { WorkflowServices } from "./workflow/types.ts";
 
@@ -80,5 +81,41 @@ export function demoServices(sink: (i: CommandInvocation) => void = () => {}): S
           created_at: "2026-10-11T00:00:00Z",
         },
       ]),
+  };
+}
+
+/**
+ * Development only: talk to a local control plane with development identity
+ * headers (the server refuses that mode in production; R-0009 keeps the
+ * shipped web UI in demo mode until an identity provider is chosen).
+ */
+export interface DevApiConfig {
+  readonly baseUrl: string;
+  readonly tenantId: string;
+  readonly actorId: string;
+  readonly roles: string;
+}
+
+export function devApiServices(cfg: DevApiConfig, sink: (i: CommandInvocation) => void = () => {}): Services {
+  const devHeaders = { "X-Actor-Id": cfg.actorId, "X-Roles": cfg.roles };
+  const wf = apiWorkflow(cfg.baseUrl, { tenantId: cfg.tenantId, bearer: null, devHeaders });
+  const base = cfg.baseUrl.replace(/\/+$/, "");
+  return {
+    listTenants: () => Promise.resolve([{ tenantId: cfg.tenantId, displayName: "Development tenant (local API)" }]),
+    listProjects: async (tenantId) => {
+      const res = await fetch(`${base}/v1/projects`, { headers: { "X-Tenant-Id": tenantId, ...devHeaders } });
+      if (!res.ok) return [];
+      const page = (await res.json()) as { items: { project_id: string; name: string; garment_family: string; restriction_labels: string[] }[] };
+      return page.items.map((p) => ({
+        projectId: p.project_id,
+        name: p.name,
+        garmentFamily: p.garment_family,
+        revisionStatus: "working" as const,
+        restrictionLabels: p.restriction_labels,
+      }));
+    },
+    sendCommand: sink,
+    cadKernel: defaultKernel(),
+    workflow: () => wf,
   };
 }

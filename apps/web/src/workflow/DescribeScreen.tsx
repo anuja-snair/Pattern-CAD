@@ -1,0 +1,364 @@
+/**
+ * Describe the garment → pattern (SPIKE-003).
+ *
+ * 1. The person describes the garment (text, optional reference image).
+ * 2. The assistant picks a garment draft from the installed catalogue and
+ *    reads the values the text states — all unconfirmed, each with its quote.
+ * 3. The person checks/edits every value (or picks the draft by hand) and
+ *    confirms; nothing is filled in silently.
+ * 4. The kernel drafts the pattern; the preview, report and package come back.
+ *
+ * The browser never computes geometry: drafting is the kernel's job (server
+ * or desktop). The browser demo can only replay recorded kernel examples.
+ */
+import { useEffect, useMemo, useState } from "react";
+import { demoExampleInputs } from "./demo.ts";
+import { Notice } from "./Notice.tsx";
+import type {
+  DraftPatternResult,
+  GarmentDraft,
+  GarmentField,
+  GarmentIntake,
+  ImageUpload,
+  WorkflowServices,
+} from "./types.ts";
+
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+
+interface Entry {
+  readonly text: string; // centimetres as typed
+  readonly origin: "text" | "manual" | "example";
+  readonly evidence?: string;
+}
+
+const toCm = (mm: number) => String(Math.round(mm * 1e4) / 1e5);
+const toMm = (cm: string): number | null => {
+  const v = Number(cm);
+  return cm.trim() !== "" && Number.isFinite(v) && v > 0 ? Math.round(v * 10 * 1e6) / 1e6 : null;
+};
+
+export function fieldProblem(f: GarmentField, e: Entry | undefined): string | null {
+  const mm = e === undefined ? null : toMm(e.text);
+  if (mm === null) return "required";
+  if (f.range_mm && (mm < f.range_mm[0] || mm > f.range_mm[1])) {
+    return `must be ${f.range_mm[0] / 10}–${f.range_mm[1] / 10} cm`;
+  }
+  return null;
+}
+
+function readImage(file: File): Promise<ImageUpload> {
+  return new Promise((resolve, reject) => {
+    if (!(IMAGE_TYPES as readonly string[]).includes(file.type)) {
+      reject(new Error("Use a JPEG, PNG or WebP image."));
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      reject(new Error("Images are limited to 5 MB."));
+      return;
+    }
+    const r = new FileReader();
+    r.onload = () => {
+      const s = String(r.result);
+      resolve({ media_type: file.type as ImageUpload["media_type"], data_base64: s.slice(s.indexOf(",") + 1) });
+    };
+    r.onerror = () => reject(new Error("The image could not be read."));
+    r.readAsDataURL(file);
+  });
+}
+
+function download(name: string, mime: string, data: BlobPart) {
+  const url = URL.createObjectURL(new Blob([data], { type: mime }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+export function DescribeScreen({ projectId, workflow }: { projectId: string; workflow: WorkflowServices }) {
+  const [drafts, setDrafts] = useState<readonly GarmentDraft[]>([]);
+  const [text, setText] = useState("");
+  const [image, setImage] = useState<ImageUpload | null>(null);
+  const [intake, setIntake] = useState<GarmentIntake | null>(null);
+  const [draftId, setDraftId] = useState<string>("");
+  const [values, setValues] = useState<Record<string, Entry>>({});
+  const [checked, setChecked] = useState(false);
+  const [result, setResult] = useState<DraftPatternResult | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  const [busy, setBusy] = useState<"" | "reading" | "drafting">("");
+
+  useEffect(() => {
+    workflow.garmentDrafts().then(setDrafts, setError);
+  }, [workflow]);
+
+  const draft = useMemo(() => drafts.find((d) => d.draft_id === draftId), [drafts, draftId]);
+  const fields = useMemo(() => (draft ? [...draft.measurements, ...draft.parameters] : []), [draft]);
+  const problems = fields.map((f) => [f, fieldProblem(f, values[f.code])] as const).filter(([, p]) => p !== null);
+
+  function choose(id: string, from?: GarmentIntake) {
+    setDraftId(id);
+    setChecked(false);
+    setResult(null);
+    const next: Record<string, Entry> = {};
+    for (const v of [...(from?.measurements ?? []), ...(from?.parameters ?? [])]) {
+      next[v.code] = { text: toCm(v.value_mm), origin: "text", evidence: v.evidence };
+    }
+    setValues(next);
+  }
+
+  async function read() {
+    setBusy("reading");
+    setError(null);
+    try {
+      const out = await workflow.garmentIntake(projectId, text, image ?? undefined);
+      setIntake(out);
+      if (out.draft) choose(out.draft.draft_id, out);
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy("");
+    }
+  }
+
+  function useExample() {
+    const ex = demoExampleInputs(draftId);
+    if (!ex) return;
+    const next: Record<string, Entry> = {};
+    for (const [k, v] of [...Object.entries(ex.measurements_mm), ...Object.entries(ex.params_mm)]) {
+      next[k] = { text: toCm(v), origin: "example" };
+    }
+    setValues(next);
+    setChecked(false);
+  }
+
+  async function makePattern() {
+    if (!draft) return;
+    setBusy("drafting");
+    setError(null);
+    const mm = (fs: readonly GarmentField[]) => Object.fromEntries(fs.map((f) => [f.code, toMm(values[f.code]?.text ?? "") ?? 0]));
+    try {
+      setResult(
+        await workflow.draftPattern(projectId, {
+          draft_id: draft.draft_id,
+          measurements_mm: mm(draft.measurements),
+          params_mm: mm(draft.parameters),
+          confirmed: true,
+        }),
+      );
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy("");
+    }
+  }
+
+  return (
+    <section className="screen describe" aria-label="Describe the garment">
+      <h2>Describe the garment</h2>
+      <p className="muted">
+        Say what you want made and give the measurements you have. The assistant picks a garment draft and reads the values
+        you state; you check every value; the pattern kernel drafts the pattern. Images help with style only — measurements
+        are never taken from a photo.
+      </p>
+      <label className="block">
+        Description
+        <textarea
+          rows={4}
+          value={text}
+          maxLength={8000}
+          placeholder="e.g. A four gore skirt, waist 66 cm, length 50 cm, seat 92 cm, belt width 4 cm"
+          onChange={(e) => setText(e.target.value)}
+        />
+      </label>
+      <label className="block">
+        Reference image (optional)
+        <input
+          type="file"
+          accept={IMAGE_TYPES.join(",")}
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (!f) return setImage(null);
+            readImage(f).then(setImage, (err: unknown) => setError(err));
+          }}
+        />
+      </label>
+      <div className="actions">
+        <button type="button" disabled={text.trim() === "" || busy !== ""} onClick={() => void read()}>
+          {busy === "reading" ? "Reading…" : "Read description"}
+        </button>
+      </div>
+      <Notice error={error} />
+
+      {intake && (
+        <div className="intake" aria-label="Assistant reading">
+          <p>
+            <strong>Assistant:</strong>{" "}
+            {intake.status === "ready_to_confirm"
+              ? "Everything needed was found. Please check the values."
+              : intake.status === "needs_information"
+                ? "Some values are missing — see the questions."
+                : intake.status === "needs_garment"
+                  ? "Which garment? Choose a draft below."
+                  : "The description could not be read; please choose the draft and enter values."}
+            {intake.provider && <span className="muted"> ({intake.provider})</span>}
+          </p>
+          {intake.image.received && <p className="muted">{intake.image.note}</p>}
+          {intake.style_notes.length > 0 && (
+            <p className="muted">Style cues: {intake.style_notes.map((n) => n.note).join("; ")}</p>
+          )}
+          {intake.questions.length > 0 && (
+            <ul aria-label="Questions">
+              {intake.questions.map((q) => (
+                <li key={q} className="question">
+                  {q}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      <label className="block">
+        Garment draft
+        <select value={draftId} onChange={(e) => choose(e.target.value)}>
+          <option value="">— choose —</option>
+          {drafts.map((d) => (
+            <option key={d.draft_id} value={d.draft_id}>
+              {d.display_name}
+              {d.status !== "approved" ? " (internal prototype)" : ""}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      {draft && (
+        <>
+          <p className="muted">
+            {draft.description} Source: {draft.source}. Pieces: {draft.pieces.join(", ")}.
+            {draft.status === "internal_prototype" && " Internal prototype — not for production or cutting."}
+          </p>
+          <table className="values">
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>cm</th>
+                <th>Where it came from</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fields.map((f) => {
+                const e = values[f.code];
+                const p = fieldProblem(f, e);
+                return (
+                  <tr key={f.code}>
+                    <td>
+                      <label htmlFor={`v-${f.code}`}>{f.label}</label>
+                      <div className="muted">
+                        {f.help}
+                        {f.range_mm ? ` (${f.range_mm[0] / 10}–${f.range_mm[1] / 10} cm)` : ""}
+                      </div>
+                    </td>
+                    <td>
+                      <input
+                        id={`v-${f.code}`}
+                        inputMode="decimal"
+                        value={e?.text ?? ""}
+                        aria-invalid={p !== null}
+                        onChange={(ev) => {
+                          setValues({ ...values, [f.code]: { text: ev.target.value, origin: "manual" } });
+                          setChecked(false);
+                        }}
+                      />
+                      {p && <div className="issue">{p}</div>}
+                    </td>
+                    <td className="muted">
+                      {e?.origin === "text" ? `from your text: “${e.evidence}”` : e?.origin === "example" ? "book example" : e ? "entered" : ""}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <div className="actions">
+            {demoExampleInputs(draft.draft_id) && (
+              <button type="button" className="ghost" onClick={useExample}>
+                Fill with the book's example values
+              </button>
+            )}
+          </div>
+          <label className="check">
+            <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} disabled={problems.length > 0} /> I have
+            checked these values
+          </label>
+          <div className="actions">
+            <button
+              type="button"
+              disabled={!checked || problems.length > 0 || busy !== ""}
+              title={problems.length > 0 ? "Fill in every value first." : !checked ? "Confirm the values first." : undefined}
+              onClick={() => void makePattern()}
+            >
+              {busy === "drafting" ? "Drafting…" : "Draft pattern"}
+            </button>
+          </div>
+        </>
+      )}
+
+      {result && (
+        <div className="result" aria-label="Drafted pattern">
+          <figure>
+            <img alt="Drafted pattern preview" src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(result.svg)}`} />
+            <figcaption className="muted">
+              {result.report.notice}
+              {result.recorded ? " — recorded kernel output of the book example (browser demo)." : ""}
+            </figcaption>
+          </figure>
+          <table className="values">
+            <thead>
+              <tr>
+                <th>Measure (sewing line)</th>
+                <th>cm</th>
+              </tr>
+            </thead>
+            <tbody>
+              {result.report.measures.map((m) => (
+                <tr key={m.code}>
+                  <td>
+                    {m.piece}: {m.code.replaceAll("_", " ")}
+                  </td>
+                  <td>{(m.length_mm / 10).toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {result.report.open_items.length > 0 && (
+            <ul aria-label="Open items">
+              {result.report.open_items.map((o) => (
+                <li key={o}>{o}</li>
+              ))}
+            </ul>
+          )}
+          {!result.recorded && (
+            <div className="actions">
+              <button
+                type="button"
+                onClick={() =>
+                  download(
+                    `${result.draft_id}.pattx`,
+                    "application/vnd.pattern-cad.pattx+zip",
+                    Uint8Array.from(atob(result.package.data_base64), (c) => c.charCodeAt(0)),
+                  )
+                }
+              >
+                Download pattern (.pattx)
+              </button>
+              <button type="button" className="ghost" onClick={() => download(`${result.draft_id}.svg`, "image/svg+xml", result.svg)}>
+                Download drawing (.svg)
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

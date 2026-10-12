@@ -1,3 +1,4 @@
+import { DescribeScreen } from "../workflow/DescribeScreen.tsx";
 import type { CommandContext, CommandId, InvocationSource } from "@pattern-cad/command-registry";
 import { useEffect, useState } from "react";
 import { Workspace } from "../cad/Workspace.tsx";
@@ -91,6 +92,8 @@ export function ProjectPage({
         <Workspace ctx={ctx} run={run} kernel={kernel} />
       ) : step === "export" ? (
         <InterchangeScreen bridge={kernel?.interchange} />
+      ) : workflow !== undefined && step === "brief" ? (
+        <DescribeScreen projectId={projectId} workflow={workflow} />
       ) : workflow !== undefined && step === "measurements" ? (
         <MeasurementsScreen projectId={projectId} workflow={workflow} />
       ) : workflow !== undefined && step === "style" ? (

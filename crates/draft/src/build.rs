@@ -781,13 +781,25 @@ fn build_piece(
             attributes: BTreeMap::new(),
         });
     }
-    for (code, a, c) in &def.darts {
-        let sid = b.segment(line, a, c, SegmentRole::Internal, SegmentGeometry::Line)?;
+    for dd in &def.darts {
+        let (code, a, c) = (&dd.code, &dd.from, &dd.tip);
+        let sid = b.segment(dd.line, a, c, SegmentRole::Internal, SegmentGeometry::Line)?;
         let mut attributes = BTreeMap::new();
-        attributes.insert(
-            "width_status".into(),
-            AttributeValue::Text("SME_REQUIRED".into()),
-        );
+        match dd.width_mm {
+            Some(w) => {
+                attributes.insert("width_mm".into(), AttributeValue::Number(w));
+            }
+            None => {
+                attributes.insert(
+                    "width_status".into(),
+                    AttributeValue::Text("SME_REQUIRED".into()),
+                );
+                open_items.push(format!(
+                    "{}: dart '{code}' is drawn as its centre line only; the dart width is not given by the draft (SME_REQUIRED)",
+                    def.code
+                ));
+            }
+        }
         features.push(PatternFeature {
             feature_id: FeatureId::generate(b.ids),
             kind: FeatureKind::Dart,
@@ -798,10 +810,6 @@ fn build_piece(
             segment_ids: vec![sid],
             attributes,
         });
-        open_items.push(format!(
-            "{}: dart '{code}' is drawn as its centre line only; the dart width is not given by the draft (SME_REQUIRED)",
-            def.code
-        ));
     }
     let outline_names: Vec<&str> = def
         .outline

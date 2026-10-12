@@ -46,7 +46,7 @@ piece <code> "<display name>" quantity <n> mirror none|pair|on_fold
   line A B
   curve A B [C ...] [start <dir>] [end <dir>]
   internal <code> A B             # internal production line
-  dart <code> A B                 # dart centre line (width SME_REQUIRED)
+  dart <code> A B [width <len>]   # dart centre line; without a width it is flagged SME_REQUIRED
   notch <code> A                  # A must be on the outline
   mark <code> A forward|back <len> # notch at a distance along the sewing line from A
   allowance A B <len> included|added

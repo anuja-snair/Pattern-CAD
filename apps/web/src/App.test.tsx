@@ -40,7 +40,7 @@ describe("shell", () => {
     expect(await screen.findByText(/SYNTHETIC — NOT FOR PRODUCTION/)).toBeTruthy();
     const steps = within(screen.getByRole("navigation", { name: "Project steps" })).getAllByRole("button");
     expect(steps.map((s) => s.textContent)).toEqual([
-      "Brief", "Measurements", "Style", "Generate", "Pattern", "Validate", "Approve", "Export", "Fit Case",
+      "Describe", "Measurements", "Style", "Generate", "Pattern", "Validate", "Approve", "Export", "Fit Case",
     ]);
     expect(screen.getByLabelText("Model-space canvas")).toBeTruthy();
   });

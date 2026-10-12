@@ -199,6 +199,18 @@ pub struct AllowanceDef {
     pub width_mm: Option<f64>,
 }
 
+/// Dart centre line from `from` (on or near the edge) to `tip`; width optional.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DartDef {
+    pub line: usize,
+    pub code: String,
+    pub from: String,
+    pub tip: String,
+    pub width: Option<Expr>,
+    /// Filled in by evaluation (mm).
+    pub width_mm: Option<f64>,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct MarkDef {
     pub line: usize,
@@ -219,7 +231,7 @@ pub struct PieceDef {
     pub mirror: Mirror,
     pub outline: Vec<(usize, Edge)>,
     pub internals: Vec<(String, String, String)>,
-    pub darts: Vec<(String, String, String)>,
+    pub darts: Vec<DartDef>,
     pub notches: Vec<(String, String)>,
     pub allowances: Vec<AllowanceDef>,
     pub marks: Vec<MarkDef>,
@@ -607,7 +619,25 @@ pub fn parse(src: &str) -> Result<Draft, DraftError> {
                     p.outline.push((line, Edge::Curve { points, start, end }));
                 }
                 "internal" => p.internals.push((c.name()?, c.name()?, c.name()?)),
-                "dart" => p.darts.push((c.name()?, c.name()?, c.name()?)),
+                "dart" => {
+                    let code = c.name()?;
+                    let from = c.name()?;
+                    let tip = c.name()?;
+                    let width = if c.is_kw("width") {
+                        c.i += 1;
+                        Some(c.expr()?)
+                    } else {
+                        None
+                    };
+                    p.darts.push(DartDef {
+                        line,
+                        code,
+                        from,
+                        tip,
+                        width,
+                        width_mm: None,
+                    });
+                }
                 "notch" => p.notches.push((c.name()?, c.name()?)),
                 "allowance" => {
                     let from = c.name()?;

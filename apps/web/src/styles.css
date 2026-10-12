@@ -114,3 +114,18 @@ li.required[data-ok="false"] span:first-child { font-weight: 600; }
 .checks { columns: 2; font-size: 13px; padding-left: 16px; }
 .checks .bad { color: #8a2a16; font-weight: 600; }
 .ambiguities .sev-error { color: #8a2a16; }
+
+/* SPIKE-003: Describe the garment → pattern */
+.describe { max-width: 960px; }
+.describe label.block { display: grid; gap: 4px; margin: 12px 0; font-weight: 600; }
+.describe textarea, .describe select, .describe input[type="file"] { font: inherit; font-weight: 400; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+.describe textarea { resize: vertical; min-height: 88px; }
+.describe .values input { width: 7em; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+.describe .values input[aria-invalid="true"] { border-color: var(--warn-ink); }
+.describe .values td:first-child { width: 55%; }
+.describe .intake { border-left: 3px solid var(--accent); padding: 4px 12px; margin: 12px 0; background: var(--surface); }
+.describe .check { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
+.describe .result figure { margin: 16px 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.describe .result img { width: 100%; height: auto; display: block; }
+.describe .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.describe .issue { color: var(--warn-ink); font-size: 12px; }

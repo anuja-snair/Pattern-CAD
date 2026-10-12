@@ -15,12 +15,13 @@ from .db_directory import DbDirectory
 from .errors import error_response, install_error_handlers
 from .kernel import KernelVerifier
 from .membership import InMemoryDirectory, MembershipDirectory
-from .routers import artifacts, assistant, audit_log, context, health, projects, sync
+from .routers import artifacts, assistant, audit_log, context, garments, health, projects, sync
 from .settings import AuthMode, Settings
 from .storage import FilesystemObjectStore, ObjectStore
 from .tracing import trace_middleware
 
 # Routes that accept a whole .pattx package as the request body.
+GARMENT_INTAKE_PATH = re.compile(r"^/v1/projects/[0-9a-fA-F-]{36}/assistant/garment-intake$")
 PACKAGE_UPLOAD_PATHS = re.compile(r"^/v1/(projects/[0-9a-fA-F-]{36}/revisions|sync/projects/[0-9a-fA-F-]{36}/push)$")
 
 
@@ -68,6 +69,8 @@ def create_app(
         cap = (
             settings.max_artifact_bytes
             if request.method == "POST" and PACKAGE_UPLOAD_PATHS.match(request.url.path)
+            else settings.max_intake_bytes
+            if request.method == "POST" and GARMENT_INTAKE_PATH.match(request.url.path)
             else settings.max_request_bytes
         )
         if length is not None and (not length.isdigit() or int(length) > cap):
@@ -82,6 +85,7 @@ def create_app(
     app.include_router(projects.router)
     app.include_router(artifacts.router)
     app.include_router(assistant.router)
+    app.include_router(garments.router)
     app.include_router(audit_log.router)
     app.include_router(sync.router)
     return app

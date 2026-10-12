@@ -50,6 +50,10 @@ ALLOWED_SUMMARY_KEYS: dict[str, tuple[type, ...]] = {
     "production_candidate": (bool,),
     "head": (str, type(None)),
     "action_requested": (str,),
+    # SPIKE-003 drafting: which draft produced which package (identifiers/digests only).
+    "draft_id": (str,),
+    "draft_version": (int,),
+    "package_sha256": (str,),
 }
 _SAFE_TEXT = re.compile(r"^[A-Za-z0-9_.:@/+\-]{0,128}$")
 

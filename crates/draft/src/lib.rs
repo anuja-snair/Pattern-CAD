@@ -19,7 +19,9 @@ pub mod eval;
 pub mod lang;
 
 pub use build::{build, DraftReport, Identity, ENGINE_VERSION, PROTOTYPE_NOTICE, REPORT_SCHEMA};
-pub use eval::{evaluate, DraftInputs, INPUTS_SCHEMA};
+pub use eval::{
+    describe, evaluate, DraftDescription, DraftInputs, DESCRIPTION_SCHEMA, INPUTS_SCHEMA,
+};
 pub use lang::{parse, Draft};
 
 use pattern_domain::{PatternProject, ToleranceProfile};

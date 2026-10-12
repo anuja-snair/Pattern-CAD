@@ -140,3 +140,89 @@ fn draft_command_refuses_bad_inputs_without_echoing_values() {
     )
     .is_err());
 }
+
+/// Every catalogue draft's `expected/description.json` is exactly what
+/// `draft-describe` reports (services read it instead of re-parsing drafts).
+#[test]
+fn catalogue_descriptions_match_the_kernel() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/drafts");
+    let mut n = 0;
+    for entry in std::fs::read_dir(&root).unwrap() {
+        let dir = entry.unwrap().path();
+        let Ok(manifest) = std::fs::read(dir.join("garment.json")) else {
+            continue;
+        };
+        let m: serde_json::Value = serde_json::from_slice(&manifest).unwrap();
+        let src = std::fs::read_to_string(dir.join(m["draft_file"].as_str().unwrap())).unwrap();
+        let d = pattern_draft::parse(&src).unwrap();
+        let desc = pattern_draft::describe(&d, &pattern_domain::ToleranceProfile::synthetic_dev());
+        let text = format!("{}\n", serde_json::to_string_pretty(&desc).unwrap());
+        let path = dir.join("expected/description.json");
+        if std::env::var("UPDATE_GOLDEN").as_deref() == Ok("1") {
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(&path, &text).unwrap();
+        }
+        assert_eq!(
+            std::fs::read_to_string(&path).unwrap_or_default(),
+            text,
+            "{}",
+            path.display()
+        );
+        // The draft's own example inputs must produce reviewable pieces.
+        let inputs = pattern_draft::parse_inputs(
+            &std::fs::read(dir.join(m["example_inputs"].as_str().unwrap())).unwrap(),
+        )
+        .unwrap();
+        pattern_draft::run(&src, &inputs, &pattern_draft::Identity::default()).unwrap();
+        n += 1;
+    }
+    assert!(n >= 2, "expected at least two catalogue drafts");
+}
+
+/// SPIKE-003: the four gore skirt (second catalogue garment) — byte-exact goldens
+/// (also the recorded example the browser demo shows) and the DXF round trip.
+#[test]
+fn skirt_matches_goldens_and_exports() {
+    let d = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../fixtures/drafts/zarapkar_four_gore_skirt");
+    let src = std::fs::read(d.join("four_gore_skirt.draft")).unwrap();
+    let inputs = std::fs::read(d.join("inputs_book_example.json")).unwrap();
+    let out = draft(&src, &inputs, CREATED).unwrap();
+    let check = |name: &str, bytes: &[u8]| {
+        let path = d.join("expected").join(name);
+        if std::env::var("UPDATE_GOLDEN").as_deref() == Ok("1") {
+            std::fs::write(&path, bytes).unwrap();
+        }
+        assert!(
+            std::fs::read(&path).unwrap_or_default() == bytes,
+            "{name} differs from its golden"
+        );
+    };
+    check("four_gore_skirt.pattx", &out.pattx);
+    check(
+        "report.json",
+        format!("{}\n", serde_json::to_string_pretty(&out.report).unwrap()).as_bytes(),
+    );
+    let title = format!("{} v{}", out.report.draft, out.report.draft_version);
+    check(
+        "preview.svg",
+        svg(&out.project, &title, out.report.notice, true).as_bytes(),
+    );
+    assert_eq!(
+        out.report.validation_findings,
+        vec!["M1.RESTRICTION.SYNTHETIC"]
+    );
+    assert!(
+        out.report.open_items.is_empty(),
+        "the dart width is given by this draft"
+    );
+    let (_, rt) = pattern_cli::dxf_export(&out.pattx).unwrap();
+    assert!(rt.passed);
+    assert_eq!(
+        rt.checks
+            .iter()
+            .filter(|c| c.check == "cut_line" && c.ok)
+            .count(),
+        2
+    );
+}

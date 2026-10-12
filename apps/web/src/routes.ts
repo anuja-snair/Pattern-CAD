@@ -1,7 +1,7 @@
 /** Shared route map (Phase 1 "Screen and Navigation Specification"). */
 
 export const PROJECT_STEPS = [
-  { step: "brief", title: "Brief", owner: "M2/M4", issue: "P1-033" },
+  { step: "brief", title: "Describe", owner: "M3/M2", issue: "SPIKE-003" },
   { step: "measurements", title: "Measurements", owner: "M2", issue: "P1-044" },
   { step: "style", title: "Style", owner: "M2/M3", issue: "P1-045" },
   { step: "generation", title: "Generate", owner: "M2/M3", issue: "P1-046" },

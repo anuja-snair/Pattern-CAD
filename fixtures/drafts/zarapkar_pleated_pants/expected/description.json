@@ -1,0 +1,58 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_pleated_pants",
+  "draft_version": 2,
+  "garment": "trouser",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Pleated Pants, pp. 125-126",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "inside_leg"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "bottom"
+    },
+    {
+      "code": "belt_width"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "back_fork_extension",
+      "range_mm": [
+        50.0,
+        65.0
+      ]
+    },
+    {
+      "code": "back_rise_extension",
+      "range_mm": [
+        25.0,
+        40.0
+      ]
+    },
+    {
+      "code": "hem_inturn",
+      "range_mm": [
+        50.0,
+        90.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back"
+  ]
+}

@@ -122,3 +122,12 @@ def planner_handler(req: ProviderRequest) -> dict[str, Any]:
 
 
 HANDLERS["pattern_planning"] = planner_handler
+
+
+def _garment_intake(req: ProviderRequest) -> dict[str, Any]:
+    from .garment_intake import garment_intake_handler
+
+    return garment_intake_handler(req)
+
+
+HANDLERS["garment_intake"] = _garment_intake

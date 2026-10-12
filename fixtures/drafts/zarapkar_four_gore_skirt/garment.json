@@ -1,0 +1,23 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "draft_id": "zarapkar_four_gore_skirt",
+  "draft_version": 1,
+  "draft_file": "four_gore_skirt.draft",
+  "example_inputs": "inputs_book_example.json",
+  "garment_family": "skirt",
+  "display_name": "Four gore skirt with waistbelt",
+  "description": "Plain A-line skirt in four panels (two front, two back) with a waist dart in each panel, a left side opening and a straight waistbelt.",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "source": "Zarapkar System of Cutting, Four Gore Skirt p. 35; Waistbelt p. 34",
+  "style_keywords": ["skirt", "gore", "gored", "four gore", "4 gore", "panel skirt", "panelled skirt", "a-line", "a line"],
+  "measurements": [
+    {"code": "waist", "label": "Waist", "help": "Total waist girth at the natural waist, over the clothes, without a belt."},
+    {"code": "full_length", "label": "Full length", "help": "From the natural waist down to where the skirt should end."},
+    {"code": "seat", "label": "Seat", "help": "Total girth round the fullest part of the seat."},
+    {"code": "belt_width", "label": "Belt width", "help": "Width of the waistbelt."}
+  ],
+  "parameters": [
+    {"code": "belt_extension", "label": "Belt overlap", "help": "Extra length on the waistbelt for the overlap at the opening."}
+  ]
+}

@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import { demoRegistries } from "./demo.ts";
+import { demoGarmentDrafts, demoRegistries } from "./demo.ts";
 import type { IntakeResult, PlanResult, Revision, StoredRecord, WorkflowServices } from "./types.ts";
 
 export const MEAS_INTAKE: IntakeResult = {
@@ -22,6 +22,13 @@ export const STORED: StoredRecord = { record_id: "p1", revision_id: "r1", status
 export function fakeWorkflow(over: Partial<WorkflowServices> = {}): WorkflowServices {
   return {
     mode: "api",
+    garmentDrafts: vi.fn(async () => demoGarmentDrafts()),
+    garmentIntake: vi.fn(async () => {
+      throw new Error("not stubbed");
+    }),
+    draftPattern: vi.fn(async () => {
+      throw new Error("not stubbed");
+    }),
     registries: vi.fn(async () => demoRegistries()),
     intakeMeasurements: vi.fn(async () => MEAS_INTAKE),
     confirmMeasurements: vi.fn(async () => STORED),

@@ -369,6 +369,15 @@ pub fn evaluate(
                     }
                     a.width_mm = Some(w);
                 }
+                for d in &mut p.darts {
+                    if let Some(w) = &d.width {
+                        let v = length(&env, d.line, w)?;
+                        if v <= 0.0 {
+                            return Err(eval_err(d.line, "dart width must be positive"));
+                        }
+                        d.width_mm = Some(v);
+                    }
+                }
                 for m in &mut p.marks {
                     let d = length(&env, m.line, &m.distance)?;
                     if d < 0.0 {
@@ -423,5 +432,70 @@ pub(crate) fn env_from<'t>(points: &[(String, V2)], tol: &'t ToleranceProfile) -
         scalars: BTreeMap::new(),
         points: points.iter().cloned().collect(),
         tol,
+    }
+}
+
+/// Declared interface of a draft (no evaluation of geometry).
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct DraftDescription {
+    pub schema_version: &'static str,
+    pub draft: String,
+    pub draft_version: u32,
+    pub garment: String,
+    pub status: String,
+    pub sources: Vec<String>,
+    pub measurements: Vec<DeclaredValue>,
+    pub parameters: Vec<DeclaredValue>,
+    pub pieces: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct DeclaredValue {
+    pub code: String,
+    /// `[min, max]` in mm when the declared range uses constants only.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub range_mm: Option<[f64; 2]>,
+}
+
+pub const DESCRIPTION_SCHEMA: &str = "pattern-draft-description/0.1";
+
+/// Describe a parsed draft: its measurement inputs, parameters (with ranges)
+/// and pieces — the contract callers must satisfy.
+pub fn describe(d: &Draft, tol: &ToleranceProfile) -> DraftDescription {
+    let env = Env {
+        scalars: BTreeMap::new(),
+        points: BTreeMap::new(),
+        tol,
+    };
+    let range = |r: &(Expr, Expr)| -> Option<[f64; 2]> {
+        Some([length(&env, 0, &r.0).ok()?, length(&env, 0, &r.1).ok()?])
+    };
+    let mut measurements = Vec::new();
+    let mut parameters = Vec::new();
+    let mut pieces = Vec::new();
+    for (_, s) in &d.stmts {
+        match s {
+            Stmt::Input { name, range: r } => measurements.push(DeclaredValue {
+                code: name.clone(),
+                range_mm: r.as_ref().and_then(range),
+            }),
+            Stmt::Param { name, range: r } => parameters.push(DeclaredValue {
+                code: name.clone(),
+                range_mm: range(r),
+            }),
+            Stmt::Piece(p) => pieces.push(p.code.clone()),
+            _ => {}
+        }
+    }
+    DraftDescription {
+        schema_version: DESCRIPTION_SCHEMA,
+        draft: d.name.clone(),
+        draft_version: d.version,
+        garment: d.garment.clone(),
+        status: d.status.clone(),
+        sources: d.sources.clone(),
+        measurements,
+        parameters,
+        pieces,
     }
 }

@@ -7,6 +7,11 @@ import {
   WorkflowError,
   type ConfirmAttribute,
   type ConfirmMeasurement,
+  type DraftPatternRequest,
+  type DraftPatternResult,
+  type GarmentDraft,
+  type GarmentIntake,
+  type ImageUpload,
   type IntakeResult,
   type PlanResult,
   type Registries,
@@ -63,6 +68,10 @@ export function apiWorkflow(baseUrl: string, identity: ApiIdentity, f: Fetch = f
   };
   return {
     mode: "api",
+    garmentDrafts: async () => (await call<{ drafts: readonly GarmentDraft[] }>("GET", "/v1/garment-drafts")).drafts,
+    garmentIntake: (id, text, image?: ImageUpload) =>
+      call<GarmentIntake>("POST", `${p(id)}/assistant/garment-intake`, image ? { text, image } : { text }),
+    draftPattern: (id, request: DraftPatternRequest) => call<DraftPatternResult>("POST", `${p(id)}/patterns/draft`, request),
     registries: (id) => call<Registries>("GET", `${p(id)}/registries`),
     intakeMeasurements: (id, text) => call<IntakeResult>("POST", `${p(id)}/intake/measurements`, { text }),
     confirmMeasurements: (id, measurements: readonly ConfirmMeasurement[]) =>

@@ -1,0 +1,38 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_four_gore_skirt",
+  "draft_version": 1,
+  "garment": "skirt",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Four Gore Skirt p. 35; Waistbelt on single piece p. 34",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "waist"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "belt_width"
+    },
+    {
+      "code": "seat"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "belt_extension",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    }
+  ],
+  "pieces": [
+    "gore",
+    "waistbelt"
+  ]
+}

@@ -7,7 +7,99 @@
 import measurementRegistry from "../../../../fixtures/mock_trouser/measurement_registry.json";
 import productionReport from "../../../../fixtures/mock_trouser/production_report.json";
 import styleRegistry from "../../../../fixtures/mock_trouser/style_registry.json";
-import { WorkflowError, type ProductionReport, type Registries, type Revision, type WorkflowServices } from "./types.ts";
+import pantsManifest from "../../../../fixtures/drafts/zarapkar_pleated_pants/garment.json";
+import pantsDescription from "../../../../fixtures/drafts/zarapkar_pleated_pants/expected/description.json";
+import pantsExample from "../../../../fixtures/drafts/zarapkar_pleated_pants/inputs_book_example.json";
+import pantsReport from "../../../../fixtures/drafts/zarapkar_pleated_pants/expected/report.json";
+import pantsSvg from "../../../../fixtures/drafts/zarapkar_pleated_pants/expected/preview.svg?raw";
+import skirtManifest from "../../../../fixtures/drafts/zarapkar_four_gore_skirt/garment.json";
+import skirtDescription from "../../../../fixtures/drafts/zarapkar_four_gore_skirt/expected/description.json";
+import skirtExample from "../../../../fixtures/drafts/zarapkar_four_gore_skirt/inputs_book_example.json";
+import skirtReport from "../../../../fixtures/drafts/zarapkar_four_gore_skirt/expected/report.json";
+import skirtSvg from "../../../../fixtures/drafts/zarapkar_four_gore_skirt/expected/preview.svg?raw";
+import {
+  WorkflowError,
+  type DraftPatternRequest,
+  type DraftPatternResult,
+  type GarmentDraft,
+  type ProductionReport,
+  type Registries,
+  type Revision,
+  type WorkflowServices,
+} from "./types.ts";
+
+interface Manifest {
+  draft_id: string;
+  draft_version: number;
+  garment_family: string;
+  display_name: string;
+  description: string;
+  status: string;
+  rights_status: string;
+  source: string;
+  measurements: { code: string; label: string; help: string }[];
+  parameters: { code: string; label: string; help: string }[];
+}
+interface Description {
+  status: string;
+  pieces: string[];
+  parameters: { code: string; range_mm?: [number, number] }[];
+}
+interface Example {
+  measurements_mm: Record<string, number>;
+  params_mm: Record<string, number>;
+}
+
+/** Catalogue entry exactly as the API builds it: manifest text + kernel-declared ranges. */
+function entry(m: Manifest, d: Description): GarmentDraft {
+  return {
+    draft_id: m.draft_id,
+    draft_version: m.draft_version,
+    garment_family: m.garment_family,
+    display_name: m.display_name,
+    description: m.description,
+    status: d.status,
+    rights_status: m.rights_status,
+    source: m.source,
+    pieces: d.pieces,
+    measurements: m.measurements.map((x) => ({ ...x, range_mm: null })),
+    parameters: m.parameters.map((x) => ({ ...x, range_mm: d.parameters.find((p) => p.code === x.code)?.range_mm ?? null })),
+  };
+}
+
+const RECORDED = [
+  { draft: entry(pantsManifest as Manifest, pantsDescription as unknown as Description), example: pantsExample as Example, report: pantsReport, svg: pantsSvg },
+  { draft: entry(skirtManifest as Manifest, skirtDescription as unknown as Description), example: skirtExample as Example, report: skirtReport, svg: skirtSvg },
+];
+
+export function demoGarmentDrafts(): readonly GarmentDraft[] {
+  return RECORDED.map((r) => r.draft);
+}
+
+/** The book-example inputs of each demo draft (for "use the example" in the demo). */
+export function demoExampleInputs(draftId: string): Example | undefined {
+  return RECORDED.find((r) => r.draft.draft_id === draftId)?.example;
+}
+
+const same = (a: Readonly<Record<string, number>>, b: Readonly<Record<string, number>>) =>
+  Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([k, v]) => b[k] === v);
+
+/** Browser demo: the kernel is not in the browser, so only the recorded book examples can be shown. */
+function recordedDraft(req: DraftPatternRequest): Promise<DraftPatternResult> {
+  const r = RECORDED.find((x) => x.draft.draft_id === req.draft_id);
+  if (r === undefined || !same(req.measurements_mm, r.example.measurements_mm) || !same(req.params_mm, r.example.params_mm)) {
+    return readOnly("Drafting with your own measurements");
+  }
+  return Promise.resolve({
+    draft_id: r.draft.draft_id,
+    draft_version: r.draft.draft_version,
+    status: r.draft.status,
+    report: r.report as unknown as DraftPatternResult["report"],
+    svg: r.svg,
+    package: { sha256: "", size_bytes: 0, data_base64: "" },
+    recorded: true,
+  });
+}
 
 const readOnly = (what: string) =>
   Promise.reject(
@@ -56,6 +148,9 @@ export function demoRegistries(): Registries {
 export function demoWorkflow(revisions: readonly Revision[] = []): WorkflowServices {
   return {
     mode: "demo",
+    garmentDrafts: () => Promise.resolve(demoGarmentDrafts()),
+    garmentIntake: () => readOnly("The assistant"),
+    draftPattern: (_p, req) => recordedDraft(req),
     registries: () => Promise.resolve(demoRegistries()),
     intakeMeasurements: () => readOnly("The assistant"),
     confirmMeasurements: () => readOnly("Storing a confirmed profile"),

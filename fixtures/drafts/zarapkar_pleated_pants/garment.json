@@ -1,0 +1,27 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "draft_id": "zarapkar_pleated_pants",
+  "draft_version": 2,
+  "draft_file": "pleated_pants.draft",
+  "example_inputs": "inputs_book_example.json",
+  "garment_family": "trouser",
+  "display_name": "Pleated pants (two front pleats, belted)",
+  "description": "Straight-leg trousers with two front pleats, a back dart, side pockets and a separate waistband.",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "source": "Zarapkar System of Cutting, Pleated Pants, pp. 125-126",
+  "style_keywords": ["trouser", "trousers", "pant", "pants", "slacks", "pleat", "pleated", "pleats", "formal trousers"],
+  "measurements": [
+    {"code": "full_length", "label": "Full length", "help": "Outside leg: from the waist down the side of the leg to where the trousers should end."},
+    {"code": "inside_leg", "label": "Inside leg", "help": "From the crotch down the inside of the leg to where the trousers should end."},
+    {"code": "waist", "label": "Waist", "help": "Total waist girth where the trousers are worn."},
+    {"code": "seat", "label": "Seat", "help": "Total girth round the fullest part of the seat."},
+    {"code": "bottom", "label": "Bottom", "help": "Girth wanted round the trouser bottom (hem)."},
+    {"code": "belt_width", "label": "Belt width", "help": "Width of the waistband."}
+  ],
+  "parameters": [
+    {"code": "back_fork_extension", "label": "Back fork extension", "help": "Extension of the back crotch beyond the front fork point."},
+    {"code": "back_rise_extension", "label": "Back rise extension", "help": "Raise of the back waist; more for a prominent seat, less for a flat seat."},
+    {"code": "hem_inturn", "label": "Hem inturn", "help": "Depth of the hem turned up inside."}
+  ]
+}

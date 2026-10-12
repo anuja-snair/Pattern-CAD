@@ -1,0 +1,12 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {
+    "waist": 600,
+    "full_length": 500,
+    "belt_width": 40,
+    "seat": 920
+  },
+  "params_mm": {
+    "belt_extension": 45
+  }
+}

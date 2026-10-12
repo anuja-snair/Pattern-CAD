@@ -1,7 +1,7 @@
 use pattern_cli::{synthetic_package, verify};
 use std::process::ExitCode;
 
-const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json> [<body-profile.json> <style-spec.json>]\n  pattern-kernel dxf-inspect <file.dxf> [mm|cm|m|in]\n  pattern-kernel dxf-export <file.pattx> --out <file.dxf>\n  pattern-kernel sync <state-dir> <tenant> <project> enqueue <file.pattx> [<resolves,...>] | next <out.pattx> | complete <revision> <outcome.json> | remote <state.json> | cache <revision> <file.pattx> | status\n  pattern-kernel draft <file.draft> <inputs.json> --out <file.pattx> [--report <report.json>] [--svg <drawing.svg>] [--created-at <rfc3339>]\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
+const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json> [<body-profile.json> <style-spec.json>]\n  pattern-kernel dxf-inspect <file.dxf> [mm|cm|m|in]\n  pattern-kernel dxf-export <file.pattx> --out <file.dxf>\n  pattern-kernel sync <state-dir> <tenant> <project> enqueue <file.pattx> [<resolves,...>] | next <out.pattx> | complete <revision> <outcome.json> | remote <state.json> | cache <revision> <file.pattx> | status\n  pattern-kernel draft <file.draft> <inputs.json> --out <file.pattx> [--report <report.json>] [--svg <drawing.svg>] [--created-at <rfc3339>]\n  pattern-kernel draft-describe <file.draft>\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
 // Hard ceiling before reading; the reader applies its own budgets afterwards.
 const MAX_FILE_BYTES: u64 = 256 << 20;
 
@@ -167,6 +167,32 @@ fn main() -> ExitCode {
                 Err(e) => {
                     eprintln!("{e}");
                     ExitCode::from(1)
+                }
+            }
+        }
+        Some("draft-describe") if args.len() == 2 => {
+            let src = match std::fs::metadata(&args[1]) {
+                Ok(m) if m.len() <= 256 << 10 => std::fs::read(&args[1]).ok(),
+                _ => None,
+            };
+            let parsed = src
+                .ok_or_else(|| "draft file is missing or exceeds its size budget".to_string())
+                .and_then(|b| {
+                    String::from_utf8(b).map_err(|_| "draft source is not UTF-8".to_string())
+                })
+                .and_then(|s| pattern_draft::parse(&s).map_err(|e| e.to_string()));
+            match parsed {
+                Ok(d) => {
+                    let desc = pattern_draft::describe(
+                        &d,
+                        &pattern_domain::ToleranceProfile::synthetic_dev(),
+                    );
+                    println!("{}", serde_json::to_string(&desc).expect("serialisable"));
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    println!("{}", serde_json::json!({"ok": false, "error": e}));
+                    ExitCode::from(2)
                 }
             }
         }
