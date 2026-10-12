@@ -16,6 +16,9 @@ SPIKE-001's fixture README called the drafted pieces "net (sewing-line)". The so
 - View/web: display-list `cut_line`; canvas draws the cutting line solid and the sewing line dashed. SVG likewise; piece order follows the draft.
 - DXF: additive `PCAD_CUT` layer (only when allowances exist); round trip checks it; allowance widths reported as not carried.
 
+## CI evidence
+- GitHub Actions CI run 38222593348 on b2f7b65: all 11 jobs passed (kernel on 3 OS, contracts, golden suite, web, desktop ×3); images + drill run 38222594602 passed.
+
 ## Evidence (local; Rust 1.97.0 with --ignore-rust-version — A-0007)
 - `cargo test --workspace`: 246 passed, 0 failed. Clippy -D warnings, fmt: clean. Boundaries: PASS.
 - `run_golden.py` (manifest, kernel.cli, kernel.adversarial 39/39, boundaries): PASSED. All pre-existing goldens (mock trouser package, DXF, display list, round-trip report) byte-identical.
