@@ -17,5 +17,8 @@
 - **Live end-to-end run** (API + kernel + DB + mock AI + web dev server): prompt "four gore skirt for Riya. Waist 66 cm, full length 55 cm, seat 94 cm, belt width 4 cm" → skirt chosen, four values quoted, one question (belt overlap) → confirmed → kernel drafted gores (dart, side-opening mark, cut/sew lines) and waistbelt; downloads offered.
 - `test_assistant::test_plan_needs_confirmed_inputs…` failed once in one full local run and passed on rerun and in the next full run — a recurrence of R-0014 (intermittent, not related to this change).
 
+## CI evidence
+- Run 38228032105 (65b3682): every job passed except "make golden", which failed on two attempts; its log could not be fetched from this environment (blob storage blocked). All golden suites pass locally (PostgreSQL 16) and the dedicated DB/API job passed. Added a CI step that turns failed golden suites into annotations (353eba5); run 38230410335 on 353eba5 passed all jobs. Recorded as a recurrence of R-0014 (intermittent DB-test failure) — the next occurrence will be diagnosable.
+
 ## Not achieved / human decisions
 Real AI provider and image analysis (R-0016); saving the drafted package as a revision from the screen; skirt draft review (SME-0011); rights (R-0015); identity provider for the shipped web UI (R-0009).
