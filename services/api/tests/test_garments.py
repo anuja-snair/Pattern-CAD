@@ -176,3 +176,27 @@ def test_disabled_ai_and_missing_kernel_fail_closed(database_url: str) -> None:
     }
     r = c.post(f"/v1/projects/{pid}/patterns/draft", json=body, headers=h(MAKER, "pattern_maker"))
     assert r.status_code == 503 and r.json()["code"] == "kernel_unavailable"
+
+
+def test_pattern_edit_chat_is_project_scoped_and_audited(client: TestClient, database_url: str) -> None:
+    pid = project(client)
+    body = {"draft_id": "zarapkar_four_gore_skirt", "text": "make the waist 70 cm", "current_mm": {}}
+    r = client.post(f"/v1/projects/{pid}/assistant/pattern-edit", json=body, headers=h(MAKER, BOTH))
+    assert r.status_code == 200, r.text
+    assert [(p["kind"], p["code"], p["value_mm"]) for p in r.json()["proposals"]] == [("set_value", "waist", 700.0)]
+    # Another organisation cannot use this project; viewers cannot run the assistant.
+    assert (
+        client.post(
+            f"/v1/projects/{pid}/assistant/pattern-edit", json=body, headers=h(MAKER, BOTH, TENANT_B)
+        ).status_code
+        == 404
+    )
+    assert (
+        client.post(f"/v1/projects/{pid}/assistant/pattern-edit", json=body, headers=h(VIEWER, "viewer")).status_code
+        == 403
+    )
+    with psycopg.connect(database_url) as c:
+        row = c.execute(
+            "SELECT summary FROM pattern.audit_events WHERE action = 'ai.pattern_edit' AND aggregate_id = %s", (pid,)
+        ).fetchone()
+    assert row is not None and "waist" not in str(row[0]) and "70" not in str(row[0])

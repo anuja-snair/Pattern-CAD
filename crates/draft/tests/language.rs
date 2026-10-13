@@ -1,7 +1,9 @@
 //! Draft language: constructions, dimension checks, references, inputs and budgets.
 //! All drafts here are synthetic geometry tests with no tailoring meaning.
 
-use pattern_draft::{evaluate, parse, run, DraftError, DraftInputs, Identity, INPUTS_SCHEMA};
+use pattern_draft::{
+    evaluate, parse, run, DraftError, DraftInputs, Identity, PointEdit, INPUTS_SCHEMA,
+};
 use std::collections::BTreeMap;
 
 const HEAD: &str = "draft test_draft version 1\ngarment test_family\nstatus internal_prototype\n";
@@ -12,6 +14,7 @@ fn inputs(m: &[(&str, f64)], p: &[(&str, f64)]) -> DraftInputs {
         schema_version: INPUTS_SCHEMA.into(),
         measurements_mm: m.iter().map(|(k, v)| (k.to_string(), *v)).collect(),
         params_mm: p.iter().map(|(k, v)| (k.to_string(), *v)).collect(),
+        point_edits: Vec::new(),
     }
 }
 
@@ -499,4 +502,67 @@ fn allowances_wider_than_the_piece_are_refused() {
         &Identity::default(),
     )
     .unwrap();
+}
+
+fn edit(point: &str, dx: f64, dy: f64) -> PointEdit {
+    PointEdit {
+        point: point.into(),
+        dx_mm: dx,
+        dy_mm: dy,
+    }
+}
+
+/// SPIKE-006: a recorded edit moves the point as it is constructed, and every
+/// later construction that uses it follows.
+#[test]
+fn point_edits_move_points_and_their_dependents() {
+    let src = square("point m = midpoint b c\n");
+    let mut inp = inputs(&[("w", 100.0)], &[]);
+    inp.point_edits = vec![edit("b", 10.0, 0.0)];
+    let p = points(&src, &inp);
+    assert_eq!(p["b"], (110.0, 0.0));
+    assert_eq!(p["c"], (110.0, 100.0)); // c = b up w follows b
+    assert_eq!(p["m"], (110.0, 50.0));
+    assert_eq!(p["a"], (0.0, 0.0));
+    // The edited draft still builds a valid piece.
+    run(&src, &inp, &Identity::default()).unwrap();
+}
+
+#[test]
+fn point_edits_are_checked() {
+    let src = square("");
+    let mut inp = inputs(&[("w", 100.0)], &[]);
+    inp.point_edits = vec![edit("nope", 1.0, 0.0)];
+    assert!(matches!(err(&src, &inp), DraftError::Input(m) if m.contains("nope")));
+    inp.point_edits = vec![edit("b", 1.0, 0.0), edit("b", 2.0, 0.0)];
+    assert!(matches!(err(&src, &inp), DraftError::Input(m) if m.contains("more than once")));
+    inp.point_edits = vec![edit("b", f64::NAN, 0.0)];
+    assert!(matches!(err(&src, &inp), DraftError::Input(_)));
+    inp.point_edits = (0..=pattern_draft::MAX_POINT_EDITS)
+        .map(|i| edit(&format!("p{i}"), 0.0, 0.0))
+        .collect();
+    assert!(matches!(err(&src, &inp), DraftError::Budget(_)));
+    // An edit that folds the outline over itself is refused by the geometry gates.
+    inp.point_edits = vec![edit("d", 150.0, -50.0)];
+    assert!(run(&src, &inp, &Identity::default()).is_err());
+}
+
+#[test]
+fn inputs_without_edits_parse_and_edits_round_trip() {
+    let a = pattern_draft::parse_inputs(
+        br#"{"schema_version":"pattern-draft-inputs/0.1","measurements_mm":{"w":100}}"#,
+    )
+    .unwrap();
+    assert!(a.point_edits.is_empty());
+    let b = pattern_draft::parse_inputs(
+        br#"{"schema_version":"pattern-draft-inputs/0.1","measurements_mm":{"w":100},
+            "point_edits":[{"point":"b","dx_mm":5,"dy_mm":-2}]}"#,
+    )
+    .unwrap();
+    assert_eq!(b.point_edits, vec![edit("b", 5.0, -2.0)]);
+    assert!(pattern_draft::parse_inputs(
+        br#"{"schema_version":"pattern-draft-inputs/0.1","measurements_mm":{"w":100},
+            "point_edits":[{"point":"b","dx_mm":5,"dy_mm":-2,"why":1}]}"#,
+    )
+    .is_err());
 }

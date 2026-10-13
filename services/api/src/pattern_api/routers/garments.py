@@ -34,10 +34,13 @@ from ..drafting import (
     GarmentDraftsOut,
     GarmentIntakeRequest,
     GarmentIntakeResponse,
+    PatternEditRequest,
+    PatternEditResponse,
     build_catalogue,
     drafts_out,
     run_draft,
     run_intake,
+    run_pattern_edit,
 )
 from ..errors import ERROR_RESPONSES
 from ..tenancy import TenantContext
@@ -118,4 +121,25 @@ def draft_pattern(
             },
             result="success",
         )
+    return resp
+
+
+@router.post(
+    "/projects/{project_id}/assistant/pattern-edit",
+    response_model=PatternEditResponse,
+    operation_id="pattern_edit",
+)
+def pattern_edit(
+    project_id: uuid.UUID,
+    body: PatternEditRequest,
+    db: Db,
+    catalogue: Catalogue,
+    ctx: Annotated[TenantContext, Depends(require(Action.GENERATION_RUN))],
+    gateway: Annotated[Gateway, Depends(get_gateway)],
+) -> PatternEditResponse:
+    """Chat instruction → proposed edits for the pattern editor (nothing is applied or stored)."""
+    with db.tenant_tx(ctx.tenant_id, ctx.actor_id) as conn:
+        _get_project(conn, project_id)
+    resp, rec, status = run_pattern_edit(gateway, ctx.tenant_id, body, catalogue)
+    _ai_audit(db, ctx, "ai.pattern_edit", project_id, rec, status)
     return resp

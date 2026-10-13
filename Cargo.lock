@@ -2268,6 +2268,7 @@ dependencies = [
  "pattern_pattx",
  "pattern_sync",
  "pattern_validation",
+ "pattern_view",
  "serde",
  "serde_json",
 ]

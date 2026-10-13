@@ -336,6 +336,14 @@
             },
             "title": "Params Mm",
             "type": "object"
+          },
+          "point_edits": {
+            "items": {
+              "$ref": "#/components/schemas/PointEditIn"
+            },
+            "maxItems": 200,
+            "title": "Point Edits",
+            "type": "array"
           }
         },
         "required": [
@@ -348,6 +356,18 @@
       },
       "DraftPatternResponse": {
         "properties": {
+          "display": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display"
+          },
           "draft_id": {
             "title": "Draft Id",
             "type": "string"
@@ -382,6 +402,100 @@
           "package"
         ],
         "title": "DraftPatternResponse",
+        "type": "object"
+      },
+      "EditProposalOut": {
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "dx_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dx Mm"
+          },
+          "dy_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dy Mm"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "move_point",
+              "set_value",
+              "undo"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "point": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Point"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "value_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Mm"
+          }
+        },
+        "required": [
+          "kind",
+          "summary",
+          "evidence"
+        ],
+        "title": "EditProposalOut",
         "type": "object"
       },
       "ErrorBody": {
@@ -625,6 +739,17 @@
             "title": "Garment Family",
             "type": "string"
           },
+          "length_measurement": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Length Measurement"
+          },
           "measurements": {
             "items": {
               "$ref": "#/components/schemas/FieldOut"
@@ -644,6 +769,14 @@
               "type": "string"
             },
             "title": "Pieces",
+            "type": "array"
+          },
+          "points": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PointLabelOut"
+            },
+            "title": "Points",
             "type": "array"
           },
           "rights_status": {
@@ -1154,6 +1287,89 @@
         "title": "PackageOut",
         "type": "object"
       },
+      "PatternEditRequest": {
+        "properties": {
+          "current_mm": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "maxProperties": 64,
+            "title": "Current Mm",
+            "type": "object"
+          },
+          "draft_id": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "title": "Draft Id",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "draft_id",
+          "text"
+        ],
+        "title": "PatternEditRequest",
+        "type": "object"
+      },
+      "PatternEditResponse": {
+        "properties": {
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "proposals": {
+            "items": {
+              "$ref": "#/components/schemas/EditProposalOut"
+            },
+            "title": "Proposals",
+            "type": "array"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider"
+          },
+          "questions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "needs_information",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "proposals",
+          "questions",
+          "issues",
+          "provider"
+        ],
+        "title": "PatternEditResponse",
+        "type": "object"
+      },
       "PlanRequest": {
         "properties": {
           "notes": {
@@ -1248,6 +1464,64 @@
           "style_spec_revision_id"
         ],
         "title": "PlanResponse",
+        "type": "object"
+      },
+      "PointEditIn": {
+        "description": "A manual adjustment from the pattern editor: move a named draft point (SPIKE-006).",
+        "properties": {
+          "dx_mm": {
+            "maximum": 2000.0,
+            "minimum": -2000.0,
+            "title": "Dx Mm",
+            "type": "number"
+          },
+          "dy_mm": {
+            "maximum": 2000.0,
+            "minimum": -2000.0,
+            "title": "Dy Mm",
+            "type": "number"
+          },
+          "point": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+            "title": "Point",
+            "type": "string"
+          }
+        },
+        "required": [
+          "point",
+          "dx_mm",
+          "dy_mm"
+        ],
+        "title": "PointEditIn",
+        "type": "object"
+      },
+      "PointLabelOut": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "out": {
+            "enum": [
+              "left",
+              "right",
+              "up",
+              "down"
+            ],
+            "title": "Out",
+            "type": "string"
+          },
+          "point": {
+            "title": "Point",
+            "type": "string"
+          }
+        },
+        "required": [
+          "point",
+          "label",
+          "out"
+        ],
+        "title": "PointLabelOut",
         "type": "object"
       },
       "Project": {
@@ -3162,6 +3436,144 @@
           }
         },
         "summary": "Garment Intake",
+        "tags": [
+          "garments"
+        ]
+      }
+    },
+    "/v1/projects/{project_id}/assistant/pattern-edit": {
+      "post": {
+        "description": "Chat instruction → proposed edits for the pattern editor (nothing is applied or stored).",
+        "operationId": "pattern_edit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-tenant-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Tenant-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-roles",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Roles"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatternEditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatternEditResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "bad_request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "unauthenticated"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "validation_failed"
+          }
+        },
+        "summary": "Pattern Edit",
         "tags": [
           "garments"
         ]

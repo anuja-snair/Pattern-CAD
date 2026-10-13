@@ -20,6 +20,7 @@ pattern_interchange = { path = "../interchange" }
 pattern_sync = { path = "../sync" }
 pattern_draft = { path = "../draft" }
 pattern_geometry = { path = "../geometry" }
+pattern_view = { path = "../view" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 

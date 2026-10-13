@@ -1,0 +1,106 @@
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { DisplayList } from "../cad/displayList.ts";
+import display from "./editor-fixture.test-data.json";
+import { demoGarmentDrafts } from "./demo.ts";
+import { fakeWorkflow } from "./fakes.test-util.ts";
+import { addMove, outVec, PatternEditor } from "./PatternEditor.tsx";
+import type { DraftPatternRequest, DraftPatternResult } from "./types.ts";
+
+afterEach(cleanup);
+
+const skirt = demoGarmentDrafts().find((d) => d.draft_id === "zarapkar_four_gore_skirt")!;
+const REQUEST: DraftPatternRequest = {
+  draft_id: skirt.draft_id,
+  measurements_mm: { waist: 660, full_length: 500, seat: 920, belt_width: 40 },
+  params_mm: { belt_extension: 50 },
+  confirmed: true,
+};
+const result = (side: number): DraftPatternResult => ({
+  draft_id: skirt.draft_id,
+  draft_version: 1,
+  status: "internal_prototype",
+  report: {
+    notice: "INTERNAL PROTOTYPE",
+    pieces: [
+      { code: "gore", name: "Gore", perimeter_mm: 1, area_mm2: 1 },
+      { code: "waistbelt", name: "Waistbelt", perimeter_mm: 1, area_mm2: 1 },
+    ],
+    measures: [{ code: "side_seam", piece: "gore", length_mm: side }],
+    open_items: [],
+    validation_findings: ["M1.RESTRICTION.SYNTHETIC"],
+  },
+  svg: "<svg/>",
+  package: { sha256: "ab", size_bytes: 2, data_base64: "AAA=" },
+  display: display as unknown as DisplayList,
+});
+
+describe("PatternEditor", () => {
+  it("records moves, re-drafts through the kernel and undoes", async () => {
+    const wf = fakeWorkflow({ draftPattern: vi.fn(async () => result(470)) });
+    render(<PatternEditor projectId="p1" workflow={wf} draft={skirt} request={REQUEST} initial={result(463)} />);
+    expect(screen.getByText("None yet — this is the draft as the book describes it.")).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "Point Side hem" }));
+    await userEvent.click(screen.getByRole("button", { name: "Let out 1 cm" }));
+    await waitFor(() => expect(screen.getByText(/Side hem: 1 cm left/)).toBeTruthy());
+    expect(wf.draftPattern).toHaveBeenLastCalledWith("p1", { ...REQUEST, point_edits: [{ point: "p5", dx_mm: -10, dy_mm: 0 }] });
+    expect(screen.getByText("47.0")).toBeTruthy();
+    // Exact move adds to the same point's edit.
+    await userEvent.type(screen.getByLabelText("Up (cm)"), "-2");
+    await userEvent.click(screen.getByRole("button", { name: "Move point" }));
+    await waitFor(() => expect(screen.getByText(/Side hem: 1 cm left, 2 cm down/)).toBeTruthy());
+    await userEvent.click(screen.getByRole("button", { name: "Undo" }));
+    expect(screen.getByText(/Side hem: 1 cm left$/)).toBeTruthy();
+  });
+
+  it("keeps the previous pattern when the kernel refuses an edit", async () => {
+    const wf = fakeWorkflow({ draftPattern: vi.fn(async () => Promise.reject(new Error("outline crosses itself"))) });
+    render(<PatternEditor projectId="p1" workflow={wf} draft={skirt} request={REQUEST} initial={result(463)} />);
+    await userEvent.click(screen.getByRole("button", { name: "Point Side waist" }));
+    await userEvent.click(screen.getByRole("button", { name: "Take in 1 cm" }));
+    expect(await screen.findByText(/outline crosses itself/)).toBeTruthy();
+    expect(screen.getByText("None yet — this is the draft as the book describes it.")).toBeTruthy();
+  });
+
+  it("chat proposals are applied only when the person applies them", async () => {
+    const wf = fakeWorkflow({
+      draftPattern: vi.fn(async () => result(480)),
+      patternEdit: vi.fn(async () => ({
+        status: "proposed" as const,
+        proposals: [
+          { kind: "set_value" as const, code: "waist", value_mm: 700, summary: "Set Waist to 70 cm", evidence: "make the waist 70 cm" },
+          { kind: "move_point" as const, point: "p2", dx_mm: 0, dy_mm: -20, summary: "Move Centre hem 2 cm down", evidence: "centre hem down 2 cm" },
+        ],
+        questions: [],
+        issues: [],
+        provider: "mock/deterministic-mock",
+      })),
+    });
+    render(<PatternEditor projectId="p1" workflow={wf} draft={skirt} request={REQUEST} initial={result(463)} />);
+    await userEvent.type(screen.getByLabelText("Chat message"), "make the waist 70 cm and move centre hem down 2 cm");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(await screen.findByText("Set Waist to 70 cm")).toBeTruthy();
+    expect(wf.patternEdit).toHaveBeenCalledWith("p1", {
+      draft_id: skirt.draft_id,
+      text: "make the waist 70 cm and move centre hem down 2 cm",
+      current_mm: { waist: 660, full_length: 500, seat: 920, belt_width: 40, belt_extension: 50 },
+    });
+    expect(wf.draftPattern).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await waitFor(() =>
+      expect(wf.draftPattern).toHaveBeenCalledWith("p1", {
+        ...REQUEST,
+        measurements_mm: { ...REQUEST.measurements_mm, waist: 700 },
+        point_edits: [{ point: "p2", dx_mm: 0, dy_mm: -20 }],
+      }),
+    );
+    expect(await screen.findByRole("button", { name: "Applied" })).toBeTruthy();
+  });
+
+  it("combines moves per point and drops zero moves", () => {
+    expect(addMove([], "p5", -10, 0)).toEqual([{ point: "p5", dx_mm: -10, dy_mm: 0 }]);
+    expect(addMove([{ point: "p5", dx_mm: -10, dy_mm: 0 }], "p5", 10, 0)).toEqual([]);
+    expect(outVec({ point: "p5", label: "Side hem", out: "left" }, 5)).toEqual([-5, 0]);
+  });
+});

@@ -10,14 +10,87 @@
   "status": "internal_prototype",
   "rights_status": "pending",
   "source": "Zarapkar System of Cutting, Four Gore Skirt p. 35; Waistbelt p. 34",
-  "style_keywords": ["skirt", "gore", "gored", "four gore", "4 gore", "panel skirt", "panelled skirt", "a-line", "a line"],
+  "style_keywords": [
+    "skirt",
+    "gore",
+    "gored",
+    "four gore",
+    "4 gore",
+    "panel skirt",
+    "panelled skirt",
+    "a-line",
+    "a line"
+  ],
   "measurements": [
-    {"code": "waist", "label": "Waist", "help": "Total waist girth at the natural waist, over the clothes, without a belt."},
-    {"code": "full_length", "label": "Full length", "help": "From the natural waist down to where the skirt should end."},
-    {"code": "seat", "label": "Seat", "help": "Total girth round the fullest part of the seat."},
-    {"code": "belt_width", "label": "Belt width", "help": "Width of the waistbelt."}
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Total waist girth at the natural waist, over the clothes, without a belt."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the natural waist down to where the skirt should end."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Total girth round the fullest part of the seat."
+    },
+    {
+      "code": "belt_width",
+      "label": "Belt width",
+      "help": "Width of the waistbelt."
+    }
   ],
   "parameters": [
-    {"code": "belt_extension", "label": "Belt overlap", "help": "Extra length on the waistbelt for the overlap at the opening."}
-  ]
+    {
+      "code": "belt_extension",
+      "label": "Belt overlap",
+      "help": "Extra length on the waistbelt for the overlap at the opening."
+    }
+  ],
+  "points": [
+    {
+      "point": "p3",
+      "label": "Side waist",
+      "out": "left"
+    },
+    {
+      "point": "p5",
+      "label": "Side hem",
+      "out": "left"
+    },
+    {
+      "point": "p1",
+      "label": "Centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p2",
+      "label": "Centre hem",
+      "out": "down"
+    },
+    {
+      "point": "p6",
+      "label": "Hem curve",
+      "out": "down"
+    },
+    {
+      "point": "p8t",
+      "label": "Dart point",
+      "out": "down"
+    },
+    {
+      "point": "b2",
+      "label": "Belt overlap top",
+      "out": "left"
+    },
+    {
+      "point": "b0",
+      "label": "Belt end top",
+      "out": "right"
+    }
+  ],
+  "length_measurement": "full_length"
 }

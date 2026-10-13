@@ -131,3 +131,12 @@ def _garment_intake(req: ProviderRequest) -> dict[str, Any]:
 
 
 HANDLERS["garment_intake"] = _garment_intake
+
+
+def _pattern_edit(req: ProviderRequest) -> dict[str, Any]:
+    from .pattern_edit import pattern_edit_handler
+
+    return pattern_edit_handler(req)
+
+
+HANDLERS["pattern_edit"] = _pattern_edit

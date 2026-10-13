@@ -104,6 +104,20 @@ fn esc(s: &str) -> String {
 }
 
 /// Pieces side by side at 1:1 in millimetres, y up mapped to SVG y down.
+/// Zoom at which the editor's display list is flattened (fine enough to zoom in 2×).
+pub const EDITOR_DISPLAY_ZOOM: f64 = 2.0;
+
+/// Display list (model-space polylines, named anchors, cut lines) for the
+/// pattern editor (SPIKE-006). Anchors carry the draft's point names.
+pub fn display(project: &PatternProject) -> String {
+    let list = pattern_view::display::display_list(
+        project,
+        &ToleranceProfile::synthetic_dev(),
+        EDITOR_DISPLAY_ZOOM,
+    );
+    format!("{}\n", serde_json::to_string(&list).expect("serialisable"))
+}
+
 pub fn svg(project: &PatternProject, title: &str, notice: &str, labels: bool) -> String {
     const MARGIN: f64 = 40.0;
     const GAP: f64 = 80.0;

@@ -20,7 +20,8 @@ pub mod lang;
 
 pub use build::{build, DraftReport, Identity, ENGINE_VERSION, PROTOTYPE_NOTICE, REPORT_SCHEMA};
 pub use eval::{
-    describe, evaluate, DraftDescription, DraftInputs, DESCRIPTION_SCHEMA, INPUTS_SCHEMA,
+    describe, evaluate, DraftDescription, DraftInputs, PointEdit, DESCRIPTION_SCHEMA,
+    INPUTS_SCHEMA, MAX_POINT_EDITS,
 };
 pub use lang::{parse, Draft};
 

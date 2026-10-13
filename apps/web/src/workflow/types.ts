@@ -1,3 +1,4 @@
+import type { DisplayList } from "../cad/displayList.ts";
 /** Wire types of the control-plane workflow API (contracts/openapi/openapi.json). */
 
 export interface ApiFailure {
@@ -205,6 +206,40 @@ export interface GarmentDraft {
   readonly pieces: readonly string[];
   readonly measurements: readonly GarmentField[];
   readonly parameters: readonly GarmentField[];
+  /** Points people can name in the editor and chat; `out` is the "let out" direction. */
+  readonly points?: readonly PointLabel[];
+  /** Measurement that "lengthen/shorten" changes, if the draft has one. */
+  readonly length_measurement?: string | null;
+}
+export type Direction = "left" | "right" | "up" | "down";
+export interface PointLabel {
+  readonly point: string;
+  readonly label: string;
+  readonly out: Direction;
+}
+/** A recorded manual adjustment: move a named draft point (draft axes: x right, y up). */
+export interface PointEdit {
+  readonly point: string;
+  readonly dx_mm: number;
+  readonly dy_mm: number;
+}
+export interface EditProposal {
+  readonly kind: "move_point" | "set_value" | "undo";
+  readonly summary: string;
+  readonly evidence: string;
+  readonly point?: string | null;
+  readonly label?: string | null;
+  readonly dx_mm?: number | null;
+  readonly dy_mm?: number | null;
+  readonly code?: string | null;
+  readonly value_mm?: number | null;
+}
+export interface PatternEditReply {
+  readonly status: "proposed" | "needs_information" | "rejected";
+  readonly proposals: readonly EditProposal[];
+  readonly questions: readonly string[];
+  readonly issues: readonly string[];
+  readonly provider: string | null;
 }
 export interface IntakeValue {
   readonly code: string;
@@ -237,6 +272,7 @@ export interface DraftPatternRequest {
   readonly draft_id: string;
   readonly measurements_mm: Readonly<Record<string, number>>;
   readonly params_mm: Readonly<Record<string, number>>;
+  readonly point_edits?: readonly PointEdit[];
   readonly confirmed: true;
 }
 export interface DraftReportPiece {
@@ -260,6 +296,8 @@ export interface DraftPatternResult {
   };
   readonly svg: string;
   readonly package: { readonly sha256: string; readonly size_bytes: number; readonly data_base64: string };
+  /** Model-space display list for the pattern editor (live kernel runs only). */
+  readonly display?: DisplayList | null;
   /** Demo only: a recorded kernel result rather than a live run. */
   readonly recorded?: boolean;
 }
@@ -270,6 +308,11 @@ export interface WorkflowServices {
   garmentDrafts(): Promise<readonly GarmentDraft[]>;
   garmentIntake(projectId: string, text: string, image?: ImageUpload): Promise<GarmentIntake>;
   draftPattern(projectId: string, request: DraftPatternRequest): Promise<DraftPatternResult>;
+  /** Chat instruction → proposed edits (nothing is applied). */
+  patternEdit(
+    projectId: string,
+    request: { draft_id: string; text: string; current_mm: Readonly<Record<string, number>> },
+  ): Promise<PatternEditReply>;
   registries(projectId: string): Promise<Registries>;
   intakeMeasurements(projectId: string, text: string): Promise<IntakeResult>;
   confirmMeasurements(projectId: string, items: readonly ConfirmMeasurement[]): Promise<StoredRecord>;

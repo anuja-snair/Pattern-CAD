@@ -64,7 +64,8 @@ external = ["serde", "serde_json", "thiserror"]
 
 [crates.pattern_cli]
 # Headless kernel tool for services (ADR-0001 Sprint 4 amendment; P1-034). No network/DB.
-internal = ["pattern_domain", "pattern_validation", "pattern_pattx", "pattern_mtm", "pattern_generation", "pattern_interchange", "pattern_sync", "pattern_draft", "pattern_geometry"]
+# pattern_view: display lists for the pattern editor (SPIKE-006).
+internal = ["pattern_domain", "pattern_validation", "pattern_pattx", "pattern_mtm", "pattern_generation", "pattern_interchange", "pattern_sync", "pattern_draft", "pattern_geometry", "pattern_view"]
 external = ["serde", "serde_json"]
 
 [crates.pattern_view]

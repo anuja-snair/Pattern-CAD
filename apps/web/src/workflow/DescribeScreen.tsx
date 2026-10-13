@@ -14,7 +14,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { demoExampleInputs } from "./demo.ts";
 import { Notice } from "./Notice.tsx";
+import { PatternEditor } from "./PatternEditor.tsx";
 import type {
+  DraftPatternRequest,
   DraftPatternResult,
   GarmentDraft,
   GarmentField,
@@ -85,6 +87,8 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
   const [values, setValues] = useState<Record<string, Entry>>({});
   const [checked, setChecked] = useState(false);
   const [result, setResult] = useState<DraftPatternResult | null>(null);
+  const [lastRequest, setLastRequest] = useState<DraftPatternRequest | null>(null);
+  const [editing, setEditing] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState<"" | "reading" | "drafting">("");
 
@@ -137,15 +141,16 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
     setBusy("drafting");
     setError(null);
     const mm = (fs: readonly GarmentField[]) => Object.fromEntries(fs.map((f) => [f.code, toMm(values[f.code]?.text ?? "") ?? 0]));
+    const request: DraftPatternRequest = {
+      draft_id: draft.draft_id,
+      measurements_mm: mm(draft.measurements),
+      params_mm: mm(draft.parameters),
+      confirmed: true,
+    };
     try {
-      setResult(
-        await workflow.draftPattern(projectId, {
-          draft_id: draft.draft_id,
-          measurements_mm: mm(draft.measurements),
-          params_mm: mm(draft.parameters),
-          confirmed: true,
-        }),
-      );
+      setResult(await workflow.draftPattern(projectId, request));
+      setLastRequest(request);
+      setEditing(false);
     } catch (e) {
       setError(e);
     } finally {
@@ -340,6 +345,11 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
           )}
           {!result.recorded && (
             <div className="actions">
+              {result.display && draft && lastRequest && (
+                <button type="button" onClick={() => setEditing(true)} disabled={editing}>
+                  Edit pattern
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() =>
@@ -358,6 +368,16 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
             </div>
           )}
         </div>
+      )}
+      {editing && result?.display && draft && lastRequest && (
+        <PatternEditor
+          projectId={projectId}
+          workflow={workflow}
+          draft={draft}
+          request={lastRequest}
+          initial={result}
+          onClose={() => setEditing(false)}
+        />
       )}
     </section>
   );

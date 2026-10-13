@@ -1,7 +1,7 @@
 use pattern_cli::{synthetic_package, verify};
 use std::process::ExitCode;
 
-const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json> [<body-profile.json> <style-spec.json>]\n  pattern-kernel dxf-inspect <file.dxf> [mm|cm|m|in]\n  pattern-kernel dxf-export <file.pattx> --out <file.dxf>\n  pattern-kernel sync <state-dir> <tenant> <project> enqueue <file.pattx> [<resolves,...>] | next <out.pattx> | complete <revision> <outcome.json> | remote <state.json> | cache <revision> <file.pattx> | status\n  pattern-kernel draft <file.draft> <inputs.json> --out <file.pattx> [--report <report.json>] [--svg <drawing.svg>] [--created-at <rfc3339>]\n  pattern-kernel draft-describe <file.draft>\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
+const USAGE: &str = "usage:\n  pattern-kernel verify <path>\n  pattern-kernel validate-plan-synthetic <plan.json> [<body-profile.json> <style-spec.json>]\n  pattern-kernel dxf-inspect <file.dxf> [mm|cm|m|in]\n  pattern-kernel dxf-export <file.pattx> --out <file.dxf>\n  pattern-kernel sync <state-dir> <tenant> <project> enqueue <file.pattx> [<resolves,...>] | next <out.pattx> | complete <revision> <outcome.json> | remote <state.json> | cache <revision> <file.pattx> | status\n  pattern-kernel draft <file.draft> <inputs.json> --out <file.pattx> [--report <report.json>] [--svg <drawing.svg>] [--display <display.json>] [--created-at <rfc3339>]\n  pattern-kernel draft-describe <file.draft>\n  pattern-kernel synthetic-package --tenant <uuid> --project <uuid> --revision <uuid> [--parent <uuid>] [--created-at <rfc3339>] --out <path>";
 // Hard ceiling before reading; the reader applies its own budgets afterwards.
 const MAX_FILE_BYTES: u64 = 256 << 20;
 
@@ -201,7 +201,7 @@ fn main() -> ExitCode {
             for pair in args[3..].chunks(2) {
                 if !matches!(
                     pair[0].as_str(),
-                    "--out" | "--report" | "--svg" | "--created-at"
+                    "--out" | "--report" | "--svg" | "--display" | "--created-at"
                 ) || flags.insert(pair[0].as_str(), pair[1].as_str()).is_some()
                 {
                     return usage();
@@ -238,6 +238,12 @@ fn main() -> ExitCode {
                         let svg =
                             pattern_cli::draft::svg(&o.project, &title, o.report.notice, true);
                         writes.push((p.to_string(), svg.into_bytes()));
+                    }
+                    if let Some(p) = flags.get("--display") {
+                        writes.push((
+                            p.to_string(),
+                            pattern_cli::draft::display(&o.project).into_bytes(),
+                        ));
                     }
                     for (p, bytes) in writes {
                         if let Err(e) = std::fs::write(&p, bytes) {

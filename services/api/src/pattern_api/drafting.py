@@ -32,6 +32,8 @@ from pattern_ai.garment_intake import (
 )
 from pattern_ai.gateway import Gateway, TenantAiPolicy
 from pattern_ai.mock_handlers import HANDLERS
+from pattern_ai.pattern_edit import MAX_TEXT_CHARS as MAX_EDIT_TEXT_CHARS
+from pattern_ai.pattern_edit import propose_pattern_edits
 from pattern_ai.providers import MockProvider
 from pydantic import BaseModel, Field
 
@@ -83,6 +85,12 @@ class FieldOut(BaseModel):
     range_mm: list[float] | None = None
 
 
+class PointLabelOut(BaseModel):
+    point: str
+    label: str
+    out: Literal["left", "right", "up", "down"]
+
+
 class GarmentDraftOut(BaseModel):
     draft_id: str
     draft_version: int
@@ -95,6 +103,9 @@ class GarmentDraftOut(BaseModel):
     pieces: list[str]
     measurements: list[FieldOut]
     parameters: list[FieldOut]
+    # Points people can name in the editor and chat (empty when the manifest labels none).
+    points: list[PointLabelOut] = []
+    length_measurement: str | None = None
 
 
 class GarmentDraftsOut(BaseModel):
@@ -192,10 +203,23 @@ def run_intake(
 # ---------------------------------------------------------------- drafting
 
 
+MAX_POINT_EDITS = 200
+
+
+class PointEditIn(BaseModel):
+    """A manual adjustment from the pattern editor: move a named draft point (SPIKE-006)."""
+
+    point: str = Field(pattern=r"^[A-Za-z][A-Za-z0-9_]{0,63}$")
+    dx_mm: float = Field(ge=-2000, le=2000)
+    dy_mm: float = Field(ge=-2000, le=2000)
+
+
 class DraftPatternRequest(BaseModel):
     draft_id: str = Field(pattern=r"^[a-z][a-z0-9_]{0,63}$")
     measurements_mm: dict[str, float]
     params_mm: dict[str, float] = Field(default_factory=dict)
+    # Recorded manual adjustments, replayed by the kernel in draft order.
+    point_edits: list[PointEditIn] = Field(default_factory=list, max_length=MAX_POINT_EDITS)
     # The person confirms every value before the kernel drafts (no AI value is used unconfirmed).
     confirmed: Literal[True]
 
@@ -214,6 +238,8 @@ class DraftPatternResponse(BaseModel):
     report: dict[str, Any]
     svg: str
     package: PackageOut
+    # Model-space display list (named anchors) for the pattern editor.
+    display: dict[str, Any] | None = None
 
 
 def _check_inputs(g: GarmentDraft, body: DraftPatternRequest) -> None:
@@ -256,6 +282,7 @@ def run_draft(
                     "schema_version": "pattern-draft-inputs/0.1",
                     "measurements_mm": body.measurements_mm,
                     "params_mm": body.params_mm,
+                    **({"point_edits": [e.model_dump() for e in body.point_edits]} if body.point_edits else {}),
                 }
             ),
             encoding="utf-8",
@@ -274,6 +301,8 @@ def run_draft(
                     str(t / "report.json"),
                     "--svg",
                     str(t / "preview.svg"),
+                    "--display",
+                    str(t / "display.json"),
                     "--created-at",
                     created,
                 ],
@@ -292,6 +321,7 @@ def run_draft(
         pattx = (t / "out.pattx").read_bytes()
         report = json.loads((t / "report.json").read_text(encoding="utf-8"))
         svg = (t / "preview.svg").read_text(encoding="utf-8")
+        display = json.loads((t / "display.json").read_text(encoding="utf-8"))
     digest = hashlib.sha256(pattx).hexdigest()
     resp = DraftPatternResponse(
         draft_id=g.draft_id,
@@ -300,5 +330,57 @@ def run_draft(
         report=report,
         svg=svg,
         package=PackageOut(sha256=digest, size_bytes=len(pattx), data_base64=base64.b64encode(pattx).decode()),
+        display=display,
     )
     return resp, g
+
+
+# ---------------------------------------------------------------- chat edits (SPIKE-006)
+
+
+class PatternEditRequest(BaseModel):
+    draft_id: str = Field(pattern=r"^[a-z][a-z0-9_]{0,63}$")
+    text: str = Field(min_length=1, max_length=MAX_EDIT_TEXT_CHARS)
+    # The values currently in the editor (for "increase X by 2 cm"); never stored.
+    current_mm: dict[str, float] = Field(default_factory=dict, max_length=64)
+
+
+class EditProposalOut(BaseModel):
+    kind: Literal["move_point", "set_value", "undo"]
+    summary: str
+    evidence: str
+    point: str | None = None
+    label: str | None = None
+    dx_mm: float | None = None
+    dy_mm: float | None = None
+    code: str | None = None
+    value_mm: float | None = None
+
+
+class PatternEditResponse(BaseModel):
+    status: Literal["proposed", "needs_information", "rejected"]
+    proposals: list[EditProposalOut]
+    questions: list[str]
+    issues: list[str]
+    provider: str | None
+
+
+def run_pattern_edit(
+    gateway: Gateway, tenant_id: uuid.UUID, body: PatternEditRequest, catalogue: list[GarmentDraft]
+) -> tuple[PatternEditResponse, Any, str]:
+    g = next((x for x in catalogue if x.draft_id == body.draft_id), None)
+    if g is None:
+        raise ApiError(404, "draft_not_found", "No such garment draft is installed.")
+    out = propose_pattern_edits(
+        gateway, tenant_id=tenant_id, policy=POLICY, text=body.text, draft=g, current_mm=dict(body.current_mm)
+    )
+    rec = out.record
+    ok = next((a for a in reversed(rec.attempts) if a.outcome == "ok"), None) if rec else None
+    resp = PatternEditResponse(
+        status=out.status,  # type: ignore[arg-type]
+        proposals=[EditProposalOut(**p) for p in out.proposals],
+        questions=out.questions,
+        issues=out.issues,
+        provider=f"{ok.provider}/{ok.model}" if ok else None,
+    )
+    return resp, rec, out.status

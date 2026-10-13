@@ -29,6 +29,9 @@ export function fakeWorkflow(over: Partial<WorkflowServices> = {}): WorkflowServ
     draftPattern: vi.fn(async () => {
       throw new Error("not stubbed");
     }),
+    patternEdit: vi.fn(async () => {
+      throw new Error("not stubbed");
+    }),
     registries: vi.fn(async () => demoRegistries()),
     intakeMeasurements: vi.fn(async () => MEAS_INTAKE),
     confirmMeasurements: vi.fn(async () => STORED),

@@ -22,6 +22,58 @@ pub struct DraftInputs {
     pub measurements_mm: BTreeMap<String, f64>,
     #[serde(default)]
     pub params_mm: BTreeMap<String, f64>,
+    /// Manual adjustments recorded in the editor (SPIKE-006). Each moves one
+    /// named point by (dx, dy) **as it is constructed**, so every later
+    /// construction that uses the point follows it — the same as a cutter
+    /// changing one step of the draft. Applied in draft order; never defaults.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub point_edits: Vec<PointEdit>,
+}
+
+/// Largest number of recorded point edits per evaluation.
+pub const MAX_POINT_EDITS: usize = 200;
+
+/// One recorded manual adjustment: move `point` by (`dx_mm`, `dy_mm`)
+/// (x to the right, y up — the draft's axes).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PointEdit {
+    pub point: String,
+    pub dx_mm: f64,
+    pub dy_mm: f64,
+}
+
+fn edit_map(
+    inputs: &DraftInputs,
+    tol: &ToleranceProfile,
+) -> Result<BTreeMap<String, V2>, DraftError> {
+    if inputs.point_edits.len() > MAX_POINT_EDITS {
+        return Err(DraftError::Budget(format!(
+            "at most {MAX_POINT_EDITS} point edits are allowed"
+        )));
+    }
+    let mut m = BTreeMap::new();
+    for e in &inputs.point_edits {
+        if !(e.dx_mm.is_finite()
+            && e.dy_mm.is_finite()
+            && e.dx_mm.abs() <= tol.max_abs_coordinate_mm
+            && e.dy_mm.abs() <= tol.max_abs_coordinate_mm)
+        {
+            return Err(DraftError::Input(format!(
+                "the edit of point '{}' must be finite and within the coordinate budget",
+                e.point
+            )));
+        }
+        if m.insert(e.point.clone(), V2::new(e.dx_mm, e.dy_mm))
+            .is_some()
+        {
+            return Err(DraftError::Input(format!(
+                "point '{}' is edited more than once (combine the moves)",
+                e.point
+            )));
+        }
+    }
+    Ok(m)
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -280,6 +332,8 @@ pub fn evaluate(
             "schema_version must be '{INPUTS_SCHEMA}'"
         )));
     }
+    let edits = edit_map(inputs, tol)?;
+    let mut applied = 0usize;
     let mut env = Env {
         scalars: BTreeMap::new(),
         points: BTreeMap::new(),
@@ -341,7 +395,11 @@ pub fn evaluate(
             }
             Stmt::Point(name, c) => {
                 taken(line, name, &env)?;
-                let p = construct(&env, line, c)?;
+                let mut p = construct(&env, line, c)?;
+                if let Some(d) = edits.get(name) {
+                    p = p + *d;
+                    applied += 1;
+                }
                 if !(p.is_finite()
                     && p.x.abs() <= tol.max_abs_coordinate_mm
                     && p.y.abs() <= tol.max_abs_coordinate_mm)
@@ -414,6 +472,15 @@ pub fn evaluate(
             )));
         }
     }
+    if applied != edits.len() {
+        let unknown: Vec<&String> = edits
+            .keys()
+            .filter(|k| !order.iter().any(|(n, _)| n == *k))
+            .collect();
+        return Err(DraftError::Input(format!(
+            "point edits name points this draft does not define: {unknown:?}"
+        )));
+    }
     if pieces.is_empty() {
         return Err(DraftError::Reference {
             line: 1,
@@ -447,6 +514,8 @@ pub struct DraftDescription {
     pub measurements: Vec<DeclaredValue>,
     pub parameters: Vec<DeclaredValue>,
     pub pieces: Vec<String>,
+    /// Named points in draft order (what editor edits may refer to).
+    pub points: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -473,8 +542,10 @@ pub fn describe(d: &Draft, tol: &ToleranceProfile) -> DraftDescription {
     let mut measurements = Vec::new();
     let mut parameters = Vec::new();
     let mut pieces = Vec::new();
+    let mut points = Vec::new();
     for (_, s) in &d.stmts {
         match s {
+            Stmt::Point(name, _) => points.push(name.clone()),
             Stmt::Input { name, range: r } => measurements.push(DeclaredValue {
                 code: name.clone(),
                 range_mm: r.as_ref().and_then(range),
@@ -497,5 +568,6 @@ pub fn describe(d: &Draft, tol: &ToleranceProfile) -> DraftDescription {
         measurements,
         parameters,
         pieces,
+        points,
     }
 }

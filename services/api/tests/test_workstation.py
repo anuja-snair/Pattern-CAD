@@ -82,3 +82,50 @@ def test_serves_the_web_ui_without_escaping_its_folder(ws: tuple[TestClient, dic
     assert "<title>ui</title>" in c.get("/projects/123/brief").text  # app route → index.html
     assert "<title>ui</title>" in c.get("/../d/workstation.json").text
     assert "root:" not in c.get("/%2e%2e/%2e%2e/etc/passwd").text
+
+
+def test_point_edits_redraw_and_unknown_points_are_refused(ws: tuple[TestClient, dict[str, str], pathlib.Path]) -> None:
+    """SPIKE-006: the editor's recorded moves are replayed by the kernel; the display list names points."""
+    c, h, _ = ws
+    pid = c.post("/v1/projects", json={"name": "Edit", "garment_family": "skirt"}, headers=h).json()["project_id"]
+    example = json.loads((DRAFTS / "zarapkar_four_gore_skirt" / "inputs_book_example.json").read_text())
+    values = {k: example[k] for k in ("measurements_mm", "params_mm")}
+    base = {"draft_id": "zarapkar_four_gore_skirt", "confirmed": True, **values}
+
+    def measures(body: dict[str, object]) -> dict[str, float]:
+        r = c.post(f"/v1/projects/{pid}/patterns/draft", json=body, headers=h)
+        assert r.status_code == 200, r.text
+        anchors = {a.get("semantic_code") for p in r.json()["display"]["pieces"] for a in p["anchors"]}
+        assert {"p1", "p2", "p3", "p5"} <= anchors
+        return {m["code"]: m["length_mm"] for m in r.json()["report"]["measures"]}
+
+    before = measures(base)
+    after = measures({**base, "point_edits": [{"point": "p2", "dx_mm": 0, "dy_mm": -20}]})
+    assert after["centre_seam"] == pytest.approx(before["centre_seam"] + 20, abs=0.01)
+    r = c.post(
+        f"/v1/projects/{pid}/patterns/draft",
+        json={**base, "point_edits": [{"point": "zz", "dx_mm": 1, "dy_mm": 0}]},
+        headers=h,
+    )
+    assert r.status_code == 422 and "zz" in r.json()["message"]
+
+
+def test_chat_edit_proposals(ws: tuple[TestClient, dict[str, str], pathlib.Path]) -> None:
+    c, h, _ = ws
+    pid = c.post("/v1/projects", json={"name": "Chat", "garment_family": "skirt"}, headers=h).json()["project_id"]
+    r = c.post(
+        f"/v1/projects/{pid}/assistant/pattern-edit",
+        json={
+            "draft_id": "zarapkar_four_gore_skirt",
+            "text": "let out the side hem 1 cm",
+            "current_mm": {"waist": 660},
+        },
+        headers=h,
+    )
+    assert r.status_code == 200, r.text
+    (p,) = r.json()["proposals"]
+    assert (p["kind"], p["point"], p["dx_mm"], p["dy_mm"]) == ("move_point", "p5", -10.0, 0.0)
+    drafts = c.get("/v1/garment-drafts", headers=h).json()["drafts"]
+    skirt = next(d for d in drafts if d["draft_id"] == "zarapkar_four_gore_skirt")
+    assert {"point": "p5", "label": "Side hem", "out": "left"} in skirt["points"]
+    assert skirt["length_measurement"] == "full_length"

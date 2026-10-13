@@ -115,6 +115,25 @@ class Field:
         return d
 
 
+DIRECTIONS = ("left", "right", "up", "down")
+
+
+@dataclass(frozen=True)
+class PointLabel:
+    """A draft point people can name in the editor and chat (manifest data).
+
+    ``out`` is the drafting direction that makes the garment bigger at this
+    point ("let out"); its opposite takes it in. Lengthening is always "down".
+    """
+
+    point: str
+    label: str
+    out: str
+
+    def public(self) -> dict[str, Any]:
+        return {"point": self.point, "label": self.label, "out": self.out}
+
+
 @dataclass(frozen=True)
 class GarmentDraft:
     draft_id: str
@@ -130,6 +149,9 @@ class GarmentDraft:
     parameters: tuple[Field, ...]
     pieces: tuple[str, ...]
     draft_path: pathlib.Path
+    points: tuple[PointLabel, ...] = ()
+    # Measurement that "lengthen/shorten the garment" changes (manifest data), if any.
+    length_measurement: str | None = None
 
     def public(self) -> dict[str, Any]:
         return {
@@ -144,6 +166,8 @@ class GarmentDraft:
             "pieces": list(self.pieces),
             "measurements": [m.public() for m in self.measurements],
             "parameters": [p.public() for p in self.parameters],
+            "points": [p.public() for p in self.points],
+            "length_measurement": self.length_measurement,
         }
 
     def allow_list(self) -> dict[str, Any]:
@@ -199,6 +223,21 @@ def load_catalogue(drafts_dir: pathlib.Path, describe: Describe) -> list[Garment
             raise CatalogueError(f"{where}: manifest measurements differ from the draft inputs")
         if sorted(declared_p) != sorted(x["code"] for x in m["parameters"]):
             raise CatalogueError(f"{where}: manifest parameters differ from the draft parameters")
+        known_points = set(d.get("points", []))
+        labels: list[PointLabel] = []
+        for x in m.get("points", []):
+            if x["point"] not in known_points:
+                raise CatalogueError(f"{where}: manifest labels point '{x['point']}' that the draft does not define")
+            if x["out"] not in DIRECTIONS:
+                raise CatalogueError(f"{where}: point '{x['point']}' out must be one of {DIRECTIONS}")
+            labels.append(PointLabel(x["point"], x["label"], x["out"]))
+        if len({lab.point for lab in labels}) != len(labels) or len({lab.label.lower() for lab in labels}) != len(
+            labels
+        ):
+            raise CatalogueError(f"{where}: point labels must be unique")
+        length_code = m.get("length_measurement")
+        if length_code is not None and length_code not in declared_m:
+            raise CatalogueError(f"{where}: length_measurement '{length_code}' is not a measurement of the draft")
         out.append(
             GarmentDraft(
                 draft_id=m["draft_id"],
@@ -216,6 +255,8 @@ def load_catalogue(drafts_dir: pathlib.Path, describe: Describe) -> list[Garment
                 ),
                 pieces=tuple(d["pieces"]),
                 draft_path=draft_path,
+                points=tuple(labels),
+                length_measurement=length_code,
             )
         )
     ids = [g.draft_id for g in out]

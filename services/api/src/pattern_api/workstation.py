@@ -45,11 +45,14 @@ from .drafting import (
     GarmentDraftsOut,
     GarmentIntakeRequest,
     GarmentIntakeResponse,
+    PatternEditRequest,
+    PatternEditResponse,
     build_catalogue,
     drafts_out,
     mock_gateway,
     run_draft,
     run_intake,
+    run_pattern_edit,
 )
 from .errors import ApiError, install_error_handlers
 from .routers.evaluation import EVALUATION_ACTOR, EVALUATION_ROLES, EvaluationIdentity
@@ -212,6 +215,12 @@ def create_app(cfg: WorkstationConfig) -> FastAPI:
     def draft_pattern(project_id: uuid.UUID, body: DraftPatternRequest, t: Tenant) -> DraftPatternResponse:
         store.get(project_id)
         resp, _ = run_draft(cfg.kernel_cli, cfg.kernel_timeout_s, catalogue, body)
+        return resp
+
+    @api.post("/projects/{project_id}/assistant/pattern-edit", response_model=PatternEditResponse)
+    def pattern_edit(project_id: uuid.UUID, body: PatternEditRequest, t: Tenant) -> PatternEditResponse:
+        store.get(project_id)
+        resp, _, _ = run_pattern_edit(gateway, t, body, catalogue)
         return resp
 
     @api.api_route("/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)

@@ -13,6 +13,7 @@ import {
   type GarmentIntake,
   type ImageUpload,
   type IntakeResult,
+  type PatternEditReply,
   type PlanResult,
   type Registries,
   type Revision,
@@ -72,6 +73,7 @@ export function apiWorkflow(baseUrl: string, identity: ApiIdentity, f: Fetch = f
     garmentIntake: (id, text, image?: ImageUpload) =>
       call<GarmentIntake>("POST", `${p(id)}/assistant/garment-intake`, image ? { text, image } : { text }),
     draftPattern: (id, request: DraftPatternRequest) => call<DraftPatternResult>("POST", `${p(id)}/patterns/draft`, request),
+    patternEdit: (id, request) => call<PatternEditReply>("POST", `${p(id)}/assistant/pattern-edit`, request),
     registries: (id) => call<Registries>("GET", `${p(id)}/registries`),
     intakeMeasurements: (id, text) => call<IntakeResult>("POST", `${p(id)}/intake/measurements`, { text }),
     confirmMeasurements: (id, measurements: readonly ConfirmMeasurement[]) =>

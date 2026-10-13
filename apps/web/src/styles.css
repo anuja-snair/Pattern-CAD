@@ -133,3 +133,44 @@ li.required[data-ok="false"] span:first-child { font-weight: 600; }
 .new-project label { display: grid; gap: 4px; font-weight: 600; }
 .new-project input, .new-project select { font: inherit; font-weight: 400; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 14em; }
 .new-project [role="alert"] { flex-basis: 100%; margin: 0; color: var(--warn-ink); }
+/* Pattern editor (SPIKE-006) */
+.pattern-editor { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; }
+.pe-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.pe-head h3 { margin: 0; }
+.pe-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .pe-body { grid-template-columns: 1fr; } }
+.pe-canvas { background: #fff; border: 1px solid var(--line); border-radius: 8px; min-height: 360px; }
+.pe-canvas svg { width: 100%; height: 70vh; display: block; touch-action: none; user-select: none; }
+.pe-piece.busy { opacity: 0.6; }
+.pe-cut { fill: #f4efe6; stroke: #1d1d1f; stroke-width: 1.4; }
+.pe-seg { fill: none; stroke: #1d1d1f; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.pe-seg.sew { stroke: #6b6b6b; stroke-dasharray: 6 4; }
+.pe-seg.internal { stroke: #2f6f4e; stroke-dasharray: 8 5; }
+.pe-seg.construction { stroke: #8a93a6; stroke-dasharray: 4 3; }
+.pe-cut, .pe-grain { vector-effect: non-scaling-stroke; }
+.pe-grain { fill: none; stroke: #2b59c3; stroke-width: 1; }
+.pe-notch { fill: #b3261e; }
+.pe-name { font: 14px sans-serif; fill: #1d1d1f; }
+.pe-handle { fill: #fff; stroke: #1d1d1f; stroke-width: 1.5; cursor: grab; vector-effect: non-scaling-stroke; }
+.pe-handle.named { fill: #ffe9b3; }
+.pe-handle.selected { fill: #d97706; stroke: #7c2d12; }
+.pe-handle:focus-visible { outline: none; stroke: #2b59c3; stroke-width: 3; }
+.pe-label { font: 11px sans-serif; fill: #7c2d12; pointer-events: none; }
+.pe-side section { margin-bottom: 16px; }
+.pe-side h4, .pe-chat h4 { margin: 0 0 6px; }
+.pe-move { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+.pe-move label { display: grid; gap: 2px; font-size: 0.9em; }
+.pe-move input, .pe-side .values input, .pe-chat-form input { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; width: 6em; }
+.pe-edits { padding-left: 18px; margin: 0; }
+.pe-chat { margin-top: 16px; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.pe-messages { list-style: none; padding: 0; margin: 0 0 8px; max-height: 260px; overflow-y: auto; display: grid; gap: 6px; }
+.pe-messages .who { font-weight: 600; }
+.pe-messages .assistant { background: var(--surface); padding: 6px 8px; border-radius: 6px; }
+.pe-proposals ul { margin: 4px 0; padding-left: 18px; }
+.pe-chat-form { display: flex; gap: 8px; }
+.pe-chat-form input { flex: 1; width: auto; }
+.pe-canvas { overflow: auto; position: relative; }
+.pe-zoom { position: sticky; top: 0; left: 0; display: flex; gap: 4px; padding: 6px; background: rgba(255, 255, 255, 0.85); z-index: 1; width: max-content; }
+.pe-zoom button { color: #1d2433; min-width: 2.2em; }
+.pe-canvas svg { max-width: none; }
+.pe-name { font-size: 22px; }

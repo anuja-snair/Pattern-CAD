@@ -39,6 +39,8 @@ interface Manifest {
   source: string;
   measurements: { code: string; label: string; help: string }[];
   parameters: { code: string; label: string; help: string }[];
+  points?: { point: string; label: string; out: "left" | "right" | "up" | "down" }[];
+  length_measurement?: string;
 }
 interface Description {
   status: string;
@@ -64,6 +66,8 @@ function entry(m: Manifest, d: Description): GarmentDraft {
     pieces: d.pieces,
     measurements: m.measurements.map((x) => ({ ...x, range_mm: null })),
     parameters: m.parameters.map((x) => ({ ...x, range_mm: d.parameters.find((p) => p.code === x.code)?.range_mm ?? null })),
+    points: m.points ?? [],
+    length_measurement: m.length_measurement ?? null,
   };
 }
 
@@ -151,6 +155,7 @@ export function demoWorkflow(revisions: readonly Revision[] = []): WorkflowServi
     garmentDrafts: () => Promise.resolve(demoGarmentDrafts()),
     garmentIntake: () => readOnly("The assistant"),
     draftPattern: (_p, req) => recordedDraft(req),
+    patternEdit: () => readOnly("The editing assistant"),
     registries: () => Promise.resolve(demoRegistries()),
     intakeMeasurements: () => readOnly("The assistant"),
     confirmMeasurements: () => readOnly("Storing a confirmed profile"),
