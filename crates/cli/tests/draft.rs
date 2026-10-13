@@ -226,3 +226,55 @@ fn skirt_matches_goldens_and_exports() {
         2
     );
 }
+
+/// SPIKE-007: every catalogue garment has byte-exact goldens (package, report,
+/// preview) from its own example inputs, and its package verifies and exports.
+#[test]
+fn every_catalogue_garment_matches_its_goldens() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/drafts");
+    let mut n = 0;
+    for entry in std::fs::read_dir(&root).unwrap() {
+        let dir = entry.unwrap().path();
+        let Ok(manifest) = std::fs::read(dir.join("garment.json")) else {
+            continue;
+        };
+        let m: serde_json::Value = serde_json::from_slice(&manifest).unwrap();
+        let file = m["draft_file"].as_str().unwrap();
+        let stem = file.trim_end_matches(".draft");
+        let src = std::fs::read(dir.join(file)).unwrap();
+        let inputs = std::fs::read(dir.join(m["example_inputs"].as_str().unwrap())).unwrap();
+        let out =
+            draft(&src, &inputs, CREATED).unwrap_or_else(|e| panic!("{}: {e}", dir.display()));
+        let title = format!("{} v{}", out.report.draft, out.report.draft_version);
+        let files: [(String, Vec<u8>); 3] = [
+            (format!("{stem}.pattx"), out.pattx.clone()),
+            (
+                "report.json".into(),
+                format!("{}\n", serde_json::to_string_pretty(&out.report).unwrap()).into_bytes(),
+            ),
+            (
+                "preview.svg".into(),
+                svg(&out.project, &title, out.report.notice, true).into_bytes(),
+            ),
+        ];
+        for (name, bytes) in files {
+            let path = dir.join("expected").join(&name);
+            if std::env::var("UPDATE_GOLDEN").as_deref() == Ok("1") {
+                std::fs::write(&path, &bytes).unwrap();
+            }
+            assert!(
+                std::fs::read(&path).unwrap_or_default() == bytes,
+                "{} differs from its golden",
+                path.display()
+            );
+        }
+        assert_eq!(
+            out.report.validation_findings,
+            vec!["M1.RESTRICTION.SYNTHETIC"]
+        );
+        let (_, rt) = pattern_cli::dxf_export(&out.pattx).unwrap();
+        assert!(rt.passed, "{}", dir.display());
+        n += 1;
+    }
+    assert!(n >= 6, "expected at least six catalogue garments");
+}

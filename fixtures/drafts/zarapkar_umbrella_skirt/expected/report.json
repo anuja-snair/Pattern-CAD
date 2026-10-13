@@ -1,0 +1,296 @@
+{
+  "schema_version": "pattern-draft-report/0.1",
+  "engine_version": "pattern_draft/0.1.0",
+  "draft": "zarapkar_umbrella_skirt",
+  "draft_version": 1,
+  "garment": "skirt",
+  "status": "internal_prototype",
+  "notice": "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Umbrella Skirt pp. 40-41; Waistbelt on single piece p. 34",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "points": [
+    {
+      "name": "p0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p1",
+      "x_mm": 92.5,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p3",
+      "x_mm": 462.5,
+      "y_mm": 0.0
+    },
+    {
+      "name": "q",
+      "x_mm": 0.0,
+      "y_mm": 92.5
+    },
+    {
+      "name": "p2",
+      "x_mm": 65.40737725975563,
+      "y_mm": 65.40737725975563
+    },
+    {
+      "name": "p4",
+      "x_mm": 327.0368862987782,
+      "y_mm": 327.0368862987782
+    },
+    {
+      "name": "i2",
+      "x_mm": 85.45885675729403,
+      "y_mm": 35.39821749377081
+    },
+    {
+      "name": "i1",
+      "x_mm": 90.7226384372988,
+      "y_mm": 18.045854786491866
+    },
+    {
+      "name": "i3",
+      "x_mm": 76.91093913798542,
+      "y_mm": 51.3902465543132
+    },
+    {
+      "name": "o2",
+      "x_mm": 427.2942837864701,
+      "y_mm": 176.99108746885406
+    },
+    {
+      "name": "o1",
+      "x_mm": 453.613192186494,
+      "y_mm": 90.22927393245932
+    },
+    {
+      "name": "o3",
+      "x_mm": 384.55469568992714,
+      "y_mm": 256.951232771566
+    },
+    {
+      "name": "w0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "w1",
+      "x_mm": 0.0,
+      "y_mm": -40.0
+    },
+    {
+      "name": "w2",
+      "x_mm": -600.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "w3",
+      "x_mm": -600.0,
+      "y_mm": -40.0
+    },
+    {
+      "name": "w4",
+      "x_mm": -645.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "w5",
+      "x_mm": -645.0,
+      "y_mm": -40.0
+    }
+  ],
+  "pieces": [
+    {
+      "code": "skirt",
+      "name": "Umbrella skirt - one-eighth, cut on an eight-layer fold (prototype)",
+      "perimeter_mm": 1163.7460195504382,
+      "area_mm2": 79873.70683042471,
+      "cut_perimeter_mm": 1231.5994961361737,
+      "cut_area_mm2": 88061.40437622117,
+      "edges": [
+        {
+          "from": "p1",
+          "to": "p3",
+          "kind": "line",
+          "length_mm": 360.0,
+          "allowance_mm": 0.0
+        },
+        {
+          "from": "p3",
+          "to": "o1",
+          "kind": "curve",
+          "length_mm": 90.81110184587558,
+          "allowance_mm": 20.0
+        },
+        {
+          "from": "o1",
+          "to": "o2",
+          "kind": "curve",
+          "length_mm": 90.81110184587561,
+          "allowance_mm": 20.0
+        },
+        {
+          "from": "o2",
+          "to": "o3",
+          "kind": "curve",
+          "length_mm": 90.81110184587553,
+          "allowance_mm": 20.0
+        },
+        {
+          "from": "o3",
+          "to": "p4",
+          "kind": "curve",
+          "length_mm": 90.81110184587556,
+          "allowance_mm": 20.0
+        },
+        {
+          "from": "p4",
+          "to": "p2",
+          "kind": "line",
+          "length_mm": 360.0,
+          "allowance_mm": 0.0
+        },
+        {
+          "from": "p2",
+          "to": "p2_s1",
+          "kind": "curve",
+          "length_mm": 10.062701520867073,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p2_s1",
+          "to": "i3",
+          "kind": "curve",
+          "length_mm": 10.06270152086699,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i3",
+          "to": "i3_s1",
+          "kind": "curve",
+          "length_mm": 10.062701520867048,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i3_s1",
+          "to": "i2",
+          "kind": "curve",
+          "length_mm": 10.062701520867058,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i2",
+          "to": "i2_s1",
+          "kind": "curve",
+          "length_mm": 10.06270152086707,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i2_s1",
+          "to": "i1",
+          "kind": "curve",
+          "length_mm": 10.062701520866987,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i1",
+          "to": "i1_s1",
+          "kind": "curve",
+          "length_mm": 10.062701520867028,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i1_s1",
+          "to": "p1",
+          "kind": "curve",
+          "length_mm": 10.062701520867074,
+          "allowance_mm": 10.0
+        }
+      ]
+    },
+    {
+      "code": "waistbelt",
+      "name": "Waistbelt (prototype)",
+      "perimeter_mm": 1370.0,
+      "area_mm2": 25800.0,
+      "cut_perimeter_mm": 1450.0,
+      "cut_area_mm2": 39900.0,
+      "edges": [
+        {
+          "from": "w4",
+          "to": "w5",
+          "kind": "line",
+          "length_mm": 40.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w5",
+          "to": "w3",
+          "kind": "line",
+          "length_mm": 45.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w3",
+          "to": "w1",
+          "kind": "line",
+          "length_mm": 600.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w1",
+          "to": "w0",
+          "kind": "line",
+          "length_mm": 40.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w0",
+          "to": "w2",
+          "kind": "line",
+          "length_mm": 600.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w2",
+          "to": "w4",
+          "kind": "line",
+          "length_mm": 45.0,
+          "allowance_mm": 10.0
+        }
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "code": "waist_arc_eighth",
+      "piece": "skirt",
+      "from": "p2",
+      "to": "p1",
+      "length_mm": 80.50161216693633
+    },
+    {
+      "code": "hem_arc_eighth",
+      "piece": "skirt",
+      "from": "p3",
+      "to": "p4",
+      "length_mm": 363.2444073835023
+    },
+    {
+      "code": "length",
+      "piece": "skirt",
+      "from": "p1",
+      "to": "p3",
+      "length_mm": 360.0
+    }
+  ],
+  "allowance_offset_max_error_mm": 0.0030113362095871565,
+  "open_items": [],
+  "validation_level": "production_candidate",
+  "validation_findings": [
+    "M1.RESTRICTION.SYNTHETIC"
+  ]
+}

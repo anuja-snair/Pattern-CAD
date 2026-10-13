@@ -1,0 +1,77 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p0 = point 0, the centre of the
+# circle); i*/o* are extra points on the waist (inner) and hem (outer) arcs,
+# w* the waistbelt. Every interpretation is listed in README.md.
+# Units: x to the right, y up.
+
+draft zarapkar_umbrella_skirt version 1
+garment skirt
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Umbrella Skirt pp. 40-41; Waistbelt on single piece p. 34"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input waist
+input full_length
+input belt_width
+
+param belt_extension range 4cm..5cm
+
+let seam_allowance = 1cm
+# p. 41: keep about 2 cm below 3-4 for inside turning.
+let hem_inturn = 2cm
+let belt_allowance = 1cm
+
+# Drafted on an eight-layer fold (5-0-3): one-eighth of the circle.
+let r = waist / 6 - 0.75cm
+point p0 = origin
+point p1 = p0 right r
+point p3 = p1 right full_length - belt_width + 1cm
+point q = p0 up r
+# 0-5 is the 45-degree fold line; 2 and 4 lie on it.
+point p2 = bisector p1 p0 q r
+point p4 = extend p0 p2 dist(p1, p3)
+# Arc points every 11.25 degrees (1-2 with radius 0-1, 3-4 with radius 0-3).
+point i2 = bisector p1 p0 p2 r
+point i1 = bisector p1 p0 i2 r
+point i3 = bisector i2 p0 p2 r
+point o2 = bisector p1 p0 p2 dist(p0, p3)
+point o1 = bisector p1 p0 i2 dist(p0, p3)
+point o3 = bisector i2 p0 p2 dist(p0, p3)
+
+piece skirt "Umbrella skirt - one-eighth, cut on an eight-layer fold (prototype)" quantity 1 mirror none
+  line p1 p3
+  curve p3 o1 o2 o3 p4 start up end along p1 q
+  line p4 p2
+  curve p2 i3 i2 i1 p1 start along q p1 end down
+  allowance p1 p3 0mm included
+  allowance p3 p4 hem_inturn added
+  allowance p4 p2 0mm included
+  allowance p2 p1 seam_allowance included
+  grain p1 p3 fixed
+end
+
+# ---------- Waistbelt on single piece (p. 34) ----------
+point w0 = origin
+point w1 = w0 down belt_width
+point w2 = w0 left waist
+point w3 = w1 left waist
+point w4 = w2 left belt_extension
+point w5 = w3 left belt_extension
+
+piece waistbelt "Waistbelt (prototype)" quantity 1 mirror none
+  line w4 w5
+  line w5 w3
+  line w3 w1
+  line w1 w0
+  line w0 w2
+  line w2 w4
+  allowance w4 w4 belt_allowance added
+  notch overlap_top w2
+  notch overlap_bottom w3
+  grain w3 w1 fixed
+end
+
+measure waist_arc_eighth skirt p2 p1
+measure hem_arc_eighth skirt p3 p4
+measure length skirt p1 p3

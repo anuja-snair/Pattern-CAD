@@ -56,7 +56,14 @@ def test_catalogue_lists_installed_drafts_with_kernel_ranges(client: TestClient)
     r = client.get("/v1/garment-drafts", headers=h(VIEWER, "viewer"))
     assert r.status_code == 200, r.text
     drafts = {d["draft_id"]: d for d in r.json()["drafts"]}
-    assert set(drafts) == {"zarapkar_pleated_pants", "zarapkar_four_gore_skirt"}
+    assert set(drafts) == {
+        "zarapkar_pleated_pants",
+        "zarapkar_four_gore_skirt",
+        "zarapkar_plain_skirt",
+        "zarapkar_umbrella_skirt",
+        "zarapkar_flared_skirt",
+        "zarapkar_saree_petticoat",
+    }
     skirt = drafts["zarapkar_four_gore_skirt"]
     assert skirt["status"] == "internal_prototype" and skirt["rights_status"] == "pending"
     assert skirt["parameters"] == [

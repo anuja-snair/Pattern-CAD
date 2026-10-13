@@ -1,0 +1,347 @@
+{
+  "schema_version": "pattern-draft-report/0.1",
+  "engine_version": "pattern_draft/0.1.0",
+  "draft": "zarapkar_flared_skirt",
+  "draft_version": 1,
+  "garment": "skirt",
+  "status": "internal_prototype",
+  "notice": "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Flared Skirt pp. 41-42 (proportions from the Umbrella Skirt p. 41); Waistbelt on single piece p. 34",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "points": [
+    {
+      "name": "p0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p1",
+      "x_mm": 190.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p3",
+      "x_mm": 660.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p6",
+      "x_mm": 0.0,
+      "y_mm": 190.0
+    },
+    {
+      "name": "p5",
+      "x_mm": 0.0,
+      "y_mm": 660.0
+    },
+    {
+      "name": "p2",
+      "x_mm": 134.350288425444,
+      "y_mm": 134.350288425444
+    },
+    {
+      "name": "p4",
+      "x_mm": 466.69047558312127,
+      "y_mm": 466.69047558312127
+    },
+    {
+      "name": "i1",
+      "x_mm": 175.53711117714448,
+      "y_mm": 72.70985214936705
+    },
+    {
+      "name": "i3",
+      "x_mm": 72.70985214936705,
+      "y_mm": 175.53711117714448
+    },
+    {
+      "name": "o1",
+      "x_mm": 609.7604914574492,
+      "y_mm": 252.57106536095927
+    },
+    {
+      "name": "o3",
+      "x_mm": 252.57106536095927,
+      "y_mm": 609.7604914574492
+    },
+    {
+      "name": "w0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "w1",
+      "x_mm": 0.0,
+      "y_mm": -40.0
+    },
+    {
+      "name": "w2",
+      "x_mm": -660.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "w3",
+      "x_mm": -660.0,
+      "y_mm": -40.0
+    },
+    {
+      "name": "w4",
+      "x_mm": -705.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "w5",
+      "x_mm": -705.0,
+      "y_mm": -40.0
+    }
+  ],
+  "pieces": [
+    {
+      "code": "skirt",
+      "name": "Flared skirt - quarter circle (prototype)",
+      "perimeter_mm": 2231.105026176961,
+      "area_mm2": 301439.959913286,
+      "cut_perimeter_mm": 2346.1143234036244,
+      "cut_area_mm2": 334749.3540041488,
+      "edges": [
+        {
+          "from": "p1",
+          "to": "p3",
+          "kind": "line",
+          "length_mm": 460.1816498196906,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3",
+          "to": "o1",
+          "kind": "curve",
+          "length_mm": 249.1555731981345,
+          "allowance_mm": 20.0
+        },
+        {
+          "from": "o1",
+          "to": "p4",
+          "kind": "curve",
+          "length_mm": 259.1560033421026,
+          "allowance_mm": 20.0
+        },
+        {
+          "from": "p4",
+          "to": "o3",
+          "kind": "curve",
+          "length_mm": 259.1560033421026,
+          "allowance_mm": 20.0
+        },
+        {
+          "from": "o3",
+          "to": "p5",
+          "kind": "curve",
+          "length_mm": 249.1555731981345,
+          "allowance_mm": 20.0
+        },
+        {
+          "from": "p5",
+          "to": "p6",
+          "kind": "line",
+          "length_mm": 460.1816498196907,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p6",
+          "to": "p6_s1",
+          "kind": "curve",
+          "length_mm": 9.595239531532947,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p6_s1",
+          "to": "p6_s2",
+          "kind": "curve",
+          "length_mm": 19.66622898768872,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p6_s2",
+          "to": "p6_s3",
+          "kind": "curve",
+          "length_mm": 19.666228987688715,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p6_s3",
+          "to": "i3",
+          "kind": "curve",
+          "length_mm": 19.599710415421733,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i3",
+          "to": "i3_s1",
+          "kind": "curve",
+          "length_mm": 19.599710415421796,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i3_s1",
+          "to": "i3_s2",
+          "kind": "curve",
+          "length_mm": 19.666228987688704,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i3_s2",
+          "to": "i3_s3",
+          "kind": "curve",
+          "length_mm": 19.6662289876887,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i3_s3",
+          "to": "p2",
+          "kind": "curve",
+          "length_mm": 19.599710415421775,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p2",
+          "to": "p2_s1",
+          "kind": "curve",
+          "length_mm": 19.599710415421733,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p2_s1",
+          "to": "p2_s2",
+          "kind": "curve",
+          "length_mm": 19.66622898768874,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p2_s2",
+          "to": "p2_s3",
+          "kind": "curve",
+          "length_mm": 19.666228987688733,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p2_s3",
+          "to": "i1",
+          "kind": "curve",
+          "length_mm": 19.59971041542177,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i1",
+          "to": "i1_s1",
+          "kind": "curve",
+          "length_mm": 19.59971041542173,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i1_s1",
+          "to": "i1_s2",
+          "kind": "curve",
+          "length_mm": 19.66622898768872,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i1_s2",
+          "to": "i1_s3",
+          "kind": "curve",
+          "length_mm": 19.66622898768876,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "i1_s3",
+          "to": "p1",
+          "kind": "curve",
+          "length_mm": 9.595239531532904,
+          "allowance_mm": 10.0
+        }
+      ]
+    },
+    {
+      "code": "waistbelt",
+      "name": "Waistbelt (prototype)",
+      "perimeter_mm": 1490.0,
+      "area_mm2": 28200.0,
+      "cut_perimeter_mm": 1570.0,
+      "cut_area_mm2": 43500.0,
+      "edges": [
+        {
+          "from": "w4",
+          "to": "w5",
+          "kind": "line",
+          "length_mm": 40.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w5",
+          "to": "w3",
+          "kind": "line",
+          "length_mm": 45.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w3",
+          "to": "w1",
+          "kind": "line",
+          "length_mm": 660.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w1",
+          "to": "w0",
+          "kind": "line",
+          "length_mm": 40.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w0",
+          "to": "w2",
+          "kind": "line",
+          "length_mm": 660.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w2",
+          "to": "w4",
+          "kind": "line",
+          "length_mm": 45.0,
+          "allowance_mm": 10.0
+        }
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "code": "waist_arc",
+      "piece": "skirt",
+      "from": "p6",
+      "to": "p1",
+      "length_mm": 294.1185734571062
+    },
+    {
+      "code": "hem_arc",
+      "piece": "skirt",
+      "from": "p3",
+      "to": "p5",
+      "length_mm": 1016.6231530804744
+    },
+    {
+      "code": "seam",
+      "piece": "skirt",
+      "from": "p1",
+      "to": "p3",
+      "length_mm": 460.1816498196906
+    }
+  ],
+  "allowance_offset_max_error_mm": 0.003083274333944175,
+  "open_items": [],
+  "validation_level": "production_candidate",
+  "validation_findings": [
+    "M1.RESTRICTION.SYNTHETIC"
+  ]
+}

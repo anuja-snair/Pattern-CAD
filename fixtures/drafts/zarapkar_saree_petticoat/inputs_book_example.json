@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"waist": 640, "full_length": 960, "casing_width": 40},
+  "params_mm": {"casing_extra": 110}
+}

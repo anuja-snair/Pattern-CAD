@@ -1,0 +1,54 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_flared_skirt",
+  "draft_version": 1,
+  "garment": "skirt",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Flared Skirt pp. 41-42 (proportions from the Umbrella Skirt p. 41); Waistbelt on single piece p. 34",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "waist"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "belt_width"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "belt_extension",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    }
+  ],
+  "pieces": [
+    "skirt",
+    "waistbelt"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p3",
+    "p6",
+    "p5",
+    "p2",
+    "p4",
+    "i1",
+    "i3",
+    "o1",
+    "o3",
+    "w0",
+    "w1",
+    "w2",
+    "w3",
+    "w4",
+    "w5"
+  ]
+}

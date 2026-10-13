@@ -32,12 +32,21 @@ def _phone_like(s: str) -> bool:
     return digits >= 9 and (s.startswith("+") or "-" in s or "(" in s or bool(re.search(r"\d{9,}", s)))
 
 
+# Identifiers (UUIDs) are not contact details. Their all-digit groups used to be
+# redacted as phone numbers about 1 time in 80, corrupting IDs the model must
+# echo back (the intermittent planner failure recorded as R-0014).
+_UUID = re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b")
+
+
 def redact_text(text: str, counts: Counter[str]) -> str:
     for kind, pat in PATTERNS.items():
+        ids = [m.span() for m in _UUID.finditer(text)] if kind == "phone" else []
 
-        def sub(m: re.Match[str], kind: str = kind) -> str:
+        def sub(m: re.Match[str], kind: str = kind, ids: list[tuple[int, int]] = ids) -> str:
             # A run of short numbers ("82 90 100") is measurements, not a phone number.
             if kind == "phone" and not _phone_like(m.group(0)):
+                return m.group(0)
+            if any(a <= m.start() and m.end() <= b for a, b in ids):
                 return m.group(0)
             counts[kind] += 1
             return f"[REDACTED_{kind.upper()}]"

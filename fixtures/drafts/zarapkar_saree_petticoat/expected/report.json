@@ -1,0 +1,276 @@
+{
+  "schema_version": "pattern-draft-report/0.1",
+  "engine_version": "pattern_draft/0.1.0",
+  "draft": "zarapkar_saree_petticoat",
+  "draft_version": 1,
+  "garment": "petticoat",
+  "status": "internal_prototype",
+  "notice": "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Six Piece Saree Petticoat p. 43",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "points": [
+    {
+      "name": "p0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p1",
+      "x_mm": 0.0,
+      "y_mm": -970.0
+    },
+    {
+      "name": "p2",
+      "x_mm": -420.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p3",
+      "x_mm": -420.0,
+      "y_mm": -970.0
+    },
+    {
+      "name": "p4",
+      "x_mm": -73.33333333333334,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p5",
+      "x_mm": -246.66666666666669,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p6",
+      "x_mm": -173.33333333333334,
+      "y_mm": -970.0
+    },
+    {
+      "name": "p7",
+      "x_mm": -171.79509427227003,
+      "y_mm": -955.0790811076857
+    },
+    {
+      "name": "p8",
+      "x_mm": -320.0,
+      "y_mm": -970.0
+    },
+    {
+      "name": "p9",
+      "x_mm": -74.87157239439667,
+      "y_mm": -14.920918892314207
+    },
+    {
+      "name": "p10",
+      "x_mm": -418.46176093893666,
+      "y_mm": -14.920918892314207
+    },
+    {
+      "name": "g5",
+      "x_mm": -246.66666666666669,
+      "y_mm": -970.0
+    },
+    {
+      "name": "k0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "k1",
+      "x_mm": 0.0,
+      "y_mm": -100.0
+    },
+    {
+      "name": "k2",
+      "x_mm": -750.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "k3",
+      "x_mm": -750.0,
+      "y_mm": -100.0
+    }
+  ],
+  "pieces": [
+    {
+      "code": "centre",
+      "name": "Centre gore - six piece saree petticoat (prototype)",
+      "perimeter_mm": 2054.5409817387927,
+      "area_mm2": 102098.6366609191,
+      "cut_perimeter_mm": 2176.175448814372,
+      "cut_area_mm2": 118769.99215910693,
+      "edges": [
+        {
+          "from": "p0",
+          "to": "p4",
+          "kind": "line",
+          "length_mm": 64.3112610091745,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p4",
+          "to": "p7",
+          "kind": "line",
+          "length_mm": 911.6993929075303,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7",
+          "to": "p7_s1",
+          "kind": "curve",
+          "length_mm": 75.6667671905569,
+          "allowance_mm": 40.0
+        },
+        {
+          "from": "p7_s1",
+          "to": "p1",
+          "kind": "curve",
+          "length_mm": 82.86356063153116,
+          "allowance_mm": 40.0
+        },
+        {
+          "from": "p1",
+          "to": "p0",
+          "kind": "line",
+          "length_mm": 920.0,
+          "allowance_mm": 0.0
+        }
+      ]
+    },
+    {
+      "code": "side",
+      "name": "Side gore - six piece saree petticoat (prototype)",
+      "perimeter_mm": 2269.0819634775858,
+      "area_mm2": 204197.27332183812,
+      "cut_perimeter_mm": 2412.350617184243,
+      "cut_area_mm2": 237539.98431821386,
+      "edges": [
+        {
+          "from": "p8",
+          "to": "p6",
+          "kind": "line",
+          "length_mm": 128.62252201834897,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p6",
+          "to": "p9",
+          "kind": "line",
+          "length_mm": 911.6993929075303,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p9",
+          "to": "p9_s1",
+          "kind": "curve",
+          "length_mm": 75.66676719055697,
+          "allowance_mm": 40.0
+        },
+        {
+          "from": "p9_s1",
+          "to": "p5",
+          "kind": "curve",
+          "length_mm": 82.86356063153107,
+          "allowance_mm": 40.0
+        },
+        {
+          "from": "p5",
+          "to": "p5_s1",
+          "kind": "curve",
+          "length_mm": 82.86356063153099,
+          "allowance_mm": 40.0
+        },
+        {
+          "from": "p5_s1",
+          "to": "p10",
+          "kind": "curve",
+          "length_mm": 75.66676719055701,
+          "allowance_mm": 40.0
+        },
+        {
+          "from": "p10",
+          "to": "p8",
+          "kind": "line",
+          "length_mm": 911.6993929075303,
+          "allowance_mm": 10.0
+        }
+      ]
+    },
+    {
+      "code": "casing",
+      "name": "Casing (nefa) (prototype)",
+      "perimeter_mm": 1700.0,
+      "area_mm2": 75000.0,
+      "edges": [
+        {
+          "from": "k0",
+          "to": "k2",
+          "kind": "line",
+          "length_mm": 750.0
+        },
+        {
+          "from": "k2",
+          "to": "k3",
+          "kind": "line",
+          "length_mm": 100.0
+        },
+        {
+          "from": "k3",
+          "to": "k1",
+          "kind": "line",
+          "length_mm": 750.0
+        },
+        {
+          "from": "k1",
+          "to": "k0",
+          "kind": "line",
+          "length_mm": 100.0
+        }
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "code": "centre_waist",
+      "piece": "centre",
+      "from": "p0",
+      "to": "p4",
+      "length_mm": 64.3112610091745
+    },
+    {
+      "code": "centre_side",
+      "piece": "centre",
+      "from": "p4",
+      "to": "p7",
+      "length_mm": 911.6993929075303
+    },
+    {
+      "code": "side_waist",
+      "piece": "side",
+      "from": "p8",
+      "to": "p6",
+      "length_mm": 128.62252201834897
+    },
+    {
+      "code": "side_seam",
+      "piece": "side",
+      "from": "p6",
+      "to": "p9",
+      "length_mm": 911.6993929075303
+    },
+    {
+      "code": "side_hem",
+      "piece": "side",
+      "from": "p9",
+      "to": "p10",
+      "length_mm": 317.06065564417605
+    }
+  ],
+  "allowance_offset_max_error_mm": 0.009380650430081516,
+  "open_items": [],
+  "validation_level": "production_candidate",
+  "validation_findings": [
+    "M1.RESTRICTION.SYNTHETIC"
+  ]
+}

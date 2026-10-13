@@ -1,0 +1,90 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p0 = point 0). Drafted on cloth
+# folded twice (four layers, folds at 0-1 and 1-3); k* is the casing (nefa).
+# Every interpretation is listed in README.md. Units: x to the right, y up.
+
+draft zarapkar_saree_petticoat version 1
+garment petticoat
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Six Piece Saree Petticoat p. 43"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input waist
+input full_length
+input casing_width
+
+# Casing length = waist plus 10 to 12.5 cm (p. 43); chosen per case.
+param casing_extra range 10cm..12.5cm
+
+# 1-0: "plus about 5 cm for seams at the waist and inturns at the bottom".
+let length_allowance = 5cm
+# 2-0: "half waist plus 10 cm or to taste" (README item 3).
+let top_extra = 10cm
+# p. 24 note 6: 1 cm seam allowance included; the rest of the 5 cm is the inturn.
+let seam_allowance = 1cm
+let hem_inturn = 4cm
+# Casing width "about 10 cm" (p. 43).
+let casing_cut_width = 10cm
+
+point p0 = origin
+point p1 = p0 down full_length - casing_width + length_allowance
+point p2 = p0 left waist / 2 + top_extra
+point p3 = p1 left dist(p2, p0)
+point p4 = p0 left waist / 12 + 2cm
+point p5 = midpoint p2 p4
+point p6 = p1 left dist(p5, p4)
+point p7 = along p6 p4 1.5cm
+point p8 = p6 left dist(p4, p0) * 2
+point p9 = along p4 p6 1.5cm
+point p10 = along p2 p8 1.5cm
+# Grain line of the side gores: square down from 5.
+point g5 = xy p5 p8
+
+# Centre gores: on the lengthwise fold 0-1 (two, from the two layers of the
+# crosswise fold) — narrow at the waist 0-4, hem 1-7.
+piece centre "Centre gore - six piece saree petticoat (prototype)" quantity 2 mirror on_fold
+  line p0 p4
+  line p4 p7
+  curve p7 p1 end right
+  line p1 p0
+  allowance p0 p4 seam_allowance included
+  allowance p4 p7 seam_allowance included
+  allowance p7 p1 hem_inturn included
+  allowance p1 p0 0mm included
+  grain p1 p0 fixed
+end
+
+# Side gores between the cuts 4-6 and 8-10 (four, from four layers): the waist
+# is 8-6 and the hem is the shaped edge 9-5-10 (README item 5).
+piece side "Side gore - six piece saree petticoat (prototype)" quantity 4 mirror pair
+  line p8 p6
+  line p6 p9
+  curve p9 p5 p10
+  line p10 p8
+  allowance p8 p6 seam_allowance included
+  allowance p6 p9 seam_allowance included
+  allowance p9 p10 hem_inturn included
+  allowance p10 p8 seam_allowance included
+  grain g5 p5 fixed
+end
+
+# ---------- Casing (nefa), cut on unfolded cloth ----------
+point k0 = origin
+point k1 = k0 down casing_cut_width
+point k2 = k0 left waist + casing_extra
+point k3 = k1 left dist(k2, k0)
+
+piece casing "Casing (nefa) (prototype)" quantity 1 mirror none
+  line k0 k2
+  line k2 k3
+  line k3 k1
+  line k1 k0
+  grain k3 k1 fixed
+end
+
+measure centre_waist centre p0 p4
+measure centre_side centre p4 p7
+measure side_waist side p8 p6
+measure side_seam side p6 p9
+measure side_hem side p9 p10

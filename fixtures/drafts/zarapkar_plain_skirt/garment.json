@@ -1,0 +1,113 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_plain_skirt",
+  "draft_version": 1,
+  "draft_file": "plain_skirt.draft",
+  "garment_family": "skirt",
+  "display_name": "Plain skirt with back darts and waistbelt",
+  "description": "Straight skirt plain at the waist: front and back each cut on the fold, two darts at each side of the back, a side opening and a straight waistbelt.",
+  "source": "Zarapkar System of Cutting, Plain Skirt pp. 36-37; Waistbelt p. 34",
+  "style_keywords": [
+    "skirt",
+    "plain skirt",
+    "straight skirt",
+    "darted skirt",
+    "skirt with darts",
+    "pencil skirt"
+  ],
+  "measurements": [
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Total waist girth at the natural waist, over the clothes, without a belt."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Total girth round the fullest part of the seat."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the natural waist down to where the skirt should end."
+    },
+    {
+      "code": "belt_width",
+      "label": "Belt width",
+      "help": "Width of the waistbelt."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "belt_extension",
+      "label": "Belt overlap",
+      "help": "Extra length on the waistbelt for the overlap at the opening."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "f7",
+      "label": "Front side waist",
+      "out": "left"
+    },
+    {
+      "point": "f5",
+      "label": "Front hip",
+      "out": "left"
+    },
+    {
+      "point": "f6",
+      "label": "Front side hem",
+      "out": "left"
+    },
+    {
+      "point": "f1",
+      "label": "Centre front waist",
+      "out": "up"
+    },
+    {
+      "point": "f3",
+      "label": "Centre front hem",
+      "out": "down"
+    },
+    {
+      "point": "k7",
+      "label": "Back side waist",
+      "out": "left"
+    },
+    {
+      "point": "k5",
+      "label": "Back hip",
+      "out": "left"
+    },
+    {
+      "point": "k6",
+      "label": "Back side hem",
+      "out": "left"
+    },
+    {
+      "point": "k1",
+      "label": "Centre back waist",
+      "out": "up"
+    },
+    {
+      "point": "k3",
+      "label": "Centre back hem",
+      "out": "down"
+    },
+    {
+      "point": "k9t",
+      "label": "Back dart 1 point",
+      "out": "down"
+    },
+    {
+      "point": "k10t",
+      "label": "Back dart 2 point",
+      "out": "down"
+    }
+  ]
+}

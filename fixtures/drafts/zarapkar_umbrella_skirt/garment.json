@@ -1,0 +1,49 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_umbrella_skirt",
+  "draft_version": 1,
+  "draft_file": "umbrella_skirt.draft",
+  "garment_family": "skirt",
+  "display_name": "Umbrella (full circle) skirt with waistbelt",
+  "description": "Circular skirt cut in one piece on an eight-layer fold (a full circle), with a slashed side opening and a straight waistbelt.",
+  "source": "Zarapkar System of Cutting, Umbrella Skirt pp. 40-41; Waistbelt p. 34",
+  "style_keywords": [
+    "skirt",
+    "umbrella skirt",
+    "umbrella",
+    "circular skirt",
+    "circle skirt",
+    "full circle",
+    "full-circle",
+    "full circle skirt"
+  ],
+  "measurements": [
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Total waist girth at the natural waist, over the clothes, without a belt."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the natural waist down to where the skirt should end."
+    },
+    {
+      "code": "belt_width",
+      "label": "Belt width",
+      "help": "Width of the waistbelt."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "belt_extension",
+      "label": "Belt overlap",
+      "help": "Extra length on the waistbelt for the overlap at the opening."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": []
+}

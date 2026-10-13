@@ -53,7 +53,14 @@ def run(  # type: ignore[no-untyped-def]
 
 def test_catalogue_cross_checks_manifests_with_the_kernel_description(catalogue: list[GarmentDraft]) -> None:
     ids = {g.draft_id for g in catalogue}
-    assert ids == {"zarapkar_pleated_pants", "zarapkar_four_gore_skirt"}
+    assert ids == {
+        "zarapkar_pleated_pants",
+        "zarapkar_four_gore_skirt",
+        "zarapkar_plain_skirt",
+        "zarapkar_umbrella_skirt",
+        "zarapkar_flared_skirt",
+        "zarapkar_saree_petticoat",
+    }
     pants = next(g for g in catalogue if g.draft_id == "zarapkar_pleated_pants")
     # Ranges come from the draft (via the kernel description), never the manifest.
     assert {p.code: p.range_mm for p in pants.parameters}["hem_inturn"] == (50.0, 90.0)

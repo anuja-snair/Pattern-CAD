@@ -1,0 +1,131 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: f* = front, k* = back (both
+# "fold at 3-0"), w* = waistbelt. Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_plain_skirt version 1
+garment skirt
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Plain Skirt pp. 36-37; Waistbelt on single piece p. 34"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input waist
+input seat
+input full_length
+input belt_width
+
+# p. 34: keep 4 to 5 cm extra at 2-3 of the waistbelt (overlap); chosen per case.
+param belt_extension range 4cm..5cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 37: keep 5 cm below 6-3 (of front and back) for inturns.
+let hem_inturn = 5cm
+let belt_allowance = 1cm
+
+# ---------- Front (fold at 3-0) ----------
+point f0 = origin
+point f1 = f0 down 2cm
+point f2 = f1 down 17.5cm
+point f3 = f1 down full_length - belt_width + 1cm
+point f4 = f0 left seat / 4 - 4cm
+# 5: 17.5 cm from 4, and one-fourth seat less 1.5 cm from 2 (README item 2).
+point fs = f2 left seat / 4 - 1.5cm
+point fsu = fs up 10cm
+point f5 = circle_line f4 17.5cm fsu fs
+point f6 = along f4 f5 dist(f3, f1) + 1.5cm
+point f7 = circle_line f1 waist / 4 + 1cm f0 f4
+
+piece front "Front - plain skirt (prototype)" quantity 1 mirror on_fold
+  curve f1 f7 start left
+  curve f7 f5 end along f5 f6
+  line f5 f6
+  curve f6 f3 end right
+  line f3 f1
+  allowance f1 f7 seam_allowance included
+  allowance f7 f6 seam_allowance included
+  allowance f6 f3 hem_inturn added
+  allowance f3 f1 0mm included
+  grain f3 f1 fixed
+end
+
+# ---------- Back (fold at 3-0) ----------
+point k0 = origin
+point k1 = k0 down 2cm
+point k2 = k1 down 17.5cm
+point k3 = k1 down full_length - belt_width + 1cm
+point k4 = k0 left seat / 4 + 1.5cm
+point ks = k2 left seat / 4 + 4cm
+point ksu = ks up 10cm
+point k5 = circle_line k4 17.5cm ksu ks
+point k6 = along k4 k5 dist(k3, k1) + 1.5cm
+# 7-1 = same as 7-1 of front + 5 cm; 8-1 = one-fourth waist + 1 cm.
+point k7 = circle_line k1 waist / 4 + 6cm k0 k4
+point k8 = along k1 k7 waist / 4 + 1cm
+# Divide 1-7 in three; darts at 9 and 10, each half of 8-7 wide, 10 cm long.
+point k9 = along k1 k7 dist(k1, k7) / 3
+point k10 = along k1 k7 dist(k1, k7) * 2 / 3
+let dart_width = dist(k8, k7) / 2
+point k9a = along k9 k7 dart_width / 2
+point k9b = along k9 k1 dart_width / 2
+point k10a = along k10 k7 dart_width / 2
+point k10b = along k10 k1 dart_width / 2
+point k9t = normal k1 k7 k9 10cm
+point k10t = normal k1 k7 k10 10cm
+
+piece back "Back - plain skirt (prototype)" quantity 1 mirror on_fold
+  line k1 k9b
+  line k9b k9a
+  line k9a k10b
+  line k10b k10a
+  line k10a k7
+  curve k7 k5 end along k5 k6
+  line k5 k6
+  curve k6 k3 end right
+  line k3 k1
+  allowance k1 k7 seam_allowance included
+  allowance k7 k6 seam_allowance included
+  allowance k6 k3 hem_inturn added
+  allowance k3 k1 0mm included
+  dart dart_1 k9 k9t width dart_width
+  dart dart_2 k10 k10t width dart_width
+  internal dart_1_leg_a k9a k9t
+  internal dart_1_leg_b k9b k9t
+  internal dart_2_leg_a k10a k10t
+  internal dart_2_leg_b k10b k10t
+  notch dart_1_a k9a
+  notch dart_1_b k9b
+  notch dart_2_a k10a
+  notch dart_2_b k10b
+  mark side_opening k7 forward seat / 6
+  grain k3 k1 fixed
+end
+
+# ---------- Waistbelt on single piece (p. 34) ----------
+point w0 = origin
+point w1 = w0 down belt_width
+point w2 = w0 left waist
+point w3 = w1 left waist
+point w4 = w2 left belt_extension
+point w5 = w3 left belt_extension
+
+piece waistbelt "Waistbelt (prototype)" quantity 1 mirror none
+  line w4 w5
+  line w5 w3
+  line w3 w1
+  line w1 w0
+  line w0 w2
+  line w2 w4
+  allowance w4 w4 belt_allowance added
+  notch overlap_top w2
+  notch overlap_bottom w3
+  grain w3 w1 fixed
+end
+
+measure front_side_seam front f7 f6
+measure front_hem front f6 f3
+measure front_waist front f1 f7
+measure back_side_seam back k7 k6
+measure back_hem back k6 k3
+measure back_waist back k1 k7

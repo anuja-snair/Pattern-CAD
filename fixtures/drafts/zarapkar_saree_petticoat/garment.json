@@ -1,0 +1,72 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_saree_petticoat",
+  "draft_version": 1,
+  "draft_file": "saree_petticoat.draft",
+  "garment_family": "petticoat",
+  "display_name": "Six piece saree petticoat with casing",
+  "description": "Petticoat worn under a saree: six gores narrow at the waist and broad at the bottom (two centre gores on the fold, four side gores), with a casing (nefa) for a drawstring.",
+  "source": "Zarapkar System of Cutting, Six Piece Saree Petticoat p. 43",
+  "style_keywords": [
+    "petticoat",
+    "saree petticoat",
+    "sari petticoat",
+    "underskirt",
+    "inskirt",
+    "six piece",
+    "6 piece",
+    "six gore",
+    "6 gore",
+    "parkar"
+  ],
+  "measurements": [
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Total waist girth at the natural waist, over the clothes, without a belt."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down to where the petticoat should end (shorter if lace or frill is added at the bottom)."
+    },
+    {
+      "code": "casing_width",
+      "label": "Casing width",
+      "help": "Finished width of the casing (nefa) at the waist."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "casing_extra",
+      "label": "Casing extra",
+      "help": "Casing length beyond the waist measure (the book gives 10 to 12.5 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p4",
+      "label": "Centre gore waist side",
+      "out": "left"
+    },
+    {
+      "point": "p7",
+      "label": "Centre gore hem side",
+      "out": "left"
+    },
+    {
+      "point": "p8",
+      "label": "Side gore waist corner",
+      "out": "left"
+    },
+    {
+      "point": "p10",
+      "label": "Side gore hem corner",
+      "out": "left"
+    }
+  ]
+}
