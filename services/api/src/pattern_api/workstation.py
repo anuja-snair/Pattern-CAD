@@ -1,0 +1,261 @@
+"""Single-person workstation server: prompt-to-pattern without a database (SPIKE-005).
+
+For trying the platform on one computer where Docker / PostgreSQL are not
+available. One process serves the bundled web UI and the endpoints it uses for
+the Describe → draft flow:
+
+* ``GET /v1/evaluation/identity`` — the fixed local organisation and user
+* ``GET/POST /v1/projects``, ``GET /v1/projects/{id}`` — project names only, in a
+  small JSON file (no measurements are stored)
+* ``GET /v1/garment-drafts``, ``POST …/assistant/garment-intake``,
+  ``POST …/patterns/draft`` — the same core as the control plane
+  (``pattern_api.drafting``): mock assistant, pattern kernel, production-blocked
+  output.
+
+It listens on 127.0.0.1 only and has no accounts: anyone who can use this
+computer can use it. It is not multi-user, has no audit trail and no
+revisions — those need the control plane (Atelier install). Not for customer
+data.
+
+    python -m pattern_api.workstation --kernel <pattern-kernel> --drafts <fixtures/drafts>
+        --web <apps/web/dist> --data <folder> [--port 8080] [--open]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import re
+import threading
+import uuid
+import webbrowser
+from datetime import UTC, datetime
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, FastAPI, Header, Request
+from fastapi.responses import FileResponse, Response
+from pattern_ai.garment_intake import GarmentDraft
+from pydantic import BaseModel, Field
+
+from .drafting import (
+    DraftPatternRequest,
+    DraftPatternResponse,
+    GarmentDraftsOut,
+    GarmentIntakeRequest,
+    GarmentIntakeResponse,
+    build_catalogue,
+    drafts_out,
+    mock_gateway,
+    run_draft,
+    run_intake,
+)
+from .errors import ApiError, install_error_handlers
+from .routers.evaluation import EVALUATION_ACTOR, EVALUATION_ROLES, EvaluationIdentity
+
+SYNTHETIC = "SYNTHETIC_NOT_FOR_PRODUCTION"
+MAX_PROJECTS = 500
+MAX_BODY_BYTES = 8 * 1024 * 1024
+LOCAL_HOSTS = ("127.0.0.1", "localhost", "::1")
+
+
+class WorkstationConfig(BaseModel):
+    kernel_cli: str
+    drafts_dir: str
+    web_dir: str | None = None
+    data_dir: str
+    kernel_timeout_s: float = 30.0
+
+
+class Project(BaseModel):
+    project_id: uuid.UUID
+    name: str
+    garment_family: str
+    restriction_labels: list[str]
+    row_version: int
+    created_at: datetime
+
+
+class ProjectPage(BaseModel):
+    items: list[Project]
+    next_cursor: str | None
+
+
+class ProjectCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=200)
+    garment_family: str = Field(pattern=r"^[a-z][a-z0-9_.-]{1,63}$")
+    synthetic: bool = False
+
+
+class Store:
+    """Projects (names and garment family only) in ``<data>/workstation.json``."""
+
+    def __init__(self, data_dir: pathlib.Path) -> None:
+        data_dir.mkdir(parents=True, exist_ok=True)
+        self.path = data_dir / "workstation.json"
+        self.lock = threading.Lock()
+        if self.path.exists():
+            doc = json.loads(self.path.read_text(encoding="utf-8"))
+        else:
+            doc = {"schema_version": "pattern-workstation/0.1", "tenant_id": str(uuid.uuid4()), "projects": []}
+            self._write(doc)
+        self.tenant_id = uuid.UUID(doc["tenant_id"])
+        self.projects: list[dict[str, Any]] = list(doc.get("projects", []))
+
+    def _write(self, doc: dict[str, Any]) -> None:
+        tmp = self.path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+        os.replace(tmp, self.path)
+
+    def add(self, body: ProjectCreate) -> Project:
+        with self.lock:
+            if len(self.projects) >= MAX_PROJECTS:
+                raise ApiError(409, "too_many_projects", "This workstation holds at most 500 projects.")
+            p = Project(
+                project_id=uuid.uuid4(),
+                name=body.name,
+                garment_family=body.garment_family,
+                restriction_labels=[SYNTHETIC] if body.synthetic else [],
+                row_version=1,
+                created_at=datetime.now(UTC),
+            )
+            self.projects.insert(0, json.loads(p.model_dump_json()))
+            self._write(
+                {
+                    "schema_version": "pattern-workstation/0.1",
+                    "tenant_id": str(self.tenant_id),
+                    "projects": self.projects,
+                }
+            )
+            return p
+
+    def all(self) -> list[Project]:
+        return [Project.model_validate(p) for p in self.projects]
+
+    def get(self, project_id: uuid.UUID) -> Project:
+        for p in self.projects:
+            if p["project_id"] == str(project_id):
+                return Project.model_validate(p)
+        raise ApiError(404, "not_found", "Project not found.")
+
+
+def create_app(cfg: WorkstationConfig) -> FastAPI:
+    app = FastAPI(title="Pattern CAD Workstation", docs_url=None, redoc_url=None, openapi_url=None)
+    install_error_handlers(app)
+    store = Store(pathlib.Path(cfg.data_dir))
+    catalogue: list[GarmentDraft] = build_catalogue(cfg.drafts_dir, cfg.kernel_cli, cfg.kernel_timeout_s)
+    gateway = mock_gateway()
+
+    @app.middleware("http")
+    async def local_only(request: Request, call_next: Any) -> Response:
+        # Refuse requests addressed to another host name (DNS rebinding) and big bodies.
+        host = (request.headers.get("host") or "").rsplit(":", 1)[0].strip("[]")
+        if host not in LOCAL_HOSTS:
+            return Response(status_code=421)
+        length = request.headers.get("content-length")
+        if length is not None and (not length.isdigit() or int(length) > MAX_BODY_BYTES):
+            return Response(status_code=413)
+        resp: Response = await call_next(request)
+        return resp
+
+    def tenant(x_tenant_id: Annotated[str | None, Header()] = None) -> uuid.UUID:
+        if x_tenant_id is None or x_tenant_id.lower() != str(store.tenant_id):
+            raise ApiError(404, "tenant_not_found", "Unknown organisation.")
+        return store.tenant_id
+
+    Tenant = Annotated[uuid.UUID, Depends(tenant)]
+    api = APIRouter(prefix="/v1")
+
+    @app.get("/health")
+    def health() -> dict[str, str]:
+        return {"status": "ok", "mode": "workstation"}
+
+    @api.get("/evaluation/identity", response_model=EvaluationIdentity)
+    def identity() -> EvaluationIdentity:
+        return EvaluationIdentity(
+            tenant_id=store.tenant_id,
+            display_name="This computer (workstation)",
+            actor_id=EVALUATION_ACTOR,
+            roles=EVALUATION_ROLES,
+            notice="Workstation mode: this computer only, no accounts or audit trail — not for customer data.",
+        )
+
+    @api.get("/projects", response_model=ProjectPage)
+    def list_projects(t: Tenant) -> ProjectPage:
+        return ProjectPage(items=store.all(), next_cursor=None)
+
+    @api.post("/projects", status_code=201, response_model=Project)
+    def create_project(body: ProjectCreate, t: Tenant) -> Project:
+        return store.add(body)
+
+    @api.get("/projects/{project_id}", response_model=Project)
+    def get_project(project_id: uuid.UUID, t: Tenant) -> Project:
+        return store.get(project_id)
+
+    @api.get("/garment-drafts", response_model=GarmentDraftsOut)
+    def garment_drafts(t: Tenant) -> GarmentDraftsOut:
+        return drafts_out(catalogue)
+
+    @api.post("/projects/{project_id}/assistant/garment-intake", response_model=GarmentIntakeResponse)
+    def garment_intake(project_id: uuid.UUID, body: GarmentIntakeRequest, t: Tenant) -> GarmentIntakeResponse:
+        store.get(project_id)
+        resp, _, _ = run_intake(gateway, t, body, catalogue)
+        return resp
+
+    @api.post("/projects/{project_id}/patterns/draft", response_model=DraftPatternResponse)
+    def draft_pattern(project_id: uuid.UUID, body: DraftPatternRequest, t: Tenant) -> DraftPatternResponse:
+        store.get(project_id)
+        resp, _ = run_draft(cfg.kernel_cli, cfg.kernel_timeout_s, catalogue, body)
+        return resp
+
+    @api.api_route("/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
+    def not_in_workstation(rest: str) -> Response:
+        raise ApiError(404, "not_available", "Not available in workstation mode (needs the Atelier install).")
+
+    app.include_router(api)
+
+    if cfg.web_dir:
+        web = pathlib.Path(cfg.web_dir).resolve()
+        index = web / "index.html"
+        if not index.is_file():
+            raise SystemExit(f"web UI not found: {index}")
+
+        @app.get("/{path:path}", include_in_schema=False)
+        def web_ui(path: str) -> Response:
+            if path and not re.fullmatch(r"[A-Za-z0-9._/-]{1,300}", path):
+                return FileResponse(index)
+            f = (web / path).resolve()
+            if path and f.is_file() and f.is_relative_to(web):
+                return FileResponse(f)
+            return FileResponse(index, headers={"Cache-Control": "no-store"})
+
+    return app
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="pattern_api.workstation", description=__doc__.split("\n\n")[0])
+    ap.add_argument("--kernel", required=True, help="path to the pattern-kernel executable")
+    ap.add_argument("--drafts", required=True, help="garment drafts catalogue (fixtures/drafts)")
+    ap.add_argument("--web", help="built web UI (apps/web/dist)")
+    ap.add_argument("--data", required=True, help="folder for this workstation's project list")
+    ap.add_argument("--port", type=int, default=8080)
+    ap.add_argument("--open", action="store_true", help="open the browser when ready")
+    a = ap.parse_args(argv)
+    if not pathlib.Path(a.kernel).is_file():
+        ap.error(f"pattern kernel not found: {a.kernel}")
+    import uvicorn
+
+    app = create_app(
+        WorkstationConfig(kernel_cli=a.kernel, drafts_dir=a.drafts, web_dir=a.web, data_dir=a.data)
+    )
+    url = f"http://127.0.0.1:{a.port}/"
+    print(f"Pattern CAD workstation: {url}  (this computer only; internal prototype drafts, not for production)")
+    if a.open:
+        threading.Timer(1.5, lambda: webbrowser.open(url)).start()
+    uvicorn.run(app, host="127.0.0.1", port=a.port, log_level="warning")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
