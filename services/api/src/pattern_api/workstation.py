@@ -140,10 +140,21 @@ class Store:
         raise ApiError(404, "not_found", "Project not found.")
 
 
+def _tenant(request: Request, x_tenant_id: Annotated[str | None, Header()] = None) -> uuid.UUID:
+    store: Store = request.app.state.store
+    if x_tenant_id is None or x_tenant_id.lower() != str(store.tenant_id):
+        raise ApiError(404, "tenant_not_found", "Unknown organisation.")
+    return store.tenant_id
+
+
+Tenant = Annotated[uuid.UUID, Depends(_tenant)]
+
+
 def create_app(cfg: WorkstationConfig) -> FastAPI:
     app = FastAPI(title="Pattern CAD Workstation", docs_url=None, redoc_url=None, openapi_url=None)
     install_error_handlers(app)
     store = Store(pathlib.Path(cfg.data_dir))
+    app.state.store = store
     catalogue: list[GarmentDraft] = build_catalogue(cfg.drafts_dir, cfg.kernel_cli, cfg.kernel_timeout_s)
     gateway = mock_gateway()
 
@@ -159,12 +170,6 @@ def create_app(cfg: WorkstationConfig) -> FastAPI:
         resp: Response = await call_next(request)
         return resp
 
-    def tenant(x_tenant_id: Annotated[str | None, Header()] = None) -> uuid.UUID:
-        if x_tenant_id is None or x_tenant_id.lower() != str(store.tenant_id):
-            raise ApiError(404, "tenant_not_found", "Unknown organisation.")
-        return store.tenant_id
-
-    Tenant = Annotated[uuid.UUID, Depends(tenant)]
     api = APIRouter(prefix="/v1")
 
     @app.get("/health")
@@ -246,9 +251,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.error(f"pattern kernel not found: {a.kernel}")
     import uvicorn
 
-    app = create_app(
-        WorkstationConfig(kernel_cli=a.kernel, drafts_dir=a.drafts, web_dir=a.web, data_dir=a.data)
-    )
+    app = create_app(WorkstationConfig(kernel_cli=a.kernel, drafts_dir=a.drafts, web_dir=a.web, data_dir=a.data))
     url = f"http://127.0.0.1:{a.port}/"
     print(f"Pattern CAD workstation: {url}  (this computer only; internal prototype drafts, not for production)")
     if a.open:

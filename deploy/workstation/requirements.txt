@@ -1,0 +1,6 @@
+# Workstation server (SPIKE-005): only what pattern_api.workstation imports.
+# Versions match uv.lock.
+fastapi==0.143.0
+uvicorn==0.54.0
+pydantic==2.14.0
+jsonschema==4.26.0

@@ -1,0 +1,84 @@
+"""SPIKE-005: the no-database workstation server runs the Describe → draft flow."""
+
+from __future__ import annotations
+
+import json
+import pathlib
+
+import pytest
+from fastapi.testclient import TestClient
+from pattern_api.workstation import WorkstationConfig, create_app
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+DRAFTS = ROOT / "fixtures" / "drafts"
+TEXT = "A four gore skirt please: waist 60 cm, full length 50 cm, seat 92 cm, belt width 4 cm."
+
+
+@pytest.fixture
+def ws(kernel_cli: str, tmp_path: pathlib.Path) -> tuple[TestClient, dict[str, str], pathlib.Path]:
+    web = tmp_path / "web"
+    (web / "assets").mkdir(parents=True)
+    (web / "index.html").write_text("<!doctype html><title>ui</title>")
+    (web / "assets" / "app.js").write_text("console.log(1)")
+    cfg = WorkstationConfig(
+        kernel_cli=kernel_cli, drafts_dir=str(DRAFTS), web_dir=str(web), data_dir=str(tmp_path / "d")
+    )
+    c = TestClient(create_app(cfg), base_url="http://127.0.0.1:8080", raise_server_exceptions=False)
+    ident = c.get("/v1/evaluation/identity").json()
+    h = {"X-Tenant-Id": ident["tenant_id"], "X-Actor-Id": ident["actor_id"], "X-Roles": ident["roles"]}
+    return c, h, tmp_path / "d"
+
+
+def test_describe_and_draft_without_a_database(ws: tuple[TestClient, dict[str, str], pathlib.Path]) -> None:
+    c, h, data = ws
+    r = c.post("/v1/projects", json={"name": "Riya - skirt", "garment_family": "skirt"}, headers=h)
+    assert r.status_code == 201, r.text
+    pid = r.json()["project_id"]
+    assert [p["project_id"] for p in c.get("/v1/projects", headers=h).json()["items"]] == [pid]
+    r = c.post(f"/v1/projects/{pid}/assistant/garment-intake", json={"text": TEXT}, headers=h)
+    assert r.status_code == 200, r.text
+    assert r.json()["draft"]["draft_id"] == "zarapkar_four_gore_skirt"
+    example = json.loads((DRAFTS / "zarapkar_four_gore_skirt" / "inputs_book_example.json").read_text())
+    body = {
+        "draft_id": "zarapkar_four_gore_skirt",
+        "confirmed": True,
+        **{k: example[k] for k in ("measurements_mm", "params_mm")},
+    }
+    r = c.post(f"/v1/projects/{pid}/patterns/draft", json=body, headers=h)
+    assert r.status_code == 200, r.text
+    assert r.json()["report"]["validation_findings"] == ["M1.RESTRICTION.SYNTHETIC"]
+    # Only project names are stored — never descriptions or measurements.
+    stored = (data / "workstation.json").read_text()
+    assert "Riya - skirt" in stored and "waist" not in stored and "measurements" not in stored
+
+
+def test_project_list_survives_a_restart(kernel_cli: str, tmp_path: pathlib.Path) -> None:
+    cfg = WorkstationConfig(kernel_cli=kernel_cli, drafts_dir=str(DRAFTS), data_dir=str(tmp_path))
+    a = TestClient(create_app(cfg), base_url="http://127.0.0.1")
+    tid = a.get("/v1/evaluation/identity").json()["tenant_id"]
+    a.post("/v1/projects", json={"name": "Kept", "garment_family": "trouser"}, headers={"X-Tenant-Id": tid})
+    b = TestClient(create_app(cfg), base_url="http://127.0.0.1")
+    assert b.get("/v1/evaluation/identity").json()["tenant_id"] == tid
+    assert b.get("/v1/projects", headers={"X-Tenant-Id": tid}).json()["items"][0]["name"] == "Kept"
+
+
+def test_refuses_other_hosts_unknown_tenants_and_missing_features(
+    ws: tuple[TestClient, dict[str, str], pathlib.Path],
+) -> None:
+    c, h, _ = ws
+    assert c.get("/v1/evaluation/identity", headers={"Host": "attacker.example"}).status_code == 421
+    assert c.get("/v1/projects", headers={"X-Tenant-Id": "00000000-0000-4000-8000-000000000000"}).status_code == 404
+    assert c.get("/v1/projects").status_code == 404
+    r = c.get("/v1/projects/x/body-profiles/latest", headers=h)
+    assert r.status_code == 404 and r.json()["code"] == "not_available"
+    big = {"Content-Length": str(9 * 1024 * 1024)}
+    assert c.post("/v1/projects", content=b"x", headers={**h, **big}).status_code == 413
+
+
+def test_serves_the_web_ui_without_escaping_its_folder(ws: tuple[TestClient, dict[str, str], pathlib.Path]) -> None:
+    c, _, _ = ws
+    assert "<title>ui</title>" in c.get("/").text
+    assert c.get("/assets/app.js").text == "console.log(1)"
+    assert "<title>ui</title>" in c.get("/projects/123/brief").text  # app route → index.html
+    assert "<title>ui</title>" in c.get("/../d/workstation.json").text
+    assert "root:" not in c.get("/%2e%2e/%2e%2e/etc/passwd").text

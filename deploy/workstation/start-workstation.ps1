@@ -1,0 +1,76 @@
+<#
+.SYNOPSIS
+  Pattern CAD - workstation mode on this Windows computer, no Docker (SPIKE-005).
+
+.DESCRIPTION
+  Runs the prompt-to-pattern flow with the Python already on this computer:
+  describe a garment, check the values, draft the pattern with the kernel.
+  First run creates a private Python environment in .workstation\venv and
+  installs four packages from PyPI (fastapi, uvicorn, pydantic, jsonschema).
+
+  Needs, next to this checkout: .workstation\bin\pattern-kernel.exe and
+  .workstation\web\index.html (built by tools/workstation/package.sh).
+  Project names are kept in %LOCALAPPDATA%\PatternCAD\workstation.
+
+  This computer only (127.0.0.1), no accounts, internal prototype drafts that
+  are blocked from production. Not for customer data.
+#>
+[CmdletBinding()]
+param([int]$Port = 8080, [switch]$NoBrowser)
+
+# ASCII only: Windows PowerShell 5.1 reads BOM-less scripts as ANSI.
+$ErrorActionPreference = "Continue"
+$Root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+$Ws = Join-Path $Root ".workstation"
+$Kernel = Join-Path $Ws "bin\pattern-kernel.exe"
+$Web = Join-Path $Ws "web"
+$Venv = Join-Path $Ws "venv"
+$Py = Join-Path $Venv "Scripts\python.exe"
+$Req = Join-Path $PSScriptRoot "requirements.txt"
+$Data = Join-Path $env:LOCALAPPDATA "PatternCAD\workstation"
+
+function Say([string]$m) { Write-Host "[pattern-cad] $m" }
+function Fail([string]$m) { Write-Host "[pattern-cad] $m" -ForegroundColor Red; exit 1 }
+
+if (-not (Test-Path $Kernel)) { Fail "Pattern kernel missing: $Kernel" }
+if (-not (Test-Path (Join-Path $Web "index.html"))) { Fail "Web app missing: $Web\index.html" }
+
+function Find-Python {
+  $candidates = @(@("py", "-3.13"), @("py", "-3.12"), @("python"), @("python3"))
+  foreach ($c in $candidates) {
+    $exe = $c[0]
+    if (-not (Get-Command $exe -ErrorAction SilentlyContinue)) { continue }
+    $pre = @(); if ($c.Length -gt 1) { $pre = $c[1..($c.Length - 1)] }
+    $v = & $exe @pre -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>$null
+    if ($LASTEXITCODE -eq 0 -and $v -and ([version]$v -ge [version]"3.12")) { return ,($c) }
+  }
+  return $null
+}
+
+if (-not (Test-Path $Py)) {
+  $base = Find-Python
+  if ($null -eq $base) { Fail "Python 3.12 or newer was not found. Install it from python.org (tick 'Add to PATH')." }
+  Say "First run: creating a private Python environment (one time)..."
+  $exe = $base[0]; $pre = @(); if ($base.Length -gt 1) { $pre = $base[1..($base.Length - 1)] }
+  & $exe @pre -m venv $Venv
+  if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Py)) { Fail "Could not create $Venv" }
+}
+
+$stamp = Join-Path $Venv "requirements.sha256"
+$want = (Get-FileHash $Req -Algorithm SHA256).Hash
+$have = ""; if (Test-Path $stamp) { $have = (Get-Content $stamp -Raw).Trim() }
+if ($have -ne $want) {
+  Say "Installing packages (fastapi, uvicorn, pydantic, jsonschema)..."
+  & $Py -m pip install --disable-pip-version-check -q -r $Req
+  if ($LASTEXITCODE -ne 0) { Fail "Package install failed (is the internet reachable?)" }
+  Set-Content -Path $stamp -Value $want -Encoding ascii
+}
+
+$env:PYTHONPATH = "$Root\services\api\src;$Root\services\ai-orchestrator\src"
+$env:PYTHONUTF8 = "1"
+Say "Starting on http://127.0.0.1:$Port/  - keep this window open; close it to stop."
+$args2 = @("-m", "pattern_api.workstation", "--kernel", $Kernel, "--drafts", (Join-Path $Root "fixtures\drafts"),
+           "--web", $Web, "--data", $Data, "--port", "$Port")
+if (-not $NoBrowser) { $args2 += "--open" }
+& $Py @args2
+if ($LASTEXITCODE -ne 0) { Fail "The server stopped with an error (is port $Port already in use? try -Port 8081)." }

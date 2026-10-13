@@ -66,3 +66,6 @@ deploy/compose/backups/
 /golden-report.json
 /adversarial-report.json
 /ai-eval-report.json
+
+# Workstation build output and Python environment (SPIKE-005)
+.workstation/
