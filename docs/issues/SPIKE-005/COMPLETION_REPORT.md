@@ -16,4 +16,10 @@
 - Browser (production web build served by the workstation server): organisation detected → New project → description read → values confirmed → kernel drafted gore + waistbelt; downloads offered. `drill.py evaluation` passed against it.
 
 ## Not achieved / human decisions
-GitHub Actions not running (account billing) — no CI evidence for this change. Windows run on the owner's laptop recorded separately below when done.
+GitHub Actions not running (account billing) — no CI evidence for this change. 
+
+## Owner's laptop (Windows 11, 2026-10-13)
+- Python 3.13.16 installed by the owner (python.org, per-user); the launcher created `.workstation\venv` and installed the four pinned packages.
+- Live run in the browser on the laptop: workstation organisation → "Skirt" project → description "four gore skirt for Riya. Waist 66 cm, full length 55 cm, seat 94 cm, belt width 4 cm, belt overlap 4.5 cm" → values confirmed → the Windows kernel drafted the gore and waistbelt; download offered.
+- Sewing-line measures on Windows (side seam 51.3, centre seam 51.1, hem 30.7, waist edge 19.5 cm) equal the Linux run for the same inputs.
+- Launcher fixes found on the laptop: Python 3.10 first on PATH and an MSYS2 Python are skipped; standard install folders and Store aliases are searched; progress goes to `.workstation\launcher.log`.
