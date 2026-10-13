@@ -1,0 +1,59 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_chudidar",
+  "draft_version": 1,
+  "garment": "chudidar",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Chudidar pp. 110-112",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "knee"
+    },
+    {
+      "code": "bottom"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "gather_length",
+      "range_mm": [
+        70.0,
+        120.0
+      ]
+    },
+    {
+      "code": "bottom_opening",
+      "range_mm": [
+        100.0,
+        150.0
+      ]
+    }
+  ],
+  "pieces": [
+    "leg"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "gb0",
+    "gb"
+  ]
+}

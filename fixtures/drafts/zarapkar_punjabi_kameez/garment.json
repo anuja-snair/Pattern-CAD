@@ -1,0 +1,146 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_punjabi_kameez",
+  "draft_version": 1,
+  "draft_file": "punjabi_kameez.draft",
+  "garment_family": "kameez",
+  "display_name": "Punjabi kameez (body, front and back)",
+  "description": "Ladies' kameez worn with salwar or chudidar: front and back cut on the fold, bust and waist darts, side slits at the hem and an opening at the back neck. Sleeves are drafted separately.",
+  "source": "Zarapkar System of Cutting, Punjabi Kameez pp. 95-97",
+  "style_keywords": [
+    "kameez",
+    "kamees",
+    "kamiz",
+    "punjabi kameez",
+    "punjabi suit",
+    "kurti",
+    "suit top",
+    "salwar kameez",
+    "churidar kameez"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the kameez should end."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the highest shoulder point at the neck down to the natural waist."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "hem_inturn",
+      "label": "Hem turn-up",
+      "help": "Turn-up kept below the hem (the book gives 4 to 5 cm)."
+    },
+    {
+      "code": "back_neck_depth",
+      "label": "Back neck depth",
+      "help": "Depth of the back neck below the top line (the book gives 2.5 to 4 cm)."
+    },
+    {
+      "code": "back_opening_below_waist",
+      "label": "Back opening end",
+      "help": "How far below the waist line the back opening ends (the book gives 7.5 to 10 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "f6",
+      "label": "Centre front neck",
+      "out": "down"
+    },
+    {
+      "point": "f5",
+      "label": "Front neck at shoulder",
+      "out": "left"
+    },
+    {
+      "point": "f9",
+      "label": "Front shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "f11",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "f13",
+      "label": "Front waist side",
+      "out": "left"
+    },
+    {
+      "point": "f14",
+      "label": "Front hip side",
+      "out": "left"
+    },
+    {
+      "point": "f15",
+      "label": "Front side hem",
+      "out": "left"
+    },
+    {
+      "point": "f4",
+      "label": "Centre front hem",
+      "out": "down"
+    },
+    {
+      "point": "k6",
+      "label": "Centre back neck",
+      "out": "down"
+    },
+    {
+      "point": "k9",
+      "label": "Back shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "k11",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "k13",
+      "label": "Back waist side",
+      "out": "left"
+    },
+    {
+      "point": "k14",
+      "label": "Back hip side",
+      "out": "left"
+    },
+    {
+      "point": "k15",
+      "label": "Back side hem",
+      "out": "left"
+    },
+    {
+      "point": "k4",
+      "label": "Centre back hem",
+      "out": "down"
+    }
+  ]
+}

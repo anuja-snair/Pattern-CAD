@@ -1,0 +1,141 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: f* = front, k* = back (both
+# "fold at 4-0"). Sleeves are not part of this draft (README item 11).
+# Every interpretation is listed in README.md. Units: x to the right, y up.
+
+draft zarapkar_punjabi_kameez version 1
+garment kameez
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Punjabi Kameez pp. 95-97"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input seat
+input full_length
+input waist_length
+input shoulder
+
+# p. 97: keep 4 to 5 cm inturns at 4-15 (front and back); chosen per case.
+param hem_inturn range 4cm..5cm
+# p. 97 back: 6-0 = 2.5 to 4 cm (back neck depth); chosen per case.
+param back_neck_depth range 2.5cm..4cm
+# p. 97 back: 18-2 = 7.5 to 10 cm (end of the back opening below the waist line).
+param back_opening_below_waist range 7.5cm..10cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+let dart_width = 2cm
+
+# ---------- Front (fold at 4-0) ----------
+point f0 = origin
+point f1 = f0 down chest / 8 + 6.5cm
+point f2 = f0 down waist_length + 2cm
+point f3 = f2 down 18cm
+point f4 = f0 down full_length + 2cm
+# 5-0 = 1/12 chest + 1 cm "or to taste"; 6-0 = 1/8 chest "or to taste" (README item 2).
+point f5 = f0 left chest / 12 + 1cm
+point f6 = f0 down chest / 8
+point f7 = f0 left shoulder + 1cm
+point f8 = xy f7 f1
+point f9 = f7 down 2.5cm
+point f11 = f1 left chest / 4 + 4cm
+# 10-8 = "nearly 2.5 cm", on the bisector of the corner at 8 (README item 4).
+point f10 = bisector f7 f8 f11 2.5cm
+point f12 = xy f11 f2
+point f13 = f12 right 2cm
+point f14 = f3 left seat / 4 + 4cm
+point f15 = f4 left seat / 4 + 5cm
+# Waist dart at 16: 2 cm wide, 1/6 chest long on both sides of the waist line.
+point f16 = f2 left chest / 12 + 1.5cm
+point f16u = f16 up chest / 6
+point f16d = f16 down chest / 6
+point f16a = f16 left dart_width / 2
+point f16b = f16 right dart_width / 2
+# Bust dart at 17: 17-11 = 1/8 chest + 1.5 cm, 2 cm wide, "in the direction of
+# bust" — drawn to the top of the waist dart (README item 6).
+point f17 = along f11 f13 chest / 8 + 1.5cm
+point f17a = along f17 f11 dart_width / 2
+point f17b = along f17 f13 dart_width / 2
+
+piece front "Front - Punjabi kameez (prototype)" quantity 1 mirror on_fold
+  curve f6 f5 start left
+  line f5 f9
+  curve f9 f10 f11 end left
+  line f11 f17a
+  line f17a f17b
+  curve f17b f13 f14 end along f14 f15
+  line f14 f15
+  line f15 f4
+  line f4 f6
+  allowance f6 f15 seam_allowance included
+  allowance f15 f4 hem_inturn added
+  allowance f4 f6 0mm included
+  dart bust_dart f17 f16u width dart_width
+  internal bust_dart_leg_a f17a f16u
+  internal bust_dart_leg_b f17b f16u
+  dart waist_dart_up f16 f16u width dart_width
+  dart waist_dart_down f16 f16d width dart_width
+  internal waist_dart_a_up f16a f16u
+  internal waist_dart_b_up f16b f16u
+  internal waist_dart_a_down f16a f16d
+  internal waist_dart_b_down f16b f16d
+  notch bust_dart_a f17a
+  notch bust_dart_b f17b
+  notch side_slit f14
+  grain f4 f6 fixed
+end
+
+# ---------- Back (fold at 4-0) ----------
+point k0 = origin
+point k1 = k0 down chest / 8 + 6.5cm
+point k2 = k0 down waist_length
+point k3 = k2 down 18cm
+point k4 = k0 down full_length
+point k5 = k0 left chest / 12 + 1cm
+point k6 = k0 down back_neck_depth
+point k7 = k0 left shoulder + 1cm
+point k8 = xy k7 k1
+point k9 = k7 down 2.5cm
+point k11 = k1 left chest / 4 + 4cm
+point k12 = xy k11 k2
+point k13 = k12 right 2cm
+point k14 = k3 left seat / 4 + 4cm
+point k15 = k4 left seat / 4 + 5cm
+point k16 = k2 left chest / 12 + 1.5cm
+point k16u = k16 up chest / 6
+point k16d = k16 down chest / 6
+point k16a = k16 left dart_width / 2
+point k16b = k16 right dart_width / 2
+point k18 = k2 down back_opening_below_waist
+
+piece back "Back - Punjabi kameez (prototype)" quantity 1 mirror on_fold
+  curve k6 k5 start left
+  line k5 k9
+  curve k9 k11 start along k7 k8 end left
+  curve k11 k13 k14 start down end along k14 k15
+  line k14 k15
+  line k15 k4
+  line k4 k6
+  allowance k6 k15 seam_allowance included
+  allowance k15 k4 hem_inturn added
+  allowance k4 k6 0mm included
+  dart waist_dart_up k16 k16u width dart_width
+  dart waist_dart_down k16 k16d width dart_width
+  internal waist_dart_a_up k16a k16u
+  internal waist_dart_b_up k16b k16u
+  internal waist_dart_a_down k16a k16d
+  internal waist_dart_b_down k16b k16d
+  notch side_slit k14
+  mark back_opening_end k6 back dist(k6, k18)
+  grain k4 k6 fixed
+end
+
+measure front_neck front f6 f5
+measure front_shoulder front f5 f9
+measure front_armhole front f9 f11
+measure front_side_seam front f11 f15
+measure back_neck back k6 k5
+measure back_shoulder back k5 k9
+measure back_armhole back k9 k11
+measure back_side_seam back k11 k15

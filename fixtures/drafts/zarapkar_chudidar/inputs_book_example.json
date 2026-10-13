@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"full_length": 1020, "seat": 920, "knee": 355, "bottom": 305},
+  "params_mm": {"gather_length": 100, "bottom_opening": 120}
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_plain_salwar",
+  "draft_version": 1,
+  "draft_file": "plain_salwar.draft",
+  "garment_family": "salwar",
+  "display_name": "Plain salwar (side pieces and kalis)",
+  "description": "Loose salwar gathered at the waist and seat on a drawstring casing, made of two side pieces and four kalis, with separate interfaced turn-ups at the bottom.",
+  "source": "Zarapkar System of Cutting, Plain Salvar pp. 113-114",
+  "style_keywords": [
+    "salwar",
+    "salvar",
+    "shalwar",
+    "plain salwar",
+    "punjabi salwar"
+  ],
+  "measurements": [
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down to where the salwar should end."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "bottom",
+      "label": "Bottom round",
+      "help": "Round the bottom opening of the leg."
+    }
+  ],
+  "parameters": [],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p2",
+      "label": "Side piece top corner",
+      "out": "left"
+    },
+    {
+      "point": "p6",
+      "label": "Kali top corner",
+      "out": "left"
+    },
+    {
+      "point": "p7",
+      "label": "Kali corner",
+      "out": "left"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p0 = point 0, "fold at 0-4"),
+# cut on true bias. Every interpretation is listed in README.md.
+# Units: x to the right, y up.
+
+draft zarapkar_chudidar version 1
+garment chudidar
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Chudidar pp. 110-112"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input full_length
+input seat
+input knee
+input bottom
+
+# p. 112: 4-2 = 7 to 12 cm "or to taste", for gathers below the calf.
+param gather_length range 7cm..12cm
+# p. 112: 10-9 = 10 to 15 cm, for the bottom opening.
+param bottom_opening range 10cm..15cm
+
+let seam_allowance = 1cm
+# p. 112: keep 5 cm above 0-6 for casing and 4 cm below 4-9 for inturns.
+let casing = 5cm
+let hem_inturn = 4cm
+
+point p0 = origin
+point p1 = p0 down seat / 4 + 7.5cm
+point p2 = p0 down full_length
+point p3 = p1 down dist(p1, p2) / 2 - 5cm
+point p4 = p2 down gather_length
+point p5 = p1 left seat / 4 + 5cm
+point p6 = xy p5 p0
+point p7 = p5 left 5cm
+point p8 = p3 left knee / 2
+point p9 = p4 left bottom / 2
+point p10 = along p9 p8 bottom_opening
+# True bias: 45 degrees to the fold.
+point gb0 = p3 left 10cm
+point gb = gb0 up 10cm
+
+piece leg "Leg - chudidar, on the fold, cut on true bias (prototype)" quantity 2 mirror on_fold
+  line p0 p6
+  curve p6 p7 start down
+  curve p7 p8 end along p8 p9
+  line p8 p9
+  line p9 p4
+  line p4 p0
+  allowance p0 p6 casing added
+  allowance p6 p9 seam_allowance included
+  allowance p9 p4 hem_inturn added
+  allowance p4 p0 0mm included
+  notch fork p7
+  notch knee p8
+  mark bottom_opening p9 back bottom_opening
+  grain p3 gb fixed
+end
+
+measure seat_seam leg p6 p7
+measure inside_leg leg p7 p9
+measure waist_half leg p0 p6

@@ -1,0 +1,79 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_chudidar",
+  "draft_version": 1,
+  "draft_file": "chudidar.draft",
+  "garment_family": "chudidar",
+  "display_name": "Chudidar (bias-cut, gathered below the knee)",
+  "description": "Unisex pyjama with fullness at the top and tightly fitted from knee to ankle, cut on true bias with a casing for a drawstring and extra length gathered below the calf.",
+  "source": "Zarapkar System of Cutting, Chudidar pp. 110-112",
+  "style_keywords": [
+    "chudidar",
+    "churidar",
+    "chudidaar",
+    "churidaar",
+    "chudidar pyjama",
+    "churidar pajama",
+    "churidar pyjama"
+  ],
+  "measurements": [
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down the side of the leg to the ankle."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "knee",
+      "label": "Knee round",
+      "help": "Round the knee."
+    },
+    {
+      "code": "bottom",
+      "label": "Bottom round",
+      "help": "Round the leg where the chudidar ends (ankle)."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "gather_length",
+      "label": "Gather length",
+      "help": "Extra length below the ankle for the gathers (the book gives 7 to 12 cm)."
+    },
+    {
+      "code": "bottom_opening",
+      "label": "Bottom opening",
+      "help": "Length of the opening at the bottom of the inside leg (the book gives 10 to 15 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p6",
+      "label": "Waist at seat seam",
+      "out": "left"
+    },
+    {
+      "point": "p7",
+      "label": "Fork",
+      "out": "left"
+    },
+    {
+      "point": "p8",
+      "label": "Inside knee",
+      "out": "left"
+    },
+    {
+      "point": "p9",
+      "label": "Inside ankle",
+      "out": "left"
+    }
+  ]
+}

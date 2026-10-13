@@ -1,0 +1,102 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_punjabi_kameez",
+  "draft_version": 1,
+  "garment": "kameez",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Punjabi Kameez pp. 95-97",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "waist_length"
+    },
+    {
+      "code": "shoulder"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "hem_inturn",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "code": "back_neck_depth",
+      "range_mm": [
+        25.0,
+        40.0
+      ]
+    },
+    {
+      "code": "back_opening_below_waist",
+      "range_mm": [
+        75.0,
+        100.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back"
+  ],
+  "points": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f11",
+    "f10",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f16u",
+    "f16d",
+    "f16a",
+    "f16b",
+    "f17",
+    "f17a",
+    "f17b",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "k5",
+    "k6",
+    "k7",
+    "k8",
+    "k9",
+    "k11",
+    "k12",
+    "k13",
+    "k14",
+    "k15",
+    "k16",
+    "k16u",
+    "k16d",
+    "k16a",
+    "k16b",
+    "k18"
+  ]
+}

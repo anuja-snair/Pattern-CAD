@@ -1,0 +1,40 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_plain_salwar",
+  "draft_version": 1,
+  "garment": "salwar",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Plain Salvar pp. 113-114",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "bottom"
+    }
+  ],
+  "parameters": [],
+  "pieces": [
+    "side",
+    "kali"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "m"
+  ]
+}

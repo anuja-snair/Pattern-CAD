@@ -1,0 +1,66 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: side piece (fig. 1, fold at 1-0)
+# and kali (fig. 2). Every interpretation is listed in README.md.
+# Units: x to the right, y up.
+
+draft zarapkar_plain_salwar version 1
+garment salwar
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Plain Salvar pp. 113-114"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input full_length
+input seat
+input bottom
+
+let seam_allowance = 1cm
+# p. 114: keep 5 cm above 2-0 and 6-4 for casing.
+let casing = 5cm
+
+# ---------- Side piece (fig. 1), fold at 1-0 ----------
+point p0 = origin
+point p1 = p0 down full_length + 1.5cm
+# 2-0 = half bottom less 2.5 cm (the book's alternative 1/4 seat less 2.5 cm: README item 2).
+point p2 = p0 left bottom / 2 - 2.5cm
+point p3 = xy p2 p1
+
+piece side "Side piece - plain salwar, on the fold (prototype)" quantity 2 mirror on_fold
+  line p0 p2
+  line p2 p3
+  line p3 p1
+  line p1 p0
+  allowance p0 p2 casing added
+  allowance p2 p3 seam_allowance included
+  allowance p3 p1 seam_allowance included
+  allowance p1 p0 0mm included
+  grain p1 p0 fixed
+end
+
+# ---------- Kali (fig. 2) ----------
+point p4 = origin
+point p5 = p4 down full_length + 1.5cm
+# 6-4 = half seat plus 2.5 cm "or to taste".
+point p6 = p4 left seat / 2 + 2.5cm
+point p7 = p6 down seat / 4 + 10cm
+point p8 = p7 right 5cm
+point p9 = p5 left 4cm
+# "Join 8-9 and shape 7-9": the edge leaves 7 square to 6-7 and runs into the
+# line 8-9 at m, as far past 8 as 8 is from 7 (README item 4).
+point m = along p8 p9 dist(p7, p8)
+
+piece kali "Kali (kunda) - plain salwar (prototype)" quantity 4 mirror pair
+  line p4 p6
+  line p6 p7
+  curve p7 m start right end along p8 p9
+  line m p9
+  line p9 p5
+  line p5 p4
+  allowance p4 p6 casing added
+  allowance p6 p4 seam_allowance included
+  grain p5 p4 fixed
+end
+
+measure side_length side p2 p3
+measure kali_side kali p5 p4
+measure kali_slant kali p7 p9
