@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"neck": 350, "chest": 800, "full_length": 760, "shoulder": 200, "sleeve_length": 580},
+  "params_mm": {"sleeve_inturn": 10, "collar_point": 110}
+}

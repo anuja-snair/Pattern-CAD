@@ -1,0 +1,182 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: body p* (front and back drafted
+# together, "fold at 0-1-3"), sleeve s* (plain full sleeve, p. 149, shown
+# unfolded; m* = the mirrored front half), stand collar c*, side pocket
+# lining l*, chest pocket q*. Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_nehru_shirt version 1
+garment shirt
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Nehru Shirt pp. 166-167; Plain full sleeve p. 149; Stand collar and side pocket lining p. 167"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input neck
+input chest
+input full_length
+input waist_length
+input shoulder
+input sleeve_with_shoulder
+
+# p. 167: side pocket mark 20-12 = 4 to 5 cm; chosen per case.
+param pocket_offset range 4cm..5cm
+# p. 149: keep 1 or 4 cm outside 2-8 for hem or inturns; chosen per case.
+param sleeve_inturn range 1cm..4cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# 3-0 = full length plus 2.5 cm (the hem is included in the draft).
+let hem = 2.5cm
+
+# ---------- Body: front and back (fold at 0-1-3) ----------
+point p0 = origin
+point p1 = p0 down chest / 4
+point p2 = p0 down waist_length
+point p3 = p0 down full_length + 2.5cm
+point p4 = p0 left neck / 6 + 1cm
+point p5 = p0 down dist(p0, p4)
+point p6 = p0 left shoulder + 1cm
+point p7 = xy p6 p1
+# 8-6 = 4 cm for men (2.5 to 3 cm for boys: README item 2).
+point p8 = p6 down 4cm
+point p9 = p7 up 2.5cm
+# 10-1 = 1/4 chest + 5 cm for men (+ 4 cm for boys).
+point p10 = p1 left chest / 4 + 5cm
+point p11 = xy p10 p2
+point p12 = p11 right 1.5cm
+point p13 = p3 left dist(p10, p1) + 5cm
+point p14 = p13 up 2cm
+# Front opening: 15-16 drawn 0.75 cm from 5-2, 1/4 chest + 2.5 cm long.
+point p15 = p5 left 0.75cm
+point p16 = p15 down chest / 4 + 2.5cm
+# Back: 17-4 = 1.25 cm; 18-8 = same as 17-4.
+point p17 = p4 up 1.25cm
+point p18 = p8 up 1.25cm
+
+piece front "Front - Nehru shirt (prototype)" quantity 1 mirror on_fold
+  curve p5 p4 start left
+  line p4 p8
+  curve p8 p9 p10 end left
+  curve p10 p12 p14 start down
+  curve p14 p3 end right
+  line p3 p5
+  allowance p5 p14 seam_allowance included
+  allowance p14 p3 hem included
+  allowance p3 p5 0mm included
+  internal front_opening p15 p16
+  mark side_pocket_top p12 back pocket_offset
+  mark side_pocket_bottom p12 forward chest / 6 - pocket_offset
+  mark side_slit_top p12 forward chest / 6 - pocket_offset + chest / 8
+  grain p3 p5 fixed
+end
+
+piece back "Back - Nehru shirt (prototype)" quantity 1 mirror on_fold
+  curve p0 p17 start left
+  line p17 p18
+  curve p18 p10 start along p6 p7 end left
+  curve p10 p12 p14 start down
+  curve p14 p3 end right
+  line p3 p0
+  allowance p0 p14 seam_allowance included
+  allowance p14 p3 hem included
+  allowance p3 p0 0mm included
+  mark side_pocket_top p12 back pocket_offset
+  mark side_pocket_bottom p12 forward chest / 6 - pocket_offset
+  mark side_slit_top p12 forward chest / 6 - pocket_offset + chest / 8
+  grain p3 p0 fixed
+end
+
+# ---------- Plain full sleeve (p. 149), drawn unfolded about the fold 0-2 ----------
+point s0 = origin
+point s1 = s0 down chest / 4 - 1.5cm
+point s2 = s0 left sleeve_with_shoulder - shoulder + 2cm
+point s3 = xy s2 s1
+point s4 = s1 left chest / 8 - 1.25cm
+point s5 = s0 down 4cm
+point s7 = s4 up chest / 12
+point s8 = s2 down chest / 8 + 6.5cm
+# Front half: the mirror image of 4 and 8 about the fold; the front side is
+# shaped from 4 through 7 to 0 ("taking 1 cm above point 4": README item 7).
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m7 = m4 down chest / 12
+point m8 = s2 up dist(s2, s8)
+
+piece sleeve "Sleeve - plain full sleeve (prototype)" quantity 2 mirror pair
+  line s8 s4
+  curve s4 s5 start up end up
+  line s5 s0
+  curve s0 m7 m4 start up
+  line m4 m8
+  line m8 s8
+  allowance s8 m8 seam_allowance included
+  allowance m8 s8 sleeve_inturn added
+  notch crown s0
+  grain s2 s0 fixed
+end
+
+# ---------- Stand collar (p. 167), fold at 0-1 ----------
+point c0 = origin
+point c1 = c0 down 5cm
+point c2 = c0 right neck / 2 + 2cm
+point c3 = c1 right dist(c0, c2)
+point c4 = c0 down 1.5cm
+point c5 = c2 down 1.5cm
+point c6 = c2 left 1.5cm
+point c7 = c3 up 2cm
+
+piece collar "Stand collar (prototype)" quantity 2 mirror on_fold
+  curve c4 c6 start right
+  line c6 c7
+  curve c7 c1 end left
+  line c1 c4
+  allowance c4 c1 seam_allowance included
+  allowance c1 c4 0mm included
+  grain c1 c3 fixed
+end
+
+# ---------- Side pocket lining (p. 167), fold at 0-3 ----------
+point l0 = origin
+point l1 = l0 down chest / 6 + 2cm
+point l2 = l1 down chest / 6 + 1.5cm
+point l3 = l2 down chest / 6 + 2.5cm
+point l4 = l0 left chest / 12
+point l5 = xy l4 l1
+point l7 = xy l4 l3
+point l8 = l0 left 2.5cm
+point l9 = l5 up 5cm
+
+piece pocket_lining "Side pocket lining (prototype)" quantity 2 mirror on_fold
+  line l0 l8
+  line l8 l9
+  line l9 l7
+  line l7 l3
+  line l3 l0
+  grain l3 l0 fixed
+end
+
+# ---------- Chest pocket (p. 167) ----------
+point q0 = origin
+point q1 = q0 left chest / 8 + 1.5cm
+point q2 = q1 down dist(q0, q1) + 1.5cm
+point q3 = xy q0 q2
+
+piece chest_pocket "Chest pocket (prototype)" quantity 1 mirror none
+  line q0 q1
+  line q1 q2
+  line q2 q3
+  line q3 q0
+  grain q3 q0 fixed
+end
+
+measure front_neck front p5 p4
+measure back_neck back p0 p17
+measure front_shoulder front p4 p8
+measure back_shoulder back p17 p18
+measure front_armhole front p8 p10
+measure back_armhole back p18 p10
+measure side_seam front p10 p14
+measure sleeve_head sleeve s4 m4
+measure sleeve_seam sleeve s8 s4
+measure collar_neck_edge collar c7 c1

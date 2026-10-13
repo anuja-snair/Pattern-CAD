@@ -1,0 +1,80 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_kalidar_kurta",
+  "draft_version": 1,
+  "draft_file": "kalidar_kurta.draft",
+  "garment_family": "kurta",
+  "display_name": "Kalidar kurta with kalis and bagal",
+  "description": "Loose men's kurta: a centre part cut front and back in one on a four-layer fold, two kalis at each side, straight sleeves and a square bagal (gusset) at each armhole.",
+  "source": "Zarapkar System of Cutting, Kalidar Kurta pp. 168-170",
+  "style_keywords": [
+    "kurta",
+    "kalidar",
+    "kalidar kurta",
+    "kali kurta",
+    "kalidaar",
+    "mens kurta",
+    "men's kurta",
+    "long kurta"
+  ],
+  "measurements": [
+    {
+      "code": "neck",
+      "label": "Neck",
+      "help": "Round the base of the neck (collar size)."
+    },
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the chest, under the arms."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the garment should end."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder and down the arm to the wrist."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "sleeve_inturn",
+      "label": "Sleeve turn-up",
+      "help": "Turn-up at the sleeve end (the book gives 1.5 or 4 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p3",
+      "label": "Centre front neck",
+      "out": "down"
+    },
+    {
+      "point": "p2",
+      "label": "Neck at shoulder",
+      "out": "left"
+    },
+    {
+      "point": "p6",
+      "label": "Front side hem",
+      "out": "left"
+    },
+    {
+      "point": "k17",
+      "label": "Kali hem corner",
+      "out": "left"
+    }
+  ]
+}

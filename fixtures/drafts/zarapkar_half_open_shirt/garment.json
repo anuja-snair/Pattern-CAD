@@ -1,0 +1,111 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_half_open_shirt",
+  "draft_version": 1,
+  "draft_file": "half_open_shirt.draft",
+  "garment_family": "shirt",
+  "display_name": "Men's shirt (half open) with yoke, full sleeves and collar",
+  "description": "Men's shirt opening part way down the front, with a shoulder yoke, plain back, chest pocket, plain full sleeves and a Shakespeare collar (stand and fall).",
+  "source": "Zarapkar System of Cutting, Half Open Shirt pp. 154-156; Plain full sleeve p. 149; Shakespeare collar p. 152",
+  "style_keywords": [
+    "shirt",
+    "mens shirt",
+    "men's shirt",
+    "half open shirt",
+    "formal shirt",
+    "collared shirt",
+    "shirt with collar",
+    "yoke shirt",
+    "full sleeve shirt"
+  ],
+  "measurements": [
+    {
+      "code": "neck",
+      "label": "Neck",
+      "help": "Round the base of the neck (collar size)."
+    },
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the chest, under the arms."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the garment should end."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_length",
+      "label": "Sleeve length",
+      "help": "From the shoulder point down the arm to the wrist (full sleeve)."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "sleeve_inturn",
+      "label": "Sleeve turn-up",
+      "help": "Turn-up at the sleeve end (the book gives 1 or 4 cm)."
+    },
+    {
+      "code": "collar_point",
+      "label": "Collar point length",
+      "help": "Length of the collar point (the book gives 10 to 13 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "f4",
+      "label": "Centre front neck",
+      "out": "down"
+    },
+    {
+      "point": "f3",
+      "label": "Front neck at shoulder",
+      "out": "left"
+    },
+    {
+      "point": "f7",
+      "label": "Front shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "f9",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "f12",
+      "label": "Front waist side",
+      "out": "left"
+    },
+    {
+      "point": "k7",
+      "label": "Back shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "k9",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "k12",
+      "label": "Back waist side",
+      "out": "left"
+    },
+    {
+      "point": "y24",
+      "label": "Yoke shoulder point",
+      "out": "left"
+    }
+  ]
+}

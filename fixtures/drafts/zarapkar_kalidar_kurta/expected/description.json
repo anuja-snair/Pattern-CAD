@@ -1,0 +1,72 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_kalidar_kurta",
+  "draft_version": 1,
+  "garment": "kurta",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Kalidar Kurta pp. 168-170",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "neck"
+    },
+    {
+      "code": "chest"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    },
+    {
+      "code": "sleeve_with_shoulder"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "sleeve_inturn",
+      "range_mm": [
+        15.0,
+        40.0
+      ]
+    }
+  ],
+  "pieces": [
+    "centre",
+    "sleeve",
+    "kali",
+    "bagal"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "b4",
+    "b1",
+    "b6",
+    "b9",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "k14",
+    "k15",
+    "k16",
+    "k17",
+    "k18",
+    "g23",
+    "g24",
+    "g25",
+    "g26"
+  ]
+}
