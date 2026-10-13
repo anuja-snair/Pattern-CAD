@@ -35,14 +35,36 @@ function Fail([string]$m) { Write-Host "[pattern-cad] $m" -ForegroundColor Red; 
 if (-not (Test-Path $Kernel)) { Fail "Pattern kernel missing: $Kernel" }
 if (-not (Test-Path (Join-Path $Web "index.html"))) { Fail "Web app missing: $Web\index.html" }
 
+function Test-Python([string]$Exe, [string[]]$Pre) {
+  try {
+    $v = & $Exe @Pre -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>$null | Select-Object -Last 1
+  } catch { return $false }
+  if ($LASTEXITCODE -ne 0 -or -not $v) { return $false }
+  try { return ([version]("$v".Trim()) -ge [version]"3.12") } catch { return $false }
+}
+
 function Find-Python {
-  $candidates = @(@("py", "-3.13"), @("py", "-3.12"), @("python"), @("python3"))
-  foreach ($c in $candidates) {
-    $exe = $c[0]
-    if (-not (Get-Command $exe -ErrorAction SilentlyContinue)) { continue }
-    $pre = @(); if ($c.Length -gt 1) { $pre = $c[1..($c.Length - 1)] }
-    $v = & $exe @pre -c "import sys; print('%d.%d' % sys.version_info[:2])" 2>$null
-    if ($LASTEXITCODE -eq 0 -and $v -and ([version]$v -ge [version]"3.12")) { return ,($c) }
+  # 1) Commands on PATH (the py launcher first).
+  foreach ($c in @(@("py", "-3.13"), @("py", "-3.12"), @("py", "-3"), @("python"), @("python3"))) {
+    if (-not (Get-Command $c[0] -ErrorAction SilentlyContinue)) { continue }
+    $pre = @(); if ($c.Length -gt 1) { $pre = @($c[1..($c.Length - 1)]) }
+    if (Test-Python $c[0] $pre) { return @{ Exe = $c[0]; Pre = $pre } }
+  }
+  # 2) Standard install folders (python.org installer and the Python install manager).
+  $roots = @(
+    (Join-Path $env:LOCALAPPDATA "Programs\Python"),
+    (Join-Path $env:LOCALAPPDATA "Python"),
+    $env:ProgramFiles
+  )
+  foreach ($r in $roots) {
+    if (-not $r -or -not (Test-Path $r)) { continue }
+    $found = Get-ChildItem -Path $r -Directory -ErrorAction SilentlyContinue |
+      Where-Object { $_.Name -match "^(Python|pythoncore-)3\.?1[2-9]" } |
+      Sort-Object Name -Descending
+    foreach ($d in $found) {
+      $exe = Join-Path $d.FullName "python.exe"
+      if ((Test-Path $exe) -and (Test-Python $exe @())) { return @{ Exe = $exe; Pre = @() } }
+    }
   }
   return $null
 }
@@ -51,8 +73,9 @@ if (-not (Test-Path $Py)) {
   $base = Find-Python
   if ($null -eq $base) { Fail "Python 3.12 or newer was not found. Install it from python.org (tick 'Add to PATH')." }
   Say "First run: creating a private Python environment (one time)..."
-  $exe = $base[0]; $pre = @(); if ($base.Length -gt 1) { $pre = $base[1..($base.Length - 1)] }
-  & $exe @pre -m venv $Venv
+  Say "Using Python: $($base.Exe) $($base.Pre -join ' ')"
+  $pre = $base.Pre
+  & $base.Exe @pre -m venv $Venv
   if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Py)) { Fail "Could not create $Venv" }
 }
 
