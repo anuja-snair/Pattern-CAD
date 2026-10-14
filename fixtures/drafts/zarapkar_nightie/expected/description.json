@@ -1,0 +1,88 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_nightie",
+  "draft_version": 1,
+  "garment": "dress",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Nightie pp. 97-99",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "chest_ease",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "code": "hem_flare",
+      "range_mm": [
+        150.0,
+        200.0
+      ]
+    },
+    {
+      "code": "back_neck_depth",
+      "range_mm": [
+        50.0,
+        100.0
+      ]
+    },
+    {
+      "code": "hem_inturn",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    }
+  ],
+  "pieces": [
+    "back",
+    "front_bodice",
+    "front_skirt"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "k8",
+    "k9",
+    "k10",
+    "k11",
+    "k12",
+    "k13",
+    "k14",
+    "k15",
+    "k16"
+  ]
+}

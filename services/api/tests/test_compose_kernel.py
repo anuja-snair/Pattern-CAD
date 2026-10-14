@@ -10,7 +10,7 @@ from pattern_ai.compose import Composition, compose, offers
 from pattern_ai.garment_intake import describe_from_golden, load_catalogue
 
 DRAFTS = pathlib.Path(__file__).resolve().parents[3] / "fixtures" / "drafts"
-TOPS = ("blouse", "kameez", "shirt", "kurta", "frock")
+TOPS = ("blouse", "kameez", "shirt", "kurta", "frock", "dress", "coat")
 
 
 def all_mixes() -> list[Composition]:

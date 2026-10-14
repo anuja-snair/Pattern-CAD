@@ -1,0 +1,98 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_maxi",
+  "draft_version": 1,
+  "garment": "dress",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Maxi pp. 103-104",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "bodice_length"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "front_dart",
+      "range_mm": [
+        15.0,
+        20.0
+      ]
+    },
+    {
+      "code": "inlay",
+      "range_mm": [
+        20.0,
+        25.0
+      ]
+    },
+    {
+      "code": "belt_width",
+      "range_mm": [
+        30.0,
+        40.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back",
+    "skirt",
+    "belt"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p15a",
+    "p15b",
+    "p17",
+    "p17a",
+    "p17b",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p22t",
+    "p22a",
+    "p22b",
+    "k0",
+    "k1",
+    "k2",
+    "kw",
+    "k3",
+    "k4",
+    "k5",
+    "k6",
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+  ]
+}

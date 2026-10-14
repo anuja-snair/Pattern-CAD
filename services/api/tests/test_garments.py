@@ -94,6 +94,10 @@ def test_catalogue_lists_installed_drafts_with_kernel_ranges(client: TestClient)
         "zarapkar_skirt_blouse",
         "zarapkar_raglan_blouse",
         "zarapkar_katori_blouse_2",
+        "zarapkar_nightie",
+        "zarapkar_house_coat",
+        "zarapkar_ladies_shirt",
+        "zarapkar_maxi",
     }
     skirt = drafts["zarapkar_four_gore_skirt"]
     assert skirt["status"] == "internal_prototype" and skirt["rights_status"] == "pending"

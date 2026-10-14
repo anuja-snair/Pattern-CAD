@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"chest": 800, "bodice_length": 355, "full_length": 1270, "shoulder": 165},
+  "params_mm": {"front_dart": 20, "inlay": 20, "belt_width": 35}
+}

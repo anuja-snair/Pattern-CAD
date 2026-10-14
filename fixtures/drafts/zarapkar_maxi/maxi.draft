@@ -1,0 +1,146 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p* = bodice fig. 2, k* = skirt
+# fig. 3, t* = belt). Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_maxi version 1
+garment dress
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Maxi pp. 103-104"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input bodice_length
+input full_length
+input shoulder
+
+# p. 104: take 1.5 to 2 cm dart at 15.
+param front_dart range 1.5cm..2cm
+# p. 104: keep 2 to 2.5 cm inlays outside 9-12 (front) and 9-11 (back).
+param inlay range 2cm..2.5cm
+# p. 103: two cloth belts about 3/4 chest long and 3 to 4 cm wide.
+param belt_width range 3cm..4cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 104: keep 4 cm below 2-6-5 for inside turning.
+let hem_inturn = 4cm
+
+# ---------- Bodice: four-layer fold, folds at 2-0 and 5-0 ----------
+point p0 = origin
+point p1 = p0 down chest / 8 + 6.5cm
+point p2 = p0 down bodice_length
+point p3 = p0 left chest / 12
+point p4 = p0 down chest / 8
+point p5 = p0 left shoulder + 1cm
+point p6 = xy p5 p1
+point p7 = p5 down 2cm
+point p8 = bisector p5 p6 p1 2.5cm
+point p9 = p1 left chest / 4 + 4cm
+point p10 = xy p9 p2
+point p11 = p10 right 1.5cm
+point p12 = p11 down 2cm
+point p13 = p2 down 2cm
+point p14 = midpoint p6 p1
+point p15 = xy p14 p13
+point p16 = p14 down chest / 12
+point p15a = p15 left front_dart / 2
+point p15b = p15 right front_dart / 2
+point p17 = along p9 p11 chest / 8
+point p17a = along p17 p9 1cm
+point p17b = along p17 p11 1cm
+point p18 = p12 up 5cm
+point p19 = p13 up 7.5cm
+
+piece front "Front bodice - maxi (prototype)" quantity 1 mirror on_fold
+  curve p4 p3 start left end up
+  line p3 p7
+  curve p7 p8 p9 end left
+  line p9 p12
+  curve p12 p13 end right
+  line p13 p4
+  allowance p4 p9 seam_allowance included
+  allowance p9 p12 inlay added
+  allowance p12 p4 seam_allowance included
+  dart waist_dart p15 p16 width front_dart
+  internal waist_dart_a p15a p16
+  internal waist_dart_b p15b p16
+  dart side_dart p17 p16 width 2cm
+  internal side_dart_a p17a p16
+  internal side_dart_b p17b p16
+  internal yoke_line p18 p19
+  grain p13 p4 fixed
+end
+
+point p20 = p0 down 2.5cm
+point p21 = bisector p5 p6 p1 2cm
+point p22 = p2 left chest / 12
+point p22t = p22 up 7cm
+point p22a = p22 left 0.75cm
+point p22b = p22 right 0.75cm
+
+piece back "Back bodice - maxi (prototype)" quantity 1 mirror on_fold
+  curve p20 p3 start left end up
+  line p3 p7
+  curve p7 p21 p9 end left
+  line p9 p11
+  line p11 p2
+  line p2 p20
+  allowance p20 p9 seam_allowance included
+  allowance p9 p11 inlay added
+  allowance p11 p20 seam_allowance included
+  dart waist_dart p22 p22t width 1.5cm
+  internal waist_dart_a p22a p22t
+  internal waist_dart_b p22b p22t
+  grain p2 p20 fixed
+end
+
+# ---------- Skirt (fig. 3): fold at 0-2, cut two (front and back) ----------
+point k0 = origin
+point k1 = k0 down 2.5cm
+point k2 = k1 down full_length - bodice_length + 1cm
+point kw = k0 left 10cm
+point k3 = circle_line k1 dist(p12, p13) - front_dart k0 kw
+point k4 = k2 left chest / 2 + 6.5cm
+point k5 = along k3 k4 dist(k2, k1)
+point k6 = midpoint k2 k4
+
+piece skirt "Skirt - maxi, front and back (prototype)" quantity 2 mirror on_fold
+  curve k1 k3 start left
+  line k3 k5
+  curve k5 k6 start along k5 k2 end right
+  line k6 k2
+  line k2 k1
+  allowance k1 k5 seam_allowance included
+  allowance k5 k2 hem_inturn added
+  allowance k2 k1 0mm included
+  grain k2 k1 fixed
+end
+
+# ---------- Belts (p. 103): two, tied at the back ----------
+point t0 = origin
+point t1 = t0 left chest * 3 / 4
+point t2 = t1 down belt_width * 2
+point t3 = t0 down belt_width * 2
+
+piece belt "Belt - maxi, cut two, folded (prototype)" quantity 2 mirror none
+  line t0 t1
+  line t1 t2
+  line t2 t3
+  line t3 t0
+  allowance t0 t0 seam_allowance added
+  grain t3 t0 fixed
+end
+
+measure front_neck front p4 p3
+measure back_neck back p20 p3
+measure shoulder front p3 p7
+measure front_armhole front p7 p9
+measure back_armhole back p7 p9
+measure front_side_seam front p9 p12
+measure back_side_seam back p9 p11
+measure front_waist front p12 p13
+measure back_waist back p11 p2
+measure skirt_waist skirt k1 k3
+measure skirt_side skirt k3 k5

@@ -1,0 +1,126 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_house_coat",
+  "draft_version": 1,
+  "draft_file": "house_coat.draft",
+  "garment_family": "dress",
+  "display_name": "House coat",
+  "description": "Women's full-length one-piece house dress opening down the whole front, flared to the hem, with bust darts, back waist darts and half or full sleeves; worn with belts tied at the side seams.",
+  "source": "Zarapkar System of Cutting, House Coat pp. 99-101; ladies' sleeve p. 59",
+  "style_keywords": [
+    "house coat",
+    "housecoat",
+    "house dress",
+    "duster coat",
+    "morning gown",
+    "home dress",
+    "front open gown",
+    "button front dress",
+    "shirt dress"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the highest shoulder point at the neck down to the natural waist."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to the hem."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_length",
+      "label": "Sleeve length",
+      "help": "From the shoulder point down the arm to where the sleeve should end."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "hem_flare",
+      "label": "Hem flare",
+      "help": "Added to ¼ chest at the hem of each side (20 to 25 cm)."
+    },
+    {
+      "code": "button_stand",
+      "label": "Button stand",
+      "help": "Width of the button stand at the front opening (3 to 4 cm)."
+    },
+    {
+      "code": "hem_inturn",
+      "label": "Hem turning",
+      "help": "Hem turned inside at the bottom (3 to 4 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p5",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "k0",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p4",
+      "label": "Front shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p8",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "k8",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p10",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "k10",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "p14",
+      "label": "Front side hem",
+      "out": "left"
+    },
+    {
+      "point": "k14",
+      "label": "Back side hem",
+      "out": "left"
+    },
+    {
+      "point": "s0",
+      "label": "Sleeve crown",
+      "out": "up"
+    },
+    {
+      "point": "s10",
+      "label": "Sleeve hem",
+      "out": "down"
+    }
+  ]
+}

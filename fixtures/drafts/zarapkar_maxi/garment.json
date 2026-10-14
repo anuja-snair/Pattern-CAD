@@ -1,0 +1,116 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_maxi",
+  "draft_version": 1,
+  "draft_file": "maxi.draft",
+  "garment_family": "dress",
+  "display_name": "Maxi (ankle-length dress)",
+  "description": "Ankle-length frock with a darted bodice (front waist yoke line) joined at the waist to a flared skirt; belts at the side seams tie at the back; any sleeves may be added.",
+  "source": "Zarapkar System of Cutting, Maxi pp. 103-104",
+  "style_keywords": [
+    "maxi",
+    "maxi dress",
+    "long dress",
+    "ankle length dress",
+    "gown",
+    "long frock",
+    "maxi frock",
+    "floor length dress",
+    "anarkali gown"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "bodice_length",
+      "label": "Bodice length",
+      "help": "From the highest shoulder point at the neck down to the natural waist."
+    },
+    {
+      "code": "full_length",
+      "label": "Maxi length",
+      "help": "From the highest shoulder point at the neck down to the ankle."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "front_dart",
+      "label": "Front waist dart",
+      "help": "Width of the front waist dart at 15 (1.5 to 2 cm)."
+    },
+    {
+      "code": "inlay",
+      "label": "Side inlay",
+      "help": "Cloth kept outside the bodice side seams (2 to 2.5 cm)."
+    },
+    {
+      "code": "belt_width",
+      "label": "Belt width",
+      "help": "Finished width of the two tie belts (3 to 4 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p4",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p20",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p3",
+      "label": "Shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p7",
+      "label": "Shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p9",
+      "label": "Underarm",
+      "out": "left"
+    },
+    {
+      "point": "p12",
+      "label": "Front waist at side",
+      "out": "left"
+    },
+    {
+      "point": "p11",
+      "label": "Back waist at side",
+      "out": "left"
+    },
+    {
+      "point": "k1",
+      "label": "Skirt centre waist",
+      "out": "up"
+    },
+    {
+      "point": "k3",
+      "label": "Skirt side waist",
+      "out": "left"
+    },
+    {
+      "point": "k5",
+      "label": "Skirt side hem",
+      "out": "left"
+    }
+  ]
+}

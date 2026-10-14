@@ -1,0 +1,117 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_house_coat",
+  "draft_version": 1,
+  "garment": "dress",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), House Coat pp. 99-101; ladies' sleeve p. 59 (points 3 to 9 from p. 46)",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "waist_length"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    },
+    {
+      "code": "sleeve_length"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "hem_flare",
+      "range_mm": [
+        200.0,
+        250.0
+      ]
+    },
+    {
+      "code": "button_stand",
+      "range_mm": [
+        30.0,
+        40.0
+      ]
+    },
+    {
+      "code": "hem_inturn",
+      "range_mm": [
+        30.0,
+        40.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back",
+    "sleeve"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p15a",
+    "p15b",
+    "p15t",
+    "p16",
+    "p17",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "k5",
+    "k6",
+    "k8",
+    "k10",
+    "k11",
+    "k12",
+    "k13",
+    "k14",
+    "k15",
+    "k15u",
+    "k15d",
+    "k15a",
+    "k15b",
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s10",
+    "s12a",
+    "s12",
+    "m1",
+    "m4",
+    "m5",
+    "m8",
+    "m9",
+    "g10",
+    "m10",
+    "m12a",
+    "m12"
+  ]
+}

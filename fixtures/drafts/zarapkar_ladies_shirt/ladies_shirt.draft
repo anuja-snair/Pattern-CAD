@@ -1,0 +1,170 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p* = front, k* = back; s*/m* =
+# sleeve p. 59). Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_ladies_shirt version 1
+garment shirt
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Ladies' Shirt pp. 101-102; full sleeve with fullness at the cuff p. 59 (sleeve No. 22)"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input waist_length
+input full_length
+input shoulder
+input sleeve_with_shoulder
+
+# p. 101: line 0-3 at 1.5 to 2 cm from the edge A-B (button stand).
+param button_stand range 1.5cm..2cm
+# p. 102: keep 4 cm (Shakespeare collar) or 6.5 cm (open collar) outside A-B.
+param front_facing range 4cm..6.5cm
+# p. 59: the sleeve is shortened by the cuff width.
+param cuff_width range 4cm..7cm
+# p. 102: inturns, if required, 4 to 5 cm below the bottom line 3-13.
+param hem_inturn range 4cm..5cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+
+# ---------- Front (cut a pair; right over left) ----------
+point p0 = origin
+point p1 = p0 down chest / 8 + 6.5cm
+point p2 = p0 down waist_length + 2cm
+point p3 = p0 down full_length + 2cm
+point p4 = p0 left chest / 12 + 1cm
+point p5 = p0 down chest / 12 + 1cm
+point p6 = p0 left shoulder + 1cm
+point p7 = xy p6 p1
+point p8 = p6 down 2.5cm
+point p9 = bisector p6 p7 p1 2.5cm
+point p10 = p1 left chest / 4 + 4cm
+point p11 = xy p10 p2
+point p12 = p11 right 2cm
+point p13 = p3 left chest / 4 + 5cm
+point p14 = p2 left chest / 8
+point p14u = p14 up chest / 6
+point p14d = p14 down chest / 6
+point p14a = p14 left 1cm
+point p14b = p14 right 1cm
+point p15 = along p10 p12 chest / 8 + 1.5cm
+point p15a = along p15 p10 1cm
+point p15b = along p15 p12 1cm
+point p15t = xy p14 p15
+point pa = p5 right button_stand + front_facing
+point pb = p3 right button_stand + front_facing
+point pa1 = p5 right button_stand
+point pb1 = p3 right button_stand
+
+piece front "Front - ladies' shirt (prototype)" quantity 2 mirror pair
+  line pa p5
+  curve p5 p4 start left end up
+  line p4 p8
+  curve p8 p9 p10 end left
+  curve p10 p12 p13
+  line p13 p3
+  line p3 pb
+  line pb pa
+  allowance pa p13 seam_allowance included
+  allowance p13 pb hem_inturn added
+  allowance pb pa 0mm included
+  dart waist_dart p14 p14u width 2cm
+  internal waist_dart_up_a p14a p14u
+  internal waist_dart_up_b p14b p14u
+  internal waist_dart_down_a p14a p14d
+  internal waist_dart_down_b p14b p14d
+  dart side_dart p15 p15t width 2cm
+  internal side_dart_a p15a p15t
+  internal side_dart_b p15b p15t
+  internal centre_front p5 p3
+  internal facing_fold pa1 pb1
+  grain p3 p5 fixed
+end
+
+# ---------- Back (fold at 0-3) ----------
+point k0 = origin
+point k1 = k0 down chest / 8 + 6.5cm
+point k2 = k0 down waist_length
+point k3 = k0 down full_length
+point k4 = k0 left chest / 12 + 1cm
+point k5 = k4 up 2cm
+point k6 = k0 left shoulder + 1cm
+point k7 = xy k6 k1
+point k8 = k6 down 2.5cm
+point k10 = k1 left chest / 4 + 4cm
+point k11 = xy k10 k2
+point k12 = k11 right 2cm
+point k13 = k3 left chest / 4 + 5cm
+point k14 = k2 left chest / 8
+point k14u = k14 up chest / 6
+point k14d = k14 down chest / 6
+point k14a = k14 left 1cm
+point k14b = k14 right 1cm
+
+piece back "Back - ladies' shirt (prototype)" quantity 1 mirror on_fold
+  curve k0 k5 start left end up
+  line k5 k8
+  curve k8 k10 end left
+  curve k10 k12 k13
+  line k13 k3
+  line k3 k0
+  allowance k0 k13 seam_allowance included
+  allowance k13 k3 hem_inturn added
+  allowance k3 k0 0mm included
+  dart waist_dart k14 k14u width 2cm
+  internal waist_dart_up_a k14a k14u
+  internal waist_dart_up_b k14b k14u
+  internal waist_dart_down_a k14a k14d
+  internal waist_dart_down_b k14b k14d
+  grain k3 k0 fixed
+end
+
+# ---------- Sleeve (p. 59, No. 22: full sleeve with fullness at the cuff), cut on the fold 2-0, shown open ----------
+# Points 3 to 9 as sleeve No. 1 (p. 46): front crown 4-7-5-0 below the fold,
+# back crown 4-8-9-0 mirrored above it (m*).
+point s0 = origin
+point s1 = s0 down chest / 8 + 6.5cm
+point s2 = s0 left sleeve_with_shoulder - shoulder + 1.5cm + 2cm - cuff_width
+point s3 = xy s2 s1
+point s4 = s1 left chest / 8
+point s5 = s0 down 2.5cm
+point s6 = midpoint s4 s5
+point s7 = normal s5 s4 s6 2cm
+point s10 = s3 up 2cm
+point s12a = midpoint s4 s10
+point s12 = normal s10 s4 s12a 1.5cm
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m5 = s0 up 2.5cm
+point m8 = m4 down 5cm
+point m9 = midpoint m8 m5
+point g10 = xy s10 s0
+point m10 = g10 up dist(s10, g10)
+point m12a = midpoint m4 m10
+point m12 = normal m4 m10 m12a 1.5cm
+
+piece sleeve "Sleeve - full sleeve with fullness at the cuff (prototype)" quantity 2 mirror pair
+  curve s10 s12 s4
+  curve s4 s7 s5
+  line s5 s0
+  curve s0 m9 m8 m4 start up end up
+  curve m4 m12 m10
+  line m10 s10
+  allowance s10 m10 seam_allowance included
+  allowance m10 s10 seam_allowance added
+  notch crown s0
+  grain s2 s0 fixed
+  # 13-10 = 1/8 chest + 1.5 cm, for the opening.
+  mark opening s10 back chest / 8 + 1.5cm
+end
+
+measure front_neck front p5 p4
+measure back_neck back k0 k5
+measure front_shoulder front p4 p8
+measure back_shoulder back k5 k8
+measure front_armhole front p8 p10
+measure back_armhole back k8 k10
+measure front_side_seam front p10 p13
+measure back_side_seam back k10 k13
+measure sleeve_head sleeve s4 m4

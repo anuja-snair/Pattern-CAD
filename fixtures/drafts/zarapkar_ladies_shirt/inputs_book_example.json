@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"chest": 870, "waist_length": 360, "full_length": 610, "shoulder": 165, "sleeve_with_shoulder": 685},
+  "params_mm": {"button_stand": 20, "front_facing": 40, "hem_inturn": 45, "cuff_width": 50}
+}

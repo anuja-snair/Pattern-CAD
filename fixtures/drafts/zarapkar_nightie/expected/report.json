@@ -1,0 +1,718 @@
+{
+  "schema_version": "pattern-draft-report/0.1",
+  "engine_version": "pattern_draft/0.1.0",
+  "draft": "zarapkar_nightie",
+  "draft_version": 1,
+  "garment": "dress",
+  "status": "internal_prototype",
+  "notice": "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Nightie pp. 97-99",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "points": [
+    {
+      "name": "p0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p1",
+      "x_mm": 0.0,
+      "y_mm": -183.75
+    },
+    {
+      "name": "p2",
+      "x_mm": 0.0,
+      "y_mm": -985.0
+    },
+    {
+      "name": "p3",
+      "x_mm": -108.75,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p4",
+      "x_mm": 0.0,
+      "y_mm": -75.0
+    },
+    {
+      "name": "p5",
+      "x_mm": -175.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p6",
+      "x_mm": -175.0,
+      "y_mm": -183.75
+    },
+    {
+      "name": "p7",
+      "x_mm": -175.0,
+      "y_mm": -20.0
+    },
+    {
+      "name": "p8",
+      "x_mm": -160.85786437626905,
+      "y_mm": -169.60786437626905
+    },
+    {
+      "name": "p9",
+      "x_mm": -262.5,
+      "y_mm": -183.75
+    },
+    {
+      "name": "p10",
+      "x_mm": -392.5,
+      "y_mm": -985.0
+    },
+    {
+      "name": "p11",
+      "x_mm": -392.5,
+      "y_mm": -965.0
+    },
+    {
+      "name": "f0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "f1",
+      "x_mm": 0.0,
+      "y_mm": -163.75
+    },
+    {
+      "name": "f2",
+      "x_mm": -108.75,
+      "y_mm": 0.0
+    },
+    {
+      "name": "f3",
+      "x_mm": 0.0,
+      "y_mm": -108.75
+    },
+    {
+      "name": "f4",
+      "x_mm": -175.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "f5",
+      "x_mm": -175.0,
+      "y_mm": -163.75
+    },
+    {
+      "name": "f6",
+      "x_mm": -175.0,
+      "y_mm": -15.0
+    },
+    {
+      "name": "f7",
+      "x_mm": 0.0,
+      "y_mm": -178.75
+    },
+    {
+      "name": "k8",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "k9",
+      "x_mm": 0.0,
+      "y_mm": -821.25
+    },
+    {
+      "name": "k10",
+      "x_mm": -100.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "k11",
+      "x_mm": -100.0,
+      "y_mm": -821.25
+    },
+    {
+      "name": "k12",
+      "x_mm": -362.5,
+      "y_mm": 0.0
+    },
+    {
+      "name": "k13",
+      "x_mm": -492.5,
+      "y_mm": -821.25
+    },
+    {
+      "name": "k14",
+      "x_mm": -492.5,
+      "y_mm": -801.25
+    },
+    {
+      "name": "k15",
+      "x_mm": -362.5,
+      "y_mm": -25.0
+    },
+    {
+      "name": "k16",
+      "x_mm": -275.0,
+      "y_mm": 0.0
+    }
+  ],
+  "pieces": [
+    {
+      "code": "back",
+      "name": "Back - nightie (prototype)",
+      "perimeter_mm": 2521.317903083514,
+      "area_mm2": 270304.3407114284,
+      "cut_perimeter_mm": 2669.385195848214,
+      "cut_area_mm2": 300698.6792290529,
+      "edges": [
+        {
+          "from": "p4",
+          "to": "p4_s1",
+          "kind": "curve",
+          "length_mm": 18.936327260757402,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p4_s1",
+          "to": "p4_s2",
+          "kind": "curve",
+          "length_mm": 20.02665605906178,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p4_s2",
+          "to": "p4_s3",
+          "kind": "curve",
+          "length_mm": 20.620203780138116,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p4_s3",
+          "to": "p4_s4",
+          "kind": "curve",
+          "length_mm": 20.677109961267387,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p4_s4",
+          "to": "p4_s5",
+          "kind": "curve",
+          "length_mm": 20.298925489435305,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p4_s5",
+          "to": "p4_s6",
+          "kind": "curve",
+          "length_mm": 9.936230934070936,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p4_s6",
+          "to": "p4_s7",
+          "kind": "curve",
+          "length_mm": 9.801504750777251,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p4_s7",
+          "to": "p4_s8",
+          "kind": "curve",
+          "length_mm": 9.708888199879542,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p4_s8",
+          "to": "p4_s9",
+          "kind": "curve",
+          "length_mm": 9.688190045127213,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p4_s9",
+          "to": "p3",
+          "kind": "curve",
+          "length_mm": 6.602284593481926,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3",
+          "to": "p7",
+          "kind": "line",
+          "length_mm": 43.498956406861744,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7",
+          "to": "p7_s1",
+          "kind": "curve",
+          "length_mm": 6.244953509617444,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s1",
+          "to": "p7_s2",
+          "kind": "curve",
+          "length_mm": 21.110008164185622,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s2",
+          "to": "p7_s3",
+          "kind": "curve",
+          "length_mm": 21.414372467752596,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s3",
+          "to": "p7_s4",
+          "kind": "curve",
+          "length_mm": 21.58960357488659,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s4",
+          "to": "p7_s5",
+          "kind": "curve",
+          "length_mm": 21.589603574886535,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s5",
+          "to": "p7_s6",
+          "kind": "curve",
+          "length_mm": 21.414372467752628,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s6",
+          "to": "p7_s7",
+          "kind": "curve",
+          "length_mm": 21.110008164185608,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s7",
+          "to": "p8",
+          "kind": "curve",
+          "length_mm": 20.770826813854665,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8",
+          "to": "p8_s1",
+          "kind": "curve",
+          "length_mm": 4.124745055247136,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8_s1",
+          "to": "p8_s2",
+          "kind": "curve",
+          "length_mm": 4.040497486937734,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8_s2",
+          "to": "p8_s3",
+          "kind": "curve",
+          "length_mm": 3.967840148691691,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8_s3",
+          "to": "p8_s4",
+          "kind": "curve",
+          "length_mm": 3.904339634785976,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8_s4",
+          "to": "p8_s5",
+          "kind": "curve",
+          "length_mm": 3.8493586198929455,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8_s5",
+          "to": "p8_s6",
+          "kind": "curve",
+          "length_mm": 3.803565620697885,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8_s6",
+          "to": "p8_s7",
+          "kind": "curve",
+          "length_mm": 7.511355243876084,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8_s7",
+          "to": "p8_s8",
+          "kind": "curve",
+          "length_mm": 7.457865759670847,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8_s8",
+          "to": "p8_s9",
+          "kind": "curve",
+          "length_mm": 7.479526101245508,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8_s9",
+          "to": "p8_s10",
+          "kind": "curve",
+          "length_mm": 15.17109687985592,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8_s10",
+          "to": "p8_s11",
+          "kind": "curve",
+          "length_mm": 30.56819351300848,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8_s11",
+          "to": "p9",
+          "kind": "curve",
+          "length_mm": 18.65934958067149,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p9",
+          "to": "p11",
+          "kind": "line",
+          "length_mm": 782.5830477881209,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11",
+          "to": "p2",
+          "kind": "curve",
+          "length_mm": 383.15809543283115,
+          "allowance_mm": 45.0
+        },
+        {
+          "from": "p2",
+          "to": "p4",
+          "kind": "line",
+          "length_mm": 900.0,
+          "allowance_mm": 0.0
+        }
+      ]
+    },
+    {
+      "code": "front_bodice",
+      "name": "Front bodice (yoke) - nightie (prototype)",
+      "perimeter_mm": 566.9375501373977,
+      "area_mm2": 15666.990425375909,
+      "cut_perimeter_mm": 628.7743228420317,
+      "cut_area_mm2": 21045.539042333152,
+      "edges": [
+        {
+          "from": "f3",
+          "to": "f3_s1",
+          "kind": "curve",
+          "length_mm": 11.030085573299683,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f3_s1",
+          "to": "f3_s2",
+          "kind": "curve",
+          "length_mm": 11.108342467564432,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f3_s2",
+          "to": "f3_s3",
+          "kind": "curve",
+          "length_mm": 11.233495194311878,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f3_s3",
+          "to": "f3_s4",
+          "kind": "curve",
+          "length_mm": 11.379379288228716,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f3_s4",
+          "to": "f3_s5",
+          "kind": "curve",
+          "length_mm": 23.169015734799586,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f3_s5",
+          "to": "f3_s6",
+          "kind": "curve",
+          "length_mm": 23.518358166922283,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f3_s6",
+          "to": "f3_s7",
+          "kind": "curve",
+          "length_mm": 23.518358166922283,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f3_s7",
+          "to": "f3_s8",
+          "kind": "curve",
+          "length_mm": 23.1690157347996,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f3_s8",
+          "to": "f3_s9",
+          "kind": "curve",
+          "length_mm": 11.379379288228709,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f3_s9",
+          "to": "f3_s10",
+          "kind": "curve",
+          "length_mm": 11.233495194311836,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f3_s10",
+          "to": "f2",
+          "kind": "curve",
+          "length_mm": 9.786094942733289,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f2",
+          "to": "f6",
+          "kind": "line",
+          "length_mm": 48.377046453335474,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f6",
+          "to": "f5",
+          "kind": "curve",
+          "length_mm": 132.30464088463685,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f5",
+          "to": "f7",
+          "kind": "curve",
+          "length_mm": 165.73084304730304,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f7",
+          "to": "f3",
+          "kind": "line",
+          "length_mm": 50.0,
+          "allowance_mm": 0.0
+        }
+      ]
+    },
+    {
+      "code": "front_skirt",
+      "name": "Front skirt - nightie, gathered (prototype)",
+      "perimeter_mm": 2435.484682491503,
+      "area_mm2": 334652.91590488655,
+      "cut_perimeter_mm": 2572.627374681343,
+      "cut_area_mm2": 368522.6353674164,
+      "edges": [
+        {
+          "from": "k8",
+          "to": "k16",
+          "kind": "line",
+          "length_mm": 266.64987348380623,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k16",
+          "to": "k16_s3",
+          "kind": "curve",
+          "length_mm": 1.5652582419139112,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k16_s3",
+          "to": "k16_s4",
+          "kind": "curve",
+          "length_mm": 3.7927140732728675,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k16_s4",
+          "to": "k16_s5",
+          "kind": "curve",
+          "length_mm": 3.724184588501424,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k16_s5",
+          "to": "k16_s6",
+          "kind": "curve",
+          "length_mm": 3.6538009902989494,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k16_s6",
+          "to": "k16_s7",
+          "kind": "curve",
+          "length_mm": 3.5906344493268865,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k16_s7",
+          "to": "k16_s8",
+          "kind": "curve",
+          "length_mm": 3.5429167919002102,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k16_s8",
+          "to": "k16_s9",
+          "kind": "curve",
+          "length_mm": 7.022216005261158,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k16_s9",
+          "to": "k16_s10",
+          "kind": "curve",
+          "length_mm": 7.060086779511639,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k16_s10",
+          "to": "k16_s11",
+          "kind": "curve",
+          "length_mm": 14.543033393447011,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k16_s11",
+          "to": "k15",
+          "kind": "curve",
+          "length_mm": 48.091011394142896,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k15",
+          "to": "k14",
+          "kind": "line",
+          "length_mm": 777.8415362020414,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k14",
+          "to": "k11",
+          "kind": "curve",
+          "length_mm": 383.1574160980781,
+          "allowance_mm": 45.0
+        },
+        {
+          "from": "k11",
+          "to": "k9",
+          "kind": "line",
+          "length_mm": 100.0,
+          "allowance_mm": 45.0
+        },
+        {
+          "from": "k9",
+          "to": "k8",
+          "kind": "line",
+          "length_mm": 811.25,
+          "allowance_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "code": "back_neck",
+      "piece": "back",
+      "from": "p4",
+      "to": "p3",
+      "length_mm": 146.29632107399686
+    },
+    {
+      "code": "front_neck",
+      "piece": "front_bodice",
+      "from": "f3",
+      "to": "f2",
+      "length_mm": 170.5250197521223
+    },
+    {
+      "code": "back_shoulder",
+      "piece": "back",
+      "from": "p3",
+      "to": "p7",
+      "length_mm": 43.498956406861744
+    },
+    {
+      "code": "front_shoulder",
+      "piece": "front_bodice",
+      "from": "f2",
+      "to": "f6",
+      "length_mm": 48.377046453335474
+    },
+    {
+      "code": "back_armhole",
+      "piece": "back",
+      "from": "p7",
+      "to": "p9",
+      "length_mm": 265.7814823817034
+    },
+    {
+      "code": "front_bodice_armhole",
+      "piece": "front_bodice",
+      "from": "f6",
+      "to": "f5",
+      "length_mm": 132.30464088463685
+    },
+    {
+      "code": "front_skirt_armhole",
+      "piece": "front_skirt",
+      "from": "k16",
+      "to": "k15",
+      "length_mm": 96.58585670757697
+    },
+    {
+      "code": "back_side_seam",
+      "piece": "back",
+      "from": "p9",
+      "to": "p11",
+      "length_mm": 782.5830477881209
+    },
+    {
+      "code": "front_side_seam",
+      "piece": "front_skirt",
+      "from": "k15",
+      "to": "k14",
+      "length_mm": 777.8415362020414
+    },
+    {
+      "code": "bodice_bottom",
+      "piece": "front_bodice",
+      "from": "f5",
+      "to": "f7",
+      "length_mm": 165.73084304730304
+    }
+  ],
+  "allowance_offset_max_error_mm": 0.00923444790281458,
+  "open_items": [],
+  "validation_level": "production_candidate",
+  "validation_findings": [
+    "M1.RESTRICTION.SYNTHETIC"
+  ]
+}

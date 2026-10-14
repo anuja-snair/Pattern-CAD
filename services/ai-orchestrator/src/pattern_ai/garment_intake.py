@@ -391,7 +391,7 @@ def _strip_negated(low: str) -> str:
 
 
 # Families listed first are the "top" of an outfit (the base of the mix).
-_TOP_FAMILIES = ("blouse", "kameez", "shirt", "kurta", "frock")
+_TOP_FAMILIES = ("blouse", "kameez", "shirt", "kurta", "frock", "dress", "coat")
 # Asking for sleeves without naming a kind adds the plain sleeve to a sleeveless garment.
 _GENERIC_SLEEVE = re.compile(r"\b(with|and|add|plus)\s+(\w+\s+)?sleeves?\b")
 _DEFAULT_SLEEVE = "plain_sleeve"

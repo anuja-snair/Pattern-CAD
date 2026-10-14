@@ -1,0 +1,132 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_ladies_shirt",
+  "draft_version": 1,
+  "draft_file": "ladies_shirt.draft",
+  "garment_family": "shirt",
+  "display_name": "Ladies' shirt",
+  "description": "Women's button-front shirt (right over left) with side bust darts and vertical waist darts front and back, a cut-on facing for a Shakespeare or open collar, and full sleeves gathered into a cuff.",
+  "source": "Zarapkar System of Cutting, Ladies' Shirt pp. 101-102; full sleeve with fullness at the cuff p. 59",
+  "style_keywords": [
+    "ladies shirt",
+    "ladies' shirt",
+    "women's shirt",
+    "womens shirt",
+    "woman shirt",
+    "girls shirt",
+    "lady shirt",
+    "formal shirt for women",
+    "shirt for women",
+    "female shirt"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the highest shoulder point at the neck down to the natural waist."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the shirt should end."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder point and down the arm to where the sleeve should end."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "button_stand",
+      "label": "Button stand",
+      "help": "Width of the button stand beyond the centre front (1.5 to 2 cm)."
+    },
+    {
+      "code": "front_facing",
+      "label": "Front facing",
+      "help": "Cloth kept beyond the stand for the facing: 4 cm for a Shakespeare collar, 6.5 cm for an open collar."
+    },
+    {
+      "code": "cuff_width",
+      "label": "Cuff width",
+      "help": "Finished width of the cuff; the sleeve is cut shorter by this much (cuff not drafted)."
+    },
+    {
+      "code": "hem_inturn",
+      "label": "Hem turning",
+      "help": "Hem turned inside at the bottom (4 to 5 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p5",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "k0",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p4",
+      "label": "Front shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p8",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "k8",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p10",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "k10",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "p13",
+      "label": "Front side hem",
+      "out": "left"
+    },
+    {
+      "point": "k13",
+      "label": "Back side hem",
+      "out": "left"
+    },
+    {
+      "point": "s0",
+      "label": "Sleeve crown",
+      "out": "up"
+    },
+    {
+      "point": "s10",
+      "label": "Sleeve hem",
+      "out": "down"
+    }
+  ]
+}

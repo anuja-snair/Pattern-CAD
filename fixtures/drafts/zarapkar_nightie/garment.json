@@ -1,0 +1,111 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_nightie",
+  "draft_version": 1,
+  "draft_file": "nightie.draft",
+  "garment_family": "dress",
+  "display_name": "Nightie (night dress)",
+  "description": "Loose chemise-type night dress: the front skirt is gathered onto a short front yoke above the bust, the back is plain; flared to the hem, sleeveless.",
+  "source": "Zarapkar System of Cutting, Nightie pp. 97-99",
+  "style_keywords": [
+    "nightie",
+    "nighty",
+    "night dress",
+    "nightdress",
+    "nightgown",
+    "night gown",
+    "sleep dress",
+    "chemise",
+    "nighties"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to the hem."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "chest_ease",
+      "label": "Chest ease",
+      "help": "Added to ¼ chest at the underarm (4 to 5 cm)."
+    },
+    {
+      "code": "hem_flare",
+      "label": "Hem flare",
+      "help": "Added to ¼ chest at the hem (15 to 20 cm)."
+    },
+    {
+      "code": "back_neck_depth",
+      "label": "Back neck depth",
+      "help": "Depth of the back neck below the shoulder line (book: 7.5 cm or to taste)."
+    },
+    {
+      "code": "hem_inturn",
+      "label": "Hem turning",
+      "help": "Hem turned inside at the bottom (4 to 5 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p4",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "f3",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p3",
+      "label": "Back shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p7",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "f6",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p9",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "k15",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "p11",
+      "label": "Back side hem",
+      "out": "left"
+    },
+    {
+      "point": "k14",
+      "label": "Front side hem",
+      "out": "left"
+    }
+  ]
+}

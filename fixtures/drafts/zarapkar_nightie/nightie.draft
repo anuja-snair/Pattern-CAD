@@ -1,0 +1,116 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p* = back fig. 1, f* = front
+# bodice fig. 2, k* = front skirt fig. 3). Every interpretation is listed in
+# README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_nightie version 1
+garment dress
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Nightie pp. 97-99"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input full_length
+input shoulder
+
+# p. 98: 9-1 (and 12-10) = 1/4 chest plus 4 to 5 cm.
+param chest_ease range 4cm..5cm
+# p. 98: 10-2 (and 13-11) = 1/4 chest plus 15 to 20 cm.
+param hem_flare range 15cm..20cm
+# p. 98: 4-0 = 7.5 cm or to taste (back neck depth).
+param back_neck_depth range 5cm..10cm
+# p. 99: keep 4 to 5 cm below 2-11 and 9-11-14 for inturns.
+param hem_inturn range 4cm..5cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 98: bodice length = 1/8 chest + 6.5 cm less 2.5 cm.
+let bodice_length = chest / 8 + 4cm
+# p. 99: 10-8 and 11-9 = each 10 cm or to taste, for gathers.
+let gathers = 10cm
+
+# ---------- Back (fold at 2-0), no gathers ----------
+point p0 = origin
+point p1 = p0 down chest / 8 + 7.5cm
+point p2 = p0 down full_length + 1.5cm
+point p3 = p0 left chest / 8
+point p4 = p0 down back_neck_depth
+point p5 = p0 left shoulder + 1cm
+point p6 = xy p5 p1
+point p7 = p5 down 2cm
+point p8 = bisector p5 p6 p1 2cm
+point p9 = p1 left chest / 4 + chest_ease
+point p10 = p2 left chest / 4 + hem_flare
+point p11 = p10 up 2cm
+
+piece back "Back - nightie (prototype)" quantity 1 mirror on_fold
+  curve p4 p3 start left end up
+  line p3 p7
+  curve p7 p8 p9 end left
+  line p9 p11
+  curve p11 p2 end right
+  line p2 p4
+  allowance p4 p11 seam_allowance included
+  allowance p11 p2 hem_inturn added
+  allowance p2 p4 0mm included
+  grain p2 p4 fixed
+end
+
+# ---------- Front bodice (yoke, fold at 1-0) ----------
+point f0 = origin
+point f1 = f0 down bodice_length + 1.5cm
+point f2 = f0 left chest / 8
+point f3 = f0 down chest / 8
+point f4 = f0 left shoulder + 1cm
+point f5 = xy f4 f1
+point f6 = f4 down 1.5cm
+point f7 = f1 down 1.5cm
+
+piece front_bodice "Front bodice (yoke) - nightie (prototype)" quantity 1 mirror on_fold
+  curve f3 f2 start left end up
+  line f2 f6
+  curve f6 f5 start down end down
+  curve f5 f7 end right
+  line f7 f3
+  allowance f3 f7 seam_allowance included
+  allowance f7 f3 0mm included
+  grain f7 f3 fixed
+end
+
+# ---------- Front skirt (fold at 9-8), gathered onto the bodice ----------
+point k8 = origin
+point k9 = k8 down full_length + 1.5cm - dist(f1, f0)
+point k10 = k8 left gathers
+point k11 = k9 left gathers
+point k12 = k10 left chest / 4 + chest_ease
+point k13 = k11 left chest / 4 + hem_flare
+point k14 = k13 up 2cm
+point k15 = k12 down 2.5cm
+point k16 = k10 left dist(f5, f1)
+
+piece front_skirt "Front skirt - nightie, gathered (prototype)" quantity 1 mirror on_fold
+  line k8 k16
+  curve k16 k15 start down end left
+  line k15 k14
+  curve k14 k11 end right
+  line k11 k9
+  line k9 k8
+  allowance k8 k14 seam_allowance included
+  allowance k14 k9 hem_inturn added
+  allowance k9 k8 0mm included
+  mark gather_end k8 forward gathers + dist(f5, f1)
+  grain k9 k8 fixed
+end
+
+measure back_neck back p4 p3
+measure front_neck front_bodice f3 f2
+measure back_shoulder back p3 p7
+measure front_shoulder front_bodice f2 f6
+measure back_armhole back p7 p9
+measure front_bodice_armhole front_bodice f6 f5
+measure front_skirt_armhole front_skirt k16 k15
+measure back_side_seam back p9 p11
+measure front_side_seam front_skirt k15 k14
+measure bodice_bottom front_bodice f5 f7

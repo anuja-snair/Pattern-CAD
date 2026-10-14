@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"chest": 870, "full_length": 970, "shoulder": 165},
+  "params_mm": {"chest_ease": 45, "hem_flare": 175, "back_neck_depth": 75, "hem_inturn": 45}
+}
