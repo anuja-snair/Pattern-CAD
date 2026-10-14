@@ -139,6 +139,21 @@
         "band collar",
         "chinese collar"
       ]
+    },
+    {
+      "part": "pocket",
+      "style": "side_pocket",
+      "label": "side pocket",
+      "pieces": [
+        "pocket_lining"
+      ],
+      "keywords": [
+        "side pocket",
+        "side pockets",
+        "in-seam pocket",
+        "inseam pocket",
+        "pocket in the side seam"
+      ]
     }
   ]
 }

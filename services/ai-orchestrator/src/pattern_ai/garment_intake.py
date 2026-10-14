@@ -38,6 +38,8 @@ MAX_INPUT_CHARS = 8000
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 IMAGE_TYPES = ("image/jpeg", "image/png", "image/webp")
 UNIT_TO_MM = {"mm": 1.0, "cm": 10.0, "in": 25.4}
+# Half shoulder widths in the book run about 12 to 22 cm; more is most likely the full width.
+MAX_HALF_SHOULDER_MM = 250.0
 MANIFEST_SCHEMA = "garment-draft-manifest/0.1"
 
 GARMENT_INTAKE = REGISTRY.register(
@@ -85,7 +87,7 @@ _COMPOSITION = {
         "base": _CODE,
         "swaps": {
             "type": "array",
-            "maxItems": 2,
+            "maxItems": 3,
             "items": {
                 "type": "object",
                 "additionalProperties": False,
@@ -338,13 +340,26 @@ def _norm_unit(u: str) -> str:
     return "in" if u.startswith("in") or u == '"' else u
 
 
+# Other words people use for a measurement (the stand-in reads these too; a real model
+# knows them). "length" alone means the full length unless another length is named.
+_ALSO = {
+    "chest": ["bust"],
+    "seat": ["hip round", "hips", "hip"],
+    "full_length": ["garment length", "total length", "length"],
+    "bottom": ["bottom round", "hem round"],
+}
+_OTHER_LENGTH = r"(?<!sleeve )(?<!sleeve-)(?<!waist )(?<!leg )(?<!bodice )(?<!front )(?<!inside )"
+
+
 def _find_values(text: str, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     low = text.lower()
     out = []
     for item in items:
         names = sorted({item["label"].lower(), item["code"].replace("_", " ")}, key=len, reverse=True)
+        names += _ALSO.get(item["code"], [])
         for name in names:
-            m = re.search(r"\b" + re.escape(name) + r"\W{0,3}(?:is|=|:|of)?\s*" + _NUM_UNIT, low)
+            guard = _OTHER_LENGTH if name == "length" else ""
+            m = re.search(guard + r"\b" + re.escape(name) + r"\W{0,3}(?:is|=|:|of)?\s*" + _NUM_UNIT, low)
             if m:
                 out.append(
                     {
@@ -356,6 +371,15 @@ def _find_values(text: str, items: list[dict[str, Any]]) -> list[dict[str, Any]]
                 )
                 break
     return out
+
+
+# What a person says not to make ("not a kalidar kurta", "do not add flared panels")
+# is taken out before garments and parts are matched.
+_NEGATED = re.compile(r"\b(?:not|no|without|never|don't|do not|instead of|rather than|avoid)\b[^.;,\n]*")
+
+
+def _strip_negated(low: str) -> str:
+    return _NEGATED.sub(lambda m: " " * len(m.group(0)), low)
 
 
 # Families listed first are the "top" of an outfit (the base of the mix).
@@ -407,7 +431,7 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
         ((o, d["draft_id"]) for d in allowed for o in d.get("parts", [])),
         key=lambda x: -max((len(k) for k in x[0]["keywords"]), default=0),
     )
-    rest = low
+    rest = _strip_negated(low)
     for o, _ in offers:
         for k in sorted(o["keywords"], key=len, reverse=True):
             m = re.search(r"\b" + re.escape(k) + r"\b", rest)
@@ -689,6 +713,16 @@ def intake_garment_request(
         return kept, bad
 
     measurements, bad_m = convert(out["measurements"], g.measurements)
+    # The book's shoulder is half the shoulder width; a full width is a common slip.
+    for v in measurements:
+        if v["code"] == "shoulder" and v["value_mm"] > MAX_HALF_SHOULDER_MM:
+            half = v["value_mm"] / 20
+            issues.append(f"Shoulder {v['original_value']:g} {v['original_unit']} looks like the full shoulder width.")
+            questions.append(
+                f"The shoulder here is half the shoulder width (centre of the back neck to the shoulder point). "
+                f"You gave {v['original_value']:g} {v['original_unit']} — is that the full width? "
+                f"Then enter {half:g} cm."
+            )
     parameters, bad_p = convert(out["parameters"], g.parameters)
     have_m = {m["code"] for m in measurements} | bad_m
     have_p = {p["code"] for p in parameters} | bad_p

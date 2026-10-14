@@ -15,7 +15,16 @@
     "kamees",
     "kamiz",
     "punjabi kameez",
-    "kurti"
+    "kurti",
+    "straight kurta",
+    "straight-cut kurta",
+    "straight cut kurta",
+    "women's kurta",
+    "womens kurta",
+    "ladies kurta",
+    "ladies' kurta",
+    "kurta for women",
+    "salwar kurta"
   ],
   "measurements": [
     {
@@ -189,7 +198,13 @@
         "half sleeve",
         "plain sleeves",
         "plain sleeve",
-        "elbow sleeves"
+        "elbow sleeves",
+        "three-quarter sleeves",
+        "three quarter sleeves",
+        "three-quarter sleeve",
+        "3/4 sleeves",
+        "3/4th sleeves",
+        "straight sleeves"
       ]
     }
   ]

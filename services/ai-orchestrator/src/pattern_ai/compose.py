@@ -31,17 +31,20 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from .garment_intake import Field, GarmentDraft, PointLabel
 
-PARTS = ("sleeve", "collar")
+PARTS = ("sleeve", "collar", "pocket")
 # Body measurements that mean the same thing for every garment of one person.
 SHARED_BODY = frozenset({"chest", "waist", "seat", "neck", "shoulder"})
 MAX_OUTFIT = 3
 KEY_PREFIX = "mix:"
-_KEY = re.compile(r"^mix:[a-z][a-z0-9_]{0,63}(;(sleeve|collar)=[a-z][a-z0-9_]{0,63}){0,2}(,[a-z][a-z0-9_]{0,63}){0,2}$")
+_KEY = re.compile(
+    r"^mix:[a-z][a-z0-9_]{0,63}(;(sleeve|collar|pocket)=[a-z][a-z0-9_]{0,63}){0,3}(,[a-z][a-z0-9_]{0,63}){0,2}$"
+)
 
 # Joins a pattern maker must check when a part is swapped in.
 _CHECKS = {
     "sleeve": "Check the sleeve head against the armhole: the crown should be 2.5 to 4 cm more (p. 45).",
     "collar": "Check the collar's neck edge against the neckline of the body.",
+    "pocket": "Mark the pocket opening on the body (side seam or chest) before cutting; the pocket is drafted alone.",
 }
 
 _IDENT = re.compile(r"(?<![A-Za-z0-9_.])[a-z_][a-z0-9_]*")

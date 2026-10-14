@@ -27,7 +27,7 @@ def test_keys_are_canonical_and_round_trip() -> None:
     c = Composition("zarapkar_saree_blouse", (("sleeve", "zarapkar_nehru_shirt"),), ("zarapkar_saree_petticoat",))
     assert c.key() == "mix:zarapkar_saree_blouse;sleeve=zarapkar_nehru_shirt,zarapkar_saree_petticoat"
     assert Composition.parse(c.key()) == c
-    for bad in ("mix:", "zarapkar_saree_blouse", "mix:x;pocket=y", "mix:a,b,c,d", "mix:A"):
+    for bad in ("mix:", "zarapkar_saree_blouse", "mix:x;hood=y", "mix:a,b,c,d", "mix:A"):
         with pytest.raises(ComposeError):
             Composition.parse(bad)
 
@@ -74,7 +74,7 @@ def test_an_outfit_shares_body_measures_and_names_garment_specific_ones(by_id: d
     [
         (Composition("invented", (("sleeve", "zarapkar_nehru_shirt"),)), "not an installed draft"),
         (Composition("zarapkar_saree_blouse", (("collar", "zarapkar_pyjama"),)), "has no collar"),
-        (Composition("zarapkar_saree_blouse", (("pocket", "zarapkar_nehru_shirt"),)), "can be mixed"),
+        (Composition("zarapkar_saree_blouse", (("hood", "zarapkar_nehru_shirt"),)), "can be mixed"),
         (Composition("zarapkar_saree_blouse", (), ("zarapkar_saree_blouse",)), "outfit"),
         (Composition("zarapkar_saree_blouse"), "needs a part"),
     ],
@@ -148,3 +148,36 @@ def test_a_model_inventing_a_mix_is_refused(catalogue: list[GarmentDraft]) -> No
     ok = {"base": "zarapkar_saree_blouse", "swaps": [{"part": "sleeve", "from": "zarapkar_nehru_shirt"}], "with": []}
     out = run("blouse", catalogue, g=answer(ok))
     assert out.draft is not None and out.draft.draft_id == "mix:zarapkar_saree_blouse;sleeve=zarapkar_nehru_shirt"
+
+
+STRAIGHT_KURTA = (
+    "Women's straight-cut kurta, not a Kalidar kurta. Front and back bodice panels with straight side seams, a "
+    "round neckline, three-quarter straight sleeves, side slits starting 20 cm above the hem, and one side pocket. "
+    "Knee-length, 100 cm from the shoulder point. Bust 90 cm, waist 78 cm, hip 98 cm, shoulder 36 cm, and sleeve "
+    "length 42 cm. Relaxed fit with moderate wearing ease. Do not add flared kali panels or gussets unless required "
+    "by the construction."
+)
+
+
+def test_a_detailed_description_with_negations_and_other_words(catalogue: list[GarmentDraft]) -> None:
+    """Product Owner's example (2026-10-14): what is ruled out is not chosen; bust/hip/length are read."""
+    out = run(STRAIGHT_KURTA, catalogue)
+    assert out.draft is not None and out.draft.draft_id == "mix:zarapkar_punjabi_kameez;pocket=zarapkar_nehru_shirt"
+    got = {m["code"]: m["value_mm"] for m in out.measurements}
+    assert got == {"chest": 900, "seat": 980, "full_length": 1000, "shoulder": 360, "sleeve_length": 420}
+    # The book's shoulder is half the width: 36 cm is queried, not silently halved.
+    assert any("full shoulder width" in i for i in out.issues)
+    assert any("enter 18 cm" in q for q in out.questions)
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("a skirt, not a flared skirt", None),
+        ("kurta, do not add a nehru collar", "zarapkar_kalidar_kurta"),
+        ("saree blouse without sleeves changes, chest 87 cm", "zarapkar_saree_blouse"),
+    ],
+)
+def test_what_is_ruled_out_is_not_used(catalogue: list[GarmentDraft], text: str, expected: str | None) -> None:
+    out = run(text, catalogue)
+    assert (out.draft.draft_id if out.draft else None) == expected

@@ -136,6 +136,19 @@
         "collar with fall",
         "regular collar"
       ]
+    },
+    {
+      "part": "pocket",
+      "style": "chest_pocket",
+      "label": "chest pocket",
+      "pieces": [
+        "pocket"
+      ],
+      "keywords": [
+        "chest pocket",
+        "breast pocket",
+        "patch pocket"
+      ]
     }
   ]
 }
