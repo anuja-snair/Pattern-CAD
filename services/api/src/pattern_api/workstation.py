@@ -187,6 +187,7 @@ def create_app(cfg: WorkstationConfig) -> FastAPI:
             actor_id=EVALUATION_ACTOR,
             roles=EVALUATION_ROLES,
             notice="Workstation mode: this computer only, no accounts or audit trail — not for customer data.",
+            mode="workstation",
         )
 
     @api.get("/projects", response_model=ProjectPage)

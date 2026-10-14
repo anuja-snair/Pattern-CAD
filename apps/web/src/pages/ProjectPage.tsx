@@ -67,6 +67,17 @@ export function ProjectPage({
   // Same response for missing and other-tenant projects: do not leak existence.
   if (project === null) return <EmptyState title="Project not available" detail="It does not exist or you lack access." />;
   const current = PROJECT_STEPS.find((s) => s.step === step)!;
+  if (services.simple && workflow !== undefined) {
+    // Workstation: just the garment → pattern screen, no project name or steps.
+    return (
+      <div className="project simple">
+        <button type="button" className="link back" onClick={() => navigate({ name: "projects" })}>
+          ← All garments
+        </button>
+        <DescribeScreen projectId={projectId} workflow={workflow} />
+      </div>
+    );
+  }
   return (
     <div className="project">
       {project.restrictionLabels.includes(SYNTHETIC_LABEL) && <SyntheticBanner />}

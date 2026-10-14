@@ -12,6 +12,7 @@ organisation configured — production deployments can never enable it
 from __future__ import annotations
 
 import uuid
+from typing import Literal
 
 from fastapi import APIRouter, Request
 from pydantic import BaseModel
@@ -32,6 +33,8 @@ class EvaluationIdentity(BaseModel):
     actor_id: uuid.UUID
     roles: str
     notice: str
+    # "workstation": the single-user install (Describe → pattern only, no projects shown).
+    mode: Literal["evaluation", "workstation"] = "evaluation"
 
 
 @router.get("/identity", response_model=EvaluationIdentity, operation_id="evaluation_identity")

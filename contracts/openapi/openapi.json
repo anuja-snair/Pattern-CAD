@@ -547,6 +547,15 @@
             "title": "Display Name",
             "type": "string"
           },
+          "mode": {
+            "default": "evaluation",
+            "enum": [
+              "evaluation",
+              "workstation"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
           "notice": {
             "title": "Notice",
             "type": "string"

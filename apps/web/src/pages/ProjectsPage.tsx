@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Route } from "../routes.ts";
 import { SYNTHETIC_LABEL, type ProjectSummary, type Services, type TenantSummary } from "../services.ts";
 import { ErrorState, LoadingState } from "../shell/StateViews.tsx";
+import { GarmentArt, shortName } from "../garments/GarmentArt.tsx";
 import { setPendingStart } from "../workflow/startHandoff.ts";
 import type { GarmentDraft } from "../workflow/types.ts";
 
@@ -43,64 +44,63 @@ export function ProjectsPage({
   const [projects, setProjects] = useState<readonly ProjectSummary[] | null>(null);
   const [drafts, setDrafts] = useState<readonly GarmentDraft[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const canCreate = services.createProject !== undefined;
   useEffect(() => {
+    if (canCreate) return; // the workstation has no project list
     services.listProjects(tenant.tenantId).then(setProjects, () => setError("Projects could not be loaded."));
-  }, [services, tenant]);
+  }, [services, tenant, canCreate]);
   useEffect(() => {
     const wf = services.workflow?.(tenant);
     wf?.garmentDrafts().then(setDrafts, () => setDrafts([]));
   }, [services, tenant]);
+  const open = (projectId: string) => navigate({ name: "project", projectId, step: "brief" });
+  if (canCreate) {
+    // Workstation: no projects to manage — describe or pick a garment and start.
+    return (
+      <StartPattern
+        drafts={drafts}
+        create={(input) => services.createProject!(tenant.tenantId, input)}
+        onCreated={(p, start) => {
+          setPendingStart(p.projectId, start);
+          open(p.projectId);
+        }}
+      />
+    );
+  }
   if (error !== null) return <ErrorState detail={error} />;
   if (projects === null) return <LoadingState label="projects" />;
-  const open = (projectId: string) => navigate({ name: "project", projectId, step: "brief" });
-  const canCreate = services.createProject !== undefined;
   return (
-    <>
-      {canCreate && (
-        <StartPattern
-          drafts={drafts}
-          create={(input) => services.createProject!(tenant.tenantId, input)}
-          onCreated={(p, start) => {
-            setPendingStart(p.projectId, start);
-            setProjects([p, ...projects]);
-            open(p.projectId);
-          }}
-        />
-      )}
-      <section className="card">
-        <h2>{canCreate ? "Your projects" : "Projects"}</h2>
-        {projects.length === 0 ? (
-          <p className="muted">
-            {canCreate ? "No projects yet. Start a new pattern above." : "No projects yet."}
-          </p>
-        ) : (
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Garment</th>
-                <th scope="col">Revision status</th>
-                <th scope="col">Restrictions</th>
+    <section className="card">
+      <h1>Projects</h1>
+      {projects.length === 0 ? (
+        <p className="muted">No projects yet.</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Garment</th>
+              <th scope="col">Revision status</th>
+              <th scope="col">Restrictions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {projects.map((p) => (
+              <tr key={p.projectId}>
+                <td>
+                  <button type="button" className="link" onClick={() => open(p.projectId)}>
+                    {p.name}
+                  </button>
+                </td>
+                <td>{p.garmentFamily}</td>
+                <td>{p.revisionStatus}</td>
+                <td>{p.restrictionLabels.includes(SYNTHETIC_LABEL) ? "Synthetic — not for production" : "—"}</td>
               </tr>
-            </thead>
-            <tbody>
-              {projects.map((p) => (
-                <tr key={p.projectId}>
-                  <td>
-                    <button type="button" className="link" onClick={() => open(p.projectId)}>
-                      {p.name}
-                    </button>
-                  </td>
-                  <td>{p.garmentFamily}</td>
-                  <td>{p.revisionStatus}</td>
-                  <td>{p.restrictionLabels.includes(SYNTHETIC_LABEL) ? "Synthetic — not for production" : "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </section>
-    </>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
   );
 }
 
@@ -115,31 +115,30 @@ function StartPattern({
 }) {
   const [text, setText] = useState("");
   const [draftId, setDraftId] = useState("");
-  const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
-  const groups = useMemo(() => groupDrafts(drafts), [drafts]);
+  const ordered = useMemo(() => groupDrafts(drafts).flatMap(([, ds]) => ds), [drafts]);
   const chosen = drafts.find((d) => d.draft_id === draftId);
 
   const pick = (id: string) => {
-    setDraftId(id);
+    setDraftId(id === draftId ? "" : id);
     setProblem(null);
-    textRef.current?.scrollIntoView?.({ block: "center", behavior: "smooth" });
-    textRef.current?.focus();
   };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const t = text.trim();
     if (t === "" && chosen === undefined) {
-      setProblem("Describe the garment, or choose it from the list.");
+      setProblem("Describe the garment, or pick one of the garments below.");
+      textRef.current?.focus();
       return;
     }
-    const projectName = name.trim() || chosen?.display_name || t.split(/[,\n:;]| - | — | – |\. /)[0]!.slice(0, 60).trim() || "New garment";
+    // Named automatically (projects are not shown on the workstation).
+    const name = chosen?.display_name || t.split(/[,\n:;]| - | — | – |\. /)[0]!.slice(0, 60).trim() || "New garment";
     setBusy(true);
     setProblem(null);
-    create({ name: projectName, garmentFamily: chosen?.garment_family ?? "garment" }).then(
+    create({ name, garmentFamily: chosen?.garment_family ?? "garment" }).then(
       (p) => {
         setBusy(false);
         onCreated(p, { text: t, draftId });
@@ -154,78 +153,44 @@ function StartPattern({
   return (
     <section className="card start-pattern">
       <h1>New pattern</h1>
-      <p className="muted">
-        Describe the garment and its measurements, or choose it from the list. You check every value before the
-        pattern is drafted.
-      </p>
       <form onSubmit={submit} aria-label="New pattern">
         <label className="start-text">
           Garment details
           <textarea
             ref={textRef}
-            rows={4}
+            rows={3}
             value={text}
             maxLength={8000}
             onChange={(e) => setText(e.target.value)}
-            placeholder="e.g. Saree blouse for Riya — chest 87 cm, waist 68 cm, full length 33 cm, shoulder 16.5 cm, sleeve with shoulder 40 cm, sleeve round 24 cm"
+            placeholder="e.g. Saree blouse — chest 87 cm, waist 68 cm, full length 33 cm, shoulder 16.5 cm, sleeve with shoulder 40 cm, sleeve round 24 cm"
           />
         </label>
         <div className="start-row">
-          <label>
-            Garment
-            <select value={draftId} onChange={(e) => setDraftId(e.target.value)}>
-              <option value="">Let the assistant choose from the details</option>
-              {groups.map(([g, ds]) => (
-                <optgroup key={g} label={g}>
-                  {ds.map((d) => (
-                    <option key={d.draft_id} value={d.draft_id}>
-                      {d.display_name}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          </label>
-          <label>
-            Project name (optional)
-            <input
-              value={name}
-              maxLength={200}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={chosen ? chosen.display_name : "e.g. Riya — saree blouse"}
-            />
-          </label>
           <button type="submit" className="primary" disabled={busy}>
-            {busy ? "Starting…" : "Start pattern"}
+            {busy ? "Starting…" : chosen ? `Start ${shortName(chosen.draft_id, chosen.display_name).toLowerCase()} pattern` : "Start pattern"}
           </button>
+          <span className="muted">
+            {chosen ? "Picked below — click it again to let the assistant choose." : "Pick a garment below, or let the assistant choose from your details."}
+          </span>
         </div>
         {problem !== null && <p role="alert">{problem}</p>}
       </form>
-      {drafts.length > 0 && (
-        <div className="garment-catalogue">
-          <h2>All garments ({drafts.length})</h2>
-          {groups.map(([g, ds]) => (
-            <div key={g} className="garment-group">
-              <h3>{g}</h3>
-              <ul>
-                {ds.map((d) => (
-                  <li key={d.draft_id}>
-                    <button
-                      type="button"
-                      className={d.draft_id === draftId ? "garment-card chosen" : "garment-card"}
-                      aria-pressed={d.draft_id === draftId}
-                      onClick={() => pick(d.draft_id)}
-                    >
-                      <strong>{d.display_name}</strong>
-                      <span>{d.description}</span>
-                      <small>Needs: {d.measurements.map((m) => m.label.toLowerCase()).join(", ")}</small>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      {ordered.length > 0 && (
+        <ul className="garment-gallery" aria-label="Garments you can make">
+          {ordered.map((d) => (
+            <li key={d.draft_id}>
+              <button
+                type="button"
+                className="garment-tile"
+                aria-pressed={d.draft_id === draftId}
+                onClick={() => pick(d.draft_id)}
+              >
+                <GarmentArt draftId={d.draft_id} title={d.display_name} />
+                <span>{shortName(d.draft_id, d.display_name)}</span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </section>
   );

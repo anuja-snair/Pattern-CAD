@@ -25,6 +25,7 @@ def ws(kernel_cli: str, tmp_path: pathlib.Path) -> tuple[TestClient, dict[str, s
     )
     c = TestClient(create_app(cfg), base_url="http://127.0.0.1:8080", raise_server_exceptions=False)
     ident = c.get("/v1/evaluation/identity").json()
+    assert ident["mode"] == "workstation"
     h = {"X-Tenant-Id": ident["tenant_id"], "X-Actor-Id": ident["actor_id"], "X-Roles": ident["roles"]}
     return c, h, tmp_path / "d"
 

@@ -29,7 +29,14 @@ async function services(): Promise<Services> {
     const ev = await detectEvaluation();
     if (ev !== null) {
       return devApiServices(
-        { baseUrl: "", tenantId: ev.tenant_id, actorId: ev.actor_id, roles: ev.roles, displayName: ev.display_name },
+        {
+          baseUrl: "",
+          tenantId: ev.tenant_id,
+          actorId: ev.actor_id,
+          roles: ev.roles,
+          displayName: ev.display_name,
+          simple: ev.mode === "workstation",
+        },
         sink,
       );
     }

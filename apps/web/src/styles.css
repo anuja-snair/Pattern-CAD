@@ -10,6 +10,7 @@
   --ok: #2e6b3f;
   --focus: #1a73e8;
   --soft: #f3f6fc;
+  --art-fill: #f1ebe0;
   color-scheme: light dark;
   font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -25,6 +26,7 @@
     --warn-ink: #f5d68a;
     --ok: #7cc78f;
     --soft: #26303c;
+    --art-fill: #2c3138;
   }
 }
 * { box-sizing: border-box; }
@@ -185,17 +187,12 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 .start-pattern label { display: grid; gap: 4px; font-weight: 600; }
 .start-pattern textarea, .start-pattern input, .start-pattern select { font: inherit; font-weight: 400; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
 .start-pattern textarea { resize: vertical; min-height: 6em; width: 100%; box-sizing: border-box; }
-.start-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
-.start-row select { min-width: 22em; max-width: 100%; }
-.start-row input { min-width: 16em; }
+.start-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .start-pattern [role="alert"] { margin: 0; color: var(--warn-ink); }
-.garment-catalogue { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 12px; }
-.garment-catalogue h2 { font-size: 1.05rem; margin: 4px 0 8px; }
-.garment-group h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 14px 0 6px; }
-.garment-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
-.garment-card { width: 100%; height: 100%; text-align: left; display: grid; gap: 4px; align-content: start; padding: 10px 12px; background: var(--bg); }
-.garment-card span { color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
-.garment-card small { color: var(--muted); font-size: 0.78rem; }
-.garment-card:hover { border-color: var(--accent); }
-.garment-card.chosen, .garment-card[aria-pressed="true"] { outline: 2px solid var(--accent); border-color: var(--accent); }
-@media (max-width: 600px) { .start-row select, .start-row input { min-width: 0; width: 100%; } .start-row label { flex: 1 1 100%; } }
+.garment-gallery { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+.garment-tile { width: 100%; display: grid; justify-items: center; gap: 6px; padding: 12px 8px 10px; background: var(--bg); color: var(--ink); }
+.garment-tile:hover { border-color: var(--accent); }
+.garment-tile[aria-pressed="true"] { outline: 2px solid var(--accent); border-color: var(--accent); }
+.garment-tile span { font-weight: 600; font-size: 0.92rem; text-align: center; }
+.garment-art { width: 100%; max-width: 110px; height: auto; color: var(--ink); }
+.project.simple .back { margin-bottom: 4px; }

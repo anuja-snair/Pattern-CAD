@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ProjectsPage } from "./pages/ProjectsPage.tsx";
@@ -22,6 +22,9 @@ function respond(status: number, body: unknown): typeof fetch {
 describe("detectEvaluation (SPIKE-004)", () => {
   it("uses a private evaluation install when the server publishes one", async () => {
     expect(await detectEvaluation(respond(200, IDENTITY))).toEqual(IDENTITY);
+    const ws = { ...IDENTITY, mode: "workstation" };
+    expect(await detectEvaluation(respond(200, ws))).toEqual(ws);
+    expect(await detectEvaluation(respond(200, { ...IDENTITY, mode: "other" }))).toEqual(IDENTITY);
   });
 
   it("falls back to the demo when the endpoint is absent, malformed or unreachable", async () => {
@@ -48,26 +51,32 @@ describe("ProjectsPage — new pattern", () => {
     restrictionLabels: [],
   };
 
-  it("takes the garment details first, lists every garment and opens the project with them", async () => {
+  it("takes the garment details first, shows every garment as a picture and starts with them", async () => {
     const createProject = vi.fn(async () => created);
-    const services: Services = { ...demoServices(), listProjects: async () => [], createProject };
+    const listProjects = vi.fn(async () => []);
+    const services: Services = { ...demoServices(), listProjects, createProject };
     const navigate = vi.fn();
     render(<ProjectsPage services={services} tenant={tenant} navigate={navigate} />);
-    expect(await screen.findByText(/No projects yet. Start a new pattern above/)).toBeTruthy();
-    // Every installed garment is listed, grouped, and can be picked from the list.
-    expect(await screen.findByText(/All garments \(2\)/)).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Trousers" })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Skirts & petticoats" })).toBeTruthy();
+    // No project list or project name: just the details and the garments.
+    const gallery = await screen.findByRole("list", { name: "Garments you can make" });
+    expect(within(gallery).getAllByRole("button")).toHaveLength(2);
+    expect(within(gallery).getByRole("img", { name: "Four gore skirt with waistbelt" })).toBeTruthy();
+    expect(screen.queryByLabelText(/Project name/)).toBeNull();
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(listProjects).not.toHaveBeenCalled();
     // Nothing given: asked for details or a garment, nothing created.
     await userEvent.click(screen.getByRole("button", { name: "Start pattern" }));
     expect((await screen.findByRole("alert")).textContent).toContain("Describe the garment");
     expect(createProject).not.toHaveBeenCalled();
     await userEvent.type(screen.getByLabelText("Garment details"), "Skirt for Riya, waist 66 cm");
-    await userEvent.click(screen.getByRole("button", { name: /Four gore skirt/ }));
-    expect((screen.getByLabelText("Garment") as HTMLSelectElement).value).toBe("zarapkar_four_gore_skirt");
-    await userEvent.type(screen.getByLabelText("Project name (optional)"), "  Riya — skirt ");
-    await userEvent.click(screen.getByRole("button", { name: "Start pattern" }));
-    expect(createProject).toHaveBeenCalledWith(tenant.tenantId, { name: "Riya — skirt", garmentFamily: "skirt" });
+    const tile = within(gallery).getByRole("button", { name: /Four gore skirt/ });
+    await userEvent.click(tile);
+    expect(tile.getAttribute("aria-pressed")).toBe("true");
+    await userEvent.click(screen.getByRole("button", { name: "Start four gore skirt pattern" }));
+    expect(createProject).toHaveBeenCalledWith(tenant.tenantId, {
+      name: "Four gore skirt with waistbelt",
+      garmentFamily: "skirt",
+    });
     await vi.waitFor(() =>
       expect(navigate).toHaveBeenCalledWith({ name: "project", projectId: created.projectId, step: "brief" }),
     );
@@ -91,7 +100,7 @@ describe("ProjectsPage — new pattern", () => {
 
   it("the browser demo offers no project creation", async () => {
     render(<ProjectsPage services={demoServices()} tenant={tenant} navigate={() => {}} />);
-    await screen.findByText(/Pleated pants/, {}, { timeout: 2000 }).catch(() => null);
+    expect(await screen.findByText("No projects yet.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Start pattern" })).toBeNull();
   });
 });

@@ -36,6 +36,8 @@ export interface Services {
   readonly workflow?: (tenant: TenantSummary) => WorkflowServices;
   /** Create a project (live control plane only; absent in the browser demo). */
   readonly createProject?: (tenantId: string, input: NewProject) => Promise<ProjectSummary>;
+  /** Workstation: describe → pattern only; projects and workflow steps are not shown. */
+  readonly simple?: boolean;
 }
 
 export interface NewProject {
@@ -103,6 +105,8 @@ export interface DevApiConfig {
   readonly roles: string;
   /** Shown as the organisation name (defaults to the development label). */
   readonly displayName?: string;
+  /** The single-user workstation install (see `Services.simple`). */
+  readonly simple?: boolean;
 }
 
 export function devApiServices(cfg: DevApiConfig, sink: (i: CommandInvocation) => void = () => {}): Services {
@@ -130,6 +134,7 @@ export function devApiServices(cfg: DevApiConfig, sink: (i: CommandInvocation) =
     sendCommand: sink,
     cadKernel: defaultKernel(),
     workflow: () => wf,
+    ...(cfg.simple ? { simple: true } : {}),
   };
 }
 
@@ -157,6 +162,7 @@ export interface EvaluationIdentity {
   readonly actor_id: string;
   readonly roles: string;
   readonly notice: string;
+  readonly mode?: "evaluation" | "workstation";
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -180,6 +186,7 @@ export async function detectEvaluation(f: typeof fetch = fetch): Promise<Evaluat
       roles: body.roles,
       display_name: body.display_name,
       notice: typeof body.notice === "string" ? body.notice : "",
+      ...(body.mode === "workstation" ? { mode: "workstation" as const } : {}),
     };
   } catch {
     return null;

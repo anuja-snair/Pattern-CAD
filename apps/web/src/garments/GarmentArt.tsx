@@ -1,0 +1,175 @@
+/**
+ * Original line sketches of the finished garments, for the "what you can make"
+ * gallery. Drawn for this app (not taken from the book or the web). Lines use
+ * currentColor and the fill uses --art-fill, so they follow light/dark themes.
+ */
+import type { ReactElement } from "react";
+
+const S = { fill: "var(--art-fill)", stroke: "currentColor", strokeWidth: 1.6, strokeLinejoin: "round" as const };
+const L = { fill: "none", stroke: "currentColor", strokeWidth: 1.1, strokeLinecap: "round" as const };
+const D = { ...L, strokeDasharray: "2.5 2.5" };
+
+const ART: Record<string, ReactElement> = {
+  zarapkar_pleated_pants: (
+    <>
+      <path {...S} d="M36 18 H84 L90 128 H66 L60 52 L54 128 H30 Z" />
+      <path {...S} d="M36 18 H84 V27 H36 Z" />
+      <path {...L} d="M48 27 L46 60 M72 27 L74 60 M60 27 V48" />
+      <path {...L} d="M41 40 Q48 44 52 40 M68 40 Q72 44 79 40" />
+    </>
+  ),
+  zarapkar_four_gore_skirt: (
+    <>
+      <path {...S} d="M40 18 H80 L98 124 H22 Z" />
+      <path {...S} d="M40 18 H80 V27 H40 Z" />
+      <path {...L} d="M60 27 V124 M48 27 L36 124 M72 27 L84 124" />
+    </>
+  ),
+  zarapkar_plain_skirt: (
+    <>
+      <path {...S} d="M38 18 H82 L86 52 L84 124 H36 L34 52 Z" />
+      <path {...S} d="M38 18 H82 V27 H38 Z" />
+      <path {...L} d="M50 27 L51 44 M70 27 L69 44" />
+    </>
+  ),
+  zarapkar_umbrella_skirt: (
+    <>
+      <path {...S} d="M44 18 H76 L112 112 Q102 120 92 113 Q82 122 72 114 Q60 123 48 114 Q38 122 28 113 Q18 120 8 112 Z" />
+      <path {...S} d="M44 18 H76 V27 H44 Z" />
+      <path {...L} d="M52 27 L32 112 M68 27 L88 112 M60 27 V114" />
+    </>
+  ),
+  zarapkar_flared_skirt: (
+    <>
+      <path {...S} d="M42 18 H78 L102 116 Q91 122 81 117 Q70 123 60 117 Q50 123 39 117 Q29 122 18 116 Z" />
+      <path {...S} d="M42 18 H78 V27 H42 Z" />
+      <path {...L} d="M54 27 L42 116 M66 27 L78 116" />
+    </>
+  ),
+  zarapkar_saree_petticoat: (
+    <>
+      <path {...S} d="M42 12 H78 L96 130 H24 Z" />
+      <path {...S} d="M42 12 H78 V20 H42 Z" />
+      <path {...L} d="M52 20 L44 130 M68 20 L76 130 M60 20 V130 M46 20 L34 130 M74 20 L86 130" />
+      <path {...L} d="M60 16 Q56 26 52 30 M60 16 Q64 26 68 30" />
+    </>
+  ),
+  zarapkar_punjabi_kameez: (
+    <>
+      <path {...S} d="M48 10 Q60 22 72 10 L88 16 L104 42 L94 48 L84 34 L86 66 L94 132 H26 L34 66 L36 34 L26 48 L16 42 L32 16 Z" />
+      <path {...L} d="M48 10 Q60 22 72 10" />
+      <path {...L} d="M30 104 L34 132 M90 104 L86 132" />
+      <path {...D} d="M42 56 Q60 62 78 56" />
+    </>
+  ),
+  zarapkar_chudidar: (
+    <>
+      <path {...S} d="M30 14 H90 L86 60 L70 132 H62 L60 64 L58 132 H50 L34 60 Z" />
+      <path {...L} d="M30 22 H90" />
+      <path {...L} d="M38 82 Q44 84 48 82 M40 92 Q46 94 50 92 M42 102 Q47 104 52 102 M42 112 Q47 114 52 112" />
+      <path {...L} d="M72 82 Q76 84 82 82 M70 92 Q74 94 80 92 M68 102 Q73 104 78 102 M68 112 Q73 114 78 112" />
+      <path {...L} d="M58 22 Q56 30 52 34 M62 22 Q64 30 68 34" />
+    </>
+  ),
+  zarapkar_plain_salwar: (
+    <>
+      <path {...S} d="M28 10 H92 Q110 64 86 124 H70 L60 76 L50 124 H34 Q10 64 28 10 Z" />
+      <path {...S} d="M34 124 H50 V132 H34 Z M70 124 H86 V132 H70 Z" />
+      <path {...L} d="M28 19 H92" />
+      <path {...L} d="M38 112 L40 124 M44 110 L44 124 M76 110 L76 124 M82 112 L80 124" />
+      <path {...L} d="M36 28 Q28 66 40 110 M84 28 Q92 66 80 110" />
+      <path {...L} d="M58 19 Q56 27 52 31 M62 19 Q64 27 68 31" />
+    </>
+  ),
+  zarapkar_nehru_shirt: (
+    <>
+      <path {...S} d="M46 14 L52 12 Q60 16 68 12 L74 14 L92 20 L112 92 L102 96 L86 46 L88 128 H32 L34 46 L18 96 L8 92 L28 20 Z" />
+      <path {...S} d="M50 8 H70 V15 Q60 19 50 15 Z" />
+      <path {...L} d="M60 17 V58" />
+      <circle cx="60" cy="28" r="1.4" fill="currentColor" />
+      <circle cx="60" cy="40" r="1.4" fill="currentColor" />
+      <circle cx="60" cy="52" r="1.4" fill="currentColor" />
+      <path {...L} d="M40 36 H52 V46 H40 Z" />
+      <path {...L} d="M34 108 L36 128 M86 108 L84 128" />
+    </>
+  ),
+  zarapkar_kalidar_kurta: (
+    <>
+      <path {...S} d="M48 12 Q60 20 72 12 L90 18 L112 90 L102 94 L84 44 L86 70 L104 134 H16 L34 70 L36 44 L18 94 L8 90 L30 18 Z" />
+      <path {...L} d="M60 18 V46" />
+      <path {...L} d="M44 70 L36 134 M76 70 L84 134 M52 70 L50 134 M68 70 L70 134" />
+      <path {...L} d="M36 70 H84" strokeDasharray="2 3" />
+    </>
+  ),
+  zarapkar_half_open_shirt: (
+    <>
+      <path {...S} d="M44 14 L60 22 L76 14 L94 20 L112 96 L100 100 L86 48 L88 118 Q60 126 32 118 L34 48 L20 100 L8 96 L26 20 Z" />
+      <path {...S} d="M44 14 L60 22 L52 32 L42 20 Z M76 14 L60 22 L68 32 L78 20 Z" />
+      <path {...L} d="M60 22 V66" />
+      <path {...L} d="M34 30 Q60 36 86 30" />
+      <circle cx="60" cy="40" r="1.4" fill="currentColor" />
+      <circle cx="60" cy="54" r="1.4" fill="currentColor" />
+      <path {...L} d="M66 42 H78 V54 H66 Z" />
+      <path {...L} d="M104 96 L101 88 M16 96 L19 88" />
+    </>
+  ),
+  zarapkar_plain_blouse: (
+    <>
+      <path {...S} d="M46 20 L60 52 L74 20 L88 26 L102 52 L90 58 L84 50 L86 92 H34 L36 50 L30 58 L18 52 L32 26 Z" />
+      <path {...L} d="M46 92 L48 74 M74 92 L72 74" />
+      <path {...D} d="M36 50 Q42 52 44 56 M84 50 Q78 52 76 56" />
+    </>
+  ),
+  zarapkar_choli_blouse: (
+    <>
+      <path {...S} d="M44 20 Q48 60 60 74 Q72 60 76 20 L90 26 L102 50 L90 56 L84 48 L86 82 L64 86 L60 80 L56 86 L34 82 L36 48 L30 56 L18 50 L30 26 Z" />
+      <path {...S} d="M60 82 Q50 92 44 104 Q54 100 60 90 Q66 100 76 104 Q70 92 60 82 Z" />
+      <circle cx="60" cy="84" r="2.6" {...S} />
+    </>
+  ),
+  zarapkar_saree_blouse: (
+    <>
+      <path {...S} d="M46 20 Q60 46 74 20 L88 26 L102 52 L90 58 L84 50 L86 88 H34 L36 50 L30 58 L18 52 L32 26 Z" />
+      <path {...L} d="M50 88 L52 70 M70 88 L68 70 M36 66 L50 68 M84 66 L70 68" />
+      <path {...L} d="M60 40 V88" strokeDasharray="1.5 3" />
+    </>
+  ),
+};
+
+const FALLBACK = (
+  <path {...S} d="M44 18 Q60 30 76 18 L96 28 L88 48 L82 44 L84 120 H36 L38 44 L32 48 L24 28 Z" />
+);
+
+/** The sketch for a garment draft (a generic garment if none is drawn yet). */
+export function GarmentArt({ draftId, title }: { draftId: string; title: string }) {
+  return (
+    <svg viewBox="0 0 120 140" role="img" aria-label={title} className="garment-art">
+      {ART[draftId] ?? FALLBACK}
+    </svg>
+  );
+}
+
+export const DRAWN_GARMENTS: readonly string[] = Object.keys(ART);
+
+const SHORT: Record<string, string> = {
+  zarapkar_pleated_pants: "Pleated pants",
+  zarapkar_four_gore_skirt: "Four gore skirt",
+  zarapkar_plain_skirt: "Plain skirt",
+  zarapkar_umbrella_skirt: "Umbrella skirt",
+  zarapkar_flared_skirt: "Flared skirt",
+  zarapkar_saree_petticoat: "Saree petticoat",
+  zarapkar_punjabi_kameez: "Punjabi kameez",
+  zarapkar_chudidar: "Chudidar",
+  zarapkar_plain_salwar: "Plain salwar",
+  zarapkar_nehru_shirt: "Nehru shirt",
+  zarapkar_kalidar_kurta: "Kalidar kurta",
+  zarapkar_half_open_shirt: "Men's shirt",
+  zarapkar_plain_blouse: "Plain blouse",
+  zarapkar_choli_blouse: "Choli",
+  zarapkar_saree_blouse: "Saree blouse",
+};
+
+/** A short name for the gallery and buttons. */
+export function shortName(draftId: string, displayName: string): string {
+  return SHORT[draftId] ?? displayName.split(/ with | \(/)[0]!;
+}
