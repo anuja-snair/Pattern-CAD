@@ -1,0 +1,89 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_pyjama",
+  "draft_version": 1,
+  "draft_file": "pyjama.draft",
+  "garment_family": "pyjama",
+  "display_name": "Pyjama with drawstring casing",
+  "description": "Straight indoor or outdoor pyjama: two fronts and two backs joined at the sides, a casing at the waist for a drawstring (nadi), side pocket marks and turned-up hems.",
+  "source": "Zarapkar System of Cutting, Pyjama pp. 109-110",
+  "style_keywords": [
+    "pyjama",
+    "pajama",
+    "pyjamas",
+    "pajamas",
+    "night pyjama",
+    "nadi pyjama",
+    "drawstring pants",
+    "lounge pants"
+  ],
+  "measurements": [
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down to where the pyjama should end."
+    },
+    {
+      "code": "bottom",
+      "label": "Bottom",
+      "help": "Round the pyjama at the hem (a little less for a night pyjama)."
+    }
+  ],
+  "parameters": [],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p4",
+      "label": "Front waist at centre",
+      "out": "left"
+    },
+    {
+      "point": "p6",
+      "label": "Front rise",
+      "out": "left"
+    },
+    {
+      "point": "p5",
+      "label": "Front fork",
+      "out": "left"
+    },
+    {
+      "point": "p8",
+      "label": "Front inside hem",
+      "out": "left"
+    },
+    {
+      "point": "p0",
+      "label": "Side waist",
+      "out": "right"
+    },
+    {
+      "point": "p2",
+      "label": "Side hem",
+      "out": "right"
+    },
+    {
+      "point": "p12",
+      "label": "Back waist at centre",
+      "out": "up"
+    },
+    {
+      "point": "p13",
+      "label": "Back fork",
+      "out": "left"
+    },
+    {
+      "point": "p15",
+      "label": "Back inside hem",
+      "out": "left"
+    }
+  ]
+}

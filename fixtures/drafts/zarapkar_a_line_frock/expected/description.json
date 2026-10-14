@@ -1,0 +1,40 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_a_line_frock",
+  "draft_version": 1,
+  "garment": "frock",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), A-Line Frock p. 74",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "full_length"
+    }
+  ],
+  "parameters": [],
+  "pieces": [
+    "front",
+    "back"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p12o"
+  ]
+}

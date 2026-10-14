@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import pathlib
+import re
 import sys
 import uuid
 from collections.abc import Iterator
@@ -12,6 +13,15 @@ from fastapi.testclient import TestClient
 from pattern_api.app import create_app
 from pattern_api.settings import AuthMode, Settings
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
+
+_IDS = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{64}")
+
+
+def content_only(value: object) -> str:
+    """Text of an audit record with random ids and digests masked: they may contain
+    any digits, so "no measurement value in the trail" checks must ignore them (R-0014)."""
+    return _IDS.sub("<id>", str(value))
+
 
 TENANT = "0b6f2c56-1d7e-4c51-9a0d-5d1f0d1a3a01"
 ACTOR = "6a1b0f6c-2d55-4a7e-8d61-0f3c9d8e7b02"

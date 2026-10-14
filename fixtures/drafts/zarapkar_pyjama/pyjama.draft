@@ -1,0 +1,85 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: front and back drafted together
+# from the side line 0-1-2 (front 0-12 shared points, back 11-15).
+# Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the fork (centre).
+
+draft zarapkar_pyjama version 1
+garment pyjama
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Pyjama pp. 109-110"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input seat
+input full_length
+input bottom
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 109: keep 4 cm above 0-4 and 0-12 for the casing (nadi).
+let casing = 4cm
+# p. 110: keep 5 cm below 2-8 and 2-15 for inturns.
+let inturn = 5cm
+
+# ---------- Front ----------
+point p0 = origin
+point p1 = p0 down seat / 4 + 7.5cm
+point p2 = p0 down full_length + 1.5cm
+point p3 = p1 left seat / 4 + 6.5cm
+point p4 = p0 left dist(p1, p3)
+point p5 = p3 left seat / 12
+point p6 = p3 up seat / 6
+point p7 = bisector p6 p3 p5 dist(p5, p3) / 2 + 0.75cm
+# 8-2 = half bottom (or 5-1 less 2 cm: README item 2).
+point p8 = p2 left bottom / 2
+point p9 = p5 right 2cm
+# 10: where the inseam curve from 5 meets the line 9-8 (README item 3).
+point p10 = along p9 p8 dist(p9, p8) / 4
+
+# ---------- Back ----------
+point p11 = p0 left seat / 4 + 4cm
+point p12 = extend p9 p11 3cm
+point p13 = p5 left 4cm
+point p14 = along p11 p9 dist(p11, p9) / 2
+point p15 = p8 left 2.5cm
+
+# Pocket marks: 16-0 = 7.5 cm, 17-16 = 1/6 seat on the side line.
+piece front "Front - pyjama (prototype)" quantity 2 mirror pair
+  line p0 p4
+  line p4 p6
+  curve p6 p7 p5 end left
+  curve p5 p10 end along p9 p8
+  line p10 p8
+  line p8 p2
+  line p2 p0
+  allowance p0 p4 casing added
+  allowance p4 p8 seam_allowance included
+  allowance p8 p2 inturn added
+  allowance p2 p0 seam_allowance included
+  mark pocket_top p0 back 7.5cm
+  mark pocket_bottom p0 back 7.5cm + seat / 6
+  grain p2 p0 fixed
+end
+
+piece back "Back - pyjama (prototype)" quantity 2 mirror pair
+  line p0 p12
+  line p12 p11
+  curve p11 p14 p13 end left
+  line p13 p15
+  line p15 p2
+  line p2 p0
+  allowance p0 p12 casing added
+  allowance p12 p15 seam_allowance included
+  allowance p15 p2 inturn added
+  allowance p2 p0 seam_allowance included
+  mark pocket_top p0 back 7.5cm
+  mark pocket_bottom p0 back 7.5cm + seat / 6
+  grain p2 p0 fixed
+end
+
+measure front_rise front p4 p5
+measure back_rise back p12 p13
+measure front_inseam front p5 p8
+measure back_inseam back p13 p15
+measure side_seam front p2 p0

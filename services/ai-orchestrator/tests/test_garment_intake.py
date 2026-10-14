@@ -69,6 +69,9 @@ def test_catalogue_cross_checks_manifests_with_the_kernel_description(catalogue:
         "zarapkar_plain_blouse",
         "zarapkar_choli_blouse",
         "zarapkar_saree_blouse",
+        "zarapkar_high_neck_blouse",
+        "zarapkar_pyjama",
+        "zarapkar_a_line_frock",
     }
     pants = next(g for g in catalogue if g.draft_id == "zarapkar_pleated_pants")
     # Ranges come from the draft (via the kernel description), never the manifest.

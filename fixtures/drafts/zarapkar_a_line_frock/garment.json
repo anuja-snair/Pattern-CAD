@@ -1,0 +1,74 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_a_line_frock",
+  "draft_version": 1,
+  "draft_file": "a_line_frock.draft",
+  "garment_family": "frock",
+  "display_name": "A-line frock for girls",
+  "description": "Loose, sleeveless girls' frock cut in one piece from shoulder to hem without a waist seam: front and back on the fold, an opening at the centre back, no darts.",
+  "source": "Zarapkar System of Cutting, A-Line Frock p. 74",
+  "style_keywords": [
+    "frock",
+    "a-line frock",
+    "a line frock",
+    "girls frock",
+    "girl's frock",
+    "kids dress",
+    "sleeveless frock",
+    "shift dress"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the chest, under the arms."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the frock should end."
+    }
+  ],
+  "parameters": [],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p4",
+      "label": "Centre front neck",
+      "out": "down"
+    },
+    {
+      "point": "p3",
+      "label": "Neck at shoulder",
+      "out": "left"
+    },
+    {
+      "point": "p7",
+      "label": "Shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "p8",
+      "label": "Underarm",
+      "out": "left"
+    },
+    {
+      "point": "p11",
+      "label": "Side hem",
+      "out": "left"
+    },
+    {
+      "point": "p2",
+      "label": "Centre hem",
+      "out": "down"
+    },
+    {
+      "point": "p12",
+      "label": "Centre back neck",
+      "out": "down"
+    }
+  ]
+}

@@ -134,6 +134,31 @@ const ART: Record<string, ReactElement> = {
       <path {...L} d="M60 40 V88" strokeDasharray="1.5 3" />
     </>
   ),
+  zarapkar_high_neck_blouse: (
+    <>
+      <path {...S} d="M48 12 L54 10 L60 34 L66 10 L72 12 L74 22 L88 26 L102 52 L90 58 L84 50 L86 88 H34 L36 50 L30 58 L18 52 L32 26 L46 22 Z" />
+      <path {...L} d="M46 22 L54 10 M74 22 L66 10" />
+      <path {...L} d="M50 88 L52 70 M70 88 L68 70 M36 66 L50 68 M84 66 L70 68" />
+    </>
+  ),
+  zarapkar_pyjama: (
+    <>
+      <path {...S} d="M32 14 H88 L92 128 H64 L60 64 L56 128 H28 Z" />
+      <path {...S} d="M28 120 H56 V128 H28 Z M64 120 H92 V128 H64 Z" />
+      <path {...L} d="M32 24 H88" />
+      <path {...L} d="M40 24 L42 34 M50 24 L50 36 M70 24 L70 36 M80 24 L78 34" />
+      <path {...L} d="M58 24 Q56 32 52 36 M62 24 Q64 32 68 36" />
+      <path {...L} d="M32 38 Q36 46 34 54 M88 38 Q84 46 86 54" />
+    </>
+  ),
+  zarapkar_a_line_frock: (
+    <>
+      <path {...S} d="M44 12 Q60 30 76 12 L84 14 Q82 34 92 42 L108 128 Q60 136 12 128 L28 42 Q38 34 36 14 Z" />
+      <path {...L} d="M44 12 Q60 30 76 12" />
+      <path {...L} d="M14 120 Q60 128 106 120" strokeDasharray="2 3" />
+      <path {...L} d="M66 84 H80 V98 Q73 102 66 98 Z" />
+    </>
+  ),
 };
 
 const FALLBACK = (
@@ -167,6 +192,9 @@ const SHORT: Record<string, string> = {
   zarapkar_plain_blouse: "Plain blouse",
   zarapkar_choli_blouse: "Choli",
   zarapkar_saree_blouse: "Saree blouse",
+  zarapkar_high_neck_blouse: "High neck blouse",
+  zarapkar_pyjama: "Pyjama",
+  zarapkar_a_line_frock: "A-line frock",
 };
 
 /** A short name for the gallery and buttons. */

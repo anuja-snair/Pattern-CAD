@@ -13,6 +13,8 @@ from fastapi.testclient import TestClient
 from pattern_api.app import create_app
 from pattern_api.settings import AuthMode, Settings
 
+from .conftest import content_only
+
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 DRAFTS = ROOT / "fixtures" / "drafts"
 TENANT_A, TENANT_B = uuid.uuid4(), uuid.uuid4()
@@ -72,6 +74,9 @@ def test_catalogue_lists_installed_drafts_with_kernel_ranges(client: TestClient)
         "zarapkar_plain_blouse",
         "zarapkar_choli_blouse",
         "zarapkar_saree_blouse",
+        "zarapkar_high_neck_blouse",
+        "zarapkar_pyjama",
+        "zarapkar_a_line_frock",
     }
     skirt = drafts["zarapkar_four_gore_skirt"]
     assert skirt["status"] == "internal_prototype" and skirt["rights_status"] == "pending"
@@ -116,9 +121,9 @@ def test_prompt_to_confirmed_inputs_to_drafted_pattern(client: TestClient) -> No
     assert r.status_code == 200, r.text
     drafted = [e for e in r.json()["items"] if e["action"] == "pattern.drafted"]
     assert drafted and drafted[-1]["summary"]["package_sha256"] == out["package"]["sha256"]
-    assert "600" not in str(drafted[-1]["summary"]) and "waist" not in str(drafted[-1]["summary"])
+    assert "600" not in content_only(drafted[-1]["summary"]) and "waist" not in str(drafted[-1]["summary"])
     intake = [e for e in r.json()["items"] if e["action"] == "ai.garment_intake"]
-    assert intake and "60 cm" not in str(intake[-1]["summary"])
+    assert intake and "60 cm" not in content_only(intake[-1]["summary"])
 
 
 def test_intake_asks_for_what_is_missing(client: TestClient) -> None:
@@ -215,4 +220,4 @@ def test_pattern_edit_chat_is_project_scoped_and_audited(client: TestClient, dat
         row = c.execute(
             "SELECT summary FROM pattern.audit_events WHERE action = 'ai.pattern_edit' AND aggregate_id = %s", (pid,)
         ).fetchone()
-    assert row is not None and "waist" not in str(row[0]) and "70" not in str(row[0])
+    assert row is not None and "waist" not in str(row[0]) and "70" not in content_only(row[0])
