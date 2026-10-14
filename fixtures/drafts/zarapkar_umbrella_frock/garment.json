@@ -1,0 +1,103 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_umbrella_frock",
+  "draft_version": 1,
+  "draft_file": "umbrella_frock.draft",
+  "garment_family": "frock",
+  "display_name": "Umbrella (circular) frock",
+  "description": "Girl's frock with a plain round-neck bodice buttoned at the back and a full-circle umbrella skirt.",
+  "source": "Zarapkar System of Cutting, Umbrella Frock p. 77; Umbrella Skirt pp. 40-41",
+  "style_keywords": [
+    "umbrella frock",
+    "circular frock",
+    "circle frock",
+    "full circle frock",
+    "umbrella dress",
+    "circle dress",
+    "circular dress"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "bodice_length",
+      "label": "Bodice length",
+      "help": "From the highest shoulder point at the neck down to the waist seam of the frock."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to the hem."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    }
+  ],
+  "parameters": [],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p3",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p4",
+      "label": "Back shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p7",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p8",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "p10",
+      "label": "Back waist at side",
+      "out": "left"
+    },
+    {
+      "point": "f18",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "f22",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "f12",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "f24",
+      "label": "Front waist at side",
+      "out": "left"
+    },
+    {
+      "point": "k1",
+      "label": "Skirt waist",
+      "out": "left"
+    },
+    {
+      "point": "k3",
+      "label": "Skirt hem",
+      "out": "right"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"chest": 600, "bodice_length": 250, "full_length": 660, "shoulder_with_sleeve": 200},
+  "params_mm": {}
+}

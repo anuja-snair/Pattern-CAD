@@ -1,0 +1,96 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_frock_petticoat",
+  "draft_version": 1,
+  "draft_file": "frock_petticoat.draft",
+  "garment_family": "frock",
+  "display_name": "Frock petticoat (slip)",
+  "description": "Child's sleeveless slip worn alone or under a frock, cut in one from top to bottom with a deep scye, waist darts and a back opening.",
+  "source": "Zarapkar System of Cutting, Frock Petticoat pp. 82-83",
+  "style_keywords": [
+    "frock petticoat",
+    "slip",
+    "girls slip",
+    "child slip",
+    "under frock",
+    "underdress",
+    "under dress",
+    "frock lining",
+    "inner frock"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the highest shoulder point at the neck down to the natural waist."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck (or the waist, for lower garments) down to where the garment should end."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "back_neck_depth",
+      "label": "Back neck depth",
+      "help": "Depth of the back neck below the shoulder line (4 to 5 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p5",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p16",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p4",
+      "label": "Shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p9",
+      "label": "Shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p11",
+      "label": "Underarm",
+      "out": "left"
+    },
+    {
+      "point": "p12",
+      "label": "Waist at side",
+      "out": "left"
+    },
+    {
+      "point": "p14",
+      "label": "Side hem",
+      "out": "left"
+    },
+    {
+      "point": "p3",
+      "label": "Centre hem",
+      "out": "down"
+    }
+  ]
+}

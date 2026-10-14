@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"chest": 560, "waist_length": 240, "full_length": 520, "shoulder": 115},
+  "params_mm": {"back_neck_depth": 45}
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_umbrella_frock",
+  "draft_version": 1,
+  "garment": "frock",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Umbrella Frock p. 77 (measures p. 75); Umbrella Skirt pp. 40-41",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "bodice_length"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    }
+  ],
+  "parameters": [],
+  "pieces": [
+    "back",
+    "front",
+    "skirt"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p11t",
+    "p11a",
+    "p11b",
+    "p3s",
+    "p2s",
+    "f15",
+    "f14",
+    "f16",
+    "f12",
+    "f17",
+    "f18",
+    "f19",
+    "f20",
+    "f21",
+    "f22",
+    "f23",
+    "f13",
+    "f24",
+    "f25",
+    "f25t",
+    "f25a",
+    "f25b",
+    "k0",
+    "k1",
+    "k3",
+    "kq",
+    "k2",
+    "k4",
+    "ki2",
+    "ki1",
+    "ki3",
+    "ko2",
+    "ko1",
+    "ko3"
+  ]
+}

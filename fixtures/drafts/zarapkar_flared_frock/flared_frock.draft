@@ -1,0 +1,121 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p0 = point 0; k* = skirt).
+# Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_flared_frock version 1
+garment frock
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Flared Frock p. 78; Flared Skirt p. 41"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input bodice_length
+input full_length
+input shoulder_with_sleeve
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 78: 14-12 and 15-13 = 2 cm each, for the button stand.
+let button_stand = 2cm
+let hem_inturn = 2cm
+let dart_length = 7cm
+
+# ---------- Kimono bodice: back on the fold 2-1-0, front from the same draft ----------
+point p0 = origin
+point p1 = p0 down chest / 8 + 7.5cm
+point p2 = p0 down bodice_length + 1cm
+point p3 = p0 left chest / 12
+point p4 = p0 down 1.5cm
+point p5 = p0 left chest / 4 + 4cm
+point p6 = xy p5 p1
+point p7 = xy p5 p2
+point p8 = p5 down 2cm
+point p9v = p0 left shoulder_with_sleeve + 1cm
+point p9w = p9v down 10cm
+point p9 = intersect p3 p8 p9v p9w
+point p10 = p7 right 1.5cm
+point p11 = p2 left chest / 12 + 1.5cm
+point p11t = p11 up dart_length
+point p11a = p11 left 0.75cm
+point p11b = p11 right 0.75cm
+point p12 = p0 down chest / 12
+point p13 = p2 down 1.5cm
+point p14 = p12 right button_stand
+point p15 = p13 right button_stand
+point q11 = xy p11 p13
+point q11t = q11 up dart_length
+point q11a = q11 left 0.75cm
+point q11b = q11 right 0.75cm
+
+piece back "Back - flared frock, kimono bodice (prototype)" quantity 1 mirror on_fold
+  curve p4 p3 start left end up
+  line p3 p9
+  line p9 p6
+  line p6 p10
+  line p10 p2
+  line p2 p4
+  allowance p4 p2 seam_allowance included
+  allowance p2 p4 0mm included
+  dart waist_dart p11 p11t width 1.5cm
+  internal waist_dart_a p11a p11t
+  internal waist_dart_b p11b p11t
+  grain p2 p4 fixed
+end
+
+piece front "Front - flared frock, kimono bodice opening at the front (prototype)" quantity 2 mirror pair
+  line p14 p12
+  curve p12 p3 start left end up
+  line p3 p9
+  line p9 p6
+  line p6 p10
+  curve p10 p13 end right
+  line p13 p15
+  line p15 p14
+  allowance p14 p15 seam_allowance included
+  allowance p15 p14 0mm included
+  dart waist_dart q11 q11t width 1.5cm
+  internal waist_dart_a q11a q11t
+  internal waist_dart_b q11b q11t
+  internal centre_front p12 p13
+  grain p13 p12 fixed
+end
+
+# ---------- Flared skirt (p. 41), quarter circle, cut two ----------
+# The skirt's waist sewing line is made equal to the bodice's waist seam
+# (p. 78 gives 1-0 = 1/3 waist + 1/4 in; see README).
+let bodice_round = 2 * (dist(p2, p10) - seam_allowance - 1.5cm) + 2 * (dist(p13, p10) - seam_allowance - 1.5cm)
+let r = (bodice_round + 4 * seam_allowance) / 3.14159265 - seam_allowance
+point k0 = origin
+point k1 = k0 right r
+point k3 = k1 right full_length - bodice_length + 1cm
+point k6 = k0 up r
+point k5 = k6 up dist(k1, k3)
+point k2 = bisector k1 k0 k6 r
+point k4 = extend k0 k2 dist(k1, k3)
+point ki1 = bisector k1 k0 k2 r
+point ki3 = bisector k2 k0 k6 r
+point ko1 = bisector k1 k0 k2 dist(k0, k3)
+point ko3 = bisector k2 k0 k6 dist(k0, k3)
+
+piece skirt "Flared skirt - quarter circle (prototype)" quantity 2 mirror none
+  line k1 k3
+  curve k3 ko1 k4 ko3 k5 start up end left
+  line k5 k6
+  curve k6 ki3 k2 ki1 k1 start right end down
+  allowance k1 k3 seam_allowance included
+  allowance k3 k5 hem_inturn added
+  allowance k5 k6 seam_allowance included
+  allowance k6 k1 seam_allowance included
+  grain k1 k3 fixed
+end
+
+measure back_neck back p4 p3
+measure front_neck front p12 p3
+measure shoulder_and_sleeve back p3 p9
+measure underarm back p9 p6
+measure side_seam back p6 p10
+measure back_waist back p10 p2
+measure front_waist front p10 p13
+measure skirt_waist skirt k6 k1

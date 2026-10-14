@@ -1,0 +1,752 @@
+{
+  "schema_version": "pattern-draft-report/0.1",
+  "engine_version": "pattern_draft/0.1.0",
+  "draft": "zarapkar_frilled_frock",
+  "draft_version": 1,
+  "garment": "frock",
+  "status": "internal_prototype",
+  "notice": "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Frilled Frock p. 79; bodice from the Umbrella Frock p. 77",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "points": [
+    {
+      "name": "p0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p1",
+      "x_mm": 0.0,
+      "y_mm": -135.0
+    },
+    {
+      "name": "p2",
+      "x_mm": 0.0,
+      "y_mm": -230.0
+    },
+    {
+      "name": "p3",
+      "x_mm": 0.0,
+      "y_mm": -20.0
+    },
+    {
+      "name": "p4",
+      "x_mm": -46.666666666666664,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p5",
+      "x_mm": -130.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p7",
+      "x_mm": -130.0,
+      "y_mm": -15.0
+    },
+    {
+      "name": "p8",
+      "x_mm": -180.0,
+      "y_mm": -135.0
+    },
+    {
+      "name": "p9",
+      "x_mm": -180.0,
+      "y_mm": -230.0
+    },
+    {
+      "name": "p10",
+      "x_mm": -170.0,
+      "y_mm": -230.0
+    },
+    {
+      "name": "p11",
+      "x_mm": -61.666666666666664,
+      "y_mm": -230.0
+    },
+    {
+      "name": "p11t",
+      "x_mm": -61.666666666666664,
+      "y_mm": -160.0
+    },
+    {
+      "name": "p11a",
+      "x_mm": -66.66666666666666,
+      "y_mm": -230.0
+    },
+    {
+      "name": "p11b",
+      "x_mm": -56.666666666666664,
+      "y_mm": -230.0
+    },
+    {
+      "name": "p3s",
+      "x_mm": 15.0,
+      "y_mm": -20.0
+    },
+    {
+      "name": "p2s",
+      "x_mm": 15.0,
+      "y_mm": -230.0
+    },
+    {
+      "name": "f15",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "f14",
+      "x_mm": 0.0,
+      "y_mm": -135.0
+    },
+    {
+      "name": "f16",
+      "x_mm": 0.0,
+      "y_mm": -230.0
+    },
+    {
+      "name": "f12",
+      "x_mm": -180.0,
+      "y_mm": -135.0
+    },
+    {
+      "name": "f17",
+      "x_mm": -46.666666666666664,
+      "y_mm": 0.0
+    },
+    {
+      "name": "f18",
+      "x_mm": 0.0,
+      "y_mm": -56.666666666666664
+    },
+    {
+      "name": "f19",
+      "x_mm": 0.0,
+      "y_mm": -245.0
+    },
+    {
+      "name": "f20",
+      "x_mm": -130.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "f21",
+      "x_mm": -130.0,
+      "y_mm": -135.0
+    },
+    {
+      "name": "f22",
+      "x_mm": -130.0,
+      "y_mm": -20.0
+    },
+    {
+      "name": "f23",
+      "x_mm": -147.6776695296637,
+      "y_mm": -117.32233047033631
+    },
+    {
+      "name": "f13",
+      "x_mm": -180.0,
+      "y_mm": -230.0
+    },
+    {
+      "name": "f24",
+      "x_mm": -170.0,
+      "y_mm": -230.0
+    },
+    {
+      "name": "f25",
+      "x_mm": -70.0,
+      "y_mm": -245.0
+    },
+    {
+      "name": "f25t",
+      "x_mm": -70.0,
+      "y_mm": -175.0
+    },
+    {
+      "name": "f25a",
+      "x_mm": -75.0,
+      "y_mm": -245.0
+    },
+    {
+      "name": "f25b",
+      "x_mm": -65.0,
+      "y_mm": -245.0
+    },
+    {
+      "name": "k0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "k1",
+      "x_mm": 0.0,
+      "y_mm": -30.0
+    },
+    {
+      "name": "k2",
+      "x_mm": 0.0,
+      "y_mm": -340.0
+    },
+    {
+      "name": "k3",
+      "x_mm": -280.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "k5",
+      "x_mm": -330.0,
+      "y_mm": -340.0
+    },
+    {
+      "name": "k6",
+      "x_mm": -322.92072719597525,
+      "y_mm": -291.8609449326317
+    },
+    {
+      "name": "k7",
+      "x_mm": -140.0,
+      "y_mm": -340.0
+    }
+  ],
+  "pieces": [
+    {
+      "code": "back",
+      "name": "Back bodice - frilled frock (prototype)",
+      "perimeter_mm": 741.2261730370426,
+      "area_mm2": 32225.943875129822,
+      "cut_perimeter_mm": 825.0711072495974,
+      "cut_area_mm2": 38908.46867856609,
+      "edges": [
+        {
+          "from": "p3s",
+          "to": "p3",
+          "kind": "line",
+          "length_mm": 15.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3",
+          "to": "p3_s1",
+          "kind": "curve",
+          "length_mm": 15.522743996525794,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s1",
+          "to": "p3_s2",
+          "kind": "curve",
+          "length_mm": 8.626648504423809,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s2",
+          "to": "p3_s3",
+          "kind": "curve",
+          "length_mm": 8.785703121515786,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s3",
+          "to": "p3_s4",
+          "kind": "curve",
+          "length_mm": 8.822391594582758,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s4",
+          "to": "p3_s5",
+          "kind": "curve",
+          "length_mm": 4.467900984102073,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s5",
+          "to": "p3_s6",
+          "kind": "curve",
+          "length_mm": 4.577205136785333,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s6",
+          "to": "p3_s7",
+          "kind": "curve",
+          "length_mm": 2.352998822256599,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s7",
+          "to": "p3_s8",
+          "kind": "curve",
+          "length_mm": 2.4070507553665044,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s8",
+          "to": "p3_s9",
+          "kind": "curve",
+          "length_mm": 2.466026557467533,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s9",
+          "to": "p4",
+          "kind": "curve",
+          "length_mm": 1.1063556235988028,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p4",
+          "to": "p7",
+          "kind": "line",
+          "length_mm": 67.51246122876498,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7",
+          "to": "p7_s1",
+          "kind": "curve",
+          "length_mm": 29.686607047071746,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s1",
+          "to": "p7_s2",
+          "kind": "curve",
+          "length_mm": 41.7253176291617,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s2",
+          "to": "p7_s3",
+          "kind": "curve",
+          "length_mm": 20.019920018896823,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s3",
+          "to": "p7_s4",
+          "kind": "curve",
+          "length_mm": 9.637884819736025,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s4",
+          "to": "p7_s5",
+          "kind": "curve",
+          "length_mm": 9.45042996367371,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s5",
+          "to": "p7_s6",
+          "kind": "curve",
+          "length_mm": 4.690327485642076,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s6",
+          "to": "p7_s7",
+          "kind": "curve",
+          "length_mm": 4.6915613956314335,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s7",
+          "to": "p7_s8",
+          "kind": "curve",
+          "length_mm": 4.712780314011599,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s8",
+          "to": "p7_s9",
+          "kind": "curve",
+          "length_mm": 4.753372720762261,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s9",
+          "to": "p7_s10",
+          "kind": "curve",
+          "length_mm": 4.811894874544228,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s10",
+          "to": "p7_s11",
+          "kind": "curve",
+          "length_mm": 4.887566989129825,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s11",
+          "to": "p7_s12",
+          "kind": "curve",
+          "length_mm": 4.981941131099716,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s12",
+          "to": "p8",
+          "kind": "curve",
+          "length_mm": 4.048373104207162,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p8",
+          "to": "p10",
+          "kind": "line",
+          "length_mm": 75.42807763913699,
+          "allowance_mm": 20.0
+        },
+        {
+          "from": "p10",
+          "to": "p2",
+          "kind": "line",
+          "length_mm": 171.05263157894737,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p2",
+          "to": "p2s",
+          "kind": "line",
+          "length_mm": 15.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p2s",
+          "to": "p3s",
+          "kind": "line",
+          "length_mm": 190.0,
+          "allowance_mm": 0.0
+        }
+      ]
+    },
+    {
+      "code": "front",
+      "name": "Front bodice - frilled frock (prototype)",
+      "perimeter_mm": 710.1142628951193,
+      "area_mm2": 29292.284120395758,
+      "cut_perimeter_mm": 793.7770994793318,
+      "cut_area_mm2": 35859.39090179454,
+      "edges": [
+        {
+          "from": "f18",
+          "to": "f18_s1",
+          "kind": "curve",
+          "length_mm": 6.166719683883538,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f18_s1",
+          "to": "f18_s2",
+          "kind": "curve",
+          "length_mm": 6.060717008684397,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f18_s2",
+          "to": "f18_s3",
+          "kind": "curve",
+          "length_mm": 5.993538995281761,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f18_s3",
+          "to": "f18_s4",
+          "kind": "curve",
+          "length_mm": 5.9631419659991565,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f18_s4",
+          "to": "f18_s5",
+          "kind": "curve",
+          "length_mm": 5.96190670847081,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f18_s5",
+          "to": "f18_s6",
+          "kind": "curve",
+          "length_mm": 5.979055803085069,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f18_s6",
+          "to": "f18_s7",
+          "kind": "curve",
+          "length_mm": 12.028044826889017,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f18_s7",
+          "to": "f18_s8",
+          "kind": "curve",
+          "length_mm": 12.069623976645733,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f18_s8",
+          "to": "f18_s9",
+          "kind": "curve",
+          "length_mm": 11.984641030023068,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f18_s9",
+          "to": "f17",
+          "kind": "curve",
+          "length_mm": 10.856939139967874,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f17",
+          "to": "f22",
+          "kind": "line",
+          "length_mm": 66.30899991615131,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f22",
+          "to": "f22_s1",
+          "kind": "curve",
+          "length_mm": 17.695617339878808,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f22_s1",
+          "to": "f22_s2",
+          "kind": "curve",
+          "length_mm": 26.160282317771372,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f22_s2",
+          "to": "f22_s3",
+          "kind": "curve",
+          "length_mm": 26.16028231777141,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f22_s3",
+          "to": "f23",
+          "kind": "curve",
+          "length_mm": 26.03229855917746,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f23",
+          "to": "f23_s1",
+          "kind": "curve",
+          "length_mm": 3.4203144743595253,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f23_s1",
+          "to": "f23_s2",
+          "kind": "curve",
+          "length_mm": 3.353866470648244,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f23_s2",
+          "to": "f23_s3",
+          "kind": "curve",
+          "length_mm": 3.295793521992429,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f23_s3",
+          "to": "f23_s4",
+          "kind": "curve",
+          "length_mm": 3.2473834679496996,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f23_s4",
+          "to": "f23_s5",
+          "kind": "curve",
+          "length_mm": 6.385760812580027,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f23_s5",
+          "to": "f23_s6",
+          "kind": "curve",
+          "length_mm": 6.286109768228126,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f23_s6",
+          "to": "f23_s7",
+          "kind": "curve",
+          "length_mm": 6.212005338420816,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f23_s7",
+          "to": "f23_s8",
+          "kind": "curve",
+          "length_mm": 6.137056880807303,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f23_s8",
+          "to": "f23_s9",
+          "kind": "curve",
+          "length_mm": 6.049040748535321,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f23_s9",
+          "to": "f12",
+          "kind": "curve",
+          "length_mm": 4.9030533926494275,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f12",
+          "to": "f24",
+          "kind": "line",
+          "length_mm": 75.07561149788478,
+          "allowance_mm": 20.0
+        },
+        {
+          "from": "f24",
+          "to": "f19",
+          "kind": "curve",
+          "length_mm": 171.9931235980494,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "f19",
+          "to": "f18",
+          "kind": "line",
+          "length_mm": 168.33333333333334,
+          "allowance_mm": 0.0
+        }
+      ]
+    },
+    {
+      "code": "skirt",
+      "name": "Skirt - frilled frock, front and back, gathered (prototype)",
+      "perimeter_mm": 1178.021268826357,
+      "area_mm2": 88144.66563726858,
+      "cut_perimeter_mm": 1302.9040735129597,
+      "cut_area_mm2": 107139.32915754188,
+      "edges": [
+        {
+          "from": "k1",
+          "to": "k1_s1",
+          "kind": "curve",
+          "length_mm": 142.1349185448085,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k1_s1",
+          "to": "k3",
+          "kind": "curve",
+          "length_mm": 131.43933888510767,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k3",
+          "to": "k6",
+          "kind": "line",
+          "length_mm": 284.3651891137756,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "k6",
+          "to": "k7",
+          "kind": "curve",
+          "length_mm": 180.0818222826653,
+          "allowance_mm": 40.0
+        },
+        {
+          "from": "k7",
+          "to": "k2",
+          "kind": "line",
+          "length_mm": 140.0,
+          "allowance_mm": 40.0
+        },
+        {
+          "from": "k2",
+          "to": "k1",
+          "kind": "line",
+          "length_mm": 300.0,
+          "allowance_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "code": "back_neck",
+      "piece": "back",
+      "from": "p3",
+      "to": "p4",
+      "length_mm": 59.135025096625
+    },
+    {
+      "code": "front_neck",
+      "piece": "front",
+      "from": "f18",
+      "to": "f17",
+      "length_mm": 83.06432913893043
+    },
+    {
+      "code": "back_armhole",
+      "piece": "back",
+      "from": "p7",
+      "to": "p8",
+      "length_mm": 148.09797749356832
+    },
+    {
+      "code": "front_armhole",
+      "piece": "front",
+      "from": "f22",
+      "to": "f12",
+      "length_mm": 145.33886541077
+    },
+    {
+      "code": "back_waist",
+      "piece": "back",
+      "from": "p10",
+      "to": "p2",
+      "length_mm": 171.05263157894737
+    },
+    {
+      "code": "front_waist",
+      "piece": "front",
+      "from": "f24",
+      "to": "f19",
+      "length_mm": 171.9931235980494
+    },
+    {
+      "code": "skirt_waist",
+      "piece": "skirt",
+      "from": "k1",
+      "to": "k3",
+      "length_mm": 273.5742574299162
+    },
+    {
+      "code": "skirt_side",
+      "piece": "skirt",
+      "from": "k3",
+      "to": "k6",
+      "length_mm": 284.3651891137756
+    }
+  ],
+  "allowance_offset_max_error_mm": 0.009919008281004338,
+  "open_items": [],
+  "validation_level": "production_candidate",
+  "validation_findings": [
+    "M1.RESTRICTION.SYNTHETIC"
+  ]
+}

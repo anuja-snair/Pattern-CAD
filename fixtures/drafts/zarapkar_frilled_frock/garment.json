@@ -1,0 +1,105 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_frilled_frock",
+  "draft_version": 1,
+  "draft_file": "frilled_frock.draft",
+  "garment_family": "frock",
+  "display_name": "Frilled frock",
+  "description": "Girl's frock with a round-neck bodice buttoned at the back and a gathered skirt; frills at the yoke (in place of sleeves) and at the hem are added by the maker.",
+  "source": "Zarapkar System of Cutting, Frilled Frock p. 79; bodice from the Umbrella Frock p. 77",
+  "style_keywords": [
+    "frilled frock",
+    "frill frock",
+    "ruffle frock",
+    "ruffled frock",
+    "frock with frills",
+    "frilly frock",
+    "ruffle dress",
+    "frill dress"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "bodice_length",
+      "label": "Bodice length",
+      "help": "From the highest shoulder point at the neck down to the waist seam (about 2.5 cm above the natural waist)."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to the hem, including the frill."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "frill_width",
+      "label": "Bottom frill width",
+      "help": "Width of the frill joined at the bottom round; the skirt is cut shorter by this much."
+    },
+    {
+      "code": "hem_inturn",
+      "label": "Hem turning",
+      "help": "Hem turned inside at the bottom (3 to 5 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p3",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p7",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p8",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "f18",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "f22",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "f12",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "k1",
+      "label": "Skirt centre waist",
+      "out": "up"
+    },
+    {
+      "point": "k3",
+      "label": "Skirt side waist",
+      "out": "left"
+    },
+    {
+      "point": "k6",
+      "label": "Skirt side hem",
+      "out": "left"
+    }
+  ]
+}

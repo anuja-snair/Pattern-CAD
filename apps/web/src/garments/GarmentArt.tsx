@@ -218,6 +218,60 @@ const ART: Record<string, ReactElement> = {
       <path {...L} d="M44 40 L48 12 M76 40 L72 12" />
     </>
   ),
+  zarapkar_umbrella_frock: (
+    <>
+      <path {...S} d="M46 12 Q60 22 74 12 L84 16 L86 50 H34 L36 16 Z" />
+      <path {...S} d="M34 50 H86 L116 112 Q104 120 92 113 Q80 122 68 114 Q60 120 52 114 Q40 122 28 113 Q16 120 4 112 Z" />
+      <path {...L} d="M46 12 Q60 22 74 12 M48 50 L30 112 M72 50 L90 112 M60 50 V116" />
+    </>
+  ),
+  zarapkar_flared_frock: (
+    <>
+      <path {...S} d="M48 12 Q60 20 72 12 L104 22 L100 34 L86 32 L86 54 H34 L34 32 L20 34 L16 22 Z" />
+      <path {...S} d="M34 54 H86 L106 120 Q60 130 14 120 Z" />
+      <path {...L} d="M60 18 V54 M62 26 h1 M62 36 h1 M62 46 h1 M48 54 L36 122 M72 54 L84 122" />
+    </>
+  ),
+  zarapkar_frilled_frock: (
+    <>
+      <path {...S} d="M46 12 Q60 22 74 12 L84 16 L86 50 H34 L36 16 Z" />
+      <path {...L} d="M36 18 Q26 24 24 34 Q30 30 36 32 M84 18 Q94 24 96 34 Q90 30 84 32" />
+      <path {...S} d="M34 50 H86 L98 108 H22 Z" />
+      <path {...S} d="M22 108 H98 L104 124 Q92 128 80 124 Q70 129 60 124 Q50 129 40 124 Q28 128 16 124 Z" />
+      <path {...L} d="M44 50 L40 64 M52 50 L50 64 M60 50 V64 M68 50 L70 64 M76 50 L80 64" />
+    </>
+  ),
+  zarapkar_baby_frock: (
+    <>
+      <path {...S} d="M48 18 Q60 26 72 18 L82 22 L84 40 H36 L38 22 Z" />
+      <path {...S} d="M28 24 L38 22 L36 40 L26 38 Q22 30 28 24 Z M92 24 L82 22 L84 40 L94 38 Q98 30 92 24 Z" />
+      <path {...S} d="M36 40 H84 L102 118 Q60 126 18 118 Z" />
+      <path {...L} d="M54 26 V40 M60 27 V40 M66 26 V40 M44 40 L40 52 M52 40 L50 52 M68 40 L70 52 M76 40 L80 52" />
+    </>
+  ),
+  zarapkar_summer_frock: (
+    <>
+      <path {...S} d="M38 36 H82 L96 124 Q60 130 24 124 Z" />
+      <path {...L} d="M42 36 L44 10 M78 36 L76 10" />
+      <path {...L} d="M44 10 Q40 6 38 10 M76 10 Q80 6 82 10" />
+      <path {...L} d="M38 42 H82" strokeDasharray="2 3" />
+    </>
+  ),
+  zarapkar_frock_petticoat: (
+    <>
+      <path {...S} d="M44 10 H52 L54 30 H66 L68 10 H76 L80 36 Q78 50 82 60 L100 124 Q60 130 20 124 L38 60 Q42 50 40 36 Z" />
+      <path {...L} d="M38 60 H82" strokeDasharray="2 3" />
+      <path {...L} d="M50 62 L51 76 M70 62 L69 76" />
+    </>
+  ),
+  zarapkar_school_uniform: (
+    <>
+      <path {...S} d="M44 10 L52 10 Q60 36 68 10 L76 10 L82 34 Q78 44 84 54 H36 Q42 44 38 34 Z" />
+      <path {...S} d="M36 54 H84 L102 124 H18 Z" />
+      <path {...S} d="M34 52 H86 V60 H34 Z" />
+      <path {...L} d="M48 60 L40 124 M56 60 L54 124 M64 60 L66 124 M72 60 L80 124" />
+    </>
+  ),
 };
 
 const FALLBACK = (

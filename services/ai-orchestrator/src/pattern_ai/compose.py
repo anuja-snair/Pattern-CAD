@@ -246,6 +246,8 @@ def validate(comp: Composition, by_id: dict[str, GarmentDraft]) -> list[str]:
             errs.append(f"'{donor}' is not an installed draft")
         elif offers(by_id[donor], part) is None:
             errs.append(f"{by_id[donor].display_name} has no {part} to lend")
+        elif offers(by_id[comp.base], part) is None and any(part in pc for pc in by_id[comp.base].pieces):
+            errs.append(f"{by_id[comp.base].display_name} drafts its own {part}, which cannot be swapped")
     if len(comp.outfit) >= MAX_OUTFIT or len(set(comp.outfit)) != len(comp.outfit) or comp.base in comp.outfit:
         errs.append(f"an outfit has at most {MAX_OUTFIT} different garments")
     for g in comp.outfit:

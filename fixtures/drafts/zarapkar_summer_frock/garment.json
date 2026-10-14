@@ -1,0 +1,76 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_summer_frock",
+  "draft_version": 1,
+  "draft_file": "summer_frock.draft",
+  "garment_family": "frock",
+  "display_name": "Summer frock with suspenders",
+  "description": "Sleeveless, collarless girl's frock for summer, straight across the top with suspenders tied at the shoulder.",
+  "source": "Zarapkar System of Cutting, Summer Frock p. 82",
+  "style_keywords": [
+    "summer frock",
+    "sundress",
+    "sun dress",
+    "strap frock",
+    "suspender frock",
+    "sleeveless frock",
+    "halter frock",
+    "tie shoulder frock",
+    "pinafore frock"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the top edge of the frock at the underarm level down to the hem."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "top_rise",
+      "label": "Top rise at centre",
+      "help": "How far the top edge at the centre sits above the underarm line (2.5 to 3 cm)."
+    },
+    {
+      "code": "suspender_width",
+      "label": "Suspender width",
+      "help": "Finished width of the suspenders (not given in the book)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p3",
+      "label": "Centre top",
+      "out": "right"
+    },
+    {
+      "point": "p4",
+      "label": "Suspender point",
+      "out": "up"
+    },
+    {
+      "point": "p6",
+      "label": "Underarm",
+      "out": "left"
+    },
+    {
+      "point": "p8",
+      "label": "Side hem",
+      "out": "left"
+    },
+    {
+      "point": "p2",
+      "label": "Centre hem",
+      "out": "down"
+    }
+  ]
+}

@@ -77,6 +77,7 @@ def test_an_outfit_shares_body_measures_and_names_garment_specific_ones(by_id: d
         (Composition("zarapkar_saree_blouse", (("hood", "zarapkar_nehru_shirt"),)), "can be mixed"),
         (Composition("zarapkar_saree_blouse", (), ("zarapkar_saree_blouse",)), "outfit"),
         (Composition("zarapkar_saree_blouse"), "needs a part"),
+        (Composition("zarapkar_baby_frock", (("sleeve", "zarapkar_choli_blouse"),)), "drafts its own sleeve"),
     ],
 )
 def test_invalid_mixes_are_refused(by_id: dict[str, GarmentDraft], comp: Composition, problem: str) -> None:
@@ -107,6 +108,10 @@ def test_resolve_accepts_catalogue_ids_and_mix_keys(catalogue: list[GarmentDraft
         ("a-line frock", "zarapkar_a_line_frock"),
         ("nehru shirt with stand collar", "zarapkar_nehru_shirt"),
         ("half pants", "zarapkar_boys_shorts"),
+        # A garment with its own sleeve keeps it; nested keywords count once.
+        ("baby frock with yoke and puff sleeves", "zarapkar_baby_frock"),
+        ("girls frock with frills", "zarapkar_frilled_frock"),
+        ("school uniform with pleated skirt", "zarapkar_school_uniform"),
     ],
 )
 def test_descriptions_become_catalogue_or_mixed_garments(

@@ -1,0 +1,101 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_school_uniform",
+  "draft_version": 1,
+  "draft_file": "school_uniform.draft",
+  "garment_family": "frock",
+  "display_name": "School uniform (pinafore frock)",
+  "description": "Girl's school uniform: a sleeveless bodice with a broad neckline, deep scye and back opening, joined to a pleated skirt; worn over a blouse with a separate belt.",
+  "source": "Zarapkar System of Cutting, School Uniform p. 84; Pleated Skirt-1 pp. 37-38",
+  "style_keywords": [
+    "school uniform",
+    "uniform frock",
+    "school frock",
+    "pinafore",
+    "pinafore dress",
+    "tunic",
+    "school tunic",
+    "gym dress",
+    "school pinafore"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "bodice_length",
+      "label": "Bodice length",
+      "help": "From the highest shoulder point at the neck down to the waist seam."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to the hem."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "hem_inturn",
+      "label": "Hem turning",
+      "help": "Hem turned inside at the bottom (4 to 5 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p4",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p15",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p3",
+      "label": "Shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p7",
+      "label": "Shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p9",
+      "label": "Underarm",
+      "out": "left"
+    },
+    {
+      "point": "p11",
+      "label": "Waist at side",
+      "out": "left"
+    },
+    {
+      "point": "k1",
+      "label": "Skirt centre waist",
+      "out": "up"
+    },
+    {
+      "point": "k5",
+      "label": "Skirt side waist",
+      "out": "left"
+    },
+    {
+      "point": "k7",
+      "label": "Skirt side hem",
+      "out": "left"
+    }
+  ]
+}

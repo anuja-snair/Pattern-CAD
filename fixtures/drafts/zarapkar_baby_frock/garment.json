@@ -1,0 +1,116 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_baby_frock",
+  "draft_version": 1,
+  "draft_file": "baby_frock.draft",
+  "garment_family": "frock",
+  "display_name": "Baby frock with yoke",
+  "description": "Frock for babies up to three years: a short yoke (bodice) with the skirt gathered onto it and cut up to the underarm, a back opening and sleeves.",
+  "source": "Zarapkar System of Cutting, Baby Frock pp. 80-81; Plain sleeve p. 46",
+  "style_keywords": [
+    "baby frock",
+    "yoke frock",
+    "infant frock",
+    "toddler frock",
+    "baby dress",
+    "newborn frock",
+    "frock for baby",
+    "smocked frock",
+    "smocking frock"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "bodice_length",
+      "label": "Bodice length",
+      "help": "Depth of the yoke from the highest shoulder point down; the book takes ¼ chest less 2.5 cm."
+    },
+    {
+      "code": "full_length",
+      "label": "Frock length",
+      "help": "From the highest shoulder point at the neck down to the hem."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder point and down the arm to where the sleeve should end."
+    },
+    {
+      "code": "sleeve_round",
+      "label": "Sleeve round",
+      "help": "Round the arm where the sleeve ends."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "hem_inturn",
+      "label": "Hem turning",
+      "help": "Hem turned inside at the bottom (5 to 10 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p3",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p8",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p2",
+      "label": "Shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p6",
+      "label": "Shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p5",
+      "label": "Front yoke underarm",
+      "out": "left"
+    },
+    {
+      "point": "p9",
+      "label": "Back yoke underarm",
+      "out": "left"
+    },
+    {
+      "point": "k17",
+      "label": "Skirt underarm",
+      "out": "left"
+    },
+    {
+      "point": "k13",
+      "label": "Skirt hem gathers end",
+      "out": "down"
+    },
+    {
+      "point": "k16",
+      "label": "Skirt side hem",
+      "out": "left"
+    },
+    {
+      "point": "s0",
+      "label": "Sleeve crown",
+      "out": "up"
+    }
+  ]
+}

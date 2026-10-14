@@ -1,0 +1,120 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p* = bodice p. 84; k* = skirt
+# from Pleated Skirt-1 p. 38). Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_school_uniform version 1
+garment frock
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), School Uniform p. 84; skirt from Pleated Skirt-1 pp. 37-38"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input bodice_length
+input full_length
+input shoulder
+
+# p. 38: keep 4 to 5 cm below the hem for inside turning.
+param hem_inturn range 4cm..5cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 84: the skirt round is nearly 2.5 to 3 times the waist (midway taken).
+let skirt_fullness = 2.75
+
+# ---------- Bodice: four-layer fold, folds at 2-0 and 5-0 ----------
+point p0 = origin
+point p1 = p0 down chest / 8 + 7.5cm
+point p2 = p0 down bodice_length + 1.5cm
+point p3 = p0 left chest / 12 + 2.5cm
+point p4 = p0 down chest / 8 + 2.5cm
+point p5 = p0 left shoulder + 1cm
+point p6 = xy p5 p1
+point p7 = p5 down 1.5cm
+point p8 = bisector p7 p6 p1 3cm
+point p9 = p1 left chest / 4 + 4cm
+point p10 = xy p9 p2
+point p11 = p10 right 1.5cm
+point p12 = p2 down 1.5cm
+point p13 = p12 left chest / 12 + 1.5cm
+point p14 = p13 up chest / 8
+point p13a = p13 left 0.75cm
+point p13b = p13 right 0.75cm
+point p15 = p0 down chest / 8
+point p16 = bisector p7 p6 p1 2cm
+point q13 = xy p13 p2
+point q14 = q13 up chest / 8
+point q13a = q13 left 0.75cm
+point q13b = q13 right 0.75cm
+
+piece front "Front bodice - school uniform (prototype)" quantity 1 mirror on_fold
+  curve p4 p3 start left end up
+  line p3 p7
+  curve p7 p8 p9 end left
+  line p9 p11
+  curve p11 p12 end right
+  line p12 p4
+  allowance p4 p12 seam_allowance included
+  allowance p12 p4 0mm included
+  dart waist_dart p13 p14 width 1.5cm
+  internal waist_dart_a p13a p14
+  internal waist_dart_b p13b p14
+  grain p12 p4 fixed
+end
+
+piece back "Back bodice - school uniform, opening at the back (prototype)" quantity 1 mirror on_fold
+  curve p15 p3 start left end up
+  line p3 p7
+  curve p7 p16 p9 end left
+  line p9 p11
+  line p11 p2
+  line p2 p15
+  allowance p15 p2 seam_allowance included
+  allowance p2 p15 0mm included
+  dart waist_dart q13 q14 width 1.5cm
+  internal waist_dart_a q13a q14
+  internal waist_dart_b q13b q14
+  internal back_opening p15 p2
+  grain p2 p15 fixed
+end
+
+# ---------- Pleated skirt (p. 38), cut two on the fold ----------
+# The skirt's waist is the bodice's waist seam (sewing lengths, darts out).
+let bodice_waist = 2 * (dist(p12, p11) - seam_allowance - 1.5cm) + 2 * (dist(p2, p11) - seam_allowance - 1.5cm)
+let skirt_round = bodice_waist * skirt_fullness
+point k0 = origin
+point k1 = k0 down 3.25cm
+point k2 = k1 down full_length - bodice_length + 1cm
+point k3 = k0 left skirt_round / 4 + 1.5cm
+point k4 = k2 left dist(k3, k0)
+point k5 = k3 right 3.25cm
+point k7 = along k5 k4 dist(k2, k1)
+point k6 = midpoint k4 k2
+let pleat = (dist(k1, k5) - bodice_waist / 4 - 1.5cm) / 1.5
+
+piece skirt "Skirt - school uniform, pleated, front and back (prototype)" quantity 2 mirror on_fold
+  curve k1 k5 start left
+  line k5 k7
+  curve k7 k6 end right
+  line k6 k2
+  line k2 k1
+  allowance k1 k5 seam_allowance included
+  allowance k5 k7 seam_allowance included
+  allowance k7 k2 hem_inturn added
+  allowance k2 k1 0mm included
+  mark pleat_8 k1 forward pleat / 2
+  mark pleat_9 k1 forward pleat / 2 + bodice_waist / 8
+  mark pleat_10 k1 forward pleat * 1.5 + bodice_waist / 8
+  grain k2 k1 fixed
+end
+
+measure front_neck front p4 p3
+measure back_neck back p15 p3
+measure shoulder front p3 p7
+measure front_armhole front p7 p9
+measure back_armhole back p7 p9
+measure side_seam front p9 p11
+measure front_waist front p11 p12
+measure back_waist back p11 p2
+measure skirt_waist skirt k1 k5

@@ -220,6 +220,7 @@ class GarmentDraft:
             "name": self.display_name,
             "description": self.description,
             "style_keywords": list(self.style_keywords),
+            "pieces": list(self.pieces),
             "measurements": [{"code": m.code, "label": m.label} for m in self.measurements],
             "parameters": [{"code": p.code, "label": p.label} for p in self.parameters],
             "parts": [o.public() for o in self.parts],
@@ -454,7 +455,9 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
                 continue
             h = _hits(d["style_keywords"], rest)
             if h:
-                scored.append((sum(len(k.split()) for k in h), d, h))
+                # A keyword inside a longer one that also matched ("frock" in "girls frock") counts once.
+                own = [k for k in h if not any(k != o and re.search(r"\b" + re.escape(k) + r"\b", o) for o in h)]
+                scored.append((sum(len(k.split()) for k in own), d, h))
         if not scored:
             break
         scored.sort(key=lambda x: (-x[0], rank(x[1]["garment_family"])))
@@ -470,7 +473,9 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
         return nothing
     chosen.sort(key=lambda x: rank(x[0]["garment_family"]))
     base, base_hits = chosen[0]
-    outfit = [d["draft_id"] for d, _ in chosen[1:3]]
+    # A garment that already has a skirt (a frock) is not paired with another skirt.
+    has_skirt = any("skirt" in pc for pc in base.get("pieces", []))
+    outfit = [d["draft_id"] for d, _ in chosen[1:3] if not (has_skirt and d["garment_family"] == "skirt")]
 
     # 3. Parts: swap in when the base lacks the part or has a different kind.
     def base_style(part: str) -> str | None:
@@ -482,12 +487,16 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
         )
 
     swaps: list[dict[str, str]] = []
+    # A garment that drafts its own sleeve without offering it as a part keeps it.
+    own_sleeve = base_style("sleeve") is None and any("sleeve" in pc for pc in base.get("pieces", []))
     for part, style, _ in part_hits:
+        if part == "sleeve" and own_sleeve:
+            continue
         if base_style(part) != style:
             donor = donor_of(part, style)
             if donor is not None:
                 swaps.append({"part": part, "from": donor})
-    if generic_sleeve and base_style("sleeve") is None:
+    if generic_sleeve and base_style("sleeve") is None and not own_sleeve:
         donor = donor_of("sleeve", _DEFAULT_SLEEVE)
         if donor is not None:
             swaps.append({"part": "sleeve", "from": donor})

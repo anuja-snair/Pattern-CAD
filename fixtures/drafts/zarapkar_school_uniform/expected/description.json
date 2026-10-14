@@ -1,0 +1,72 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_school_uniform",
+  "draft_version": 1,
+  "garment": "frock",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), School Uniform p. 84; skirt from Pleated Skirt-1 pp. 37-38",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "bodice_length"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "hem_inturn",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back",
+    "skirt"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p13a",
+    "p13b",
+    "p15",
+    "p16",
+    "q13",
+    "q14",
+    "q13a",
+    "q13b",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "k5",
+    "k7",
+    "k6"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_frilled_frock",
+  "draft_version": 1,
+  "garment": "frock",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Frilled Frock p. 79; bodice from the Umbrella Frock p. 77",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "bodice_length"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "frill_width",
+      "range_mm": [
+        0.0,
+        100.0
+      ]
+    },
+    {
+      "code": "hem_inturn",
+      "range_mm": [
+        30.0,
+        50.0
+      ]
+    }
+  ],
+  "pieces": [
+    "back",
+    "front",
+    "skirt"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p11t",
+    "p11a",
+    "p11b",
+    "p3s",
+    "p2s",
+    "f15",
+    "f14",
+    "f16",
+    "f12",
+    "f17",
+    "f18",
+    "f19",
+    "f20",
+    "f21",
+    "f22",
+    "f23",
+    "f13",
+    "f24",
+    "f25",
+    "f25t",
+    "f25a",
+    "f25b",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "k5",
+    "k6",
+    "k7"
+  ]
+}

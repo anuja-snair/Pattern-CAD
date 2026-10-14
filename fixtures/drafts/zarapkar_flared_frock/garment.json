@@ -1,0 +1,89 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_flared_frock",
+  "draft_version": 1,
+  "draft_file": "flared_frock.draft",
+  "garment_family": "frock",
+  "display_name": "Flared frock (kimono bodice)",
+  "description": "Girl's frock with a kimono (magyar) bodice whose sleeves are cut in one with it, buttoned at the front, and a flared half-circle skirt.",
+  "source": "Zarapkar System of Cutting, Flared Frock p. 78; Flared Skirt p. 41",
+  "style_keywords": [
+    "flared frock",
+    "kimono frock",
+    "magyar frock",
+    "kimono sleeve frock",
+    "front open frock",
+    "front opening frock",
+    "flare frock",
+    "flared dress"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "bodice_length",
+      "label": "Bodice length",
+      "help": "From the highest shoulder point at the neck down to the waist seam of the frock."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to the hem."
+    },
+    {
+      "code": "shoulder_with_sleeve",
+      "label": "Shoulder with sleeve",
+      "help": "From the centre of the back neck over the shoulder to where the cut-on sleeve should end."
+    }
+  ],
+  "parameters": [],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p4",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p12",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p3",
+      "label": "Shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p9",
+      "label": "Sleeve end",
+      "out": "left"
+    },
+    {
+      "point": "p6",
+      "label": "Underarm",
+      "out": "left"
+    },
+    {
+      "point": "p10",
+      "label": "Waist at side",
+      "out": "left"
+    },
+    {
+      "point": "k1",
+      "label": "Skirt waist",
+      "out": "left"
+    },
+    {
+      "point": "k3",
+      "label": "Skirt hem",
+      "out": "right"
+    }
+  ]
+}
