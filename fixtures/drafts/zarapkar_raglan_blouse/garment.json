@@ -1,0 +1,96 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_raglan_blouse",
+  "draft_version": 1,
+  "draft_file": "raglan_blouse.draft",
+  "garment_family": "blouse",
+  "display_name": "Raglan blouse",
+  "description": "Blouse whose sleeves run up to the neckline in a long raglan seam (good for broad shoulders), on the plain-blouse bodice with a V neck and darts.",
+  "source": "Zarapkar System of Cutting, Raglan Blouse pp. 91-92 (bodice: Plain Blouse p. 86)",
+  "style_keywords": [
+    "raglan blouse",
+    "raglan sleeve blouse",
+    "blouse with raglan sleeves",
+    "blouse with raglan sleeve",
+    "raglan top"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck (or the waist, for lower garments) down to where the garment should end."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder point and down the arm to where the sleeve should end."
+    },
+    {
+      "code": "sleeve_round",
+      "label": "Sleeve round",
+      "help": "Round the arm where the sleeve ends."
+    }
+  ],
+  "parameters": [],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p4",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p17",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p8r",
+      "label": "Front raglan at neck",
+      "out": "up"
+    },
+    {
+      "point": "p18r",
+      "label": "Back raglan at neck",
+      "out": "up"
+    },
+    {
+      "point": "p9",
+      "label": "Underarm",
+      "out": "left"
+    },
+    {
+      "point": "p12",
+      "label": "Front waist at side",
+      "out": "left"
+    },
+    {
+      "point": "s3",
+      "label": "Sleeve neck point",
+      "out": "up"
+    },
+    {
+      "point": "s7",
+      "label": "Sleeve underarm",
+      "out": "down"
+    },
+    {
+      "point": "s15",
+      "label": "Sleeve hem",
+      "out": "left"
+    }
+  ]
+}

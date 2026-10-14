@@ -1,0 +1,92 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_skirt_blouse",
+  "draft_version": 1,
+  "draft_file": "skirt_blouse.draft",
+  "garment_family": "blouse",
+  "display_name": "Skirt blouse (kimono sleeves)",
+  "description": "Girl's blouse worn with a skirt: kimono (magyar) sleeves cut in one with the body, loose at the waist with fish darts, front button opening; a Peter pan or convertible collar may be added.",
+  "source": "Zarapkar System of Cutting, Skirt Blouse p. 85",
+  "style_keywords": [
+    "skirt blouse",
+    "kimono blouse",
+    "magyar blouse",
+    "kimono sleeve blouse",
+    "girls blouse",
+    "blouse for skirt",
+    "front open blouse",
+    "button down blouse"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the highest shoulder point at the neck down to the natural waist."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the blouse should end."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder to where the cut-on sleeve should end."
+    }
+  ],
+  "parameters": [],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p5",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p14",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p4",
+      "label": "Shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p11",
+      "label": "Sleeve end",
+      "out": "left"
+    },
+    {
+      "point": "p7",
+      "label": "Underarm",
+      "out": "left"
+    },
+    {
+      "point": "p12",
+      "label": "Waist at side",
+      "out": "left"
+    },
+    {
+      "point": "p9",
+      "label": "Side hem",
+      "out": "left"
+    },
+    {
+      "point": "p3",
+      "label": "Centre back hem",
+      "out": "down"
+    }
+  ],
+  "built_in": [
+    "sleeve"
+  ]
+}

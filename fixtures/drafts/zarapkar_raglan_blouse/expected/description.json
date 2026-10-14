@@ -1,0 +1,95 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_raglan_blouse",
+  "draft_version": 1,
+  "garment": "blouse",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Raglan Blouse pp. 91-92 (bodice: Plain Blouse p. 86)",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    },
+    {
+      "code": "sleeve_with_shoulder"
+    },
+    {
+      "code": "sleeve_round"
+    }
+  ],
+  "parameters": [],
+  "pieces": [
+    "front",
+    "back",
+    "sleeve"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "pb",
+    "p14t",
+    "p14a",
+    "p14b",
+    "p15t",
+    "p15a",
+    "p15b",
+    "p16t",
+    "p16a",
+    "k14",
+    "k14t",
+    "k14a",
+    "k14b",
+    "p8r",
+    "p18r",
+    "r9",
+    "r19",
+    "s0",
+    "s1",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s17",
+    "s8",
+    "s18",
+    "s12",
+    "s13",
+    "s14",
+    "s2",
+    "s10",
+    "s15",
+    "g7",
+    "g14",
+    "g18",
+    "g15",
+    "m7",
+    "m14",
+    "m18",
+    "m15"
+  ]
+}

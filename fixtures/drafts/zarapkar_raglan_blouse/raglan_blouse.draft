@@ -1,0 +1,163 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Bodice p0-p17 as the Plain Blouse (p. 86) with the raglan changes (p. 91):
+# r9/r19 are the book's raglan points 9 and 19, p8r/p18r its 8 and 18 (the
+# plain blouse's own 8, 9 keep their meaning). Raglan sleeve s* (fig. 4)
+# cut on the fold 2-5-0, unfolded: the back half is the mirror m*.
+# Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_raglan_blouse version 1
+garment blouse
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Raglan Blouse pp. 91-92 (bodice: Plain Blouse p. 86)"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input full_length
+input shoulder
+input sleeve_with_shoulder
+input sleeve_round
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 46: keep 3 cm inturns at the sleeve end 10-2.
+let sleeve_inturn = 3cm
+# p. 92: keep 2 cm inlays at 7-15.
+let inlay = 2cm
+# Darts stop short of the bust point (README item 7).
+let dart_short = 2.5cm
+
+# ---------- Body: front and back ----------
+point p0 = origin
+point p1 = p0 down chest / 8 + 6.5cm
+point p2 = p0 down full_length
+point p3 = p0 left chest / 12 + 1cm
+point p4 = p0 down chest / 8
+point p5 = p0 left shoulder + 1cm
+point p6 = xy p5 p1
+point p7 = p5 down 2cm
+point p8 = bisector p5 p6 p1 2.5cm
+point p9 = p1 left chest / 4 + 4cm
+point p10 = xy p9 p2
+point p11 = p10 right 2cm
+point p12 = p11 down 1.5cm
+point p13 = p2 down 2cm
+point p14 = p13 left chest / 12 + 1cm
+point p15 = along p9 p12 5cm
+point p16 = p1 down 5cm
+point p17 = p0 down 6.5cm
+# Bust point (README item 7): above 14, level with 16.
+point pb = xy p14 p16
+# Front darts: 3 cm at 14, 1.5 cm at 15, 1 cm at 16 (on the fold).
+point p14t = pb down dart_short
+point p14a = p14 left 1.5cm
+point p14b = p14 right 1.5cm
+point p15t = along p15 pb dist(p15, pb) - dart_short
+point p15a = along p15 p9 0.75cm
+point p15b = along p15 p12 0.75cm
+point p16t = pb right dart_short
+point p16a = p16 up 0.5cm
+# Back dart: 1.5 cm at 14 on line 11-2.
+point k14 = xy p14 p2
+point k14t = xy p14 p14t
+point k14a = k14 left 0.75cm
+point k14b = k14 right 0.75cm
+
+# ---------- Raglan changes to the bodice (p. 91, fig. 3) ----------
+# Join 7-0 (the underarm 9 of the plain blouse to the neck point 0): the
+# raglan line meets the front neck at 8 and the back neck at 18.
+point p8r = intersect p9 p0 p4 p3
+point p18r = intersect p9 p0 p17 p3
+point r9 = bisector p5 p6 p1 2cm
+point r19 = bisector p5 p6 p1 0.5cm
+
+piece front "Front - raglan blouse (prototype)" quantity 1 mirror on_fold
+  line p4 p8r
+  curve p8r r9 p9 end left
+  line p9 p12
+  curve p12 p13 end right
+  line p13 p4
+  allowance p4 p13 seam_allowance included
+  allowance p13 p4 0mm included
+  dart waist_dart p14 p14t width 3cm
+  internal waist_dart_a p14a p14t
+  internal waist_dart_b p14b p14t
+  dart side_dart p15 p15t width 1.5cm
+  internal side_dart_a p15a p15t
+  internal side_dart_b p15b p15t
+  mark side_dart_a p9 forward 4.25cm
+  mark side_dart_b p9 forward 5.75cm
+  grain p13 p4 fixed
+end
+
+piece back "Back - raglan blouse (prototype)" quantity 1 mirror on_fold
+  curve p17 p18r start left
+  curve p18r r19 p9 end left
+  line p9 p11
+  line p11 p2
+  line p2 p17
+  allowance p17 p2 seam_allowance included
+  allowance p2 p17 0mm included
+  dart waist_dart k14 k14t width 1.5cm
+  internal waist_dart_a k14a k14t
+  internal waist_dart_b k14b k14t
+  grain p2 p17 fixed
+end
+
+# ---------- Raglan sleeve (fig. 4): line 2-5-0 on a fold ----------
+point s0 = origin
+point s1 = s0 down chest / 8 + 6.5cm
+point s3 = s0 left chest / 12 + 1cm
+point s4 = s0 down chest / 8
+point s5 = s0 left shoulder + 1cm
+point s6 = xy s5 s1
+point s7 = s1 left chest / 4 + 4cm
+point s17 = s0 down 6.5cm
+point s8 = intersect s7 s0 s4 s3
+point s18 = intersect s7 s0 s17 s3
+# 12 = the bodice's raglan point 9; 13-12 = 2.5 cm (front); 14-13 = 1.5 cm (back).
+point s12 = bisector s5 s6 s1 2cm
+point s13 = bisector s5 s6 s1 4.5cm
+point s14 = bisector s5 s6 s1 3cm
+point s2 = s0 left sleeve_with_shoulder + 1.5cm
+point s10 = s2 down dist(s1, s0)
+point s15 = s2 down sleeve_round / 2 + 1.5cm
+# The back half, mirrored about the fold 2-0.
+point g7 = xy s7 s0
+point g14 = xy s14 s0
+point g18 = xy s18 s0
+point g15 = xy s15 s0
+point m7 = g7 up dist(s7, g7)
+point m14 = g14 up dist(s14, g14)
+point m18 = g18 up dist(s18, g18)
+point m15 = g15 up dist(s15, g15)
+
+piece sleeve "Raglan sleeve - cut on the fold, shown open (prototype)" quantity 2 mirror pair
+  line s3 s8
+  curve s8 s13 s7 end left
+  line s7 s15
+  line s15 m15
+  line m15 m7
+  curve m7 m14 m18 start right
+  line m18 s3
+  allowance s3 s7 seam_allowance included
+  allowance s7 s15 inlay added
+  allowance s15 m15 sleeve_inturn added
+  allowance m15 m7 inlay added
+  allowance m7 s3 seam_allowance included
+  dart shoulder_dart s3 s5 width 1cm
+  internal fold s2 s3
+  notch shoulder s3
+  grain s2 s0 fixed
+end
+
+measure front_neck front p4 p8r
+measure back_neck back p17 p18r
+measure front_raglan front p8r p9
+measure back_raglan back p18r p9
+measure sleeve_front_raglan sleeve s8 s7
+measure sleeve_back_raglan sleeve m7 m18
+measure front_side_seam front p9 p12
+measure back_side_seam back p9 p11
+measure sleeve_seam sleeve s7 s15

@@ -25,7 +25,7 @@ def all_mixes() -> list[Composition]:
         for (part, style), d in donors.items()
         if d != g.draft_id and (offers(g, part) is None or offers(g, part).style != style)  # type: ignore[union-attr]
         # A garment that drafts its own part without offering it (the baby frock's sleeve) keeps it.
-        and not (offers(g, part) is None and any(part in pc for pc in g.pieces))
+        and not (offers(g, part) is None and (part in g.built_in or any(part in pc for pc in g.pieces)))
     ]
     tops = [g for g in cat if g.garment_family in TOPS]
     # The knicker is skipped: the base garment's example seat with the knicker's 28 cm length

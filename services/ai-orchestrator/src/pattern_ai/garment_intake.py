@@ -183,6 +183,8 @@ class GarmentDraft:
     length_measurement: str | None = None
     # Parts this draft can lend to mixed garments (manifest data, SPIKE-013).
     parts: tuple[PartOffer, ...] = ()
+    # Parts drafted into the body that cannot be swapped or added (a kimono sleeve).
+    built_in: tuple[str, ...] = ()
     # The book example inputs (shown as examples, never used as a person's values).
     example: dict[str, dict[str, float]] = field(default_factory=dict)
     # Composite drafts only: the composed draft text, what it was mixed from, the
@@ -224,6 +226,7 @@ class GarmentDraft:
             "measurements": [{"code": m.code, "label": m.label} for m in self.measurements],
             "parameters": [{"code": p.code, "label": p.label} for p in self.parameters],
             "parts": [o.public() for o in self.parts],
+            "built_in": list(self.built_in),
         }
 
 
@@ -295,6 +298,9 @@ def load_catalogue(drafts_dir: pathlib.Path, describe: Describe) -> list[Garment
             )
         if len({o.part for o in offers}) != len(offers):
             raise CatalogueError(f"{where}: each part may be offered once")
+        built_in = tuple(m.get("built_in", []))
+        if any(b not in PARTS or b in {o.part for o in offers} for b in built_in):
+            raise CatalogueError(f"{where}: built_in parts must be parts ({PARTS}) that are not offered")
         example: dict[str, dict[str, float]] = {}
         if m.get("example_inputs"):
             ex = json.loads((manifest_path.parent / m["example_inputs"]).read_text(encoding="utf-8"))
@@ -322,6 +328,7 @@ def load_catalogue(drafts_dir: pathlib.Path, describe: Describe) -> list[Garment
                 points=tuple(labels),
                 length_measurement=length_code,
                 parts=tuple(offers),
+                built_in=built_in,
                 example=example,
             )
         )
@@ -449,9 +456,11 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
     chosen: list[tuple[dict[str, Any], list[str]]] = []
     while len(chosen) < 3:
         used = {d["garment_family"] for d, _ in chosen}
+        top_taken = any(f in _TOP_FAMILIES for f in used)
         scored = []
         for d in allowed:
-            if d["garment_family"] in used:
+            # An outfit has one top: a second top's words describe the first.
+            if d["garment_family"] in used or (top_taken and d["garment_family"] in _TOP_FAMILIES):
                 continue
             h = _hits(d["style_keywords"], rest)
             if h:
@@ -488,7 +497,9 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
 
     swaps: list[dict[str, str]] = []
     # A garment that drafts its own sleeve without offering it as a part keeps it.
-    own_sleeve = base_style("sleeve") is None and any("sleeve" in pc for pc in base.get("pieces", []))
+    own_sleeve = base_style("sleeve") is None and (
+        "sleeve" in base.get("built_in", []) or any("sleeve" in pc for pc in base.get("pieces", []))
+    )
     for part, style, _ in part_hits:
         if part == "sleeve" and own_sleeve:
             continue

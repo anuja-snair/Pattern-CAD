@@ -1,0 +1,198 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Katori blouse-2 (without the joint at the bust, pp. 94-95). Back and the
+# front draft f0-f23 as in Katori blouse-1 (p. 93); the katora and the two
+# halves of the lower part (peti) are joined into one centre front: each peti
+# half is placed (rigidly) so its sewing line lies on the katora's sewing
+# line, and the opening between them becomes the dart 2-1-3 (l*/r* points).
+# Ladies' plain sleeve s*/m* (p. 46, unfolded).
+# Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_katori_blouse_2 version 1
+garment blouse
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Katori Blouse-2 pp. 94-95 (front draft: Katori Blouse-1 p. 93; back: Saree Blouse pp. 88-89); Plain sleeve p. 46"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input waist
+input full_length
+input shoulder
+input sleeve_with_shoulder
+input sleeve_round
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 46: keep 3 cm inturns at the sleeve end 10-2.
+let sleeve_inturn = 3cm
+# p. 94: 3 cm dart at 23.
+let dart = 3cm
+# p. 94: 16-13 and 17-14 = 2.5 cm (3 to 4 cm for chest 92 cm and more: README item 3).
+let katora_drop = 2.5cm
+
+# ---------- Back (fold at 2-0) ----------
+point b0 = origin
+point b1 = b0 down chest / 8 + 5cm
+point b2 = b0 down full_length - 1.5cm
+point b3 = b0 left chest / 8
+point b4 = b0 down chest / 12
+point b5 = b0 left shoulder + 1cm
+point b6 = xy b5 b1
+point b7 = b5 down 1.5cm
+point b8 = b1 left chest / 4
+point b9 = xy b8 b2
+point b10 = b9 right 2cm
+point b11 = b2 left chest / 12 + 1.5cm
+point b1d = b1 down 4cm
+point b12 = xy b11 b1d
+point b11a = b11 left 1cm
+point b11b = b11 right 1cm
+
+piece back "Back - katori blouse 2 (prototype)" quantity 1 mirror on_fold
+  curve b4 b3 start left
+  line b3 b7
+  curve b7 b8 start down end left
+  line b8 b10
+  line b10 b2
+  line b2 b4
+  allowance b4 b2 seam_allowance included
+  allowance b2 b4 0mm included
+  dart waist_dart b11 b12 width 2cm
+  internal waist_dart_a b11a b12
+  internal waist_dart_b b11b b12
+  grain b2 b4 fixed
+end
+
+# ---------- Front (cut paper pattern), centre front 0-1-2 on the right ----------
+point f0 = origin
+point f1 = f0 down chest / 8 + 5cm
+point f2 = f0 down full_length - 2.5cm
+point f3 = f0 left chest / 8
+point f4 = f0 down chest / 8
+# 18 is midway 4 to 3 on the neck curve (an arc centred on 0: README item 2).
+point f18x = f0 left dist(f0, f3) * 0.7071
+point f18 = f18x down dist(f0, f4) * 0.7071
+point f5 = f0 left shoulder + 2cm
+point f6 = xy f5 f1
+point f7 = xy f5 f2
+point f8 = f5 down 1.5cm
+point f9 = bisector f5 f6 f1 2.5cm
+point f10 = f1 left chest / 4 + 5cm
+point f11 = xy f10 f2
+point f12 = f2 left waist / 4 + 2.5cm + dart
+point f13 = f0 down chest / 4 + 2.5cm
+point f14 = xy f6 f13
+point f15 = midpoint f13 f14
+point f16 = f13 up katora_drop
+point f17 = f14 up katora_drop
+point f19 = f14 right dist(f17, f15) + dist(f15, f16)
+point f20 = f2 down 2.5cm
+point f21 = f7 down 5cm
+point f22 = midpoint f14 f19
+point f22d = f22 down 1cm
+point f23 = intersect f22 f22d f21 f20
+point f23t = f22 down 1cm
+point f23a = along f23 f21 dart / 2
+point f23b = along f23 f20 dart / 2
+# The katora seam 18-17 bows out towards the armhole (README item 4).
+point f1817 = midpoint f18 f17
+point f1817c = normal f17 f18 f1817 1cm
+
+piece side "Side piece - katori blouse 2 (prototype)" quantity 2 mirror pair
+  line f3 f8
+  curve f8 f9 f10 end left
+  line f10 f12
+  line f12 f7
+  line f7 f17
+  curve f17 f1817c f18
+  curve f18 f3 end up
+  allowance f3 f3 seam_allowance included
+  grain f7 f17 fixed
+end
+
+# ---------- One-piece centre front (pp. 94-95, figs. 1-4) ----------
+# The 1 cm included at the katora bottom 1-3-1 and the peti top 2-3-2 is cut
+# away, so the two sewing lines are joined. ka = katora side sewing point,
+# v = apex of the katora's sewing line (dart point 1), kc = its centre front.
+point ka = normal f17 f15 f17 seam_allowance
+point kb = normal f17 f15 f15 seam_allowance
+point kb2 = normal f15 f16 f15 seam_allowance
+point kc = normal f15 f16 f16 seam_allowance
+point v = intersect ka kb kb2 kc
+# The peti's sewing line (1 cm below its top), cut at the dart line 22-23.
+point la = f14 down seam_allowance
+point lb = f22 down seam_allowance
+point lc = f19 down seam_allowance
+# Left half (14-22-23-21): each point is carried by its distance along and
+# below the sewing line from la, onto the line ka -> v.
+point q21 = xy f21 la
+point q23a = xy f23a la
+point a21 = along ka v dist(la, q21)
+point a23a = along ka v dist(la, q23a)
+point l21 = normal v ka a21 dist(f21, q21)
+point l23a = normal v ka a23a dist(f23a, q23a)
+# Right half (22-19-20-23), from lb onto the line v -> kc.
+point q23b = xy f23b lb
+point q20 = xy f20 lb
+point a23b = along v kc dist(lb, q23b)
+point a20 = along v kc dist(lb, q20)
+point r23b = normal kc v a23b dist(f23b, q23b)
+point r20 = normal kc v a20 dist(f20, q20)
+# Dart 2-1-3: from the waist opening up to the apex v.
+point dm = midpoint l23a r23b
+
+piece front "Centre front, one piece - katori blouse 2 (prototype)" quantity 2 mirror pair
+  curve f4 f18 start left
+  curve f18 f1817c ka
+  line ka l21
+  curve l21 l23a
+  line l23a r23b
+  curve r23b r20
+  line r20 kc
+  line kc f4
+  allowance f4 f4 seam_allowance included
+  dart bust_dart dm v width dist(l23a, r23b)
+  internal bust_dart_a l23a v
+  internal bust_dart_b r23b v
+  grain kc f4 fixed
+end
+
+point s0 = origin
+point s1 = s0 down chest / 8 + 6.5cm
+point s2 = s0 left sleeve_with_shoulder - shoulder + 1cm
+point s4 = s1 left chest / 8
+point s5 = s0 down 2.5cm
+point s6 = midpoint s4 s5
+point s7 = normal s5 s4 s6 2cm
+point s10 = s2 down sleeve_round / 2 + 1.5cm
+# Front half: the mirror image about the fold; front side 4-8-9-0.
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m5 = s0 up 2.5cm
+point m8 = m4 down 5cm
+point m9 = midpoint m8 m5
+point m10 = s2 up dist(s2, s10)
+
+piece sleeve "Sleeve - plain sleeve (prototype)" quantity 2 mirror pair
+  line s10 s4
+  curve s4 s7 s5
+  line s5 s0
+  curve s0 m9 m8 m4 start up end up
+  line m4 m10
+  line m10 s10
+  allowance s10 m10 seam_allowance included
+  allowance m10 s10 sleeve_inturn added
+  notch crown s0
+  grain s2 s0 fixed
+end
+
+measure front_side_seam front f18 l21
+measure side_piece_seam side f7 f18
+measure front_waist front l21 r20
+measure side_seam side f10 f12
+measure back_side_seam back b8 b10
+measure front_armhole side f8 f10
+measure back_armhole back b7 b8
+measure side_bottom side f12 f7
+measure sleeve_head sleeve s4 m4
