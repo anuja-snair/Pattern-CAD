@@ -4,7 +4,7 @@
   "rights_status": "pending",
   "example_inputs": "inputs_book_example.json",
   "draft_id": "zarapkar_flared_skirt",
-  "draft_version": 1,
+  "draft_version": 2,
   "draft_file": "flared_skirt.draft",
   "garment_family": "skirt",
   "display_name": "Flared (half circle) skirt with waistbelt",

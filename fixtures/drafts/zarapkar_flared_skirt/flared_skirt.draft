@@ -5,7 +5,7 @@
 # points, w* the waistbelt. Every interpretation is listed in README.md.
 # Units: x to the right, y up.
 
-draft zarapkar_flared_skirt version 1
+draft zarapkar_flared_skirt version 2
 garment skirt
 status internal_prototype
 source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Flared Skirt pp. 41-42 (proportions from the Umbrella Skirt p. 41); Waistbelt on single piece p. 34"
@@ -22,8 +22,12 @@ let seam_allowance = 1cm
 let hem_inturn = 2cm
 let belt_allowance = 1cm
 
-# 1-0 = one-fourth waist plus 2.5 cm.
-let r = waist / 4 + 2.5cm
+# Version 2 (Product Owner, 2026-10-14): the waist must sew to the person's waist.
+# The book's 1-0 = 1/4 waist + 2.5 cm gives a half circle that is too small for most
+# waists (README item 1), so r is set so that the two quarter circles' waist sewing
+# lines (1 cm inside the cut, between the 1 cm side seams) add up to the waist:
+# 2 x (pi/2 x (r + 1 cm) - 2 x 1 cm) = waist.
+let r = (waist + 4 * seam_allowance) / 3.14159265 - seam_allowance
 point p0 = origin
 point p1 = p0 right r
 point p3 = p1 right full_length - belt_width + 1cm
