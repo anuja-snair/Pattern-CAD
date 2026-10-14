@@ -195,6 +195,29 @@ const ART: Record<string, ReactElement> = {
       <path {...L} d="M40 20 V30 M80 20 V30" />
     </>
   ),
+  zarapkar_pleated_skirt_1: (
+    <>
+      <path {...S} d="M40 18 H80 L100 118 H20 Z" />
+      <path {...S} d="M40 18 H80 V27 H40 Z" />
+      <path {...L} d="M56 27 L50 118 M64 27 L70 118 M46 27 L34 118 M74 27 L86 118" />
+      <path {...L} d="M60 27 V40 M50 27 L49 40 M70 27 L71 40" />
+    </>
+  ),
+  zarapkar_pleated_skirt_2: (
+    <>
+      <path {...S} d="M40 18 H80 L106 118 H14 Z" />
+      <path {...S} d="M40 18 H80 V27 H40 Z" />
+      <path {...L} d="M44 27 L28 118 M50 27 L42 118 M56 27 L53 118 M64 27 L67 118 M70 27 L78 118 M76 27 L92 118" />
+    </>
+  ),
+  zarapkar_baby_skirt: (
+    <>
+      <path {...S} d="M36 40 H84 L96 108 H24 Z" />
+      <path {...S} d="M36 40 H84 V48 H36 Z" />
+      <path {...L} d="M42 48 L32 108 M50 48 L44 108 M58 48 L56 108 M66 48 L68 108 M74 48 L80 108 M80 48 L90 108" />
+      <path {...L} d="M44 40 L48 12 M76 40 L72 12" />
+    </>
+  ),
 };
 
 const FALLBACK = (

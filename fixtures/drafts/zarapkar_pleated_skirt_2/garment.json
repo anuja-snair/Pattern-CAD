@@ -1,0 +1,96 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_pleated_skirt_2",
+  "draft_version": 1,
+  "draft_file": "pleated_skirt_2.draft",
+  "garment_family": "skirt",
+  "display_name": "Pleated skirt (four box pleats)",
+  "description": "Fuller pleated skirt with four box or inverted pleats at the front and four at the back, a hem three times the waist, a left side opening and a straight waistbelt.",
+  "source": "Zarapkar System of Cutting, Pleated Skirt-2 pp. 38-39; Waistbelt p. 34",
+  "style_keywords": [
+    "four pleat skirt",
+    "4 pleat skirt",
+    "full pleated skirt",
+    "eight pleat skirt",
+    "8 pleat skirt",
+    "fuller pleated skirt",
+    "four pleats",
+    "4 pleats",
+    "eight pleats"
+  ],
+  "measurements": [
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the natural waist."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck (or the waist, for lower garments) down to where the garment should end."
+    },
+    {
+      "code": "bottom",
+      "label": "Bottom round",
+      "help": "Round the hem of the skirt (about three times the waist)."
+    },
+    {
+      "code": "belt_width",
+      "label": "Belt width",
+      "help": "Finished width of the waistbelt."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "hem_inturn",
+      "label": "Hem turning",
+      "help": "Hem turned inside at the bottom (4 to 5 cm)."
+    },
+    {
+      "code": "belt_extension",
+      "label": "Belt overlap",
+      "help": "Extra length on the waistbelt for the overlap at the opening."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p5",
+      "label": "Side waist",
+      "out": "left"
+    },
+    {
+      "point": "p7",
+      "label": "Side hem",
+      "out": "left"
+    },
+    {
+      "point": "p1",
+      "label": "Centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p2",
+      "label": "Centre hem",
+      "out": "down"
+    },
+    {
+      "point": "p6",
+      "label": "Hem curve",
+      "out": "down"
+    },
+    {
+      "point": "b2",
+      "label": "Belt overlap top",
+      "out": "left"
+    },
+    {
+      "point": "b0",
+      "label": "Belt end top",
+      "out": "right"
+    }
+  ]
+}

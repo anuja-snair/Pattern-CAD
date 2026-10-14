@@ -1,0 +1,193 @@
+{
+  "schema_version": "pattern-draft-report/0.1",
+  "engine_version": "pattern_draft/0.1.0",
+  "draft": "zarapkar_baby_skirt",
+  "draft_version": 1,
+  "garment": "skirt",
+  "status": "internal_prototype",
+  "notice": "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Baby Skirt p. 39; Waistbelt on single piece p. 34",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "points": [
+    {
+      "name": "p0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p1",
+      "x_mm": 0.0,
+      "y_mm": -277.0
+    },
+    {
+      "name": "p2",
+      "x_mm": -385.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p3",
+      "x_mm": -385.0,
+      "y_mm": -277.0
+    },
+    {
+      "name": "b0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "b1",
+      "x_mm": 0.0,
+      "y_mm": -33.0
+    },
+    {
+      "name": "b2",
+      "x_mm": -500.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "b3",
+      "x_mm": -500.0,
+      "y_mm": -33.0
+    },
+    {
+      "name": "b4",
+      "x_mm": -545.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "b5",
+      "x_mm": -545.0,
+      "y_mm": -33.0
+    }
+  ],
+  "pieces": [
+    {
+      "code": "skirt",
+      "name": "Skirt - baby skirt, front and back (prototype)",
+      "perimeter_mm": 1284.0,
+      "area_mm2": 100125.0,
+      "cut_perimeter_mm": 1404.0,
+      "cut_area_mm2": 122045.0,
+      "edges": [
+        {
+          "from": "p0",
+          "to": "p2",
+          "kind": "line",
+          "length_mm": 375.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p2",
+          "to": "p3",
+          "kind": "line",
+          "length_mm": 267.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3",
+          "to": "p1",
+          "kind": "line",
+          "length_mm": 375.0,
+          "allowance_mm": 40.0
+        },
+        {
+          "from": "p1",
+          "to": "p0",
+          "kind": "line",
+          "length_mm": 267.0,
+          "allowance_mm": 0.0
+        }
+      ]
+    },
+    {
+      "code": "waistbelt",
+      "name": "Waistbelt (prototype)",
+      "perimeter_mm": 1156.0,
+      "area_mm2": 17985.0,
+      "cut_perimeter_mm": 1236.0,
+      "cut_area_mm2": 29945.0,
+      "edges": [
+        {
+          "from": "b4",
+          "to": "b5",
+          "kind": "line",
+          "length_mm": 33.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "b5",
+          "to": "b3",
+          "kind": "line",
+          "length_mm": 45.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "b3",
+          "to": "b1",
+          "kind": "line",
+          "length_mm": 500.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "b1",
+          "to": "b0",
+          "kind": "line",
+          "length_mm": 33.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "b0",
+          "to": "b2",
+          "kind": "line",
+          "length_mm": 500.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "b2",
+          "to": "b4",
+          "kind": "line",
+          "length_mm": 45.0,
+          "allowance_mm": 10.0
+        }
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "code": "side_seam",
+      "piece": "skirt",
+      "from": "p2",
+      "to": "p3",
+      "length_mm": 267.0
+    },
+    {
+      "code": "centre_fold",
+      "piece": "skirt",
+      "from": "p1",
+      "to": "p0",
+      "length_mm": 267.0
+    },
+    {
+      "code": "hem",
+      "piece": "skirt",
+      "from": "p3",
+      "to": "p1",
+      "length_mm": 375.0
+    },
+    {
+      "code": "waist_edge",
+      "piece": "skirt",
+      "from": "p0",
+      "to": "p2",
+      "length_mm": 375.0
+    }
+  ],
+  "allowance_offset_max_error_mm": 0.0,
+  "open_items": [],
+  "validation_level": "production_candidate",
+  "validation_findings": [
+    "M1.RESTRICTION.SYNTHETIC"
+  ]
+}

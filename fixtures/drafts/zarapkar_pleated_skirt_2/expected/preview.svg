@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1291.0mm" height="637.5mm" viewBox="0 0 1290.983 637.500">
+<style>
+.outline{fill:#f4efe6;stroke:#1d1d1f;stroke-width:1.2}
+.cut{fill:#f4efe6;stroke:#1d1d1f;stroke-width:1.4}
+.sew{fill:none;stroke:#6b6b6b;stroke-width:0.8;stroke-dasharray:6 4}
+.internal{fill:none;stroke:#2f6f4e;stroke-width:0.8;stroke-dasharray:8 5}
+.dart{fill:none;stroke:#b3261e;stroke-width:1}
+.grain{fill:none;stroke:#2b59c3;stroke-width:0.9}
+.notch{fill:#b3261e}
+.pt{fill:#1d1d1f}
+.lbl{font:9px sans-serif;fill:#444}
+.title{font:bold 18px sans-serif;fill:#1d1d1f}
+.notice{font:bold 12px sans-serif;fill:#b3261e}
+.name{font:14px sans-serif;fill:#1d1d1f}
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text class="title" x="40" y="46">zarapkar_pleated_skirt_2 v1</text>
+<text class="notice" x="40" y="66">INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME</text>
+<path class="cut" d="M505.98 142.50 L499.38 142.49 L492.77 142.47 L486.17 142.43 L479.56 142.38 L472.95 142.31 L466.34 142.23 L459.73 142.13 L453.12 142.01 L446.51 141.88 L439.90 141.74 L433.29 141.58 L426.68 141.41 L420.06 141.22 L413.45 141.01 L406.84 140.79 L400.22 140.56 L393.61 140.31 L387.00 140.04 L380.39 139.76 L373.77 139.47 L367.16 139.15 L360.55 138.83 L353.94 138.49 L347.33 138.13 L340.72 137.76 L334.11 137.37 L327.50 136.97 L320.89 136.56 L314.28 136.13 L307.67 135.68 L301.07 135.22 L294.46 134.74 L287.86 134.25 L281.26 133.74 L274.66 133.22 L268.06 132.68 L261.46 132.13 L254.86 131.57 L248.26 130.98 L241.67 130.39 L235.08 129.78 L228.49 129.15 L221.90 128.51 L215.31 127.85 L208.72 127.18 L202.14 126.49 L195.56 125.79 L188.98 125.07 L182.40 124.34 L175.83 123.60 L169.25 122.83 L162.68 122.06 L156.11 121.27 L149.55 120.46 L142.99 119.64 L136.43 118.80 L129.87 117.95 L123.31 117.09 L116.76 116.20 L110.21 115.31 L103.67 114.40 L97.12 113.47 L90.58 112.53 L73.48 110.03 L40.00 524.67 L44.25 525.93 L47.92 527.00 L51.57 528.05 L55.23 529.08 L58.88 530.09 L62.52 531.08 L66.16 532.05 L69.79 533.00 L73.42 533.93 L77.04 534.84 L80.66 535.73 L84.27 536.60 L87.89 537.46 L91.50 538.29 L95.10 539.10 L98.70 539.89 L102.31 540.67 L105.90 541.42 L109.50 542.16 L113.10 542.87 L116.69 543.57 L120.28 544.25 L123.87 544.91 L127.46 545.55 L131.05 546.18 L134.64 546.78 L138.23 547.37 L141.82 547.94 L145.41 548.49 L149.01 549.03 L152.60 549.54 L156.19 550.04 L159.79 550.52 L163.39 550.99 L166.99 551.43 L170.59 551.86 L174.19 552.28 L177.80 552.67 L181.41 553.05 L185.02 553.41 L188.64 553.76 L192.26 554.09 L195.89 554.40 L199.52 554.70 L203.15 554.98 L206.79 555.25 L210.44 555.50 L214.13 555.74 L221.41 556.16 L228.75 556.52 L236.12 556.82 L243.52 557.07 L250.96 557.26 L258.43 557.39 L265.93 557.47 L273.40 557.50 L505.98 557.50 Z"/>
+<path class="sew" d="M505.98 152.50 C364.61 152.50 222.49 142.08 82.59 121.47 L53.50 481.74 C127.65 503.97 196.07 512.50 273.48 512.50 L505.98 512.50 L505.98 152.50 Z"/>
+<circle class="notch" cx="140.73" cy="129.43" r="3"/>
+<circle class="notch" cx="339.22" cy="147.69" r="3"/>
+<circle class="notch" cx="74.54" cy="221.15" r="3"/>
+<circle class="notch" cx="274.37" cy="143.23" r="3"/>
+<circle class="notch" cx="473.48" cy="152.32" r="3"/>
+<line class="grain" x1="505.98" y1="452.50" x2="505.98" y2="202.50"/><path class="grain" d="M511.98 216.50 L505.98 202.50 L499.98 216.50 M499.98 438.50 L505.98 452.50 L511.98 438.50"/>
+<circle class="pt" cx="505.98" cy="512.50" r="1.6"/><text class="lbl" x="508.98" y="509.50">2</text>
+<circle class="pt" cx="53.50" cy="481.74" r="1.6"/><text class="lbl" x="56.50" y="478.74">7</text>
+<circle class="pt" cx="505.98" cy="152.50" r="1.6"/><text class="lbl" x="508.98" y="149.50">1</text>
+<circle class="pt" cx="273.48" cy="512.50" r="1.6"/><text class="lbl" x="276.48" y="509.50">6</text>
+<circle class="pt" cx="82.59" cy="121.47" r="1.6"/><text class="lbl" x="85.59" y="118.47">5</text>
+<text class="name" x="272.99" y="583.50" text-anchor="middle">Skirt - pleated skirt 2, front and back (prototype) × 2</text>
+<path class="cut" d="M585.98 100.00 L585.98 160.00 L640.98 160.00 L1250.98 160.00 L1250.98 100.00 L640.98 100.00 Z"/>
+<path class="sew" d="M595.98 110.00 L595.98 150.00 L640.98 150.00 L1240.98 150.00 L1240.98 110.00 L640.98 110.00 L595.98 110.00 Z"/>
+<circle class="notch" cx="640.98" cy="110.00" r="3"/>
+<circle class="notch" cx="640.98" cy="150.00" r="3"/>
+<line class="grain" x1="700.98" y1="150.00" x2="1180.98" y2="150.00"/><path class="grain" d="M1166.98 156.00 L1180.98 150.00 L1166.98 144.00 M714.98 144.00 L700.98 150.00 L714.98 156.00"/>
+<circle class="pt" cx="640.98" cy="110.00" r="1.6"/><text class="lbl" x="643.98" y="107.00">b2</text>
+<circle class="pt" cx="595.98" cy="110.00" r="1.6"/><text class="lbl" x="598.98" y="107.00">b4</text>
+<circle class="pt" cx="595.98" cy="150.00" r="1.6"/><text class="lbl" x="598.98" y="147.00">b5</text>
+<circle class="pt" cx="640.98" cy="150.00" r="1.6"/><text class="lbl" x="643.98" y="147.00">b3</text>
+<circle class="pt" cx="1240.98" cy="110.00" r="1.6"/><text class="lbl" x="1243.98" y="107.00">b0</text>
+<circle class="pt" cx="1240.98" cy="150.00" r="1.6"/><text class="lbl" x="1243.98" y="147.00">b1</text>
+<text class="name" x="918.48" y="583.50" text-anchor="middle">Waistbelt (prototype) × 1</text>
+<line x1="40" y1="621.5" x2="140" y2="621.5" stroke="#1d1d1f" stroke-width="2"/><text class="lbl" x="146" y="624.5">100 mm</text>
+</svg>
