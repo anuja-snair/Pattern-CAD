@@ -1,0 +1,159 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: back b0-b12 (fold at 2-0), front
+# f13-f34 (drafted beside the back on the same top, chest and bottom lines),
+# plain sleeve s* (ladies' plain sleeve, p. 46, shown unfolded; m* = the
+# mirrored front half). Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_saree_blouse version 1
+garment blouse
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Saree Blouse pp. 88-89; Plain sleeve p. 46"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input waist
+input full_length
+input shoulder
+input sleeve_with_shoulder
+input sleeve_round
+
+# p. 89: take a 1.5 to 2 cm dart at 30 (centre front); chosen per case.
+param centre_dart range 1.5cm..2cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 46: keep 3 cm inturns at the sleeve end 10-2.
+let sleeve_inturn = 3cm
+# p. 89: 4 cm dart at 29 (more for a more prominent bust).
+let waist_dart = 4cm
+
+# ---------- Back (fold at 2-0) ----------
+point b0 = origin
+point b1 = b0 down chest / 8 + 5cm
+point b2 = b0 down full_length - 1.5cm
+point b3 = b0 left chest / 8
+point b4 = b0 down chest / 12
+point b5 = b0 left shoulder + 1cm
+point b6 = xy b5 b1
+point b7 = b5 down 1.5cm
+point b8 = b1 left chest / 4
+point b9 = xy b8 b2
+point b10 = b9 right 2cm
+point b11 = b2 left chest / 12 + 1.5cm
+point b1d = b1 down 4cm
+point b12 = xy b11 b1d
+point b11a = b11 left 1cm
+point b11b = b11 right 1cm
+
+piece back "Back - saree blouse (prototype)" quantity 1 mirror on_fold
+  curve b4 b3 start left
+  line b3 b7
+  curve b7 b8 start down end left
+  line b8 b10
+  line b10 b2
+  line b2 b4
+  allowance b4 b2 seam_allowance included
+  allowance b2 b4 0mm included
+  dart waist_dart b11 b12 width 2cm
+  internal waist_dart_a b11a b12
+  internal waist_dart_b b11b b12
+  grain b2 b4 fixed
+end
+
+# ---------- Front (line 13-14-15 produces the back's top, chest and bottom lines) ----------
+point f13 = origin
+point f14 = f13 down dist(b0, b1)
+point f15 = f13 down dist(b0, b2)
+point f16 = f14 left chest / 4 + 4cm
+point f17 = xy f16 f15
+point f18 = f13 left 1.5cm
+point f19 = f18 left dist(b0, b3)
+point f20 = along f18 f14 chest / 8
+point f21 = f18 left dist(b0, b5)
+point f22 = xy f21 f14
+point f23 = f21 down 1.5cm
+point f24 = f22 up 2.5cm
+point f25 = f17 down 4cm
+point f26 = f15 down 4cm
+# Darts around the bust point 28.
+point f27 = f14 left chest / 12 + 2cm
+point f28 = f27 down chest / 8 - 4cm
+point f29 = xy f27 f26
+point f30 = f14 down dist(f28, f27)
+point f31 = f16 down chest / 8 + 1.5cm
+point f32 = f31 up 1.5cm
+point f33d = f31 down 1.5cm
+point f33 = f33d right 1cm
+point f34 = f26 left waist / 4 + 1.5cm + waist_dart
+point f29a = f29 left waist_dart / 2
+point f29b = f29 right waist_dart / 2
+point f30a = f30 up centre_dart / 2
+point f30b = f30 down centre_dart / 2
+
+piece front "Front - saree blouse (prototype)" quantity 2 mirror pair
+  curve f20 f19 start left
+  line f19 f23
+  curve f23 f24 f16 start down end left
+  line f16 f32
+  line f32 f33
+  line f33 f34
+  line f34 f26
+  line f26 f14
+  line f14 f20
+  allowance f20 f20 seam_allowance included
+  dart waist_dart f29 f28 width waist_dart
+  internal waist_dart_a f29a f28
+  internal waist_dart_b f29b f28
+  dart centre_dart f30 f28 width centre_dart
+  internal centre_dart_a f30a f28
+  internal centre_dart_b f30b f28
+  dart side_dart f31 f28 width dist(f32, f33)
+  internal side_dart_a f32 f28
+  internal side_dart_b f33 f28
+  mark sleeve_seam f16 back 1.5cm
+  grain f26 f14 fixed
+end
+
+# ---------- Plain sleeve (p. 46), drawn unfolded about the fold 2-0 ----------
+point s0 = origin
+point s1 = s0 down chest / 8 + 6.5cm
+point s2 = s0 left sleeve_with_shoulder - shoulder + 1cm
+point s4 = s1 left chest / 8
+point s5 = s0 down 2.5cm
+point s6 = midpoint s4 s5
+point s7 = normal s5 s4 s6 2cm
+point s10 = s2 down sleeve_round / 2 + 1.5cm
+# Front half: the mirror image about the fold; front side 4-8-9-0.
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m5 = s0 up 2.5cm
+point m8 = m4 down 5cm
+point m9 = midpoint m8 m5
+point m10 = s2 up dist(s2, s10)
+
+piece sleeve "Sleeve - plain sleeve (prototype)" quantity 2 mirror pair
+  line s10 s4
+  curve s4 s7 s5
+  line s5 s0
+  curve s0 m9 m8 m4 start up end up
+  line m4 m10
+  line m10 s10
+  allowance s10 m10 seam_allowance included
+  allowance m10 s10 sleeve_inturn added
+  notch crown s0
+  grain s2 s0 fixed
+end
+
+measure front_neck front f20 f19
+measure back_neck back b4 b3
+measure front_shoulder front f19 f23
+measure back_shoulder back b3 b7
+measure front_armhole front f23 f16
+measure back_armhole back b7 b8
+measure front_side_upper front f16 f32
+measure front_side_lower front f33 f34
+measure back_side_seam back b8 b10
+measure sleeve_head sleeve s4 m4
+measure sleeve_seam sleeve s10 s4

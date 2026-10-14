@@ -1,0 +1,171 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: back b0-b12 (the saree blouse
+# back with the choli's changes, fold at 2-0), front f13-f28 (centre front on
+# the left as in the book, drafted on the back's top, chest and bottom lines),
+# waist strap w*, plain sleeve s* (ladies' plain sleeve, p. 46, shown
+# unfolded; m* = the mirrored front half). Every interpretation is listed in
+# README.md.
+# Units: x to the right, y up.
+
+draft zarapkar_choli_blouse version 1
+garment blouse
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Choli Blouse pp. 87-88 (back and points 20-24 from Saree Blouse pp. 88-89); Plain sleeve p. 46"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input front_length
+input shoulder
+input sleeve_with_shoulder
+input sleeve_round
+
+# p. 87: 19-15 = 5 to 7.5 cm (depth of the front neck below the chest line).
+param neck_drop range 5cm..7.5cm
+# p. 88: waist strap width 3 to 4 cm "or to taste".
+param strap_width range 3cm..4cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 46: keep 3 cm inturns at the sleeve end 10-2.
+let sleeve_inturn = 3cm
+# p. 88: strap length 35 cm "or to taste".
+let strap_length = 35cm
+# Darts stop short of the bust point (README item 6).
+let dart_short = 2.5cm
+
+# ---------- Back (saree blouse back, p. 89, with the choli changes) ----------
+point b0 = origin
+point b1 = b0 down chest / 8 + 5cm
+point b2 = b0 down front_length - 2.5cm
+point b3 = b0 down 4cm
+point b4 = b0 left chest / 12
+point b5 = b0 left shoulder + 1cm
+point b6 = xy b5 b1
+point b7 = b5 down 1.5cm
+point b8 = b1 left chest / 4
+point b9 = xy b8 b2
+point b10 = b9 right 2cm
+point b11 = b2 left chest / 12 + 1.5cm
+point b1d = b1 down 4cm
+point b12 = xy b11 b1d
+point b11a = b11 left 1cm
+point b11b = b11 right 1cm
+
+piece back "Back - choli blouse (prototype)" quantity 1 mirror on_fold
+  curve b3 b4 start left
+  line b4 b7
+  curve b7 b8 start down end left
+  line b8 b10
+  line b10 b2
+  line b2 b3
+  allowance b3 b2 seam_allowance included
+  allowance b2 b3 0mm included
+  dart waist_dart b11 b12 width 2cm
+  internal waist_dart_a b11a b12
+  internal waist_dart_b b11b b12
+  grain b2 b3 fixed
+end
+
+# ---------- Front (centre front 16-17 on the left) ----------
+point f13 = origin
+point f14 = f13 down dist(b1, b2)
+point f15 = f13 left chest / 4 + 2.5cm
+point f16 = f15 up dist(b0, b1)
+point f17 = f15 down dist(b1, b2)
+point f18 = f17 down 4cm
+point f19 = f15 down neck_drop
+point f20 = f16 right chest / 12 + 1cm
+# Points 21-24 as in the saree blouse front (README item 4).
+point f21 = f16 right shoulder + 1cm
+point f22 = xy f21 f13
+point f23 = f21 down 1.5cm
+point f24 = f22 up 2.5cm
+point f25 = f14 left 2cm
+point f26 = extend f13 f25 2cm
+point f27 = along f18 f26 chest / 12 + 2cm
+point f28 = along f13 f26 chest / 12
+# Bust point (README item 6): above 27, level with 28.
+point fb = xy f27 f28
+point f27t = fb down dart_short
+point f27a = along f27 f18 1cm
+point f27b = along f27 f26 1cm
+point f28t = fb right dart_short
+point f28a = along f28 f13 0.75cm
+point f28b = along f28 f26 0.75cm
+point f24t = along f24 fb dist(f24, fb) - dart_short
+
+piece front "Front - choli blouse (prototype)" quantity 2 mirror pair
+  curve f20 f19 end down
+  line f19 f18
+  line f18 f26
+  line f26 f13
+  curve f13 f24 f23 start left end up
+  line f23 f20
+  allowance f20 f20 seam_allowance included
+  dart waist_dart f27 f27t width 2cm
+  internal waist_dart_a f27a f27t
+  internal waist_dart_b f27b f27t
+  dart side_dart f28 f28t width 1.5cm
+  internal side_dart_a f28a f28t
+  internal side_dart_b f28b f28t
+  dart armhole_dart f24 f24t width 1cm
+  mark strap_top f18 back 4cm
+  grain f18 f19 fixed
+end
+
+# ---------- Waist strap (p. 88, fig. 3): two straps joined at 18-17 ----------
+point w0 = origin
+point w1 = w0 down strap_width
+point w2 = w0 left strap_length
+point w3 = xy w2 w1
+
+piece strap "Waist strap (prototype)" quantity 2 mirror none
+  line w0 w2
+  line w2 w3
+  line w3 w1
+  line w1 w0
+  allowance w0 w0 seam_allowance included
+  grain w2 w0 fixed
+end
+
+# ---------- Plain sleeve (p. 46), drawn unfolded about the fold 2-0 ----------
+point s0 = origin
+point s1 = s0 down chest / 8 + 6.5cm
+point s2 = s0 left sleeve_with_shoulder - shoulder + 1cm
+point s4 = s1 left chest / 8
+point s5 = s0 down 2.5cm
+point s6 = midpoint s4 s5
+point s7 = normal s5 s4 s6 2cm
+point s10 = s2 down sleeve_round / 2 + 1.5cm
+# Front half: the mirror image about the fold; front side 4-8-9-0.
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m5 = s0 up 2.5cm
+point m8 = m4 down 5cm
+point m9 = midpoint m8 m5
+point m10 = s2 up dist(s2, s10)
+
+piece sleeve "Sleeve - plain sleeve (prototype)" quantity 2 mirror pair
+  line s10 s4
+  curve s4 s7 s5
+  line s5 s0
+  curve s0 m9 m8 m4 start up end up
+  line m4 m10
+  line m10 s10
+  allowance s10 m10 seam_allowance included
+  allowance m10 s10 sleeve_inturn added
+  notch crown s0
+  grain s2 s0 fixed
+end
+
+measure front_neck front f20 f19
+measure back_neck back b3 b4
+measure front_shoulder front f23 f20
+measure back_shoulder back b4 b7
+measure front_armhole front f13 f23
+measure back_armhole back b7 b8
+measure front_side_seam front f26 f13
+measure back_side_seam back b8 b10
+measure sleeve_head sleeve s4 m4
+measure sleeve_seam sleeve s10 s4

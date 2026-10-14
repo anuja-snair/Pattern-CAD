@@ -1,0 +1,141 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: body p* (front and back drafted
+# together on a four-layer fold, folds at 2-0 and 5-0; the back uses the same
+# points except its neck 17-3, scye 7-18-9, side 9-11 and bottom 11-2), plain
+# sleeve s* (ladies' plain sleeve, p. 46, shown unfolded; m* = the mirrored
+# front half). Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_plain_blouse version 1
+garment blouse
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Plain Blouse p. 86; Plain sleeve p. 46"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input full_length
+input shoulder
+input sleeve_with_shoulder
+input sleeve_round
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 46: keep 3 cm inturns at the sleeve end 10-2.
+let sleeve_inturn = 3cm
+# Darts stop short of the bust point (README item 7).
+let dart_short = 2.5cm
+
+# ---------- Body: front and back ----------
+point p0 = origin
+point p1 = p0 down chest / 8 + 6.5cm
+point p2 = p0 down full_length
+point p3 = p0 left chest / 12 + 1cm
+point p4 = p0 down chest / 8
+point p5 = p0 left shoulder + 1cm
+point p6 = xy p5 p1
+point p7 = p5 down 2cm
+point p8 = bisector p5 p6 p1 2.5cm
+point p9 = p1 left chest / 4 + 4cm
+point p10 = xy p9 p2
+point p11 = p10 right 2cm
+point p12 = p11 down 1.5cm
+point p13 = p2 down 2cm
+point p14 = p13 left chest / 12 + 1cm
+point p15 = along p9 p12 5cm
+point p16 = p1 down 5cm
+point p17 = p0 down 6.5cm
+# Bust point (README item 7): above 14, level with 16.
+point pb = xy p14 p16
+# Front darts: 3 cm at 14, 1.5 cm at 15, 1 cm at 16 (on the fold).
+point p14t = pb down dart_short
+point p14a = p14 left 1.5cm
+point p14b = p14 right 1.5cm
+point p15t = along p15 pb dist(p15, pb) - dart_short
+point p15a = along p15 p9 0.75cm
+point p15b = along p15 p12 0.75cm
+point p16t = pb right dart_short
+point p16a = p16 up 0.5cm
+# Back dart: 1.5 cm at 14 on line 11-2.
+point k14 = xy p14 p2
+point k14t = xy p14 p14t
+point k14a = k14 left 0.75cm
+point k14b = k14 right 0.75cm
+
+piece front "Front - plain blouse (prototype)" quantity 1 mirror on_fold
+  line p4 p3
+  line p3 p7
+  curve p7 p8 p9 end left
+  line p9 p12
+  curve p12 p13 end right
+  line p13 p4
+  allowance p4 p13 seam_allowance included
+  allowance p13 p4 0mm included
+  dart waist_dart p14 p14t width 3cm
+  internal waist_dart_a p14a p14t
+  internal waist_dart_b p14b p14t
+  dart side_dart p15 p15t width 1.5cm
+  internal side_dart_a p15a p15t
+  internal side_dart_b p15b p15t
+  dart centre_dart p16 p16t width 1cm
+  internal centre_dart_a p16a p16t
+  mark side_dart_a p9 forward 4.25cm
+  mark side_dart_b p9 forward 5.75cm
+  grain p13 p4 fixed
+end
+
+piece back "Back - plain blouse (prototype)" quantity 1 mirror on_fold
+  curve p17 p3 start left
+  line p3 p7
+  curve p7 p9 start down end left
+  line p9 p11
+  line p11 p2
+  line p2 p17
+  allowance p17 p2 seam_allowance included
+  allowance p2 p17 0mm included
+  dart waist_dart k14 k14t width 1.5cm
+  internal waist_dart_a k14a k14t
+  internal waist_dart_b k14b k14t
+  grain p2 p17 fixed
+end
+
+# ---------- Plain sleeve (p. 46), drawn unfolded about the fold 2-0 ----------
+point s0 = origin
+point s1 = s0 down chest / 8 + 6.5cm
+point s2 = s0 left sleeve_with_shoulder - shoulder + 1cm
+point s4 = s1 left chest / 8
+point s5 = s0 down 2.5cm
+point s6 = midpoint s4 s5
+point s7 = normal s5 s4 s6 2cm
+point s10 = s2 down sleeve_round / 2 + 1.5cm
+# Front half: the mirror image about the fold; front side 4-8-9-0.
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m5 = s0 up 2.5cm
+point m8 = m4 down 5cm
+point m9 = midpoint m8 m5
+point m10 = s2 up dist(s2, s10)
+
+piece sleeve "Sleeve - plain sleeve (prototype)" quantity 2 mirror pair
+  line s10 s4
+  curve s4 s7 s5
+  line s5 s0
+  curve s0 m9 m8 m4 start up end up
+  line m4 m10
+  line m10 s10
+  allowance s10 m10 seam_allowance included
+  allowance m10 s10 sleeve_inturn added
+  notch crown s0
+  grain s2 s0 fixed
+end
+
+measure front_neck front p4 p3
+measure back_neck back p17 p3
+measure front_shoulder front p3 p7
+measure back_shoulder back p3 p7
+measure front_armhole front p7 p9
+measure back_armhole back p7 p9
+measure front_side_seam front p9 p12
+measure back_side_seam back p9 p11
+measure sleeve_head sleeve s4 m4
+measure sleeve_seam sleeve s10 s4

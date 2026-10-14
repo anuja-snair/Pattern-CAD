@@ -1,5 +1,5 @@
 {
   "schema_version": "pattern-draft-inputs/0.1",
-  "measurements_mm": {"chest": 800, "seat": 860, "full_length": 920, "waist_length": 360, "shoulder": 165},
+  "measurements_mm": {"chest": 800, "seat": 860, "full_length": 920, "waist_length": 360, "shoulder": 165, "sleeve_length": 200, "sleeve_round": 240},
   "params_mm": {"hem_inturn": 40, "back_neck_depth": 30, "back_opening_below_waist": 75}
 }

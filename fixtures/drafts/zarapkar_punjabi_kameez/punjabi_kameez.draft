@@ -1,13 +1,14 @@
 # INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
 # Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
 # Point numbers follow the published method: f* = front, k* = back (both
-# "fold at 4-0"). Sleeves are not part of this draft (README item 11).
+# "fold at 4-0"), plain sleeve s* (ladies' plain sleeve, p. 46, shown
+# unfolded; m* = the mirrored front half; added in version 2, README item 11).
 # Every interpretation is listed in README.md. Units: x to the right, y up.
 
-draft zarapkar_punjabi_kameez version 1
+draft zarapkar_punjabi_kameez version 2
 garment kameez
 status internal_prototype
-source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Punjabi Kameez pp. 95-97"
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Punjabi Kameez pp. 95-97; Plain sleeve p. 46"
 source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
 
 input chest
@@ -15,6 +16,10 @@ input seat
 input full_length
 input waist_length
 input shoulder
+# p. 95: "sleeve as to taste (half or full)"; the plain sleeve (p. 46) needs
+# the sleeve length from the shoulder point and the sleeve round at its end.
+input sleeve_length
+input sleeve_round
 
 # p. 97: keep 4 to 5 cm inturns at 4-15 (front and back); chosen per case.
 param hem_inturn range 4cm..5cm
@@ -26,6 +31,8 @@ param back_opening_below_waist range 7.5cm..10cm
 # p. 24 note 6: 1 cm seam allowance is included in all the drafts.
 let seam_allowance = 1cm
 let dart_width = 2cm
+# p. 46: keep 3 cm inturns at the sleeve end 10-2.
+let sleeve_inturn = 3cm
 
 # ---------- Front (fold at 4-0) ----------
 point f0 = origin
@@ -131,6 +138,36 @@ piece back "Back - Punjabi kameez (prototype)" quantity 1 mirror on_fold
   grain k4 k6 fixed
 end
 
+# ---------- Plain sleeve (p. 46), drawn unfolded about the fold 2-0 ----------
+point s0 = origin
+point s1 = s0 down chest / 8 + 6.5cm
+point s2 = s0 left sleeve_length + 1cm
+point s4 = s1 left chest / 8
+point s5 = s0 down 2.5cm
+point s6 = midpoint s4 s5
+point s7 = normal s5 s4 s6 2cm
+point s10 = s2 down sleeve_round / 2 + 1.5cm
+# Front half: the mirror image about the fold; front side 4-8-9-0.
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m5 = s0 up 2.5cm
+point m8 = m4 down 5cm
+point m9 = midpoint m8 m5
+point m10 = s2 up dist(s2, s10)
+
+piece sleeve "Sleeve - plain sleeve (prototype)" quantity 2 mirror pair
+  line s10 s4
+  curve s4 s7 s5
+  line s5 s0
+  curve s0 m9 m8 m4 start up end up
+  line m4 m10
+  line m10 s10
+  allowance s10 m10 seam_allowance included
+  allowance m10 s10 sleeve_inturn added
+  notch crown s0
+  grain s2 s0 fixed
+end
+
 measure front_neck front f6 f5
 measure front_shoulder front f5 f9
 measure front_armhole front f9 f11
@@ -139,3 +176,5 @@ measure back_neck back k6 k5
 measure back_shoulder back k5 k9
 measure back_armhole back k9 k11
 measure back_side_seam back k11 k15
+measure sleeve_head sleeve s4 m4
+measure sleeve_seam sleeve s10 s4

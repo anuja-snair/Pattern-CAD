@@ -1,0 +1,146 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_choli_blouse",
+  "draft_version": 1,
+  "draft_file": "choli_blouse.draft",
+  "garment_family": "blouse",
+  "display_name": "Choli blouse tied at the front",
+  "description": "Choli fastened only at the bottom: two fronts with a deep curved neckline and a waist strap tied in a bow, back on the fold, bust darts and plain set-in sleeves.",
+  "source": "Zarapkar System of Cutting, Choli Blouse pp. 87-88 (with Saree Blouse pp. 88-89); Plain sleeve p. 46",
+  "style_keywords": [
+    "blouse",
+    "choli",
+    "choli blouse",
+    "tie up blouse",
+    "tie-up blouse",
+    "knot blouse",
+    "front tie blouse",
+    "lehenga choli",
+    "ghagra choli"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "front_length",
+      "label": "Front length",
+      "help": "From the highest shoulder point at the neck, over the bust, down to where the choli should end in front."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder point and down the arm to where the sleeve should end."
+    },
+    {
+      "code": "sleeve_round",
+      "label": "Sleeve round",
+      "help": "Round the arm where the sleeve ends."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "neck_drop",
+      "label": "Front neck depth",
+      "help": "How far below the chest line the front neckline ends (the book gives 5 to 7.5 cm)."
+    },
+    {
+      "code": "strap_width",
+      "label": "Strap width",
+      "help": "Width of the waist tie strap (the book gives 3 to 4 cm)."
+    }
+  ],
+  "length_measurement": "front_length",
+  "points": [
+    {
+      "point": "f20",
+      "label": "Front neck at shoulder",
+      "out": "right"
+    },
+    {
+      "point": "f19",
+      "label": "Front neck point",
+      "out": "down"
+    },
+    {
+      "point": "f23",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "f13",
+      "label": "Front underarm",
+      "out": "right"
+    },
+    {
+      "point": "f26",
+      "label": "Front side hem",
+      "out": "right"
+    },
+    {
+      "point": "f18",
+      "label": "Centre front tie point",
+      "out": "down"
+    },
+    {
+      "point": "b3",
+      "label": "Centre back neck",
+      "out": "down"
+    },
+    {
+      "point": "b7",
+      "label": "Back shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "b8",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "b10",
+      "label": "Back side hem",
+      "out": "left"
+    },
+    {
+      "point": "b2",
+      "label": "Centre back hem",
+      "out": "down"
+    },
+    {
+      "point": "s0",
+      "label": "Sleeve crown",
+      "out": "right"
+    },
+    {
+      "point": "s4",
+      "label": "Sleeve back underarm",
+      "out": "down"
+    },
+    {
+      "point": "m4",
+      "label": "Sleeve front underarm",
+      "out": "up"
+    },
+    {
+      "point": "s10",
+      "label": "Sleeve back end",
+      "out": "down"
+    },
+    {
+      "point": "m10",
+      "label": "Sleeve front end",
+      "out": "up"
+    }
+  ]
+}

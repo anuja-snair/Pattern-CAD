@@ -2,12 +2,12 @@
   "schema_version": "pattern-draft-report/0.1",
   "engine_version": "pattern_draft/0.1.0",
   "draft": "zarapkar_punjabi_kameez",
-  "draft_version": 1,
+  "draft_version": 2,
   "garment": "kameez",
   "status": "internal_prototype",
   "notice": "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME",
   "sources": [
-    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Punjabi Kameez pp. 95-97",
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Punjabi Kameez pp. 95-97; Plain sleeve p. 46",
     "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
   ],
   "points": [
@@ -235,6 +235,76 @@
       "name": "k18",
       "x_mm": 0.0,
       "y_mm": -435.0
+    },
+    {
+      "name": "s0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "s1",
+      "x_mm": 0.0,
+      "y_mm": -165.0
+    },
+    {
+      "name": "s2",
+      "x_mm": -210.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "s4",
+      "x_mm": -100.0,
+      "y_mm": -165.0
+    },
+    {
+      "name": "s5",
+      "x_mm": 0.0,
+      "y_mm": -25.0
+    },
+    {
+      "name": "s6",
+      "x_mm": -50.0,
+      "y_mm": -95.0
+    },
+    {
+      "name": "s7",
+      "x_mm": -33.7253305758653,
+      "y_mm": -106.62476387438193
+    },
+    {
+      "name": "s10",
+      "x_mm": -210.0,
+      "y_mm": -135.0
+    },
+    {
+      "name": "m1",
+      "x_mm": 0.0,
+      "y_mm": 165.0
+    },
+    {
+      "name": "m4",
+      "x_mm": -100.0,
+      "y_mm": 165.0
+    },
+    {
+      "name": "m5",
+      "x_mm": 0.0,
+      "y_mm": 25.0
+    },
+    {
+      "name": "m8",
+      "x_mm": -100.0,
+      "y_mm": 115.0
+    },
+    {
+      "name": "m9",
+      "x_mm": -50.0,
+      "y_mm": 70.0
+    },
+    {
+      "name": "m10",
+      "x_mm": -210.0,
+      "y_mm": 135.0
     }
   ],
   "pieces": [
@@ -719,6 +789,233 @@
           "allowance_mm": 0.0
         }
       ]
+    },
+    {
+      "code": "sleeve",
+      "name": "Sleeve - plain sleeve (prototype)",
+      "perimeter_mm": 845.9679026388171,
+      "area_mm2": 45250.16441317649,
+      "cut_perimeter_mm": 955.0189799342006,
+      "cut_area_mm2": 59284.13723220615,
+      "edges": [
+        {
+          "from": "s10",
+          "to": "s4",
+          "kind": "line",
+          "length_mm": 112.68917333092828,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s4",
+          "to": "s4_s1",
+          "kind": "curve",
+          "length_mm": 17.086653645926106,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s4_s1",
+          "to": "s4_s2",
+          "kind": "curve",
+          "length_mm": 21.217634131938752,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s4_s2",
+          "to": "s4_s3",
+          "kind": "curve",
+          "length_mm": 21.217634131938794,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s4_s3",
+          "to": "s7",
+          "kind": "curve",
+          "length_mm": 21.035746991229992,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s7",
+          "to": "s7_s1",
+          "kind": "curve",
+          "length_mm": 21.035746991230013,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s7_s1",
+          "to": "s7_s2",
+          "kind": "curve",
+          "length_mm": 21.217634131938773,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s7_s2",
+          "to": "s7_s3",
+          "kind": "curve",
+          "length_mm": 21.21763413193878,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s7_s3",
+          "to": "s5",
+          "kind": "curve",
+          "length_mm": 20.227810279078824,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s5",
+          "to": "s0",
+          "kind": "line",
+          "length_mm": 24.170389875027034,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s0",
+          "to": "s0_s1",
+          "kind": "curve",
+          "length_mm": 3.9472585490127585,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s0_s1",
+          "to": "s0_s2",
+          "kind": "curve",
+          "length_mm": 3.9137387787409246,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s0_s2",
+          "to": "s0_s3",
+          "kind": "curve",
+          "length_mm": 4.012929785911661,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s0_s3",
+          "to": "s0_s4",
+          "kind": "curve",
+          "length_mm": 4.202394978398115,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s0_s4",
+          "to": "s0_s5",
+          "kind": "curve",
+          "length_mm": 9.140066119533667,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s0_s5",
+          "to": "s0_s6",
+          "kind": "curve",
+          "length_mm": 10.128020158613829,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s0_s6",
+          "to": "s0_s7",
+          "kind": "curve",
+          "length_mm": 22.369610422583015,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "s0_s7",
+          "to": "m9",
+          "kind": "curve",
+          "length_mm": 23.39347061908521,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m9",
+          "to": "m9_s1",
+          "kind": "curve",
+          "length_mm": 31.865529167118922,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m9_s1",
+          "to": "m9_s2",
+          "kind": "curve",
+          "length_mm": 18.380891338746586,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m9_s2",
+          "to": "m9_s3",
+          "kind": "curve",
+          "length_mm": 9.694889842476055,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m9_s3",
+          "to": "m9_s4",
+          "kind": "curve",
+          "length_mm": 5.011066357711986,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m9_s4",
+          "to": "m8",
+          "kind": "curve",
+          "length_mm": 5.143244094701867,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m8",
+          "to": "m8_s1",
+          "kind": "curve",
+          "length_mm": 4.224074548546357,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m8_s1",
+          "to": "m8_s2",
+          "kind": "curve",
+          "length_mm": 4.098187563246187,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m8_s2",
+          "to": "m8_s3",
+          "kind": "curve",
+          "length_mm": 7.85300376818657,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m8_s3",
+          "to": "m8_s4",
+          "kind": "curve",
+          "length_mm": 7.472164228709792,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m8_s4",
+          "to": "m8_s5",
+          "kind": "curve",
+          "length_mm": 7.161268142392628,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m8_s5",
+          "to": "m4",
+          "kind": "curve",
+          "length_mm": 11.258098465782396,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m4",
+          "to": "m10",
+          "kind": "line",
+          "length_mm": 102.3124003426729,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m10",
+          "to": "s10",
+          "kind": "line",
+          "length_mm": 249.26953772547023,
+          "allowance_mm": 30.0
+        }
+      ]
     }
   ],
   "measures": [
@@ -777,6 +1074,20 @@
       "from": "k11",
       "to": "k15",
       "length_mm": 751.274061116783
+    },
+    {
+      "code": "sleeve_head",
+      "piece": "sleeve",
+      "from": "s4",
+      "to": "m4",
+      "length_mm": 381.69679123974555
+    },
+    {
+      "code": "sleeve_seam",
+      "piece": "sleeve",
+      "from": "s10",
+      "to": "s4",
+      "length_mm": 112.68917333092828
     }
   ],
   "allowance_offset_max_error_mm": 0.009973940160646677,

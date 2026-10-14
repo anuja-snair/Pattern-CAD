@@ -1,0 +1,104 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_saree_blouse",
+  "draft_version": 1,
+  "garment": "blouse",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Saree Blouse pp. 88-89; Plain sleeve p. 46",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    },
+    {
+      "code": "sleeve_with_shoulder"
+    },
+    {
+      "code": "sleeve_round"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "centre_dart",
+      "range_mm": [
+        15.0,
+        20.0
+      ]
+    }
+  ],
+  "pieces": [
+    "back",
+    "front",
+    "sleeve"
+  ],
+  "points": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10",
+    "b11",
+    "b1d",
+    "b12",
+    "b11a",
+    "b11b",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f17",
+    "f18",
+    "f19",
+    "f20",
+    "f21",
+    "f22",
+    "f23",
+    "f24",
+    "f25",
+    "f26",
+    "f27",
+    "f28",
+    "f29",
+    "f30",
+    "f31",
+    "f32",
+    "f33d",
+    "f33",
+    "f34",
+    "f29a",
+    "f29b",
+    "f30a",
+    "f30b",
+    "s0",
+    "s1",
+    "s2",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s10",
+    "m1",
+    "m4",
+    "m5",
+    "m8",
+    "m9",
+    "m10"
+  ]
+}

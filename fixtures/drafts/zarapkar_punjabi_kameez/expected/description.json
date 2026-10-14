@@ -1,11 +1,11 @@
 {
   "schema_version": "pattern-draft-description/0.1",
   "draft": "zarapkar_punjabi_kameez",
-  "draft_version": 1,
+  "draft_version": 2,
   "garment": "kameez",
   "status": "internal_prototype",
   "sources": [
-    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Punjabi Kameez pp. 95-97",
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Punjabi Kameez pp. 95-97; Plain sleeve p. 46",
     "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
   ],
   "measurements": [
@@ -23,6 +23,12 @@
     },
     {
       "code": "shoulder"
+    },
+    {
+      "code": "sleeve_length"
+    },
+    {
+      "code": "sleeve_round"
     }
   ],
   "parameters": [
@@ -50,7 +56,8 @@
   ],
   "pieces": [
     "front",
-    "back"
+    "back",
+    "sleeve"
   ],
   "points": [
     "f0",
@@ -97,6 +104,20 @@
     "k16d",
     "k16a",
     "k16b",
-    "k18"
+    "k18",
+    "s0",
+    "s1",
+    "s2",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s10",
+    "m1",
+    "m4",
+    "m5",
+    "m8",
+    "m9",
+    "m10"
   ]
 }

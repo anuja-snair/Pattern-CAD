@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import uuid
 from datetime import date
 
@@ -96,6 +97,8 @@ def test_intake_view_and_denials_are_audited_without_sensitive_content(client, d
     assert ai["summary"]["data_classes"] == ["body_measurements_text"] and len(ai["summary"]["input_sha256"]) == 64
     # Nothing sensitive anywhere in the trail.
     blob = json.dumps([e["summary"] for e in ev]) + json.dumps([e["reason"] for e in ev])
+    # Random ids and digests may contain any digits; they are not content (R-0014).
+    blob = re.sub(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{64}", "<id>", blob)
     for needle in ("84", "1000", "girth", "7946", "cm"):
         assert needle not in blob, needle
     assert all(e["policy_version"].startswith("authz-matrix/") and e["trace_id"] for e in ev)
