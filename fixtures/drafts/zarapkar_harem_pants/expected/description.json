@@ -1,0 +1,95 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_harem_pants",
+  "draft_version": 1,
+  "garment": "trouser",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Harem Pants p. 142 (drafted as Ladies Flared Pants pp. 140-141, measures p. 136); Waistbelt on single piece p. 34",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "inside_leg"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "bottom"
+    },
+    {
+      "code": "belt_width"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "hem_inturn",
+      "range_mm": [
+        65.0,
+        90.0
+      ]
+    },
+    {
+      "code": "belt_extension",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back",
+    "waistbelt"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25",
+    "p26",
+    "p27",
+    "p28",
+    "p27t",
+    "p28t",
+    "p27a",
+    "p27b",
+    "p28a",
+    "p28b",
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5"
+  ]
+}

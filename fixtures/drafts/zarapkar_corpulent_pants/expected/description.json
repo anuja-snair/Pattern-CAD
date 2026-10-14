@@ -1,0 +1,96 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_corpulent_pants",
+  "draft_version": 1,
+  "garment": "trouser",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Corpulent Pants pp. 133-135",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "inside_leg"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "knee"
+    },
+    {
+      "code": "bottom"
+    },
+    {
+      "code": "belt_width"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "hem_inturn",
+      "range_mm": [
+        65.0,
+        90.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p0l",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p15u",
+    "p16u",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25",
+    "p26",
+    "p15d",
+    "p16d",
+    "p27",
+    "p28",
+    "p29",
+    "p30",
+    "p31",
+    "p32",
+    "p32u",
+    "q33",
+    "p33",
+    "p35",
+    "p34",
+    "p36",
+    "p36t",
+    "p36a",
+    "p36b"
+  ]
+}

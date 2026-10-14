@@ -367,6 +367,63 @@ const ART: Record<string, ReactElement> = {
       <path {...L} d="M60 29 V104 M52 29 L46 104 M68 29 L74 104 M42 29 L30 104 M78 29 L90 104" />
     </>
   ),
+  zarapkar_pants_extra_pleats: (
+    <>
+      <path {...S} d="M34 16 H86 L94 132 H66 L60 54 L54 132 H26 Z" />
+      <path {...S} d="M34 16 H86 V25 H34 Z" />
+      <path {...L} d="M44 25 L42 62 M50 25 L49 58 M70 25 L71 58 M76 25 L78 62 M60 25 V46" />
+    </>
+  ),
+  zarapkar_elephant_pants: (
+    <>
+      <path {...S} d="M38 16 H82 L86 56 L104 132 H66 L60 60 L54 132 H16 L34 56 Z" />
+      <path {...S} d="M38 16 H82 V25 H38 Z" />
+      <path {...L} d="M60 25 V48 M46 25 L47 38 M74 25 L73 38" />
+    </>
+  ),
+  zarapkar_jeans: (
+    <>
+      <path {...S} d="M36 18 H84 L86 58 L80 132 H64 L60 62 L56 132 H40 L34 58 Z" />
+      <path {...S} d="M36 18 H84 V26 H36 Z" />
+      <path {...L} d="M40 26 Q46 36 52 34 M80 26 Q74 36 68 34 M60 26 V50" />
+      <path {...L} d="M40 30 V44 M80 30 V44" strokeDasharray="2 2" />
+    </>
+  ),
+  zarapkar_corpulent_pants: (
+    <>
+      <path {...S} d="M30 10 Q60 4 90 12 L92 60 L88 132 H66 L60 64 L54 132 H32 L28 60 Z" />
+      <path {...L} d="M44 12 L44 48 M52 10 L52 44 M60 9 V50" />
+      <path {...L} d="M30 20 Q60 14 90 22" />
+    </>
+  ),
+  zarapkar_ladies_pants: (
+    <>
+      <path {...S} d="M38 16 H82 L88 58 L86 132 H66 L60 60 L54 132 H34 L32 58 Z" />
+      <path {...S} d="M38 16 H82 V24 H38 Z" />
+      <path {...L} d="M48 24 L47 50 M76 26 L84 46 M60 24 V48" />
+    </>
+  ),
+  zarapkar_ladies_pants_2_pleats: (
+    <>
+      <path {...S} d="M36 16 H84 L90 58 L86 132 H66 L60 60 L54 132 H34 L30 58 Z" />
+      <path {...S} d="M36 16 H84 V24 H36 Z" />
+      <path {...L} d="M46 24 L45 52 M52 24 L52 46 M68 24 L68 46 M74 24 L75 52 M60 24 V46" />
+    </>
+  ),
+  zarapkar_ladies_flared_pants: (
+    <>
+      <path {...S} d="M40 16 H80 L86 56 L104 132 H66 L60 58 L54 132 H16 L34 56 Z" />
+      <path {...S} d="M40 16 H80 V24 H40 Z" />
+      <path {...L} d="M60 24 V46 M48 24 L49 36 M72 24 L71 36" />
+    </>
+  ),
+  zarapkar_harem_pants: (
+    <>
+      <path {...S} d="M38 14 H82 L96 70 Q100 104 86 116 L84 124 H68 L66 116 Q58 96 60 64 Q62 96 54 116 L52 124 H36 L34 116 Q20 104 24 70 Z" />
+      <path {...S} d="M38 14 H82 V22 H38 Z" />
+      <path {...L} d="M34 116 H54 M66 116 H86" />
+    </>
+  ),
 };
 
 const FALLBACK = (

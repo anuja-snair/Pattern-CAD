@@ -1,0 +1,17 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {
+    "full_length": 1040,
+    "inside_leg": 730,
+    "waist": 760,
+    "seat": 920,
+    "bottom": 430,
+    "belt_width": 40
+  },
+  "params_mm": {
+    "back_fork_extension": 57.5,
+    "back_rise_extension": 32.5,
+    "hem_inturn": 70,
+    "extra_pleat": 40
+  }
+}

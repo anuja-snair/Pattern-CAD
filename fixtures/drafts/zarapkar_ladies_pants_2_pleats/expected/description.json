@@ -1,0 +1,118 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_ladies_pants_2_pleats",
+  "draft_version": 1,
+  "garment": "trouser",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Ladies' Pants With 2 Pleats p. 138 (on Ladies' Pants pp. 136-137); Waistbelt on single piece p. 34",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "inside_leg"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "bottom"
+    },
+    {
+      "code": "belt_width"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "seat_rise",
+      "range_mm": [
+        32.5,
+        40.0
+      ]
+    },
+    {
+      "code": "hem_inturn",
+      "range_mm": [
+        50.0,
+        90.0
+      ]
+    },
+    {
+      "code": "belt_extension",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back",
+    "waistbelt"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p21",
+    "p22",
+    "p23",
+    "p19",
+    "p20",
+    "q5",
+    "q5a",
+    "q5b",
+    "q5d",
+    "p11d",
+    "p12d",
+    "p27",
+    "p28",
+    "p29",
+    "p30",
+    "p31",
+    "p32",
+    "p33",
+    "p34",
+    "p35",
+    "p36",
+    "p37",
+    "p38",
+    "p37t",
+    "p38t",
+    "p37a",
+    "p37b",
+    "p38a",
+    "p38b",
+    "p41",
+    "p42",
+    "p43",
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5"
+  ]
+}

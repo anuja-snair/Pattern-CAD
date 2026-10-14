@@ -1,0 +1,120 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_corpulent_pants",
+  "draft_version": 1,
+  "draft_file": "corpulent_pants.draft",
+  "garment_family": "trouser",
+  "display_name": "Corpulent pants (large waist)",
+  "description": "Men's trousers for a figure whose waist is larger than the seat: the front waist is raised and widened by the disproportion, with one front pleat and one back dart.",
+  "source": "Zarapkar System of Cutting, Corpulent Pants pp. 133-135",
+  "style_keywords": [
+    "corpulent pants",
+    "pants for big belly",
+    "pants for large waist",
+    "big waist trousers",
+    "plus size trousers",
+    "pot belly pants",
+    "stout pants",
+    "big and tall trousers"
+  ],
+  "measurements": [
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down to where the pants should end."
+    },
+    {
+      "code": "inside_leg",
+      "label": "Inside leg",
+      "help": "From the fork down the inside of the leg to where the pants should end."
+    },
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the waist over the belly (larger than the seat for a corpulent figure)."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "knee",
+      "label": "Knee",
+      "help": "Round the knee."
+    },
+    {
+      "code": "bottom",
+      "label": "Bottom round",
+      "help": "Round the bottom of one leg."
+    },
+    {
+      "code": "belt_width",
+      "label": "Belt width",
+      "help": "Finished width of the waistbelt."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "hem_inturn",
+      "label": "Hem turning",
+      "help": "Hem turned inside at the bottom (6.5 to 9 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p10",
+      "label": "Front centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p14",
+      "label": "Front side waist",
+      "out": "up"
+    },
+    {
+      "point": "p33",
+      "label": "Back centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p35",
+      "label": "Back side waist",
+      "out": "up"
+    },
+    {
+      "point": "p12",
+      "label": "Front fork",
+      "out": "left"
+    },
+    {
+      "point": "p30",
+      "label": "Back fork",
+      "out": "left"
+    },
+    {
+      "point": "p2",
+      "label": "Side at fork level",
+      "out": "right"
+    },
+    {
+      "point": "p23",
+      "label": "Side at knee",
+      "out": "right"
+    },
+    {
+      "point": "p25",
+      "label": "Side bottom",
+      "out": "right"
+    },
+    {
+      "point": "p24",
+      "label": "Front inside bottom",
+      "out": "left"
+    }
+  ]
+}

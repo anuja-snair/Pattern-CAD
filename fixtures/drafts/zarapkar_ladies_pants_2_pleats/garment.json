@@ -1,0 +1,124 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_ladies_pants_2_pleats",
+  "draft_version": 1,
+  "draft_file": "ladies_pants_2_pleats.draft",
+  "garment_family": "trouser",
+  "display_name": "Ladies' pants with 2 pleats",
+  "description": "Women's trousers with two pleats at each front (4 cm and 2.5 cm), two back darts, slanting pockets and a straight waistbelt.",
+  "source": "Zarapkar System of Cutting, Ladies' Pants With 2 Pleats p. 138 (Ladies' Pants pp. 136-137); Waistbelt p. 34",
+  "style_keywords": [
+    "ladies pants with 2 pleats",
+    "two pleat pants",
+    "2 pleat pants",
+    "double pleated pants",
+    "women's pleated trousers",
+    "pleated pants for women",
+    "ladies pleated pants"
+  ],
+  "measurements": [
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down to where the pants should end (shorter for capri, pedal pushers or bermuda)."
+    },
+    {
+      "code": "inside_leg",
+      "label": "Inside leg",
+      "help": "From the fork down the inside of the leg to where the pants should end."
+    },
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the natural waist."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "bottom",
+      "label": "Bottom round",
+      "help": "Round the bottom of one leg."
+    },
+    {
+      "code": "belt_width",
+      "label": "Belt width",
+      "help": "Finished width of the waistbelt."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "seat_rise",
+      "label": "Back seat rise",
+      "help": "Extra rise at the centre back (3.25 to 4 cm)."
+    },
+    {
+      "code": "hem_inturn",
+      "label": "Hem turning",
+      "help": "Hem turned inside at the bottom (5 to 9 cm)."
+    },
+    {
+      "code": "belt_extension",
+      "label": "Belt overlap",
+      "help": "Extra length on the waistbelt for the overlap at the opening."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p5",
+      "label": "Front centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p10",
+      "label": "Front side waist",
+      "out": "up"
+    },
+    {
+      "point": "p34",
+      "label": "Back centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p36",
+      "label": "Back side waist",
+      "out": "up"
+    },
+    {
+      "point": "p8",
+      "label": "Front fork",
+      "out": "left"
+    },
+    {
+      "point": "p30",
+      "label": "Back fork",
+      "out": "left"
+    },
+    {
+      "point": "p15",
+      "label": "Side at hip",
+      "out": "right"
+    },
+    {
+      "point": "p22",
+      "label": "Front side bottom",
+      "out": "right"
+    },
+    {
+      "point": "p21",
+      "label": "Front inside bottom",
+      "out": "left"
+    },
+    {
+      "point": "b2",
+      "label": "Belt overlap top",
+      "out": "left"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_elephant_pants",
+  "draft_version": 1,
+  "garment": "trouser",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Elephant Pants pp. 131-132; Waistbelt p. 117",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "inside_leg"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "bottom"
+    },
+    {
+      "code": "belt_width"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "fork_ease",
+      "range_mm": [
+        0.0,
+        25.0
+      ]
+    },
+    {
+      "code": "knee_taper",
+      "range_mm": [
+        20.0,
+        25.0
+      ]
+    },
+    {
+      "code": "back_fork",
+      "range_mm": [
+        65.0,
+        80.0
+      ]
+    },
+    {
+      "code": "hem_inturn",
+      "range_mm": [
+        50.0,
+        75.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25",
+    "p26",
+    "p27",
+    "p28",
+    "p29",
+    "p30",
+    "p29t",
+    "p30t",
+    "p29a",
+    "p29b",
+    "p30a",
+    "p30b",
+    "p31",
+    "p20c"
+  ]
+}

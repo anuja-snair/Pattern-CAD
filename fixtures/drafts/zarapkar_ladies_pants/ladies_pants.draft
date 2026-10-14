@@ -1,0 +1,157 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (front p0-p23, back p27-p43
+# drawn over the front; b* = waistbelt p. 34). Every interpretation is
+# listed in README.md.
+# Units: x to the right, y up; "left" is towards the fork.
+
+draft zarapkar_ladies_pants version 1
+garment trouser
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Ladies' Pants pp. 136-137; Waistbelt on single piece p. 34"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input full_length
+input inside_leg
+input waist
+input seat
+input bottom
+input belt_width
+
+# p. 136: 10-5 and 12-11 use 4 to 5 cm for the front pleat.
+param pleat range 4cm..5cm
+# p. 137: 34-33 = 3.25 to 4 cm (back seat rise).
+param seat_rise range 3.25cm..4cm
+# p. 137: inturns or p.t. ups (p. 124: 5 to 9 cm).
+param hem_inturn range 5cm..9cm
+# p. 34: keep 4 to 5 cm extra on the waistbelt (overlap).
+param belt_extension range 4cm..5cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+let belt_allowance = 1cm
+let back_dart = 2cm
+let back_dart_length = 13cm
+
+# ---------- Front ----------
+point p0 = origin
+point p1 = p0 down full_length - belt_width + 1cm
+point p2 = p1 up inside_leg + 1cm
+point p3 = p2 down dist(p2, p1) / 2 - 5cm
+point p4 = p2 left seat / 4 + 1.5cm
+point p5 = p0 left dist(p4, p2)
+point p6 = p4 left 2cm
+point p7 = along p6 p5 seat / 6
+point p8 = p6 left seat / 12 - 1.5cm
+point p9 = bisector p7 p6 p8 dist(p8, p6) / 2
+point p10 = p5 right waist / 4 + pleat + 1.5cm
+point p11 = p5 right seat / 12
+point p12 = p11 right pleat
+point p13 = midpoint p11 p12
+point p14 = p4 up seat / 12
+point p15 = xy p0 p14
+point p16 = p4 right seat / 12
+point p17 = xy p16 p3
+point p18 = xy p16 p1
+point p21 = p18 left bottom / 4
+point p22 = p18 right bottom / 4
+point p23 = p8 right 2cm
+point p19 = intersect p23 p21 p3 p17
+point p20 = p17 right dist(p19, p17)
+point p11d = p11 down 12cm
+point p12d = p12 down 12cm
+
+piece front "Front - ladies' pants (prototype)" quantity 2 mirror pair
+  line p5 p10
+  curve p10 p15 p20
+  line p20 p22
+  line p22 p21
+  line p21 p19
+  curve p19 p8 end up
+  curve p8 p9 p7 end along p6 p7
+  line p7 p5
+  allowance p5 p22 seam_allowance included
+  allowance p22 p21 hem_inturn added
+  allowance p21 p5 seam_allowance included
+  internal pleat_11 p11 p11d
+  internal pleat_12 p12 p12d
+  internal crease p16 p18
+  mark pocket_top p10 forward 3cm
+  mark pocket_bottom p10 forward seat / 6 + 3cm
+  grain p18 p16 fixed
+end
+
+# ---------- Back (drawn over the front) ----------
+point p27 = p8 left 5cm
+point p28 = p19 left 1.5cm
+point p29 = p21 left 1.5cm
+point p30 = circle_line p28 dist(p8, p19) p28 p27
+point p31 = midpoint p8 p6
+point p32 = p4 up waist / 4 + 4cm
+point p33 = intersect p31 p32 p0 p5
+point p34 = extend p31 p33 seat_rise
+point p35 = bisector p34 p31 p30 dist(p30, p31) / 2
+point p36 = circle_line p34 waist / 4 + 5cm p5 p0
+point p37 = along p34 p36 dist(p34, p36) / 3
+point p38 = along p34 p36 dist(p34, p36) * 2 / 3
+point p37t = normal p36 p34 p37 back_dart_length
+point p38t = normal p36 p34 p38 back_dart_length
+point p37a = along p37 p34 back_dart / 2
+point p37b = along p37 p36 back_dart / 2
+point p38a = along p38 p34 back_dart / 2
+point p38b = along p38 p36 back_dart / 2
+point p41 = p15 right 1.5cm
+point p42 = p20 right 1.5cm
+point p43 = p22 right 1.5cm
+
+piece back "Back - ladies' pants (prototype)" quantity 2 mirror pair
+  line p34 p36
+  curve p36 p41 p42
+  line p42 p43
+  line p43 p29
+  line p29 p28
+  curve p28 p30 end up
+  curve p30 p35 p32 end along p31 p32
+  line p32 p34
+  allowance p34 p43 seam_allowance included
+  allowance p43 p29 hem_inturn added
+  allowance p29 p34 seam_allowance included
+  dart dart_37 p37 p37t width back_dart
+  internal dart_37_a p37a p37t
+  internal dart_37_b p37b p37t
+  dart dart_38 p38 p38t width back_dart
+  internal dart_38_a p38a p38t
+  internal dart_38_b p38b p38t
+  internal crease p16 p18
+  grain p18 p16 fixed
+end
+
+# ---------- Waistbelt on single piece (p. 34) ----------
+point b0 = origin
+point b1 = b0 down belt_width
+point b2 = b0 left waist
+point b3 = b1 left waist
+point b4 = b2 left belt_extension
+point b5 = b3 left belt_extension
+
+piece waistbelt "Waistbelt (prototype)" quantity 1 mirror none
+  line b4 b5
+  line b5 b3
+  line b3 b1
+  line b1 b0
+  line b0 b2
+  line b2 b4
+  allowance b4 b4 belt_allowance added
+  notch overlap_top b2
+  notch overlap_bottom b3
+  grain b3 b1 fixed
+end
+
+measure front_rise front p8 p5
+measure back_rise back p30 p34
+measure front_inseam front p21 p8
+measure back_inseam back p29 p30
+measure front_side front p10 p22
+measure back_side back p36 p43
+measure front_waist front p5 p10
+measure back_waist back p34 p36

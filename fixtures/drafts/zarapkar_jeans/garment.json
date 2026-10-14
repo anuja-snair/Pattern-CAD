@@ -1,0 +1,146 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_jeans",
+  "draft_version": 1,
+  "draft_file": "jeans.draft",
+  "garment_family": "trouser",
+  "display_name": "Jeans",
+  "description": "Jeans (Levis / cowboy pants) in denim or corduroy: slim from thigh to bottom, plain front, back yoke instead of darts, and back patch pockets.",
+  "source": "Zarapkar System of Cutting, Jeans pp. 132-133 (on the Elephant Pants draft pp. 131-132)",
+  "style_keywords": [
+    "jeans",
+    "denim",
+    "denim pants",
+    "levis",
+    "levi's",
+    "cowboy pants",
+    "denims",
+    "jean pants",
+    "denim jeans"
+  ],
+  "measurements": [
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down to the floor or where the pants should end."
+    },
+    {
+      "code": "inside_leg",
+      "label": "Inside leg",
+      "help": "From the fork down the inside of the leg to where the pants should end."
+    },
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the natural waist."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "bottom",
+      "label": "Bottom round",
+      "help": "Round the bottom of one leg (very wide for elephant pants)."
+    },
+    {
+      "code": "belt_width",
+      "label": "Belt width",
+      "help": "Finished width of the waistbelt."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "fork_ease",
+      "label": "Fork looseness",
+      "help": "Added to the front fork (book: ¹⁄₁₂ seat less 2.5 cm, or to taste; 0 to 2.5 cm)."
+    },
+    {
+      "code": "knee_taper",
+      "label": "Knee taper",
+      "help": "How much narrower the knee is than the fork width (2 to 2.5 cm)."
+    },
+    {
+      "code": "back_fork",
+      "label": "Back fork extension",
+      "help": "Back fork beyond the front (6.5 cm or more)."
+    },
+    {
+      "code": "yoke_depth",
+      "label": "Yoke depth",
+      "help": "Depth of the back yoke at the centre back (7.5 to 9 cm)."
+    },
+    {
+      "code": "hem_inturn",
+      "label": "Hem turning",
+      "help": "Hem turned inside at the bottom (5 to 7.5 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p10",
+      "label": "Front centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p13",
+      "label": "Front side waist",
+      "out": "up"
+    },
+    {
+      "point": "p26",
+      "label": "Back centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p27",
+      "label": "Back side waist",
+      "out": "up"
+    },
+    {
+      "point": "p14",
+      "label": "Front fork",
+      "out": "left"
+    },
+    {
+      "point": "p31",
+      "label": "Back fork",
+      "out": "left"
+    },
+    {
+      "point": "p7",
+      "label": "Side at fork level",
+      "out": "right"
+    },
+    {
+      "point": "p1",
+      "label": "Side bottom",
+      "out": "right"
+    },
+    {
+      "point": "p18",
+      "label": "Front inside bottom",
+      "out": "left"
+    },
+    {
+      "point": "p23",
+      "label": "Back inside bottom",
+      "out": "left"
+    },
+    {
+      "point": "y1",
+      "label": "Yoke at centre back",
+      "out": "left"
+    },
+    {
+      "point": "y2",
+      "label": "Yoke at side",
+      "out": "right"
+    }
+  ]
+}

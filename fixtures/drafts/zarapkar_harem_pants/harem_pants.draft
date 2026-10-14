@@ -1,0 +1,141 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (front p0-p16, back p17-p29
+# drawn over the front; b* = waistbelt p. 34). Every interpretation is
+# listed in README.md.
+# Units: x to the right, y up; "left" is towards the fork.
+
+draft zarapkar_harem_pants version 1
+garment trouser
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Harem Pants p. 142 (drafted as Ladies Flared Pants pp. 140-141, measures p. 136); Waistbelt on single piece p. 34"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input full_length
+input inside_leg
+input waist
+input seat
+input bottom
+input belt_width
+
+# p. 141: keep 6.5 to 9 cm below 1-14 and 1-19 for inturns.
+param hem_inturn range 6.5cm..9cm
+# p. 34: keep 4 to 5 cm extra on the waistbelt (overlap).
+param belt_extension range 4cm..5cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+let belt_allowance = 1cm
+# p. 142: add about 5 cm to the full length for fullness at the bottom
+# (added to the inside leg too, so the fork stays where it is).
+let fullness = 5cm
+# p. 142: a placket (opening) about 10 cm long at the bottom.
+let placket = 10cm
+
+# ---------- Front (plain) ----------
+point p0 = origin
+point p1 = p0 down full_length - belt_width + 1cm + fullness
+point p2 = p1 up inside_leg + 1cm + fullness
+point p3 = p1 left bottom / 4
+point p4 = p2 left dist(p3, p1)
+point p5 = p4 right seat / 6 - 1cm
+point p6 = p5 left seat / 4
+point p7 = p0 left dist(p6, p2)
+point p8 = p6 left 2cm
+point p9 = along p8 p7 seat / 12
+point p10 = p5 up dist(p9, p8)
+point p11 = p7 right waist / 4 + 1.5cm
+point p12 = p8 left seat / 12 - 2.5cm
+point p13 = bisector p9 p8 p12 dist(p12, p8) / 2 + 0.75cm
+point p14 = p3 left dist(p3, p1)
+point p15 = p12 right 2cm
+point p16 = along p15 p14 seat / 8
+
+piece front "Front - harem pants (prototype)" quantity 2 mirror pair
+  line p7 p11
+  curve p11 p10 p5
+  line p5 p1
+  line p1 p14
+  line p14 p16
+  curve p16 p12 end up
+  curve p12 p13 p9 end along p8 p9
+  line p9 p7
+  allowance p7 p1 seam_allowance included
+  allowance p1 p14 hem_inturn added
+  allowance p14 p7 seam_allowance included
+  # 29-11 = 1/6 seat, side opening if required.
+  mark side_opening p11 forward seat / 6
+  mark bottom_placket p1 back placket
+  grain p3 p4 fixed
+end
+
+# ---------- Back (drawn over the front) ----------
+point p17 = p12 left seat / 12 - 2.5cm
+point p18 = p15 left 4cm
+point p19 = p14 left 2.5cm
+point p20 = along p18 p19 seat / 6
+point p21 = along p8 p7 seat / 6
+point p22 = intersect p15 p21 p0 p7
+point p23 = extend p15 p22 2.5cm
+point p24 = p17 down 1.25cm
+point p25 = circle_line p23 waist / 4 + 4cm p7 p0
+point p26 = circle_line p21 seat / 2 + 4cm - dist(p9, p10) p11 p10
+point p27 = along p23 p25 dist(p23, p25) / 3
+point p28 = along p23 p25 dist(p23, p25) * 2 / 3
+point p27t = normal p25 p23 p27 9cm
+point p28t = normal p25 p23 p28 9cm
+point p27a = along p27 p23 1cm
+point p27b = along p27 p25 1cm
+point p28a = along p28 p23 1cm
+point p28b = along p28 p25 1cm
+
+piece back "Back - harem pants (prototype)" quantity 2 mirror pair
+  line p23 p25
+  curve p25 p26 p5
+  line p5 p1
+  line p1 p19
+  line p19 p20
+  curve p20 p24 end up
+  curve p24 p12 p21 end along p15 p21
+  line p21 p23
+  allowance p23 p1 seam_allowance included
+  allowance p1 p19 hem_inturn added
+  allowance p19 p23 seam_allowance included
+  dart dart_27 p27 p27t width 2cm
+  internal dart_27_a p27a p27t
+  internal dart_27_b p27b p27t
+  dart dart_28 p28 p28t width 2cm
+  internal dart_28_a p28a p28t
+  internal dart_28_b p28b p28t
+  grain p3 p4 fixed
+end
+
+# ---------- Waistbelt on single piece (p. 34) ----------
+point b0 = origin
+point b1 = b0 down belt_width
+point b2 = b0 left waist
+point b3 = b1 left waist
+point b4 = b2 left belt_extension
+point b5 = b3 left belt_extension
+
+piece waistbelt "Waistbelt (prototype)" quantity 1 mirror none
+  line b4 b5
+  line b5 b3
+  line b3 b1
+  line b1 b0
+  line b0 b2
+  line b2 b4
+  allowance b4 b4 belt_allowance added
+  notch overlap_top b2
+  notch overlap_bottom b3
+  grain b3 b1 fixed
+end
+
+measure front_rise front p12 p7
+measure back_rise back p24 p23
+measure front_inseam front p14 p12
+measure back_inseam back p19 p24
+measure front_side front p11 p1
+measure back_side back p25 p1
+measure front_waist front p7 p11
+measure back_waist back p23 p25

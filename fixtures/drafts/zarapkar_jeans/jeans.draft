@@ -1,0 +1,157 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Jeans (pp. 132-133): the Elephant Pants draft (pp. 131-132, p0-p31) with
+# the jeans changes: no back darts, a back yoke cut on y1-y3-y2, and a back
+# patch pocket k*. Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the fork.
+
+draft zarapkar_jeans version 1
+garment trouser
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Jeans pp. 132-133 (drafted on Elephant Pants pp. 131-132)"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input full_length
+input inside_leg
+input waist
+input seat
+input bottom
+input belt_width
+
+# p. 131: 14-8 = 1/12 seat less 2.5 cm, or to taste according to looseness.
+param fork_ease range 0cm..2.5cm
+# p. 131: 16-5 = distance 14 to 6 less 2 to 2.5 cm.
+param knee_taper range 2cm..2.5cm
+# p. 132: 21-14 = 6.5 cm or more according to the loosing desired.
+param back_fork range 6.5cm..8cm
+# p. 132: keep 5 to 7.5 cm below 18-19 and 23-19 for inturns.
+param hem_inturn range 5cm..7.5cm
+
+# p. 133: 1-26 = 7.5 to 9 cm (yoke depth at the centre back).
+param yoke_depth range 7.5cm..9cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 133: keep about 1.5 to 2 cm outside 1-3-2 on both sides for seams.
+let yoke_seam = 1.5cm
+
+# ---------- Front ----------
+point p0 = origin
+point p1 = p0 down full_length - belt_width + 1cm
+point p2 = p1 up inside_leg + 1cm
+point p3 = p2 down seat / 6
+point p4 = p1 left bottom / 4
+point p5 = xy p4 p3
+point p6 = xy p4 p2
+point p7 = p6 right seat / 6
+point p8 = p7 left seat / 4 + 1.5cm
+point p9 = p0 left dist(p8, p2)
+point p10 = p9 right 1.5cm
+point p11 = along p8 p10 seat / 12
+point p12 = p7 up seat / 12
+point p13 = p10 right waist / 4 + 1.5cm
+point p14 = p8 left seat / 12 - 2.5cm + fork_ease
+point p15 = bisector p11 p8 p14 dist(p14, p8) / 2
+point p16 = p5 left dist(p14, p6) - knee_taper
+point p17 = p5 right dist(p16, p5)
+point p18 = p4 left dist(p1, p4)
+point p20 = p14 right 2cm
+
+piece front "Front - jeans (prototype)" quantity 2 mirror pair
+  line p10 p13
+  curve p13 p12 p7
+  curve p7 p17 start down
+  line p17 p1
+  line p1 p18
+  line p18 p16
+  curve p16 p14 end up
+  curve p14 p15 p11 end along p8 p10
+  line p11 p10
+  allowance p10 p1 seam_allowance included
+  allowance p1 p18 hem_inturn added
+  allowance p18 p10 seam_allowance included
+  internal crease p4 p6
+  grain p4 p6 fixed
+end
+
+# ---------- Back (drawn over the front) ----------
+point p21 = p14 left back_fork
+point p22 = p16 left 3cm
+point p23 = p18 left 2.5cm
+point p24 = p8 up seat / 6
+point p25 = intersect p20 p24 p0 p9
+point p26 = extend p20 p25 2.5cm
+# p. 133: 27-26 = 1/4 waist + 2.5 cm (no darts).
+point p27 = circle_line p26 waist / 4 + 2.5cm p9 p0
+point p28 = circle_line p24 seat / 2 + 4cm - dist(p11, p12) p13 p12
+point p31 = p21 down 1cm
+point p20c = bisector p24 p20 p31 dist(p20, p31) / 2
+
+# ---------- Back yoke (p. 133, fig. 2) ----------
+point y2 = along p27 p28 4cm
+point y1 = along p26 p24 yoke_depth
+point y3m = midpoint y1 y2
+point y3 = normal y1 y2 y3m 1cm
+
+piece yoke "Back yoke - jeans (prototype)" quantity 2 mirror pair
+  line p26 p27
+  line p27 y2
+  curve y2 y3 y1
+  line y1 p26
+  allowance p26 y2 seam_allowance included
+  allowance y2 y1 yoke_seam added
+  allowance y1 p26 seam_allowance included
+  grain y1 p26 fixed
+end
+
+piece back "Back - jeans (prototype)" quantity 2 mirror pair
+  curve y1 y3 y2
+  curve y2 p28 p7
+  curve p7 p17 start down
+  line p17 p1
+  line p1 p23
+  line p23 p22
+  curve p22 p31
+  curve p31 p20c p24 end along p20 p24
+  line p24 y1
+  allowance y1 y2 yoke_seam added
+  allowance y2 p1 seam_allowance included
+  allowance p1 p23 hem_inturn added
+  allowance p23 y1 seam_allowance included
+  internal crease p4 p6
+  grain p4 p6 fixed
+end
+
+# ---------- Back patch pocket (p. 133, actual size) ----------
+point k6 = origin
+point k10 = k6 up 14cm
+point k11 = k6 left 2cm
+point k12 = k10 left 2.5cm
+point k13 = k11 right 12.5cm
+point k14 = k12 right 14cm
+point k15m = midpoint k11 k13
+point k15 = k15m down 2cm
+point k15g = k15 up 10cm
+
+piece pocket "Back patch pocket - jeans (prototype)" quantity 2 mirror none
+  line k12 k14
+  line k14 k13
+  line k13 k15
+  line k15 k11
+  line k11 k12
+  allowance k12 k14 3cm added
+  allowance k14 k12 1.5cm added
+  grain k15 k15g fixed
+end
+
+measure front_rise front p14 p10
+measure back_rise back p31 y1
+measure front_inseam front p18 p14
+measure back_inseam back p23 p31
+measure front_side front p13 p1
+measure back_side back y2 p1
+measure yoke_seam yoke y2 y1
+measure front_waist front p10 p13
+measure back_waist yoke p26 p27
+measure front_bottom front p1 p18
+measure back_bottom back p1 p23

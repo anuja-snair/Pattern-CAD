@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"full_length": 1040, "inside_leg": 710, "waist": 1220, "seat": 1140, "knee": 610, "bottom": 510, "belt_width": 40},
+  "params_mm": {"hem_inturn": 75}
+}
