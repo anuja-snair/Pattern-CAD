@@ -21,6 +21,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any, Literal
 
+from pattern_ai.compose import resolve
 from pattern_ai.garment_intake import (
     IMAGE_TYPES,
     MAX_IMAGE_BYTES,
@@ -106,6 +107,11 @@ class GarmentDraftOut(BaseModel):
     # Points people can name in the editor and chat (empty when the manifest labels none).
     points: list[PointLabelOut] = []
     length_measurement: str | None = None
+    # The book example inputs (examples only, never a person's values).
+    example: dict[str, dict[str, float]] = {}
+    # Mixed garments (SPIKE-013): what it was made from and the joins to check.
+    mixed_from: list[str] = []
+    checks: list[str] = []
 
 
 class GarmentDraftsOut(BaseModel):
@@ -220,8 +226,19 @@ class PointEditIn(BaseModel):
     dy_mm: float = Field(ge=-2000, le=2000)
 
 
+# A catalogue draft ID, or a mix key composed from catalogue drafts (SPIKE-013).
+DRAFT_REF = r"^([a-z][a-z0-9_]{0,63}|mix:[a-z0-9_;=,]{1,300})$"
+
+
+def find_draft(catalogue: list[GarmentDraft], draft_id: str) -> GarmentDraft:
+    g = resolve(draft_id, catalogue)
+    if g is None:
+        raise ApiError(404, "draft_not_found", "No such garment draft is installed or can be mixed.")
+    return g
+
+
 class DraftPatternRequest(BaseModel):
-    draft_id: str = Field(pattern=r"^[a-z][a-z0-9_]{0,63}$")
+    draft_id: str = Field(pattern=DRAFT_REF)
     measurements_mm: dict[str, float]
     params_mm: dict[str, float] = Field(default_factory=dict)
     # Recorded manual adjustments, replayed by the kernel in draft order.
@@ -246,6 +263,39 @@ class DraftPatternResponse(BaseModel):
     package: PackageOut
     # Model-space display list (named anchors) for the pattern editor.
     display: dict[str, Any] | None = None
+    # Mixed garments: how the borrowed parts fit the base, from the kernel's measures.
+    fit_notes: list[str] = []
+
+
+def _base(code: str) -> bool:
+    return not (code[:1] in "xg" and code[1:2].isdigit() and code[2:3] == "_")
+
+
+def fit_notes(g: GarmentDraft, report: dict[str, Any]) -> list[str]:
+    """Compare a swapped-in sleeve/collar with the base body it joins (SPIKE-013)."""
+    if not g.mixed_from:
+        return []
+    m = {x["code"]: float(x["length_mm"]) / 10 for x in report.get("measures", [])}
+    notes: list[str] = []
+    head = next((v for k, v in m.items() if not _base(k) and k.startswith("x") and k.endswith("sleeve_head")), None)
+    arm = [v for k, v in m.items() if _base(k) and "armhole" in k]
+    if head is not None and arm:
+        ease = head - sum(arm)
+        verdict = (
+            "within the 2.5 to 4 cm the book asks for"
+            if 2.5 <= ease <= 4
+            else "outside the 2.5 to 4 cm the book asks for — the pattern maker must adjust the sleeve or armhole"
+        )
+        notes.append(f"Sleeve head {head:.1f} cm against armhole {sum(arm):.1f} cm: {ease:+.1f} cm, {verdict}.")
+    edge = next((v for k, v in m.items() if k.startswith("x") and k.endswith("collar_neck_edge")), None)
+    neck = [v for k, v in m.items() if _base(k) and "neck" in k and "collar" not in k]
+    if edge is not None and neck:
+        d = edge - sum(neck)
+        notes.append(
+            f"Collar neck edge {edge:.1f} cm against half the neckline {sum(neck):.1f} cm: {d:+.1f} cm "
+            "(check before cutting)."
+        )
+    return notes
 
 
 def _check_inputs(g: GarmentDraft, body: DraftPatternRequest) -> None:
@@ -274,14 +324,16 @@ def run_draft(
     kernel_cli: str, kernel_timeout_s: float, catalogue: list[GarmentDraft], body: DraftPatternRequest
 ) -> tuple[DraftPatternResponse, GarmentDraft]:
     """Confirmed inputs → ``pattern-kernel draft`` → package, report and SVG."""
-    g = next((x for x in catalogue if x.draft_id == body.draft_id), None)
-    if g is None:
-        raise ApiError(404, "draft_not_found", "No such garment draft is installed.")
+    g = find_draft(catalogue, body.draft_id)
     _check_inputs(g, body)
     if not kernel_cli or not pathlib.Path(kernel_cli).is_file():
         raise ApiError(503, "kernel_unavailable", "The pattern kernel is not configured for this deployment.")
     with tempfile.TemporaryDirectory(prefix="pcad-draft-") as tmp:
         t = pathlib.Path(tmp)
+        draft_file = g.draft_path
+        if g.draft_text is not None:  # a mixed garment: the composed draft text
+            draft_file = t / "composed.draft"
+            draft_file.write_text(g.draft_text, encoding="utf-8")
         (t / "inputs.json").write_text(
             json.dumps(
                 {
@@ -299,7 +351,7 @@ def run_draft(
                 [
                     kernel_cli,
                     "draft",
-                    str(g.draft_path),
+                    str(draft_file),
                     str(t / "inputs.json"),
                     "--out",
                     str(t / "out.pattx"),
@@ -337,6 +389,7 @@ def run_draft(
         svg=svg,
         package=PackageOut(sha256=digest, size_bytes=len(pattx), data_base64=base64.b64encode(pattx).decode()),
         display=display,
+        fit_notes=fit_notes(g, report),
     )
     return resp, g
 
@@ -345,7 +398,7 @@ def run_draft(
 
 
 class PatternEditRequest(BaseModel):
-    draft_id: str = Field(pattern=r"^[a-z][a-z0-9_]{0,63}$")
+    draft_id: str = Field(pattern=DRAFT_REF)
     text: str = Field(min_length=1, max_length=MAX_EDIT_TEXT_CHARS)
     # The values currently in the editor (for "increase X by 2 cm"); never stored.
     current_mm: dict[str, float] = Field(default_factory=dict, max_length=64)
@@ -374,9 +427,7 @@ class PatternEditResponse(BaseModel):
 def run_pattern_edit(
     gateway: Gateway, tenant_id: uuid.UUID, body: PatternEditRequest, catalogue: list[GarmentDraft]
 ) -> tuple[PatternEditResponse, Any, str]:
-    g = next((x for x in catalogue if x.draft_id == body.draft_id), None)
-    if g is None:
-        raise ApiError(404, "draft_not_found", "No such garment draft is installed.")
+    g = find_draft(catalogue, body.draft_id)
     out = propose_pattern_edits(
         gateway, tenant_id=tenant_id, policy=POLICY, text=body.text, draft=g, current_mm=dict(body.current_mm)
     )

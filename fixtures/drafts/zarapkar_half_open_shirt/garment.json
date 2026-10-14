@@ -16,10 +16,7 @@
     "men's shirt",
     "half open shirt",
     "formal shirt",
-    "collared shirt",
-    "shirt with collar",
-    "yoke shirt",
-    "full sleeve shirt"
+    "yoke shirt"
   ],
   "measurements": [
     {
@@ -106,6 +103,39 @@
       "point": "y24",
       "label": "Yoke shoulder point",
       "out": "left"
+    }
+  ],
+  "parts": [
+    {
+      "part": "sleeve",
+      "style": "full_sleeve",
+      "label": "full sleeve",
+      "pieces": [
+        "sleeve"
+      ],
+      "keywords": [
+        "full sleeves",
+        "full sleeve",
+        "long sleeves",
+        "long sleeve",
+        "full-sleeve",
+        "full length sleeves"
+      ]
+    },
+    {
+      "part": "collar",
+      "style": "shirt_collar",
+      "label": "shirt collar",
+      "pieces": [
+        "collar_fall",
+        "collar_stand"
+      ],
+      "keywords": [
+        "shirt collar",
+        "shakespeare collar",
+        "collar with fall",
+        "regular collar"
+      ]
     }
   ]
 }

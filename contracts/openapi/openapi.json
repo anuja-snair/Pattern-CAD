@@ -319,7 +319,7 @@
             "type": "boolean"
           },
           "draft_id": {
-            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "pattern": "^([a-z][a-z0-9_]{0,63}|mix:[a-z0-9_;=,]{1,300})$",
             "title": "Draft Id",
             "type": "string"
           },
@@ -375,6 +375,14 @@
           "draft_version": {
             "title": "Draft Version",
             "type": "integer"
+          },
+          "fit_notes": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Fit Notes",
+            "type": "array"
           },
           "package": {
             "$ref": "#/components/schemas/PackageOut"
@@ -728,6 +736,14 @@
       },
       "GarmentDraftOut": {
         "properties": {
+          "checks": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
           "description": {
             "title": "Description",
             "type": "string"
@@ -743,6 +759,17 @@
           "draft_version": {
             "title": "Draft Version",
             "type": "integer"
+          },
+          "example": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "default": {},
+            "title": "Example",
+            "type": "object"
           },
           "garment_family": {
             "title": "Garment Family",
@@ -764,6 +791,14 @@
               "$ref": "#/components/schemas/FieldOut"
             },
             "title": "Measurements",
+            "type": "array"
+          },
+          "mixed_from": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Mixed From",
             "type": "array"
           },
           "parameters": {
@@ -1319,7 +1354,7 @@
             "type": "object"
           },
           "draft_id": {
-            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "pattern": "^([a-z][a-z0-9_]{0,63}|mix:[a-z0-9_;=,]{1,300})$",
             "title": "Draft Id",
             "type": "string"
           },

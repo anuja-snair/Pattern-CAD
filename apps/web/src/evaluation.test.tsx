@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ProjectsPage } from "./pages/ProjectsPage.tsx";
@@ -51,50 +51,29 @@ describe("ProjectsPage — new pattern", () => {
     restrictionLabels: [],
   };
 
-  it("takes the garment details first, shows every garment as a picture and starts with them", async () => {
+  it("takes only a description, shows no project list and starts the pattern with it", async () => {
     const createProject = vi.fn(async () => created);
     const listProjects = vi.fn(async () => []);
     const services: Services = { ...demoServices(), listProjects, createProject };
     const navigate = vi.fn();
     render(<ProjectsPage services={services} tenant={tenant} navigate={navigate} />);
-    // No project list or project name: just the details and the garments.
-    const gallery = await screen.findByRole("list", { name: "Garments you can make" });
-    expect(within(gallery).getAllByRole("button")).toHaveLength(2);
-    expect(within(gallery).getByRole("img", { name: "Four gore skirt with waistbelt" })).toBeTruthy();
+    // No project list, project name or garment list: just the description.
+    expect(await screen.findByLabelText("Garment details")).toBeTruthy();
     expect(screen.queryByLabelText(/Project name/)).toBeNull();
     expect(screen.queryByRole("table")).toBeNull();
+    expect(screen.queryByRole("list")).toBeNull();
     expect(listProjects).not.toHaveBeenCalled();
-    // Nothing given: asked for details or a garment, nothing created.
+    // Nothing given: asked for a description, nothing created.
     await userEvent.click(screen.getByRole("button", { name: "Start pattern" }));
     expect((await screen.findByRole("alert")).textContent).toContain("Describe the garment");
     expect(createProject).not.toHaveBeenCalled();
-    await userEvent.type(screen.getByLabelText("Garment details"), "Skirt for Riya, waist 66 cm");
-    const tile = within(gallery).getByRole("button", { name: /Four gore skirt/ });
-    await userEvent.click(tile);
-    expect(tile.getAttribute("aria-pressed")).toBe("true");
-    await userEvent.click(screen.getByRole("button", { name: "Start four gore skirt pattern" }));
-    expect(createProject).toHaveBeenCalledWith(tenant.tenantId, {
-      name: "Four gore skirt with waistbelt",
-      garmentFamily: "skirt",
-    });
+    await userEvent.type(screen.getByLabelText("Garment details"), "Salwar kameez for Riya, chest 86 cm");
+    await userEvent.click(screen.getByRole("button", { name: "Start pattern" }));
+    expect(createProject).toHaveBeenCalledWith(tenant.tenantId, { name: "Salwar kameez for Riya", garmentFamily: "garment" });
     await vi.waitFor(() =>
       expect(navigate).toHaveBeenCalledWith({ name: "project", projectId: created.projectId, step: "brief" }),
     );
-    expect(peekPendingStart(created.projectId)).toEqual({
-      text: "Skirt for Riya, waist 66 cm",
-      draftId: "zarapkar_four_gore_skirt",
-    });
-    clearPendingStart(created.projectId);
-  });
-
-  it("lets the assistant choose when only details are given", async () => {
-    const createProject = vi.fn(async () => created);
-    const services: Services = { ...demoServices(), listProjects: async () => [], createProject };
-    render(<ProjectsPage services={services} tenant={tenant} navigate={() => {}} />);
-    await userEvent.type(await screen.findByLabelText("Garment details"), "A four gore skirt, waist 66 cm");
-    await userEvent.click(screen.getByRole("button", { name: "Start pattern" }));
-    expect(createProject).toHaveBeenCalledWith(tenant.tenantId, { name: "A four gore skirt", garmentFamily: "garment" });
-    await vi.waitFor(() => expect(peekPendingStart(created.projectId)?.draftId).toBe(""));
+    expect(peekPendingStart(created.projectId)).toEqual({ text: "Salwar kameez for Riya, chest 86 cm", draftId: "" });
     clearPendingStart(created.projectId);
   });
 

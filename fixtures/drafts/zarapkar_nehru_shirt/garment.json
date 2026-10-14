@@ -14,9 +14,6 @@
     "nehru shirt",
     "nehru",
     "nehru collar",
-    "stand collar",
-    "mandarin collar",
-    "band collar",
     "dhoti shirt"
   ],
   "measurements": [
@@ -109,6 +106,39 @@
       "point": "p3",
       "label": "Centre hem",
       "out": "down"
+    }
+  ],
+  "parts": [
+    {
+      "part": "sleeve",
+      "style": "full_sleeve",
+      "label": "full sleeve",
+      "pieces": [
+        "sleeve"
+      ],
+      "keywords": [
+        "full sleeves",
+        "full sleeve",
+        "long sleeves",
+        "long sleeve",
+        "full-sleeve",
+        "full length sleeves"
+      ]
+    },
+    {
+      "part": "collar",
+      "style": "stand_collar",
+      "label": "stand collar",
+      "pieces": [
+        "collar"
+      ],
+      "keywords": [
+        "stand collar",
+        "nehru collar",
+        "mandarin collar",
+        "band collar",
+        "chinese collar"
+      ]
     }
   ]
 }

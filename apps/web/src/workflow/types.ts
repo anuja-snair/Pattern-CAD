@@ -210,6 +210,11 @@ export interface GarmentDraft {
   readonly points?: readonly PointLabel[];
   /** Measurement that "lengthen/shorten" changes, if the draft has one. */
   readonly length_measurement?: string | null;
+  /** The book example inputs (examples only, never a person's values). */
+  readonly example?: { readonly measurements_mm?: Readonly<Record<string, number>>; readonly params_mm?: Readonly<Record<string, number>> };
+  /** Mixed garments (SPIKE-013): what it was made from and the joins to check. */
+  readonly mixed_from?: readonly string[];
+  readonly checks?: readonly string[];
 }
 export type Direction = "left" | "right" | "up" | "down";
 export interface PointLabel {
@@ -300,6 +305,8 @@ export interface DraftPatternResult {
   readonly display?: DisplayList | null;
   /** Demo only: a recorded kernel result rather than a live run. */
   readonly recorded?: boolean;
+  /** Mixed garments: how the borrowed parts fit the base (from the kernel's measures). */
+  readonly fit_notes?: readonly string[];
 }
 
 /** Operator workflow operations (server is the authority for every rule). */

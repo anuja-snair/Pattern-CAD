@@ -76,5 +76,19 @@
       "label": "Kali hem corner",
       "out": "left"
     }
+  ],
+  "parts": [
+    {
+      "part": "sleeve",
+      "style": "kurta_sleeve",
+      "label": "kurta sleeve",
+      "pieces": [
+        "sleeve"
+      ],
+      "keywords": [
+        "kurta sleeves",
+        "kurta sleeve"
+      ]
+    }
   ]
 }

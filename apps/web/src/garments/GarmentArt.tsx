@@ -211,33 +211,3 @@ export function GarmentArt({ draftId, title }: { draftId: string; title: string 
 }
 
 export const DRAWN_GARMENTS: readonly string[] = Object.keys(ART);
-
-const SHORT: Record<string, string> = {
-  zarapkar_pleated_pants: "Pleated pants",
-  zarapkar_four_gore_skirt: "Four gore skirt",
-  zarapkar_plain_skirt: "Plain skirt",
-  zarapkar_umbrella_skirt: "Umbrella skirt",
-  zarapkar_flared_skirt: "Flared skirt",
-  zarapkar_saree_petticoat: "Saree petticoat",
-  zarapkar_punjabi_kameez: "Punjabi kameez",
-  zarapkar_chudidar: "Chudidar",
-  zarapkar_plain_salwar: "Plain salwar",
-  zarapkar_nehru_shirt: "Nehru shirt",
-  zarapkar_kalidar_kurta: "Kalidar kurta",
-  zarapkar_half_open_shirt: "Men's shirt",
-  zarapkar_plain_blouse: "Plain blouse",
-  zarapkar_choli_blouse: "Choli",
-  zarapkar_saree_blouse: "Saree blouse",
-  zarapkar_high_neck_blouse: "High neck blouse",
-  zarapkar_pyjama: "Pyjama",
-  zarapkar_a_line_frock: "A-line frock",
-  zarapkar_katori_blouse: "Katori blouse",
-  zarapkar_plain_frock: "Plain frock",
-  zarapkar_plain_knicker: "Knicker",
-  zarapkar_boys_shorts: "Boys' shorts",
-};
-
-/** A short name for the gallery and buttons. */
-export function shortName(draftId: string, displayName: string): string {
-  return SHORT[draftId] ?? displayName.split(/ with | \(/)[0]!;
-}

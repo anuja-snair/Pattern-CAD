@@ -1,7 +1,7 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DescribeScreen, fieldProblem } from "./DescribeScreen.tsx";
+import { DescribeScreen, examplePrompt, fieldProblem, garmentsOf } from "./DescribeScreen.tsx";
 import { demoGarmentDrafts, demoWorkflow } from "./demo.ts";
 import { fakeWorkflow } from "./fakes.test-util.ts";
 import { peekPendingStart, setPendingStart } from "./startHandoff.ts";
@@ -44,6 +44,35 @@ const RESULT: DraftPatternResult = {
 };
 
 describe("DescribeScreen", () => {
+  it("shows an example that matches the chosen garment", () => {
+    const withExample = { ...skirt, example: { measurements_mm: { waist: 660, full_length: 500 }, params_mm: {} } };
+    expect(examplePrompt(withExample)).toBe("e.g. Four gore skirt — waist 66 cm, full length 50 cm");
+    expect(examplePrompt(undefined)).toContain("Salwar kameez");
+    expect(garmentsOf("mix:zarapkar_kalidar_kurta;collar=zarapkar_nehru_shirt,zarapkar_pyjama")).toEqual([
+      "zarapkar_kalidar_kurta",
+      "zarapkar_pyjama",
+    ]);
+  });
+
+  it("offers a mixed garment from the assistant and says what it is made of", async () => {
+    const mixed = {
+      ...skirt,
+      draft_id: "mix:zarapkar_four_gore_skirt,zarapkar_pyjama",
+      display_name: "Four gore skirt + Pyjama",
+      mixed_from: ["Base: Four gore skirt with waistbelt", "Garment: Pyjama with drawstring casing"],
+      checks: ["Each garment is drafted from its own measurements."],
+    };
+    const garmentIntake = vi.fn(async () => ({ ...INTAKE, draft: mixed }));
+    render(<DescribeScreen projectId="p-mix" workflow={fakeWorkflow({ garmentIntake })} />);
+    await userEvent.type(screen.getByLabelText("Description"), "skirt and pyjama");
+    await userEvent.click(screen.getByRole("button", { name: "Read description" }));
+    const select = (await screen.findByLabelText("Garment draft")) as HTMLSelectElement;
+    await waitFor(() => expect(select.value).toBe(mixed.draft_id));
+    expect(screen.getByRole("option", { name: "Four gore skirt + Pyjama (mixed)" })).toBeTruthy();
+    expect(screen.getByLabelText("Mixed garment").textContent).toContain("Garment: Pyjama with drawstring casing");
+    expect((screen.getByLabelText("Waist") as HTMLInputElement).value).toBe("66");
+  });
+
   it("reads the details typed on the projects page once, for the garment chosen there", async () => {
     const garmentIntake = vi.fn(async () => INTAKE);
     const wf = fakeWorkflow({ garmentIntake });

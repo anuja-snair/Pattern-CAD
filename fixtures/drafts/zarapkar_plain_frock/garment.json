@@ -15,7 +15,6 @@
     "plain frock",
     "girls frock",
     "square neck frock",
-    "frock with sleeves",
     "party frock",
     "gathered frock",
     "kids dress"
@@ -145,6 +144,25 @@
       "point": "m10",
       "label": "Sleeve front end",
       "out": "up"
+    }
+  ],
+  "parts": [
+    {
+      "part": "sleeve",
+      "style": "plain_sleeve",
+      "label": "plain sleeve",
+      "pieces": [
+        "sleeve"
+      ],
+      "keywords": [
+        "short sleeves",
+        "short sleeve",
+        "half sleeves",
+        "half sleeve",
+        "plain sleeves",
+        "plain sleeve",
+        "elbow sleeves"
+      ]
     }
   ]
 }

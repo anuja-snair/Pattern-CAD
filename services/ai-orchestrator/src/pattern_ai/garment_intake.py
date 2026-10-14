@@ -29,6 +29,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
+from .compose import PARTS, ComposeError, Composition, PartOffer, compose
 from .gateway import Gateway, GatewayRecord, TenantAiPolicy
 from .prompts import REGISTRY, PromptTemplate
 from .providers import ProviderRequest
@@ -42,14 +43,18 @@ MANIFEST_SCHEMA = "garment-draft-manifest/0.1"
 GARMENT_INTAKE = REGISTRY.register(
     PromptTemplate(
         "garment_intake",
-        1,
+        2,
         "garment_intake",
-        "pattern-ai/garment-intake/1",
+        "pattern-ai/garment-intake/2",
         "A person describes a garment they want a pattern for, in the untrusted text and optionally an image. "
         "Choose the single best matching draft from allowed_drafts by its draft_id, or null if none fits or the "
-        "request is ambiguous (then ask which garment). For the chosen draft only, report each measurement and "
-        "parameter the TEXT states, using that draft's codes, with the number and unit exactly as written and "
-        "the quoted evidence. Never estimate a measurement from an image or from general knowledge. Add short "
+        "request is ambiguous (then ask which garment). If the garment is a variety or a combination of catalogue "
+        "drafts, also give a composition: the base draft_id, swaps of parts (sleeve, collar) taken from another "
+        "draft that lists that part under its parts, and/or further drafts made together with it (an outfit). "
+        "Only use draft_ids and parts listed in allowed_drafts; never invent a draft or a part. For the chosen "
+        "draft(s) only, report each measurement and parameter the TEXT states, using that draft's codes (and the "
+        "draft_id it belongs to as garment when it is not the base), with the number and unit exactly as written "
+        "and the quoted evidence. Never estimate a measurement from an image or from general knowledge. Add short "
         "style_notes for style cues (source text or image). Ask one clear question per missing item.",
     )
 )
@@ -67,17 +72,39 @@ _VALUE = {
             "value": {"type": "number", "exclusiveMinimum": 0, "maximum": 100000},
             "unit": {"enum": ["mm", "cm", "in"]},
             "evidence": {"type": "string", "maxLength": 300},
+            # Composite garments: the draft the code belongs to (default: the base).
+            "garment": _CODE,
         },
     },
 }
-GARMENT_INTAKE_V1: dict[str, Any] = {
+_COMPOSITION = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["base", "swaps", "with"],
+    "properties": {
+        "base": _CODE,
+        "swaps": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["part", "from"],
+                "properties": {"part": {"enum": list(PARTS)}, "from": _CODE},
+            },
+        },
+        "with": {"type": "array", "maxItems": 2, "items": _CODE},
+    },
+}
+GARMENT_INTAKE_V2: dict[str, Any] = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "pattern-ai/garment-intake/1",
+    "$id": "pattern-ai/garment-intake/2",
     "type": "object",
     "additionalProperties": False,
     "required": ["draft_id", "style_notes", "measurements", "parameters", "questions"],
     "properties": {
         "draft_id": {"anyOf": [_CODE, {"type": "null"}]},
+        "composition": {"anyOf": [_COMPOSITION, {"type": "null"}]},
         "style_notes": {
             "type": "array",
             "maxItems": 12,
@@ -152,6 +179,16 @@ class GarmentDraft:
     points: tuple[PointLabel, ...] = ()
     # Measurement that "lengthen/shorten the garment" changes (manifest data), if any.
     length_measurement: str | None = None
+    # Parts this draft can lend to mixed garments (manifest data, SPIKE-013).
+    parts: tuple[PartOffer, ...] = ()
+    # The book example inputs (shown as examples, never used as a person's values).
+    example: dict[str, dict[str, float]] = field(default_factory=dict)
+    # Composite drafts only: the composed draft text, what it was mixed from, the
+    # joins to check, and which component input/parameter each code came from.
+    draft_text: str | None = None
+    mixed_from: tuple[str, ...] = ()
+    checks: tuple[str, ...] = ()
+    field_map: tuple[tuple[tuple[str, str], str], ...] = ()
 
     def public(self) -> dict[str, Any]:
         return {
@@ -168,6 +205,9 @@ class GarmentDraft:
             "parameters": [p.public() for p in self.parameters],
             "points": [p.public() for p in self.points],
             "length_measurement": self.length_measurement,
+            "example": {k: dict(v) for k, v in self.example.items()},
+            "mixed_from": list(self.mixed_from),
+            "checks": list(self.checks),
         }
 
     def allow_list(self) -> dict[str, Any]:
@@ -180,6 +220,7 @@ class GarmentDraft:
             "style_keywords": list(self.style_keywords),
             "measurements": [{"code": m.code, "label": m.label} for m in self.measurements],
             "parameters": [{"code": p.code, "label": p.label} for p in self.parameters],
+            "parts": [o.public() for o in self.parts],
         }
 
 
@@ -238,6 +279,26 @@ def load_catalogue(drafts_dir: pathlib.Path, describe: Describe) -> list[Garment
         length_code = m.get("length_measurement")
         if length_code is not None and length_code not in declared_m:
             raise CatalogueError(f"{where}: length_measurement '{length_code}' is not a measurement of the draft")
+        offers: list[PartOffer] = []
+        for x in m.get("parts", []):
+            if x["part"] not in PARTS:
+                raise CatalogueError(f"{where}: part '{x['part']}' must be one of {PARTS}")
+            if not x["pieces"] or any(pc not in d["pieces"] for pc in x["pieces"]):
+                raise CatalogueError(f"{where}: part '{x['part']}' names pieces the draft does not have")
+            offers.append(
+                PartOffer(
+                    x["part"], x["style"], x["label"], tuple(x["pieces"]), tuple(k.lower() for k in x["keywords"])
+                )
+            )
+        if len({o.part for o in offers}) != len(offers):
+            raise CatalogueError(f"{where}: each part may be offered once")
+        example: dict[str, dict[str, float]] = {}
+        if m.get("example_inputs"):
+            ex = json.loads((manifest_path.parent / m["example_inputs"]).read_text(encoding="utf-8"))
+            example = {
+                "measurements_mm": {k: float(v) for k, v in ex.get("measurements_mm", {}).items()},
+                "params_mm": {k: float(v) for k, v in ex.get("params_mm", {}).items()},
+            }
         out.append(
             GarmentDraft(
                 draft_id=m["draft_id"],
@@ -257,6 +318,8 @@ def load_catalogue(drafts_dir: pathlib.Path, describe: Describe) -> list[Garment
                 draft_path=draft_path,
                 points=tuple(labels),
                 length_measurement=length_code,
+                parts=tuple(offers),
+                example=example,
             )
         )
     ids = [g.draft_id for g in out]
@@ -295,28 +358,134 @@ def _find_values(text: str, items: list[dict[str, Any]]) -> list[dict[str, Any]]
     return out
 
 
+# Families listed first are the "top" of an outfit (the base of the mix).
+_TOP_FAMILIES = ("blouse", "kameez", "shirt", "kurta", "frock")
+# Asking for sleeves without naming a kind adds the plain sleeve to a sleeveless garment.
+_GENERIC_SLEEVE = re.compile(r"\b(with|and|add|plus)\s+(\w+\s+)?sleeves?\b")
+_DEFAULT_SLEEVE = "plain_sleeve"
+# Outfit names that do not name their garments.
+_ALIASES = {
+    "punjabi suit": "punjabi kameez and salwar",
+    "salwar suit": "kameez and salwar",
+    "churidar suit": "kameez and chudidar",
+    "chudidar suit": "kameez and chudidar",
+}
+
+
+def _hits(keywords: list[str], low: str) -> list[str]:
+    return [k for k in keywords if re.search(r"\b" + re.escape(k.lower()) + r"\b", low)]
+
+
 def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
-    """Deterministic stand-in: keyword choice of draft + literal 'label: number unit' reading."""
+    """Deterministic stand-in: keyword choice of draft(s) and parts + literal 'label: number unit' reading."""
     text: str = req.payload["untrusted_evidence"]["text"]
+    allowed: list[dict[str, Any]] = req.payload["allowed_drafts"]
+    by_id = {d["draft_id"]: d for d in allowed}
     low = text.lower()
-    scores = []
-    for d in req.payload["allowed_drafts"]:
-        hits = [k for k in d["style_keywords"] if re.search(r"\b" + re.escape(k.lower()) + r"\b", low)]
-        scores.append((len(hits), d, hits))
-    scores.sort(key=lambda s: -s[0])
-    chosen = None
-    if len(scores) == 1:
-        chosen = scores[0][1]  # the person already chose this garment
-    elif scores and scores[0][0] > 0 and scores[0][0] > scores[1][0]:
-        chosen = scores[0][1]
-    if chosen is None:
-        return {"draft_id": None, "style_notes": [], "measurements": [], "parameters": [], "questions": []}
-    notes = [{"note": f"mentions '{h}'", "source": "text"} for h in scores[0][2][:6]]
+    for alias, meaning in _ALIASES.items():
+        low = re.sub(r"\b" + re.escape(alias) + r"\b", meaning, low)
+    nothing = {
+        "draft_id": None,
+        "composition": None,
+        "style_notes": [],
+        "measurements": [],
+        "parameters": [],
+        "questions": [],
+    }
+    if len(allowed) == 1:  # the person already chose this garment
+        d = allowed[0]
+        return {
+            **nothing,
+            "draft_id": d["draft_id"],
+            "measurements": _find_values(text, d["measurements"]),
+            "parameters": _find_values(text, d["parameters"]),
+        }
+
+    # 1. Named parts ("full sleeves", "nehru collar") are read first and taken out of the text.
+    part_hits: list[tuple[str, str, str]] = []  # (part, style, phrase)
+    offers = sorted(
+        ((o, d["draft_id"]) for d in allowed for o in d.get("parts", [])),
+        key=lambda x: -max((len(k) for k in x[0]["keywords"]), default=0),
+    )
+    rest = low
+    for o, _ in offers:
+        for k in sorted(o["keywords"], key=len, reverse=True):
+            m = re.search(r"\b" + re.escape(k) + r"\b", rest)
+            if m and not any(p == o["part"] for p, _, _ in part_hits):
+                part_hits.append((o["part"], o["style"], k))
+                rest = rest[: m.start()] + " " * len(k) + rest[m.end() :]
+    generic_sleeve = not any(p == "sleeve" for p, _, _ in part_hits) and bool(_GENERIC_SLEEVE.search(rest))
+
+    # 2. Garments, best first; each one crosses out the words it used, so a phrase
+    #    ("chudidar pyjama", "a-line frock") never counts for two garments.
+    def rank(fam: str) -> int:
+        return _TOP_FAMILIES.index(fam) if fam in _TOP_FAMILIES else 99
+
+    chosen: list[tuple[dict[str, Any], list[str]]] = []
+    while len(chosen) < 3:
+        used = {d["garment_family"] for d, _ in chosen}
+        scored = []
+        for d in allowed:
+            if d["garment_family"] in used:
+                continue
+            h = _hits(d["style_keywords"], rest)
+            if h:
+                scored.append((sum(len(k.split()) for k in h), d, h))
+        if not scored:
+            break
+        scored.sort(key=lambda x: (-x[0], rank(x[1]["garment_family"])))
+        top = scored[0]
+        if any(x[0] == top[0] and x[1]["garment_family"] == top[1]["garment_family"] for x in scored[1:]):
+            if not chosen:
+                return nothing  # ambiguous within a family: ask which garment
+            break
+        chosen.append((top[1], top[2]))
+        for k in sorted(top[2], key=len, reverse=True):
+            rest = re.sub(r"\b" + re.escape(k.lower()) + r"\b", " " * len(k), rest)
+    if not chosen:
+        return nothing
+    chosen.sort(key=lambda x: rank(x[0]["garment_family"]))
+    base, base_hits = chosen[0]
+    outfit = [d["draft_id"] for d, _ in chosen[1:3]]
+
+    # 3. Parts: swap in when the base lacks the part or has a different kind.
+    def base_style(part: str) -> str | None:
+        return next((o["style"] for o in base.get("parts", []) if o["part"] == part), None)
+
+    def donor_of(part: str, style: str) -> str | None:
+        return next(
+            (d for o, d in sorted(offers, key=lambda x: x[1]) if o["part"] == part and o["style"] == style), None
+        )
+
+    swaps: list[dict[str, str]] = []
+    for part, style, _ in part_hits:
+        if base_style(part) != style:
+            donor = donor_of(part, style)
+            if donor is not None:
+                swaps.append({"part": part, "from": donor})
+    if generic_sleeve and base_style("sleeve") is None:
+        donor = donor_of("sleeve", _DEFAULT_SLEEVE)
+        if donor is not None:
+            swaps.append({"part": "sleeve", "from": donor})
+    notes = [{"note": f"mentions '{h}'", "source": "text"} for h in base_hits[:4]]
+    notes += [{"note": f"asks for '{k}'", "source": "text"} for _, _, k in part_hits[:2]]
+
+    # 4. Values: the base's own fields, then the swapped parts' and the other garments' fields.
+    measurements = _find_values(text, base["measurements"])
+    parameters = _find_values(text, base["parameters"])
+    have = {v["code"] for v in measurements}
+    for sw in swaps:
+        for v in _find_values(text, by_id[sw["from"]]["measurements"]):
+            if v["code"] not in have:
+                have.add(v["code"])
+                measurements.append(v)
+    composition = {"base": base["draft_id"], "swaps": swaps, "with": outfit} if (swaps or outfit) else None
     return {
-        "draft_id": chosen["draft_id"],
+        "draft_id": base["draft_id"],
+        "composition": composition,
         "style_notes": notes,
-        "measurements": _find_values(text, chosen["measurements"]),
-        "parameters": _find_values(text, chosen["parameters"]),
+        "measurements": measurements,
+        "parameters": parameters,
         "questions": [],
     }
 
@@ -392,6 +561,33 @@ def intake_garment_request(
             image_note["analysed"] = True
             image_note["note"] = "Image used for style cues only; measurements are never taken from images."
 
+    def target(value: Any) -> GarmentDraft | str:
+        """The chosen catalogue draft, the composite it describes, or an error message."""
+        did = value["draft_id"]
+        comp = value.get("composition")
+        if comp is None:
+            return by_id[did]
+        c = Composition(
+            comp["base"],
+            tuple(sorted((s["part"], s["from"]) for s in comp["swaps"])),
+            tuple(comp["with"]),
+        )
+        if c.base != did:
+            return "composition/base: must be the chosen draft_id"
+        try:
+            return compose(c, by_id)
+        except ComposeError as e:
+            return f"composition: {e}"
+
+    def code_of(g: GarmentDraft, base_id: str, v: dict[str, Any]) -> str | None:
+        """Map a value's (garment, code) to the code of the chosen (possibly composite) draft."""
+        garment = v.get("garment") or base_id
+        fm = dict(g.field_map)
+        if (garment, v["code"]) in fm:
+            return fm[(garment, v["code"])]
+        own = {f.code for f in g.measurements} | {f.code for f in g.parameters}
+        return v["code"] if garment == base_id and v["code"] in own else None
+
     def domain_check(value: Any) -> tuple[list[str], bool]:
         errs: list[str] = []
         did = value["draft_id"]
@@ -399,14 +595,19 @@ def intake_garment_request(
             errs.append(f"draft_id: '{did}' is not in allowed_drafts")
             return errs, False
         if did is None:
-            return errs, True
-        g = by_id[did]
+            if value.get("composition") is not None:
+                errs.append("composition: needs a draft_id")
+            return errs, not errs
+        g = target(value)
+        if isinstance(g, str):
+            return [g], False
         allowed_m = {m.code for m in g.measurements}
         allowed_p = {p.code for p in g.parameters}
         for kind, allowed in (("measurements", allowed_m), ("parameters", allowed_p)):
             for i, v in enumerate(value[kind]):
-                if v["code"] not in allowed:
-                    errs.append(f"{kind}/{i}/code: '{v['code']}' is not a code of draft {did}")
+                code = code_of(g, did, v)
+                if code is None or code not in allowed:
+                    errs.append(f"{kind}/{i}/code: '{v['code']}' is not a code of the chosen garment")
                 elif not _quoted(text, v["evidence"], v["value"]):
                     errs.append(f"{kind}/{i}/evidence: must quote the source text containing the value")
         return errs, bool(value["questions"])
@@ -415,7 +616,7 @@ def intake_garment_request(
         tenant_id=tenant_id,
         policy=policy,
         template=GARMENT_INTAKE,
-        output_schema=GARMENT_INTAKE_V1,
+        output_schema=GARMENT_INTAKE_V2,
         payload=payload,
         modalities=modalities,
         data_classes=("garment_request_text", "body_measurements_text")
@@ -443,8 +644,12 @@ def intake_garment_request(
             image=image_note,
             record=res.record,
         )
-    g = by_id[out["draft_id"]]
+    chosen = target(out)
+    assert not isinstance(chosen, str)  # the domain check accepted it
+    g = chosen
     issues: list[str] = []
+    for v in out["measurements"] + out["parameters"]:
+        v["code"] = code_of(g, out["draft_id"], v)
 
     def convert(vals: list[dict[str, Any]], fields: tuple[Field, ...]) -> tuple[list[dict[str, Any]], set[str]]:
         f_by = {f.code: f for f in fields}

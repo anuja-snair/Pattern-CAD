@@ -189,10 +189,13 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 .start-pattern textarea { resize: vertical; min-height: 6em; width: 100%; box-sizing: border-box; }
 .start-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .start-pattern [role="alert"] { margin: 0; color: var(--warn-ink); }
-.garment-gallery { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
-.garment-tile { width: 100%; display: grid; justify-items: center; gap: 6px; padding: 12px 8px 10px; background: var(--bg); color: var(--ink); }
-.garment-tile:hover { border-color: var(--accent); }
-.garment-tile[aria-pressed="true"] { outline: 2px solid var(--accent); border-color: var(--accent); }
-.garment-tile span { font-weight: 600; font-size: 0.92rem; text-align: center; }
 .garment-art { width: 100%; max-width: 110px; height: auto; color: var(--ink); }
 .project.simple .back { margin-bottom: 4px; }
+
+/* Pattern screen: the chosen garment and mixed-garment notes (SPIKE-013). */
+.chosen-garment { display: flex; align-items: center; gap: 10px; margin: 12px 0 4px; }
+.chosen-garment .garment-art { width: 64px; max-width: 64px; }
+.chosen-garment strong { font-size: 1.05rem; }
+.describe .mixed { border-left: 3px solid var(--warn-ink); background: var(--warn-bg); padding: 6px 12px; margin: 8px 0; border-radius: 0 6px 6px 0; }
+.describe .mixed ul { margin: 4px 0; }
+.describe .fit-notes li { color: var(--warn-ink); }

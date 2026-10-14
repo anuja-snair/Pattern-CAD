@@ -73,6 +73,42 @@ def test_intake_reads_values_for_the_garment_the_person_chose(
         assert r.status_code == 422, r.text
 
 
+def test_mixed_garments_are_described_and_drafted(ws: tuple[TestClient, dict[str, str], pathlib.Path]) -> None:
+    """SPIKE-013: a variety or outfit not in the catalogue is mixed from catalogue drafts."""
+    c, h, _ = ws
+    pid = c.post("/v1/projects", json={"name": "Mix", "garment_family": "garment"}, headers=h).json()["project_id"]
+    url = f"/v1/projects/{pid}/assistant/garment-intake"
+    r = c.post(url, json={"text": "salwar kameez, chest 80 cm"}, headers=h)
+    assert r.status_code == 200, r.text
+    d = r.json()["draft"]
+    assert d["draft_id"] == "mix:zarapkar_punjabi_kameez,zarapkar_plain_salwar"
+    assert d["display_name"] == "Punjabi kameez + Plain salwar" and d["mixed_from"] and d["checks"]
+    assert "g1_full_length" in {m["code"] for m in d["measurements"]} and d["example"]["measurements_mm"]
+
+    # A sleeve swapped in is drafted by the kernel and its fit to the armhole reported.
+    r = c.post(url, json={"text": "saree blouse with full sleeves"}, headers=h)
+    mixed = r.json()["draft"]
+    key = mixed["draft_id"]
+    assert key.startswith("mix:zarapkar_saree_blouse;sleeve=")
+    assert mixed["display_name"] == "Saree blouse with full sleeve"
+    ex = mixed["example"]
+    body = {
+        "draft_id": key,
+        "confirmed": True,
+        "measurements_mm": {m["code"]: ex["measurements_mm"][m["code"]] for m in mixed["measurements"]},
+        "params_mm": {p["code"]: ex["params_mm"][p["code"]] for p in mixed["parameters"]},
+    }
+    r = c.post(f"/v1/projects/{pid}/patterns/draft", json=body, headers=h)
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert out["draft_id"] == key and len(out["report"]["pieces"]) == 3
+    assert out["fit_notes"] and out["fit_notes"][0].startswith("Sleeve head")
+    # Mixes that cannot be made are refused.
+    for bad in ("mix:zarapkar_saree_blouse;collar=zarapkar_pyjama", "mix:zarapkar_invented,zarapkar_pyjama"):
+        r = c.post(f"/v1/projects/{pid}/patterns/draft", json={**body, "draft_id": bad}, headers=h)
+        assert r.status_code == 404, r.text
+
+
 def test_project_list_survives_a_restart(kernel_cli: str, tmp_path: pathlib.Path) -> None:
     cfg = WorkstationConfig(kernel_cli=kernel_cli, drafts_dir=str(DRAFTS), data_dir=str(tmp_path))
     a = TestClient(create_app(cfg), base_url="http://127.0.0.1")
