@@ -1,0 +1,83 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p0 = point 0). Front and back
+# are drafted together; the back takes the neck 5-3, the front 4-3 with the
+# buttoning extension. Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side.
+
+draft zarapkar_cape version 1
+garment cape
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Cape pp. 106-107"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input neck
+input chest
+input full_length
+input shoulder
+
+# p. 107: keep 2 to 4 cm outside 4-2 for buttoning.
+param button_stand range 2cm..4cm
+# p. 107: pointed front (fashion 2): 13-2 = 5 cm; 0 for a plain front.
+param front_point range 0cm..5cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+let hem_inturn = 2cm
+
+point p0 = origin
+point p1 = p0 down chest / 8 + 6.5cm
+point p2 = p0 down full_length + 1.5cm
+point p3 = p0 left neck / 6 + 0.75cm
+point p4 = p0 down neck / 6 + 1.5cm
+point p5 = p0 down 2cm
+point p6 = p0 left shoulder + 1.5cm
+point p7 = xy p6 p1
+point p8 = xy p6 p2
+point p9 = p6 down 2cm
+point p10 = p6 left 2.5cm
+point p11 = p1 left chest / 4 + 9cm
+point p12 = circle_line p9 dist(p9, p8) p10 p11
+point a1 = bisector p12 p9 p8 dist(p9, p8)
+point a0 = bisector p12 p9 a1 dist(p9, p8)
+point a2 = bisector a1 p9 p8 dist(p9, p8)
+point p13 = p2 down front_point
+point p4s = p4 right button_stand
+point p13s = p13 right button_stand
+
+piece back "Back - cape, on the fold (prototype)" quantity 1 mirror on_fold
+  curve p5 p3 start left end up
+  line p3 p9
+  curve p9 p11
+  line p11 p12
+  curve p12 a0 a1 a2 p8
+  line p8 p2
+  line p2 p5
+  allowance p5 p12 seam_allowance included
+  allowance p12 p2 hem_inturn added
+  allowance p2 p5 0mm included
+  grain p2 p5 fixed
+end
+
+piece front "Front - cape (prototype)" quantity 2 mirror pair
+  line p4s p4
+  curve p4 p3 start left end up
+  line p3 p9
+  curve p9 p11
+  line p11 p12
+  curve p12 a0 a1 a2 p8
+  curve p8 p13 end right
+  line p13 p13s
+  line p13s p4s
+  allowance p4s p12 seam_allowance included
+  allowance p12 p13s hem_inturn added
+  allowance p13s p4s 0mm included
+  internal centre_front p4 p13
+  grain p13 p4 fixed
+end
+
+measure back_neck back p5 p3
+measure front_neck front p4 p3
+measure shoulder back p3 p9
+measure shoulder_drape back p9 p12
+measure back_hem back p12 p2

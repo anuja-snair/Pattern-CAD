@@ -1,0 +1,80 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_fit_knicker",
+  "draft_version": 1,
+  "draft_file": "fit_knicker.draft",
+  "garment_family": "knicker",
+  "display_name": "Fit knicker (elastic)",
+  "description": "Knicker fitting closely at the waist and the leg, with elastic in separate casings at the waist and the leg bottoms.",
+  "source": "Zarapkar System of Cutting, Fit Knicker p. 108 (Plain Knicker pp. 107-108)",
+  "style_keywords": [
+    "fit knicker",
+    "fitted knicker",
+    "elastic knicker",
+    "bloomers",
+    "bloomer",
+    "panty",
+    "panties",
+    "underwear knicker",
+    "elastic shorts"
+  ],
+  "measurements": [
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down to where the knicker should end at the leg."
+    }
+  ],
+  "parameters": [],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p4",
+      "label": "Front waist",
+      "out": "up"
+    },
+    {
+      "point": "p12",
+      "label": "Back waist",
+      "out": "up"
+    },
+    {
+      "point": "p0",
+      "label": "Side waist",
+      "out": "right"
+    },
+    {
+      "point": "p5",
+      "label": "Front fork",
+      "out": "left"
+    },
+    {
+      "point": "p9",
+      "label": "Back fork",
+      "out": "left"
+    },
+    {
+      "point": "p8",
+      "label": "Front inside leg",
+      "out": "down"
+    },
+    {
+      "point": "p13",
+      "label": "Back inside leg",
+      "out": "down"
+    },
+    {
+      "point": "pf9",
+      "label": "Side leg",
+      "out": "right"
+    }
+  ]
+}

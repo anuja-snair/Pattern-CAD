@@ -1,0 +1,66 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_cape",
+  "draft_version": 1,
+  "garment": "cape",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Cape pp. 106-107",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "neck"
+    },
+    {
+      "code": "chest"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "button_stand",
+      "range_mm": [
+        20.0,
+        40.0
+      ]
+    },
+    {
+      "code": "front_point",
+      "range_mm": [
+        0.0,
+        50.0
+      ]
+    }
+  ],
+  "pieces": [
+    "back",
+    "front"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "a1",
+    "a0",
+    "a2",
+    "p13",
+    "p4s",
+    "p13s"
+  ]
+}

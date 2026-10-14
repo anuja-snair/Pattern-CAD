@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="788.3mm" height="863.3mm" viewBox="0 0 788.333 863.333">
+<style>
+.outline{fill:#f4efe6;stroke:#1d1d1f;stroke-width:1.2}
+.cut{fill:#f4efe6;stroke:#1d1d1f;stroke-width:1.4}
+.sew{fill:none;stroke:#6b6b6b;stroke-width:0.8;stroke-dasharray:6 4}
+.internal{fill:none;stroke:#2f6f4e;stroke-width:0.8;stroke-dasharray:8 5}
+.dart{fill:none;stroke:#b3261e;stroke-width:1}
+.grain{fill:none;stroke:#2b59c3;stroke-width:0.9}
+.notch{fill:#b3261e}
+.pt{fill:#1d1d1f}
+.lbl{font:9px sans-serif;fill:#444}
+.title{font:bold 18px sans-serif;fill:#1d1d1f}
+.notice{font:bold 12px sans-serif;fill:#b3261e}
+.name{font:14px sans-serif;fill:#1d1d1f}
+</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text class="title" x="40" y="46">zarapkar_modern_salwar v1</text>
+<text class="notice" x="40" y="66">INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME</text>
+<path class="cut" d="M230.00 100.00 L40.00 100.00 L40.00 291.67 L230.00 291.67 Z"/>
+<path class="sew" d="M230.00 150.00 L50.00 150.00 L50.00 281.67 L230.00 281.67 L230.00 150.00 Z"/>
+<circle class="notch" cx="50.00" cy="281.67" r="3"/>
+<line class="grain" x1="230.00" y1="231.67" x2="230.00" y2="210.00"/><path class="grain" d="M236.00 224.00 L230.00 210.00 L224.00 224.00 M224.00 217.67 L230.00 231.67 L236.00 217.67"/>
+<circle class="pt" cx="230.00" cy="150.00" r="1.6"/><text class="lbl" x="233.00" y="147.00">0</text>
+<circle class="pt" cx="50.00" cy="281.67" r="1.6"/><text class="lbl" x="53.00" y="278.67">3</text>
+<circle class="pt" cx="50.00" cy="150.00" r="1.6"/><text class="lbl" x="53.00" y="147.00">2</text>
+<circle class="pt" cx="230.00" cy="281.67" r="1.6"/><text class="lbl" x="233.00" y="278.67">1</text>
+<text class="name" x="135.00" y="809.33" text-anchor="middle">Waist piece - modern salwar, on the fold (prototype) × 2</text>
+<path class="cut" d="M435.00 150.00 L310.00 150.00 L310.00 783.33 L435.00 783.33 Z"/>
+<path class="sew" d="M435.00 160.00 L320.00 160.00 L320.00 773.33 L435.00 773.33 L435.00 160.00 Z"/>
+<line class="grain" x1="435.00" y1="723.33" x2="435.00" y2="210.00"/><path class="grain" d="M441.00 224.00 L435.00 210.00 L429.00 224.00 M429.00 709.33 L435.00 723.33 L441.00 709.33"/>
+<circle class="pt" cx="435.00" cy="773.33" r="1.6"/><text class="lbl" x="438.00" y="770.33">5</text>
+<circle class="pt" cx="320.00" cy="160.00" r="1.6"/><text class="lbl" x="323.00" y="157.00">6</text>
+<circle class="pt" cx="320.00" cy="773.33" r="1.6"/><text class="lbl" x="323.00" y="770.33">7</text>
+<circle class="pt" cx="435.00" cy="160.00" r="1.6"/><text class="lbl" x="438.00" y="157.00">4</text>
+<text class="name" x="372.50" y="809.33" text-anchor="middle">Side piece - modern salwar, on the fold (prototype) × 2</text>
+<path class="cut" d="M748.33 150.00 L515.00 150.00 L515.00 297.61 L524.27 299.19 L525.10 299.34 L526.33 299.60 L527.59 299.89 L528.88 300.21 L530.18 300.57 L531.47 300.95 L532.76 301.36 L534.01 301.79 L535.23 302.23 L536.44 302.69 L537.67 303.20 L538.93 303.73 L540.18 304.30 L541.43 304.89 L542.67 305.50 L543.87 306.12 L545.04 306.75 L546.20 307.41 L547.38 308.10 L548.56 308.82 L549.74 309.57 L550.91 310.34 L552.06 311.12 L553.18 311.91 L554.26 312.71 L555.33 313.52 L556.40 314.37 L557.48 315.25 L558.55 316.15 L559.60 317.07 L560.63 318.00 L561.63 318.93 L562.58 319.86 L563.52 320.80 L564.45 321.78 L565.39 322.79 L566.31 323.82 L567.21 324.87 L568.08 325.92 L568.92 326.96 L569.71 327.99 L570.47 329.03 L571.23 330.11 L571.99 331.23 L572.72 332.36 L573.43 333.51 L574.11 334.65 L574.75 335.77 L575.33 336.87 L575.91 338.00 L576.47 339.19 L577.01 340.38 L577.49 341.52 L577.95 342.68 L578.39 343.90 L578.81 345.12 L579.19 346.35 L708.33 783.33 L748.33 783.33 Z"/>
+<path class="sew" d="M738.33 160.00 L525.00 160.00 L525.00 289.17 C525.69 289.28 526.37 289.40 527.03 289.53 C530.84 290.27 535.02 291.47 538.73 292.86 C542.42 294.24 546.38 296.07 549.87 298.00 C553.37 299.92 557.03 302.29 560.25 304.69 C563.46 307.09 566.77 309.94 569.61 312.74 C572.45 315.55 575.33 318.83 577.70 321.98 C580.07 325.14 582.41 328.81 584.21 332.25 C585.11 333.98 586.02 335.95 586.75 337.74 C587.49 339.54 588.21 341.60 588.76 343.45 L715.81 773.33 L738.33 773.33 L738.33 160.00 Z"/>
+<line class="grain" x1="748.33" y1="723.33" x2="748.33" y2="210.00"/><path class="grain" d="M754.33 224.00 L748.33 210.00 L742.33 224.00 M742.33 709.33 L748.33 723.33 L754.33 709.33"/>
+<circle class="pt" cx="525.00" cy="160.00" r="1.6"/><text class="lbl" x="528.00" y="157.00">10</text>
+<circle class="pt" cx="525.00" cy="289.17" r="1.6"/><text class="lbl" x="528.00" y="286.17">11</text>
+<circle class="pt" cx="715.81" cy="773.33" r="1.6"/><text class="lbl" x="718.81" y="770.33">13</text>
+<circle class="pt" cx="588.76" cy="343.45" r="1.6"/><text class="lbl" x="591.76" y="340.45">m</text>
+<circle class="pt" cx="738.33" cy="773.33" r="1.6"/><text class="lbl" x="741.33" y="770.33">9</text>
+<circle class="pt" cx="738.33" cy="160.00" r="1.6"/><text class="lbl" x="741.33" y="157.00">8</text>
+<text class="name" x="631.67" y="809.33" text-anchor="middle">Kali - modern salwar (prototype) × 4</text>
+<line x1="40" y1="847.3333333333333" x2="140" y2="847.3333333333333" stroke="#1d1d1f" stroke-width="2"/><text class="lbl" x="146" y="850.3333333333333">100 mm</text>
+</svg>

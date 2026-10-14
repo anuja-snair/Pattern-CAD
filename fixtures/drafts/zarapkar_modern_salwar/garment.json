@@ -1,0 +1,89 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_modern_salwar",
+  "draft_version": 1,
+  "draft_file": "modern_salwar.draft",
+  "garment_family": "salwar",
+  "display_name": "Modern salwar (with waist piece)",
+  "description": "Salwar with a plain waist piece from waist to seat, the side pieces and kalis gathered onto it at the front, and a casing at the waist; less bulky at the waist than the plain salwar.",
+  "source": "Zarapkar System of Cutting, Modern Salvar pp. 114-115",
+  "style_keywords": [
+    "modern salwar",
+    "modern salvar",
+    "yoke salwar",
+    "salwar with yoke",
+    "salwar with waist piece",
+    "fitted salwar",
+    "smart salwar"
+  ],
+  "measurements": [
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down to the ankle."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "bottom",
+      "label": "Bottom round",
+      "help": "Round the bottom of the leg opening."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "kali_ease",
+      "label": "Kali looseness",
+      "help": "Added to ⅓ seat at the top of each kali for more looseness (0 to 10 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p0",
+      "label": "Waist piece centre top",
+      "out": "up"
+    },
+    {
+      "point": "p2",
+      "label": "Waist piece side top",
+      "out": "left"
+    },
+    {
+      "point": "p3",
+      "label": "Waist piece side bottom",
+      "out": "left"
+    },
+    {
+      "point": "p6",
+      "label": "Side piece top",
+      "out": "left"
+    },
+    {
+      "point": "p7",
+      "label": "Side piece bottom",
+      "out": "left"
+    },
+    {
+      "point": "p10",
+      "label": "Kali top",
+      "out": "up"
+    },
+    {
+      "point": "p11",
+      "label": "Kali fork",
+      "out": "left"
+    },
+    {
+      "point": "p13",
+      "label": "Kali bottom",
+      "out": "down"
+    }
+  ]
+}

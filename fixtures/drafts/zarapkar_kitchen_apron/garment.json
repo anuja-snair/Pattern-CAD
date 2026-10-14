@@ -1,0 +1,87 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_kitchen_apron",
+  "draft_version": 1,
+  "draft_file": "kitchen_apron.draft",
+  "garment_family": "apron",
+  "display_name": "Kitchen apron",
+  "description": "Bib apron cut on the fold, with straps at the shoulders and the side waist tied at the back, an optional front pocket and piped edges.",
+  "source": "Zarapkar System of Cutting, Kitchen Apron pp. 105-106",
+  "style_keywords": [
+    "apron",
+    "kitchen apron",
+    "cooking apron",
+    "bib apron",
+    "chef apron",
+    "pinny"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the highest shoulder point at the neck down to the natural waist."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the apron should end."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "strap_width",
+      "label": "Shoulder strap width",
+      "help": "Width of the shoulder strap and of the bib top at the shoulder (4.5 to 6.5 cm)."
+    },
+    {
+      "code": "scye_depth",
+      "label": "Armhole shaping",
+      "help": "How far the bib side curves in at the armhole (2.5 to 4 cm)."
+    },
+    {
+      "code": "strap_mark",
+      "label": "Waist strap width",
+      "help": "Width of the waist strap and its mark below the waist on the side (4 to 5 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p5",
+      "label": "Centre top",
+      "out": "up"
+    },
+    {
+      "point": "p6",
+      "label": "Shoulder strap point",
+      "out": "up"
+    },
+    {
+      "point": "p10",
+      "label": "Side at waist",
+      "out": "left"
+    },
+    {
+      "point": "p12",
+      "label": "Side hem",
+      "out": "left"
+    },
+    {
+      "point": "p3",
+      "label": "Centre hem",
+      "out": "down"
+    }
+  ],
+  "built_in": [
+    "sleeve",
+    "collar"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"chest": 720, "waist_length": 300, "full_length": 550},
+  "params_mm": {"strap_width": 55, "scye_depth": 30, "strap_mark": 45}
+}

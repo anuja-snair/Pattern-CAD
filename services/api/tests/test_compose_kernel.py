@@ -30,7 +30,8 @@ def all_mixes() -> list[Composition]:
     tops = [g for g in cat if g.garment_family in TOPS]
     # The knicker is skipped: the base garment's example seat with the knicker's 28 cm length
     # is not a real body (the kernel rightly refuses it); with real values it drafts.
-    bottoms = [g for g in cat if g.garment_family not in TOPS and g.garment_family != "knicker"]
+    # Overgarments (cape, apron) are worn over an outfit, not as its lower half.
+    bottoms = [g for g in cat if g.garment_family not in TOPS + ("knicker", "cape", "apron")]
     return mixes + [Composition(t.draft_id, (), (b.draft_id,)) for t in tops for b in bottoms]
 
 

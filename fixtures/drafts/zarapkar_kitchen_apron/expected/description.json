@@ -1,0 +1,79 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_kitchen_apron",
+  "draft_version": 1,
+  "garment": "apron",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Kitchen Apron pp. 105-106",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "waist_length"
+    },
+    {
+      "code": "full_length"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "strap_width",
+      "range_mm": [
+        45.0,
+        65.0
+      ]
+    },
+    {
+      "code": "scye_depth",
+      "range_mm": [
+        25.0,
+        40.0
+      ]
+    },
+    {
+      "code": "strap_mark",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    }
+  ],
+  "pieces": [
+    "apron",
+    "pocket",
+    "shoulder_strap",
+    "waist_strap"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "k16",
+    "k17",
+    "k18",
+    "k19",
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "u0",
+    "u1",
+    "u2",
+    "u3"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_cape",
+  "draft_version": 1,
+  "draft_file": "cape.draft",
+  "garment_family": "cape",
+  "display_name": "Cape",
+  "description": "Short overgarment hanging from the shoulders to just below the elbow, opening at the front with buttons; plain or pointed front; with or without collar.",
+  "source": "Zarapkar System of Cutting, Cape pp. 106-107",
+  "style_keywords": [
+    "cape",
+    "capelet",
+    "poncho",
+    "shawl cape",
+    "cape jacket",
+    "shrug cape"
+  ],
+  "measurements": [
+    {
+      "code": "neck",
+      "label": "Neck",
+      "help": "Round the base of the neck."
+    },
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to the cape's hem at the centre."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "button_stand",
+      "label": "Button stand",
+      "help": "Cloth kept beyond the centre front for buttoning (2 to 4 cm)."
+    },
+    {
+      "code": "front_point",
+      "label": "Front point",
+      "help": "How far the front drops to a point (5 cm for a pointed front, 0 for a plain front)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p5",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "p4",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p3",
+      "label": "Shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p9",
+      "label": "Shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p11",
+      "label": "Side",
+      "out": "left"
+    },
+    {
+      "point": "p12",
+      "label": "Side hem",
+      "out": "left"
+    },
+    {
+      "point": "p2",
+      "label": "Centre hem",
+      "out": "down"
+    }
+  ],
+  "built_in": [
+    "sleeve"
+  ]
+}

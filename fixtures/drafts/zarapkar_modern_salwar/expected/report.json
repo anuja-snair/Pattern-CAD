@@ -1,0 +1,319 @@
+{
+  "schema_version": "pattern-draft-report/0.1",
+  "engine_version": "pattern_draft/0.1.0",
+  "draft": "zarapkar_modern_salwar",
+  "draft_version": 1,
+  "garment": "salwar",
+  "status": "internal_prototype",
+  "notice": "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Modern Salvar pp. 114-115 (measures p. 113)",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "points": [
+    {
+      "name": "p0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p1",
+      "x_mm": 0.0,
+      "y_mm": -141.66666666666669
+    },
+    {
+      "name": "p2",
+      "x_mm": -190.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p3",
+      "x_mm": -190.0,
+      "y_mm": -141.66666666666669
+    },
+    {
+      "name": "p4",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p5",
+      "x_mm": 0.0,
+      "y_mm": -633.3333333333333
+    },
+    {
+      "name": "p6",
+      "x_mm": -125.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p7",
+      "x_mm": -125.0,
+      "y_mm": -633.3333333333333
+    },
+    {
+      "name": "p8",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p9",
+      "x_mm": 0.0,
+      "y_mm": -633.3333333333333
+    },
+    {
+      "name": "p10",
+      "x_mm": -233.33333333333334,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p11",
+      "x_mm": -233.33333333333334,
+      "y_mm": -148.33333333333331
+    },
+    {
+      "name": "p12",
+      "x_mm": -183.33333333333334,
+      "y_mm": -148.33333333333331
+    },
+    {
+      "name": "p13",
+      "x_mm": -40.0,
+      "y_mm": -633.3333333333333
+    },
+    {
+      "name": "m",
+      "x_mm": -169.1625820663686,
+      "y_mm": -196.28320099248143
+    }
+  ],
+  "pieces": [
+    {
+      "code": "waist_piece",
+      "name": "Waist piece - modern salwar, on the fold (prototype)",
+      "perimeter_mm": 623.3333333333334,
+      "area_mm2": 23700.000000000004,
+      "cut_perimeter_mm": 763.3333333333335,
+      "cut_area_mm2": 36416.66666666667,
+      "edges": [
+        {
+          "from": "p0",
+          "to": "p2",
+          "kind": "line",
+          "length_mm": 180.0,
+          "allowance_mm": 50.0
+        },
+        {
+          "from": "p2",
+          "to": "p3",
+          "kind": "line",
+          "length_mm": 131.66666666666669,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3",
+          "to": "p1",
+          "kind": "line",
+          "length_mm": 180.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p1",
+          "to": "p0",
+          "kind": "line",
+          "length_mm": 131.66666666666669,
+          "allowance_mm": 0.0
+        }
+      ]
+    },
+    {
+      "code": "side",
+      "name": "Side piece - modern salwar, on the fold (prototype)",
+      "perimeter_mm": 1456.6666666666665,
+      "area_mm2": 70533.33333333333,
+      "cut_perimeter_mm": 1516.6666666666665,
+      "cut_area_mm2": 79166.66666666666,
+      "edges": [
+        {
+          "from": "p4",
+          "to": "p6",
+          "kind": "line",
+          "length_mm": 115.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p6",
+          "to": "p7",
+          "kind": "line",
+          "length_mm": 613.3333333333333,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7",
+          "to": "p5",
+          "kind": "line",
+          "length_mm": 115.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p5",
+          "to": "p4",
+          "kind": "line",
+          "length_mm": 613.3333333333333,
+          "allowance_mm": 0.0
+        }
+      ]
+    },
+    {
+      "code": "kali",
+      "name": "Kali - modern salwar (prototype)",
+      "perimeter_mm": 1514.4275523899155,
+      "area_mm2": 73753.2691267888,
+      "cut_perimeter_mm": 1595.1046379782279,
+      "cut_area_mm2": 89300.92311374171,
+      "edges": [
+        {
+          "from": "p8",
+          "to": "p10",
+          "kind": "line",
+          "length_mm": 213.33333333333334,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p10",
+          "to": "p11",
+          "kind": "line",
+          "length_mm": 129.1668267534061,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11",
+          "to": "p11_s2",
+          "kind": "curve",
+          "length_mm": 2.0602722836175875,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s2",
+          "to": "p11_s3",
+          "kind": "curve",
+          "length_mm": 12.176824942447844,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s3",
+          "to": "p11_s4",
+          "kind": "curve",
+          "length_mm": 12.284422052064594,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s4",
+          "to": "p11_s5",
+          "kind": "curve",
+          "length_mm": 12.356686796460789,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s5",
+          "to": "p11_s6",
+          "kind": "curve",
+          "length_mm": 12.356686796460831,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s6",
+          "to": "p11_s7",
+          "kind": "curve",
+          "length_mm": 12.284422052064594,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s7",
+          "to": "p11_s8",
+          "kind": "curve",
+          "length_mm": 12.17682494244795,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s8",
+          "to": "p11_s9",
+          "kind": "curve",
+          "length_mm": 6.056111048242322,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s9",
+          "to": "m",
+          "kind": "curve",
+          "length_mm": 6.049733453730788,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "m",
+          "to": "p13",
+          "kind": "line",
+          "length_mm": 448.2643055973371,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p13",
+          "to": "p9",
+          "kind": "line",
+          "length_mm": 22.527769004968313,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p9",
+          "to": "p8",
+          "kind": "line",
+          "length_mm": 613.3333333333333,
+          "allowance_mm": 10.0
+        }
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "code": "waist_piece_bottom",
+      "piece": "waist_piece",
+      "from": "p3",
+      "to": "p1",
+      "length_mm": 180.0
+    },
+    {
+      "code": "side_length",
+      "piece": "side",
+      "from": "p6",
+      "to": "p7",
+      "length_mm": 613.3333333333333
+    },
+    {
+      "code": "kali_side",
+      "piece": "kali",
+      "from": "p9",
+      "to": "p8",
+      "length_mm": 613.3333333333333
+    },
+    {
+      "code": "kali_top",
+      "piece": "kali",
+      "from": "p8",
+      "to": "p10",
+      "length_mm": 213.33333333333334
+    },
+    {
+      "code": "kali_slant",
+      "piece": "kali",
+      "from": "p11",
+      "to": "p13",
+      "length_mm": 536.0662899648744
+    }
+  ],
+  "allowance_offset_max_error_mm": 0.008487625192518777,
+  "open_items": [],
+  "validation_level": "production_candidate",
+  "validation_findings": [
+    "M1.RESTRICTION.SYNTHETIC"
+  ]
+}

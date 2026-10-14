@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"neck": 320, "chest": 800, "full_length": 450, "shoulder": 165},
+  "params_mm": {"button_stand": 30, "front_point": 0}
+}

@@ -323,6 +323,35 @@ const ART: Record<string, ReactElement> = {
       <path {...L} d="M38 36 L60 32 L82 36 M48 40 L40 134 M72 40 L80 134" />
     </>
   ),
+  zarapkar_kitchen_apron: (
+    <>
+      <path {...S} d="M48 20 H72 Q74 40 92 56 L96 126 H24 L28 56 Q46 40 48 20 Z" />
+      <path {...L} d="M48 20 L42 6 M72 20 L78 6 M28 58 L10 64 M92 58 L110 64" />
+      <path {...S} d="M48 84 H72 V100 Q60 108 48 100 Z" />
+    </>
+  ),
+  zarapkar_cape: (
+    <>
+      <path {...S} d="M50 14 Q60 22 70 14 L84 20 Q100 40 112 104 Q60 118 8 104 Q20 40 36 20 Z" />
+      <path {...L} d="M50 14 Q60 22 70 14 M60 22 V110 M62 34 h1 M62 54 h1 M62 74 h1" />
+    </>
+  ),
+  zarapkar_fit_knicker: (
+    <>
+      <path {...S} d="M28 32 H92 L104 86 Q90 92 72 86 L60 70 L48 86 Q30 92 16 86 Z" />
+      <path {...L} d="M28 40 H92" />
+      <path {...L} d="M34 40 L35 46 M46 40 L46 47 M74 40 L74 47 M86 40 L85 46" />
+      <path {...L} d="M20 82 Q32 86 46 82 M74 82 Q88 86 100 82" strokeDasharray="2 3" />
+    </>
+  ),
+  zarapkar_modern_salwar: (
+    <>
+      <path {...S} d="M34 10 H86 V36 H34 Z" />
+      <path {...S} d="M34 36 H86 L100 116 Q92 126 84 122 L64 66 L56 66 L36 122 Q28 126 20 116 Z" />
+      <path {...L} d="M40 36 L42 46 M50 36 L50 48 M70 36 L70 48 M80 36 L78 46" />
+      <path {...L} d="M22 112 H40 M80 112 H98" />
+    </>
+  ),
 };
 
 const FALLBACK = (

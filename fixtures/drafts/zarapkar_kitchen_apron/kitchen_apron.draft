@@ -1,0 +1,106 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p0 = point 0; t*/u* = straps).
+# Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side.
+
+draft zarapkar_kitchen_apron version 1
+garment apron
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Kitchen Apron pp. 105-106"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input waist_length
+input full_length
+
+# p. 105: 6-4 = 4.5 to 6.5 cm (strap width at the shoulder).
+param strap_width range 4.5cm..6.5cm
+# p. 105: 9-7 = 2.5 to 4 cm.
+param scye_depth range 2.5cm..4cm
+# p. 106: 15-10 = 4 to 5 cm, mark for joining the waist strap.
+param strap_mark range 4cm..5cm
+
+# The border is finished with piping (p. 105): no allowance on the edges.
+let edge = 0mm
+let seam_allowance = 1cm
+
+# ---------- Apron, fold at 3-0 ----------
+point p0 = origin
+point p1 = p0 down chest / 8 + 7.5cm
+point p2 = p0 down waist_length - 4cm
+point p3 = p0 down full_length + 1.5cm
+point p4 = p0 left chest / 12 + 1cm
+point p5 = p0 down dist(p4, p0) + 1cm
+point p6 = p4 left strap_width
+point p7 = xy p6 p1
+point p8 = xy p6 p2
+point p9 = p7 left scye_depth
+point p10 = p2 left chest / 4 + 7.5cm
+point p11 = p3 left dist(p10, p2) + 1.5cm
+point p12 = p11 up 2cm
+point p13 = p11 right 12.5cm
+
+piece apron "Apron - kitchen apron, on the fold (prototype)" quantity 1 mirror on_fold
+  curve p5 p4 start left end up
+  line p4 p6
+  curve p6 p9 p10 start down end left
+  line p10 p12
+  curve p12 p13 end right
+  line p13 p3
+  line p3 p5
+  allowance p5 p5 edge included
+  mark waist_strap p10 forward strap_mark
+  grain p3 p5 fixed
+end
+
+# ---------- Pocket (p. 106), on the fold ----------
+point k16 = origin
+point k17 = k16 down 10cm
+point k18 = k16 left 7.5cm
+point k19 = k17 left 6.5cm
+
+piece pocket "Pocket - kitchen apron, on the fold (prototype)" quantity 1 mirror on_fold
+  line k16 k18
+  line k18 k19
+  curve k19 k17 end right
+  line k17 k16
+  allowance k16 k18 2cm added
+  allowance k18 k17 seam_allowance added
+  allowance k17 k16 0mm included
+  grain k17 k16 fixed
+end
+
+# ---------- Straps (p. 106, approximate, with seam allowance) ----------
+point t0 = origin
+point t1 = t0 left 40cm
+point t2 = t1 down strap_width
+point t3 = t0 down strap_width
+
+piece shoulder_strap "Shoulder strap - kitchen apron (prototype)" quantity 2 mirror none
+  line t0 t1
+  line t1 t2
+  line t2 t3
+  line t3 t0
+  allowance t0 t0 0mm included
+  grain t3 t0 fixed
+end
+
+point u0 = origin
+point u1 = u0 left 50cm
+point u2 = u1 down strap_mark
+point u3 = u0 down strap_mark
+
+piece waist_strap "Waist strap - kitchen apron (prototype)" quantity 2 mirror none
+  line u0 u1
+  line u1 u2
+  line u2 u3
+  line u3 u0
+  allowance u0 u0 0mm included
+  grain u3 u0 fixed
+end
+
+measure bib_top apron p5 p6
+measure bib_side apron p6 p10
+measure side apron p10 p12
+measure hem apron p12 p3

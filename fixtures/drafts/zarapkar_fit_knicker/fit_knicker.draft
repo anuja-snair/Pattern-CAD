@@ -1,0 +1,77 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: front (0-8) and back (9-13)
+# drafted together from the side line 0-1-2. Every interpretation is listed
+# in README.md. Units: x to the right, y up; "left" is towards the fork.
+
+draft zarapkar_fit_knicker version 1
+garment knicker
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Fit Knicker p. 108 (drafted as the Plain Knicker pp. 107-108 with the listed changes)"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input seat
+input full_length
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 108: separate inturns are joined at 8-9-14 and 4-0-13 for the elastic casing.
+# Their width is not given, so they are not drafted.
+
+# ---------- Front ----------
+point p0 = origin
+point p1 = p0 down seat / 4 + 7.5cm
+# p. 108: 2-0 = full length plus 4 cm.
+point p2 = p0 down full_length + 4cm
+point p3 = p1 left seat / 4 + 4cm
+point p4 = p0 left dist(p1, p3)
+point p5 = p3 left seat / 12
+point p6 = p3 up seat / 6
+point p7 = bisector p6 p3 p5 dist(p5, p3) / 2 + 0.75cm
+# 8-2 = 5 to 1 less 2 cm (or half bottom: README item 2).
+point p8 = p2 left dist(p5, p1) - 2cm
+
+# ---------- Back ----------
+point p9 = p5 left 4cm
+point p10 = p5 right 2cm
+point p11 = along p10 p4 dist(p6, p3)
+point p12 = extend p10 p4 2cm
+point p13 = p8 left 3cm
+# p. 108: 9-2 = 2.5 cm (the book's 9; pf9 here, as p9 is the back fork).
+point pf9 = p2 up 2.5cm
+
+piece front "Front - fit knicker (prototype)" quantity 2 mirror pair
+  line p0 p4
+  line p4 p6
+  curve p6 p7 p5 end left
+  curve p5 p8 end down
+  curve p8 pf9 start right
+  line pf9 p0
+  allowance p0 p4 seam_allowance included
+  allowance p4 pf9 seam_allowance included
+  allowance pf9 p0 seam_allowance added
+  grain p2 p0 fixed
+end
+
+piece back "Back - fit knicker (prototype)" quantity 2 mirror pair
+  line p0 p12
+  line p12 p11
+  curve p11 p9 start along p12 p11 end left
+  curve p9 p13 end down
+  curve p13 pf9 start right
+  line pf9 p0
+  allowance p0 p12 seam_allowance included
+  allowance p12 pf9 seam_allowance included
+  allowance pf9 p0 seam_allowance added
+  grain p2 p0 fixed
+end
+
+measure front_rise front p4 p5
+measure back_rise back p12 p9
+measure front_inseam front p5 p8
+measure back_inseam back p9 p13
+measure side_seam front pf9 p0
+measure front_leg front p8 pf9
+measure back_leg back p13 pf9
+measure front_waist front p0 p4
+measure back_waist back p0 p12
