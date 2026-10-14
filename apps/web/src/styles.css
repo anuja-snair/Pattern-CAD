@@ -9,6 +9,7 @@
   --warn-ink: #6b4a00;
   --ok: #2e6b3f;
   --focus: #1a73e8;
+  --soft: #f3f6fc;
   color-scheme: light dark;
   font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -23,6 +24,7 @@
     --warn-bg: #3a2f12;
     --warn-ink: #f5d68a;
     --ok: #7cc78f;
+    --soft: #26303c;
   }
 }
 * { box-sizing: border-box; }
@@ -97,13 +99,13 @@ button[aria-pressed="true"] { outline: 2px solid #3d5a99; }
 tr[data-decision="accepted"] td:first-child::before { content: "✓ "; }
 li.required[data-ok="false"] span:first-child { font-weight: 600; }
 .issue { color: #8a2a16; font-size: 12px; }
-.question { background: #f3f6fc; padding: 6px 10px; border-radius: 6px; }
+.question { background: var(--soft); color: var(--ink); padding: 6px 10px; border-radius: 6px; }
 .notice { padding: 8px 10px; border-radius: 6px; background: #fff4f2; color: #6b2414; }
 .notice-disabled, .notice-empty { background: #f4f4f2; color: #444; }
 .notice-offline { background: #fff8e6; color: #6b4a00; }
 .plan table, .approval table { border-collapse: collapse; width: 100%; font-size: 13px; }
 .plan td, .plan th, .approval td, .approval th { padding: 3px 6px; text-align: left; border-bottom: 1px solid var(--line); }
-.approval tr[aria-selected="true"] { background: #f3f6fc; }
+.approval tr[aria-selected="true"] { background: var(--soft); }
 .decision { display: grid; gap: 6px; margin-top: 10px; }
 .stepper button[data-status="complete"]::after { content: " ✓"; }
 .stepper button[data-status="blocking"]::after { content: " •"; color: #8a2a16; }
@@ -174,3 +176,26 @@ li.required[data-ok="false"] span:first-child { font-weight: 600; }
 .pe-zoom button { color: #1d2433; min-width: 2.2em; }
 .pe-canvas svg { max-width: none; }
 .pe-name { font-size: 22px; }
+
+/* Projects page: "New pattern" first, then every installed garment. */
+.page > .card + .card { margin-top: 16px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; padding: 7px 16px; }
+.start-pattern h1 { margin-top: 0; }
+.start-pattern form { display: grid; gap: 12px; margin: 8px 0 4px; }
+.start-pattern label { display: grid; gap: 4px; font-weight: 600; }
+.start-pattern textarea, .start-pattern input, .start-pattern select { font: inherit; font-weight: 400; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.start-pattern textarea { resize: vertical; min-height: 6em; width: 100%; box-sizing: border-box; }
+.start-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.start-row select { min-width: 22em; max-width: 100%; }
+.start-row input { min-width: 16em; }
+.start-pattern [role="alert"] { margin: 0; color: var(--warn-ink); }
+.garment-catalogue { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 12px; }
+.garment-catalogue h2 { font-size: 1.05rem; margin: 4px 0 8px; }
+.garment-group h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 14px 0 6px; }
+.garment-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.garment-card { width: 100%; height: 100%; text-align: left; display: grid; gap: 4px; align-content: start; padding: 10px 12px; background: var(--bg); }
+.garment-card span { color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
+.garment-card small { color: var(--muted); font-size: 0.78rem; }
+.garment-card:hover { border-color: var(--accent); }
+.garment-card.chosen, .garment-card[aria-pressed="true"] { outline: 2px solid var(--accent); border-color: var(--accent); }
+@media (max-width: 600px) { .start-row select, .start-row input { min-width: 0; width: 100%; } .start-row label { flex: 1 1 100%; } }

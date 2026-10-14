@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DescribeScreen, fieldProblem } from "./DescribeScreen.tsx";
 import { demoGarmentDrafts, demoWorkflow } from "./demo.ts";
 import { fakeWorkflow } from "./fakes.test-util.ts";
+import { peekPendingStart, setPendingStart } from "./startHandoff.ts";
 import type { DraftPatternResult, GarmentIntake } from "./types.ts";
 
 afterEach(cleanup);
@@ -43,6 +44,27 @@ const RESULT: DraftPatternResult = {
 };
 
 describe("DescribeScreen", () => {
+  it("reads the details typed on the projects page once, for the garment chosen there", async () => {
+    const garmentIntake = vi.fn(async () => INTAKE);
+    const wf = fakeWorkflow({ garmentIntake });
+    setPendingStart("p-start", { text: "skirt, waist 66 cm", draftId: skirt.draft_id });
+    render(<DescribeScreen projectId="p-start" workflow={wf} />);
+    expect(await screen.findByText("What is the full length?")).toBeTruthy();
+    expect(garmentIntake).toHaveBeenCalledTimes(1);
+    expect(garmentIntake).toHaveBeenCalledWith("p-start", "skirt, waist 66 cm", undefined, skirt.draft_id);
+    expect((screen.getByLabelText("Description") as HTMLTextAreaElement).value).toBe("skirt, waist 66 cm");
+    expect((screen.getByLabelText("Waist") as HTMLInputElement).value).toBe("66");
+    expect(peekPendingStart("p-start")).toBeUndefined();
+  });
+
+  it("opens the chosen garment's form when only a garment was chosen", async () => {
+    const garmentIntake = vi.fn(async () => INTAKE);
+    setPendingStart("p-pick", { text: "", draftId: skirt.draft_id });
+    render(<DescribeScreen projectId="p-pick" workflow={fakeWorkflow({ garmentIntake })} />);
+    await waitFor(() => expect((screen.getByLabelText("Garment draft") as HTMLSelectElement).value).toBe(skirt.draft_id));
+    expect(garmentIntake).not.toHaveBeenCalled();
+  });
+
   it("reads the description, keeps every value unconfirmed until the person fills and confirms them", async () => {
     const wf = fakeWorkflow({
       garmentIntake: vi.fn(async () => INTAKE),

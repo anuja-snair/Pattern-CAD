@@ -52,6 +52,26 @@ def test_describe_and_draft_without_a_database(ws: tuple[TestClient, dict[str, s
     assert "Riya - skirt" in stored and "waist" not in stored and "measurements" not in stored
 
 
+def test_intake_reads_values_for_the_garment_the_person_chose(
+    ws: tuple[TestClient, dict[str, str], pathlib.Path],
+) -> None:
+    c, h, _ = ws
+    pid = c.post("/v1/projects", json={"name": "Riya", "garment_family": "garment"}, headers=h).json()["project_id"]
+    url = f"/v1/projects/{pid}/assistant/garment-intake"
+    # "for Riya" names no garment: on its own the assistant asks which one ...
+    text = "For Riya: chest 87 cm, waist 68 cm, full length 33 cm"
+    assert c.post(url, json={"text": text}, headers=h).json()["status"] == "needs_garment"
+    # ... but with the garment chosen on the start page it reads the values for it.
+    r = c.post(url, json={"text": text, "draft_id": "zarapkar_saree_blouse"}, headers=h)
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert out["draft"]["draft_id"] == "zarapkar_saree_blouse"
+    assert {m["code"]: m["value_mm"] for m in out["measurements"]} == {"chest": 870, "waist": 680, "full_length": 330}
+    for bad in ("zarapkar_not_installed", "Bad Id"):
+        r = c.post(url, json={"text": text, "draft_id": bad}, headers=h)
+        assert r.status_code == 422, r.text
+
+
 def test_project_list_survives_a_restart(kernel_cli: str, tmp_path: pathlib.Path) -> None:
     cfg = WorkstationConfig(kernel_cli=kernel_cli, drafts_dir=str(DRAFTS), data_dir=str(tmp_path))
     a = TestClient(create_app(cfg), base_url="http://127.0.0.1")

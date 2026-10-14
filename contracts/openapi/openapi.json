@@ -826,6 +826,18 @@
       },
       "GarmentIntakeRequest": {
         "properties": {
+          "draft_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9_]{1,63}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Draft Id"
+          },
           "image": {
             "anyOf": [
               {

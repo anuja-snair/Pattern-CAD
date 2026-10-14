@@ -305,7 +305,9 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
         scores.append((len(hits), d, hits))
     scores.sort(key=lambda s: -s[0])
     chosen = None
-    if scores and scores[0][0] > 0 and (len(scores) == 1 or scores[0][0] > scores[1][0]):
+    if len(scores) == 1:
+        chosen = scores[0][1]  # the person already chose this garment
+    elif scores and scores[0][0] > 0 and scores[0][0] > scores[1][0]:
         chosen = scores[0][1]
     if chosen is None:
         return {"draft_id": None, "style_notes": [], "measurements": [], "parameters": [], "questions": []}

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ProjectsPage } from "./pages/ProjectsPage.tsx";
 import { demoServices, detectEvaluation, type ProjectSummary, type Services } from "./services.ts";
+import { clearPendingStart, peekPendingStart } from "./workflow/startHandoff.ts";
 
 afterEach(cleanup);
 
@@ -37,37 +38,60 @@ describe("detectEvaluation (SPIKE-004)", () => {
   });
 });
 
-describe("ProjectsPage — new project", () => {
+describe("ProjectsPage — new pattern", () => {
   const tenant = { tenantId: IDENTITY.tenant_id, displayName: IDENTITY.display_name };
+  const created: ProjectSummary = {
+    projectId: "11111111-2222-4333-8444-555555555555",
+    name: "Riya — skirt",
+    garmentFamily: "skirt",
+    revisionStatus: "working",
+    restrictionLabels: [],
+  };
 
-  it("creates a project on a live install and opens it", async () => {
-    const created: ProjectSummary = {
-      projectId: "11111111-2222-4333-8444-555555555555",
-      name: "Riya — skirt",
-      garmentFamily: "skirt",
-      revisionStatus: "working",
-      restrictionLabels: [],
-    };
+  it("takes the garment details first, lists every garment and opens the project with them", async () => {
     const createProject = vi.fn(async () => created);
     const services: Services = { ...demoServices(), listProjects: async () => [], createProject };
     const navigate = vi.fn();
     render(<ProjectsPage services={services} tenant={tenant} navigate={navigate} />);
-    expect(await screen.findByText(/No projects yet. Create one above/)).toBeTruthy();
-    await userEvent.click(screen.getByRole("button", { name: "New project" }));
-    expect((await screen.findByRole("alert")).textContent).toContain("name");
+    expect(await screen.findByText(/No projects yet. Start a new pattern above/)).toBeTruthy();
+    // Every installed garment is listed, grouped, and can be picked from the list.
+    expect(await screen.findByText(/All garments \(2\)/)).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Trousers" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Skirts & petticoats" })).toBeTruthy();
+    // Nothing given: asked for details or a garment, nothing created.
+    await userEvent.click(screen.getByRole("button", { name: "Start pattern" }));
+    expect((await screen.findByRole("alert")).textContent).toContain("Describe the garment");
     expect(createProject).not.toHaveBeenCalled();
-    await userEvent.type(screen.getByLabelText("Project name"), "  Riya — skirt ");
-    await userEvent.selectOptions(screen.getByLabelText("Garment"), "skirt");
-    await userEvent.click(screen.getByRole("button", { name: "New project" }));
+    await userEvent.type(screen.getByLabelText("Garment details"), "Skirt for Riya, waist 66 cm");
+    await userEvent.click(screen.getByRole("button", { name: /Four gore skirt/ }));
+    expect((screen.getByLabelText("Garment") as HTMLSelectElement).value).toBe("zarapkar_four_gore_skirt");
+    await userEvent.type(screen.getByLabelText("Project name (optional)"), "  Riya — skirt ");
+    await userEvent.click(screen.getByRole("button", { name: "Start pattern" }));
     expect(createProject).toHaveBeenCalledWith(tenant.tenantId, { name: "Riya — skirt", garmentFamily: "skirt" });
     await vi.waitFor(() =>
       expect(navigate).toHaveBeenCalledWith({ name: "project", projectId: created.projectId, step: "brief" }),
     );
+    expect(peekPendingStart(created.projectId)).toEqual({
+      text: "Skirt for Riya, waist 66 cm",
+      draftId: "zarapkar_four_gore_skirt",
+    });
+    clearPendingStart(created.projectId);
+  });
+
+  it("lets the assistant choose when only details are given", async () => {
+    const createProject = vi.fn(async () => created);
+    const services: Services = { ...demoServices(), listProjects: async () => [], createProject };
+    render(<ProjectsPage services={services} tenant={tenant} navigate={() => {}} />);
+    await userEvent.type(await screen.findByLabelText("Garment details"), "A four gore skirt, waist 66 cm");
+    await userEvent.click(screen.getByRole("button", { name: "Start pattern" }));
+    expect(createProject).toHaveBeenCalledWith(tenant.tenantId, { name: "A four gore skirt", garmentFamily: "garment" });
+    await vi.waitFor(() => expect(peekPendingStart(created.projectId)?.draftId).toBe(""));
+    clearPendingStart(created.projectId);
   });
 
   it("the browser demo offers no project creation", async () => {
     render(<ProjectsPage services={demoServices()} tenant={tenant} navigate={() => {}} />);
     await screen.findByText(/Pleated pants/, {}, { timeout: 2000 }).catch(() => null);
-    expect(screen.queryByRole("button", { name: "New project" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Start pattern" })).toBeNull();
   });
 });

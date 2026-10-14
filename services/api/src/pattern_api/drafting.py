@@ -127,6 +127,8 @@ class ImageIn(BaseModel):
 class GarmentIntakeRequest(BaseModel):
     text: str = Field(min_length=1, max_length=MAX_TEXT_CHARS)
     image: ImageIn | None = None
+    # The garment the person already chose: the assistant then only reads values for it.
+    draft_id: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_]{1,63}$")
 
 
 class ValueOut(BaseModel):
@@ -178,6 +180,10 @@ def run_intake(
         if body.image.media_type not in IMAGE_TYPES or len(raw) > MAX_IMAGE_BYTES:
             raise ApiError(422, "invalid_image", "Images must be JPEG, PNG or WebP up to 5 MB.")
         image = ImageInput(body.image.media_type, body.image.data_base64, len(raw))
+    if body.draft_id is not None:
+        catalogue = [g for g in catalogue if g.draft_id == body.draft_id]
+        if not catalogue:
+            raise ApiError(422, "unknown_draft", "That garment draft is not installed.")
     out = intake_garment_request(
         gateway, tenant_id=tenant_id, policy=POLICY, text=body.text, catalogue=catalogue, image=image
     )

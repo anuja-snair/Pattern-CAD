@@ -15,6 +15,7 @@ import { useEffect, useMemo, useState } from "react";
 import { demoExampleInputs } from "./demo.ts";
 import { Notice } from "./Notice.tsx";
 import { PatternEditor } from "./PatternEditor.tsx";
+import { clearPendingStart, peekPendingStart } from "./startHandoff.ts";
 import type {
   DraftPatternRequest,
   DraftPatternResult,
@@ -96,6 +97,19 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
     workflow.garmentDrafts().then(setDrafts, setError);
   }, [workflow]);
 
+  // Details typed on the projects page ("New pattern"): read them straight away.
+  useEffect(() => {
+    if (drafts.length === 0) return;
+    const start = peekPendingStart(projectId);
+    if (start === undefined) return;
+    clearPendingStart(projectId);
+    const known = drafts.some((d) => d.draft_id === start.draftId) ? start.draftId : "";
+    setText(start.text);
+    if (start.text !== "") void read(start.text, known);
+    else if (known !== "") choose(known);
+    // Runs once, when the catalogue arrives (the pending start is cleared above).
+  }, [drafts, projectId]);
+
   const draft = useMemo(() => drafts.find((d) => d.draft_id === draftId), [drafts, draftId]);
   const fields = useMemo(() => (draft ? [...draft.measurements, ...draft.parameters] : []), [draft]);
   const problems = fields.map((f) => [f, fieldProblem(f, values[f.code])] as const).filter(([, p]) => p !== null);
@@ -111,13 +125,14 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
     setValues(next);
   }
 
-  async function read() {
+  async function read(t: string = text, chosenId: string = "") {
     setBusy("reading");
     setError(null);
     try {
-      const out = await workflow.garmentIntake(projectId, text, image ?? undefined);
+      const out = await workflow.garmentIntake(projectId, t, image ?? undefined, chosenId || undefined);
       setIntake(out);
       if (out.draft) choose(out.draft.draft_id, out);
+      else if (chosenId) choose(chosenId);
     } catch (e) {
       setError(e);
     } finally {

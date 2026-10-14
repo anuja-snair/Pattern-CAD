@@ -306,7 +306,8 @@ export interface DraftPatternResult {
 export interface WorkflowServices {
   readonly mode: "api" | "demo";
   garmentDrafts(): Promise<readonly GarmentDraft[]>;
-  garmentIntake(projectId: string, text: string, image?: ImageUpload): Promise<GarmentIntake>;
+  /** `draftId`: the garment the person already chose; values are then read for it only. */
+  garmentIntake(projectId: string, text: string, image?: ImageUpload, draftId?: string): Promise<GarmentIntake>;
   draftPattern(projectId: string, request: DraftPatternRequest): Promise<DraftPatternResult>;
   /** Chat instruction → proposed edits (nothing is applied). */
   patternEdit(

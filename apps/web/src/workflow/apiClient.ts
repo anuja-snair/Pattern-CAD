@@ -70,8 +70,12 @@ export function apiWorkflow(baseUrl: string, identity: ApiIdentity, f: Fetch = f
   return {
     mode: "api",
     garmentDrafts: async () => (await call<{ drafts: readonly GarmentDraft[] }>("GET", "/v1/garment-drafts")).drafts,
-    garmentIntake: (id, text, image?: ImageUpload) =>
-      call<GarmentIntake>("POST", `${p(id)}/assistant/garment-intake`, image ? { text, image } : { text }),
+    garmentIntake: (id, text, image?: ImageUpload, draftId?: string) =>
+      call<GarmentIntake>("POST", `${p(id)}/assistant/garment-intake`, {
+        text,
+        ...(image ? { image } : {}),
+        ...(draftId ? { draft_id: draftId } : {}),
+      }),
     draftPattern: (id, request: DraftPatternRequest) => call<DraftPatternResult>("POST", `${p(id)}/patterns/draft`, request),
     patternEdit: (id, request) => call<PatternEditReply>("POST", `${p(id)}/assistant/pattern-edit`, request),
     registries: (id) => call<Registries>("GET", `${p(id)}/registries`),
