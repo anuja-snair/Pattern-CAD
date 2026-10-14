@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"full_length": 510, "inside_leg": 230, "waist": 760, "seat": 920, "bottom": 820, "belt_width": 40},
+  "params_mm": {"seat_rise": 30, "belt_overlap": 45}
+}

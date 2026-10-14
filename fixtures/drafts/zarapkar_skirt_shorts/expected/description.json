@@ -1,0 +1,96 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_skirt_shorts",
+  "draft_version": 1,
+  "garment": "shorts",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Ladies' Skirt Shorts pp. 120-121; Waistbelt on single piece p. 34",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "belt_width"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "belt_extension",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back",
+    "waistbelt"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p2l",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p14d",
+    "p15d",
+    "p17d",
+    "p18d",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25",
+    "p26",
+    "p27",
+    "p28",
+    "p29",
+    "p30",
+    "p31",
+    "p32",
+    "p33",
+    "p29d",
+    "p30d",
+    "p31d",
+    "p32d",
+    "p33d",
+    "p34",
+    "p35",
+    "p34a",
+    "p34b",
+    "q25",
+    "c23",
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5"
+  ]
+}

@@ -1,0 +1,643 @@
+{
+  "schema_version": "pattern-draft-report/0.1",
+  "engine_version": "pattern_draft/0.1.0",
+  "draft": "zarapkar_broad_shorts",
+  "draft_version": 1,
+  "garment": "shorts",
+  "status": "internal_prototype",
+  "notice": "INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING; not reviewed by a Pattern SME",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Shorts with Broad Bottoms pp. 118-119; Waistbelt for Uniform Shorts p. 119",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "points": [
+    {
+      "name": "p0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p1",
+      "x_mm": 0.0,
+      "y_mm": -485.0
+    },
+    {
+      "name": "p2",
+      "x_mm": 0.0,
+      "y_mm": -245.0
+    },
+    {
+      "name": "p3",
+      "x_mm": -385.0,
+      "y_mm": -245.0
+    },
+    {
+      "name": "p4",
+      "x_mm": -385.0,
+      "y_mm": -485.0
+    },
+    {
+      "name": "p5",
+      "x_mm": -308.3333333333333,
+      "y_mm": -245.0
+    },
+    {
+      "name": "p6",
+      "x_mm": -308.3333333333333,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p7",
+      "x_mm": -28.333333333333314,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p8",
+      "x_mm": -231.66666666666663,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p9",
+      "x_mm": -129.99999999999997,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p10",
+      "x_mm": -308.3333333333333,
+      "y_mm": -91.66666666666666
+    },
+    {
+      "name": "p11",
+      "x_mm": -340.74239413771676,
+      "y_mm": -212.59093919561656
+    },
+    {
+      "name": "p8d",
+      "x_mm": -231.66666666666663,
+      "y_mm": -100.0
+    },
+    {
+      "name": "p9d",
+      "x_mm": -129.99999999999997,
+      "y_mm": -100.0
+    },
+    {
+      "name": "p14",
+      "x_mm": -435.0,
+      "y_mm": -245.0
+    },
+    {
+      "name": "p15",
+      "x_mm": -435.0,
+      "y_mm": -485.0
+    },
+    {
+      "name": "p16",
+      "x_mm": -365.0,
+      "y_mm": -245.0
+    },
+    {
+      "name": "p17",
+      "x_mm": -274.45652173913044,
+      "y_mm": -2.842170943040401e-14
+    },
+    {
+      "name": "p18",
+      "x_mm": -264.0570175129816,
+      "y_mm": 28.139834964873376
+    },
+    {
+      "name": "p19",
+      "x_mm": -279.0570175129816,
+      "y_mm": 28.139834964873376
+    },
+    {
+      "name": "p20",
+      "x_mm": -40.7124147040451,
+      "y_mm": 0.0
+    },
+    {
+      "name": "p21",
+      "x_mm": -199.60881657666943,
+      "y_mm": 18.75988997658225
+    },
+    {
+      "name": "p22",
+      "x_mm": -120.16061564035726,
+      "y_mm": 9.379944988291125
+    },
+    {
+      "name": "p21t",
+      "x_mm": -211.33374781203332,
+      "y_mm": -80.55036119380796
+    },
+    {
+      "name": "p22t",
+      "x_mm": -131.88554687572116,
+      "y_mm": -89.93030618209907
+    },
+    {
+      "name": "p21a",
+      "x_mm": -209.53984169370844,
+      "y_mm": 19.932383100118642
+    },
+    {
+      "name": "p21b",
+      "x_mm": -189.6777914596304,
+      "y_mm": 17.58739685304586
+    },
+    {
+      "name": "p22a",
+      "x_mm": -130.09164075739628,
+      "y_mm": 10.552438111827517
+    },
+    {
+      "name": "p22b",
+      "x_mm": -110.22959052331825,
+      "y_mm": 8.207451864754734
+    },
+    {
+      "name": "w0",
+      "x_mm": 0.0,
+      "y_mm": 0.0
+    },
+    {
+      "name": "w1",
+      "x_mm": -387.5,
+      "y_mm": 0.0
+    },
+    {
+      "name": "w2",
+      "x_mm": -387.5,
+      "y_mm": -40.0
+    },
+    {
+      "name": "w3",
+      "x_mm": 0.0,
+      "y_mm": -40.0
+    },
+    {
+      "name": "w4",
+      "x_mm": 0.0,
+      "y_mm": -25.0
+    },
+    {
+      "name": "w5",
+      "x_mm": -126.66666666666667,
+      "y_mm": -40.0
+    },
+    {
+      "name": "w6",
+      "x_mm": 10.0,
+      "y_mm": -25.0
+    },
+    {
+      "name": "w7",
+      "x_mm": 0.0,
+      "y_mm": 10.0
+    },
+    {
+      "name": "w8",
+      "x_mm": -126.66666666666667,
+      "y_mm": 0.0
+    },
+    {
+      "name": "w9",
+      "x_mm": -432.5,
+      "y_mm": 0.0
+    },
+    {
+      "name": "w10",
+      "x_mm": -432.5,
+      "y_mm": -40.0
+    },
+    {
+      "name": "w11",
+      "x_mm": -312.5,
+      "y_mm": 0.0
+    },
+    {
+      "name": "w11d",
+      "x_mm": -312.5,
+      "y_mm": -40.0
+    }
+  ],
+  "pieces": [
+    {
+      "code": "front",
+      "name": "Front - shorts with broad bottoms (prototype)",
+      "perimeter_mm": 1606.3082810994638,
+      "area_mm2": 155911.5023347111,
+      "cut_perimeter_mm": 1766.5073049856387,
+      "cut_area_mm2": 187775.56787974565,
+      "edges": [
+        {
+          "from": "p6",
+          "to": "p7",
+          "kind": "line",
+          "length_mm": 262.0426609394575,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7",
+          "to": "p7_s1",
+          "kind": "curve",
+          "length_mm": 114.51682904476539,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p7_s1",
+          "to": "p2",
+          "kind": "curve",
+          "length_mm": 122.43677397146344,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p2",
+          "to": "p1",
+          "kind": "line",
+          "length_mm": 240.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p1",
+          "to": "p4",
+          "kind": "line",
+          "length_mm": 365.0,
+          "allowance_mm": 50.0
+        },
+        {
+          "from": "p4",
+          "to": "p3",
+          "kind": "line",
+          "length_mm": 232.07746254207171,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3",
+          "to": "p3_s2",
+          "kind": "curve",
+          "length_mm": 7.862856763872107,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s2",
+          "to": "p3_s3",
+          "kind": "curve",
+          "length_mm": 8.299920913163348,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s3",
+          "to": "p3_s4",
+          "kind": "curve",
+          "length_mm": 8.316811130612017,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s4",
+          "to": "p3_s5",
+          "kind": "curve",
+          "length_mm": 8.316811130612104,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s5",
+          "to": "p3_s6",
+          "kind": "curve",
+          "length_mm": 8.299920913163323,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s6",
+          "to": "p3_s7",
+          "kind": "curve",
+          "length_mm": 8.27421080992581,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p3_s7",
+          "to": "p11",
+          "kind": "curve",
+          "length_mm": 8.25528894503706,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11",
+          "to": "p11_s1",
+          "kind": "curve",
+          "length_mm": 32.40313562280865,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s1",
+          "to": "p11_s2",
+          "kind": "curve",
+          "length_mm": 32.784243806543046,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s2",
+          "to": "p11_s3",
+          "kind": "curve",
+          "length_mm": 32.8682664471886,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p11_s3",
+          "to": "p10",
+          "kind": "curve",
+          "length_mm": 32.88642145211303,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p10",
+          "to": "p6",
+          "kind": "line",
+          "length_mm": 81.66666666666666,
+          "allowance_mm": 10.0
+        }
+      ]
+    },
+    {
+      "code": "back",
+      "name": "Back - shorts with broad bottoms (prototype)",
+      "perimeter_mm": 1684.2984463127539,
+      "area_mm2": 170980.28390070878,
+      "cut_perimeter_mm": 1843.5207393286694,
+      "cut_area_mm2": 205619.371740411,
+      "edges": [
+        {
+          "from": "p19",
+          "to": "p20",
+          "kind": "line",
+          "length_mm": 224.82567619184692,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p20",
+          "to": "p20_s1",
+          "kind": "curve",
+          "length_mm": 116.80663287889674,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p20_s1",
+          "to": "p2",
+          "kind": "curve",
+          "length_mm": 123.09078751780481,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p2",
+          "to": "p1",
+          "kind": "line",
+          "length_mm": 240.0,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p1",
+          "to": "p15",
+          "kind": "line",
+          "length_mm": 415.0,
+          "allowance_mm": 50.0
+        },
+        {
+          "from": "p15",
+          "to": "p14",
+          "kind": "line",
+          "length_mm": 230.58372751109619,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14",
+          "to": "p14_s1",
+          "kind": "curve",
+          "length_mm": 3.964833515112196,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14_s1",
+          "to": "p14_s2",
+          "kind": "curve",
+          "length_mm": 13.929852037911148,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14_s2",
+          "to": "p14_s3",
+          "kind": "curve",
+          "length_mm": 14.006328559407343,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14_s3",
+          "to": "p14_s4",
+          "kind": "curve",
+          "length_mm": 14.17343416561554,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14_s4",
+          "to": "p14_s5",
+          "kind": "curve",
+          "length_mm": 14.38901452537039,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14_s5",
+          "to": "p14_s6",
+          "kind": "curve",
+          "length_mm": 14.61516527085479,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14_s6",
+          "to": "p14_s7",
+          "kind": "curve",
+          "length_mm": 29.80001227321634,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14_s7",
+          "to": "p14_s8",
+          "kind": "curve",
+          "length_mm": 30.175580511071313,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14_s8",
+          "to": "p14_s9",
+          "kind": "curve",
+          "length_mm": 29.942420449419814,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14_s9",
+          "to": "p14_s10",
+          "kind": "curve",
+          "length_mm": 29.095475674124856,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14_s10",
+          "to": "p14_s11",
+          "kind": "curve",
+          "length_mm": 14.083705714910487,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p14_s11",
+          "to": "p10",
+          "kind": "curve",
+          "length_mm": 12.507288547250743,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "p10",
+          "to": "p19",
+          "kind": "line",
+          "length_mm": 113.3085109688444,
+          "allowance_mm": 10.0
+        }
+      ]
+    },
+    {
+      "code": "belt",
+      "name": "Waistbelt - uniform shorts, canvas (prototype)",
+      "perimeter_mm": 892.5674102377377,
+      "area_mm2": 8302.112464078833,
+      "cut_perimeter_mm": 1041.4816822411158,
+      "cut_area_mm2": 18854.433362543357,
+      "edges": [
+        {
+          "from": "w9",
+          "to": "w8",
+          "kind": "line",
+          "length_mm": 295.8333333333333,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w8",
+          "to": "w7",
+          "kind": "curve",
+          "length_mm": 129.9757890079153,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w7",
+          "to": "w6",
+          "kind": "line",
+          "length_mm": 15.927066426934124,
+          "allowance_mm": 40.0
+        },
+        {
+          "from": "w6",
+          "to": "w4",
+          "kind": "line",
+          "length_mm": 8.327067669172934,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w4",
+          "to": "w4_s1",
+          "kind": "curve",
+          "length_mm": 63.92629985815152,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w4_s1",
+          "to": "w5",
+          "kind": "curve",
+          "length_mm": 62.74452060889715,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w5",
+          "to": "w10",
+          "kind": "line",
+          "length_mm": 295.8333333333333,
+          "allowance_mm": 10.0
+        },
+        {
+          "from": "w10",
+          "to": "w9",
+          "kind": "line",
+          "length_mm": 20.0,
+          "allowance_mm": 10.0
+        }
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "code": "front_rise",
+      "piece": "front",
+      "from": "p3",
+      "to": "p10",
+      "length_mm": 188.5678879350391
+    },
+    {
+      "code": "back_rise",
+      "piece": "back",
+      "from": "p14",
+      "to": "p10",
+      "length_mm": 220.68311124426495
+    },
+    {
+      "code": "front_inseam",
+      "piece": "front",
+      "from": "p4",
+      "to": "p3",
+      "length_mm": 232.07746254207171
+    },
+    {
+      "code": "back_inseam",
+      "piece": "back",
+      "from": "p15",
+      "to": "p14",
+      "length_mm": 230.58372751109619
+    },
+    {
+      "code": "front_side",
+      "piece": "front",
+      "from": "p7",
+      "to": "p2",
+      "length_mm": 236.95360301622884
+    },
+    {
+      "code": "back_side",
+      "piece": "back",
+      "from": "p20",
+      "to": "p2",
+      "length_mm": 239.89742039670153
+    },
+    {
+      "code": "front_waist",
+      "piece": "front",
+      "from": "p6",
+      "to": "p7",
+      "length_mm": 262.0426609394575
+    },
+    {
+      "code": "back_waist",
+      "piece": "back",
+      "from": "p19",
+      "to": "p20",
+      "length_mm": 224.82567619184692
+    },
+    {
+      "code": "belt_top",
+      "piece": "belt",
+      "from": "w8",
+      "to": "w7",
+      "length_mm": 129.9757890079153
+    }
+  ],
+  "allowance_offset_max_error_mm": 0.008468404241991578,
+  "open_items": [],
+  "validation_level": "production_candidate",
+  "validation_findings": [
+    "M1.RESTRICTION.SYNTHETIC"
+  ]
+}

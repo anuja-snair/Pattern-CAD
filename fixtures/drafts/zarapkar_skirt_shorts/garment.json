@@ -1,0 +1,106 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_skirt_shorts",
+  "draft_version": 1,
+  "draft_file": "skirt_shorts.draft",
+  "garment_family": "shorts",
+  "display_name": "Ladies' skirt shorts (culottes)",
+  "description": "Sports shorts that look like a skirt: deep pleats at the centre front and back hide the fork seam, more pleats at the sides, a left side opening and a straight waistbelt.",
+  "source": "Zarapkar System of Cutting, Ladies' Skirt Shorts pp. 120-121; Waistbelt p. 34",
+  "style_keywords": [
+    "skirt shorts",
+    "culottes",
+    "culotte",
+    "skort",
+    "divided skirt",
+    "split skirt",
+    "ladies shorts",
+    "women's shorts",
+    "skirt pants"
+  ],
+  "measurements": [
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down to where the shorts should end."
+    },
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the natural waist."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "belt_width",
+      "label": "Belt width",
+      "help": "Finished width of the waistbelt."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "belt_extension",
+      "label": "Belt overlap",
+      "help": "Extra length on the waistbelt for the overlap at the opening."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p14",
+      "label": "Front centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p11",
+      "label": "Front side waist",
+      "out": "up"
+    },
+    {
+      "point": "p25",
+      "label": "Back centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p26",
+      "label": "Back side waist",
+      "out": "up"
+    },
+    {
+      "point": "p7",
+      "label": "Front fork",
+      "out": "left"
+    },
+    {
+      "point": "p20",
+      "label": "Back fork",
+      "out": "left"
+    },
+    {
+      "point": "p13",
+      "label": "Front side hem",
+      "out": "right"
+    },
+    {
+      "point": "p27",
+      "label": "Back side hem",
+      "out": "right"
+    },
+    {
+      "point": "b2",
+      "label": "Belt overlap top",
+      "out": "left"
+    },
+    {
+      "point": "b0",
+      "label": "Belt end top",
+      "out": "right"
+    }
+  ]
+}

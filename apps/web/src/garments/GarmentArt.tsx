@@ -352,6 +352,21 @@ const ART: Record<string, ReactElement> = {
       <path {...L} d="M22 112 H40 M80 112 H98" />
     </>
   ),
+  zarapkar_broad_shorts: (
+    <>
+      <path {...S} d="M28 20 H92 L104 104 H66 L60 62 L54 104 H16 Z" />
+      <path {...S} d="M28 20 H92 V30 H28 Z" />
+      <path {...L} d="M44 30 L44 44 M50 30 L50 42 M70 30 L70 42 M76 30 L76 44 M60 30 V52" />
+      <path {...L} d="M18 96 H54 M66 96 H102 M84 30 L90 50 M36 30 L30 50" />
+    </>
+  ),
+  zarapkar_skirt_shorts: (
+    <>
+      <path {...S} d="M36 20 H84 L104 104 H16 Z" />
+      <path {...S} d="M36 20 H84 V29 H36 Z" />
+      <path {...L} d="M60 29 V104 M52 29 L46 104 M68 29 L74 104 M42 29 L30 104 M78 29 L90 104" />
+    </>
+  ),
 };
 
 const FALLBACK = (

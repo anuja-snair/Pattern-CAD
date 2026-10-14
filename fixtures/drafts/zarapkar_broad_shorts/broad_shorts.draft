@@ -1,0 +1,145 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (p0 = point 0; w* = waistbelt
+# for uniform shorts p. 119). Front and back are drafted together.
+# Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the fork.
+
+draft zarapkar_broad_shorts version 1
+garment shorts
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Shorts with Broad Bottoms pp. 118-119; Waistbelt for Uniform Shorts p. 119"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input full_length
+input inside_leg
+input waist
+input seat
+input bottom
+input belt_width
+
+# p. 119: 18-17 = 2.5 to 4 cm according to flat or prominent seat.
+param seat_rise range 2.5cm..4cm
+# p. 119: line 9-10 of the belt 4 to 5 cm outside 1-2 (overlap).
+param belt_overlap range 4cm..5cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 119: keep 5 cm below 1-4 and 1-15 for inturns.
+let inturn = 5cm
+# p. 119: keep about 4 cm inlays outside 7-6 of the belt.
+let belt_inlay = 4cm
+let dart_length = 10cm
+
+# ---------- Front ----------
+point p0 = origin
+point p1 = p0 down full_length - belt_width + 1.5cm
+point p2 = p1 up inside_leg + 1cm
+point p3 = p2 left bottom / 2 - 2.5cm
+point p4 = xy p3 p1
+point p5 = p3 right seat / 12
+point p6 = xy p5 p0
+point p7 = p6 right waist / 4 + 9cm
+point p8 = p6 right seat / 12
+point p9 = midpoint p7 p8
+point p10 = p5 up seat / 6
+point p11 = bisector p10 p5 p3 dist(p3, p5) / 2 + 0.75cm
+point p8d = p8 down 10cm
+point p9d = p9 down 10cm
+
+piece front "Front - shorts with broad bottoms (prototype)" quantity 2 mirror pair
+  line p6 p7
+  curve p7 p2 end down
+  line p2 p1
+  line p1 p4
+  line p4 p3
+  curve p3 p11 p10 end up
+  line p10 p6
+  allowance p6 p1 seam_allowance included
+  allowance p1 p4 inturn added
+  allowance p4 p6 seam_allowance included
+  internal pleat_8 p8 p8d
+  internal pleat_9 p9 p9d
+  mark pleat_8_fold p6 forward seat / 12 + 4.5cm
+  mark pleat_9_fold p6 forward dist(p6, p9) + 3.25cm
+  mark pocket_top p7 forward 3cm
+  mark pocket_bottom p7 forward seat / 8 + 7cm
+  grain p1 p2 fixed
+end
+
+# ---------- Back ----------
+point p14 = p3 left 5cm
+point p15 = p4 left 5cm
+point p16 = p3 right 2cm
+point p17 = intersect p16 p10 p0 p6
+point p18 = extend p16 p17 seat_rise
+point p19 = p18 left 1.5cm
+point p20 = circle_line p19 waist / 4 + 5cm p6 p0
+point p21 = along p19 p20 dist(p19, p20) / 3
+point p22 = along p19 p20 dist(p19, p20) * 2 / 3
+point p21t = normal p20 p19 p21 dart_length
+point p22t = normal p20 p19 p22 dart_length
+point p21a = along p21 p19 1cm
+point p21b = along p21 p20 1cm
+point p22a = along p22 p19 1cm
+point p22b = along p22 p20 1cm
+
+piece back "Back - shorts with broad bottoms (prototype)" quantity 2 mirror pair
+  line p19 p20
+  curve p20 p2 end down
+  line p2 p1
+  line p1 p15
+  line p15 p14
+  curve p14 p10 start right end up
+  line p10 p19
+  allowance p19 p1 seam_allowance included
+  allowance p1 p15 inturn added
+  allowance p15 p19 seam_allowance included
+  dart dart_21 p21 p21t width 2cm
+  internal dart_21_a p21a p21t
+  internal dart_21_b p21b p21t
+  dart dart_22 p22 p22t width 2cm
+  internal dart_22_a p22a p22t
+  internal dart_22_b p22b p22t
+  grain p1 p2 fixed
+end
+
+# ---------- Waistbelt for uniform shorts (p. 119), canvas ----------
+point w0 = origin
+point w1 = w0 left waist / 2 + 0.75cm
+point w2 = w1 down belt_width
+point w3 = w0 down belt_width
+point w4 = w3 up 1.5cm
+point w5 = w3 left waist / 6
+point w6 = w4 right 1cm
+point w7 = w0 up 1cm
+point w8 = w0 left dist(w5, w3)
+point w9 = w1 left belt_overlap
+point w10 = w2 left belt_overlap
+point w11 = w1 right 7.5cm
+point w11d = w2 right 7.5cm
+
+piece belt "Waistbelt - uniform shorts, canvas (prototype)" quantity 2 mirror pair
+  line w9 w8
+  curve w8 w7 start right
+  line w7 w6
+  line w6 w4
+  curve w4 w5 end left
+  line w5 w10
+  line w10 w9
+  allowance w9 w7 seam_allowance included
+  allowance w7 w6 belt_inlay added
+  allowance w6 w9 seam_allowance included
+  internal buckle_straps w11 w11d
+  grain w10 w5 fixed
+end
+
+measure front_rise front p3 p10
+measure back_rise back p14 p10
+measure front_inseam front p4 p3
+measure back_inseam back p15 p14
+measure front_side front p7 p2
+measure back_side back p20 p2
+measure front_waist front p6 p7
+measure back_waist back p19 p20
+measure belt_top belt w8 w7

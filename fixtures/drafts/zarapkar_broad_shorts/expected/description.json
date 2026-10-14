@@ -1,0 +1,96 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_broad_shorts",
+  "draft_version": 1,
+  "garment": "shorts",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Shorts with Broad Bottoms pp. 118-119; Waistbelt for Uniform Shorts p. 119",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "inside_leg"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "bottom"
+    },
+    {
+      "code": "belt_width"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "seat_rise",
+      "range_mm": [
+        25.0,
+        40.0
+      ]
+    },
+    {
+      "code": "belt_overlap",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back",
+    "belt"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p8d",
+    "p9d",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p21t",
+    "p22t",
+    "p21a",
+    "p21b",
+    "p22a",
+    "p22b",
+    "w0",
+    "w1",
+    "w2",
+    "w3",
+    "w4",
+    "w5",
+    "w6",
+    "w7",
+    "w8",
+    "w9",
+    "w10",
+    "w11",
+    "w11d"
+  ]
+}

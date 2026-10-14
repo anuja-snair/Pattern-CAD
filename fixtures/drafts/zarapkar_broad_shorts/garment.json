@@ -1,0 +1,122 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_broad_shorts",
+  "draft_version": 1,
+  "draft_file": "broad_shorts.draft",
+  "garment_family": "shorts",
+  "display_name": "Shorts with broad bottoms (uniform)",
+  "description": "Half-pants with wide straight legs as worn for uniforms (NCC, scouts): two front pleats, side pocket marks, two back darts and a wide canvas waistbelt with buckle straps.",
+  "source": "Zarapkar System of Cutting, Shorts with Broad Bottoms pp. 118-119; Waistbelt for Uniform Shorts p. 119",
+  "style_keywords": [
+    "broad shorts",
+    "wide shorts",
+    "uniform shorts",
+    "ncc shorts",
+    "scout shorts",
+    "wide leg shorts",
+    "broad bottom shorts",
+    "shorts with broad bottoms",
+    "bermuda shorts",
+    "khaki shorts"
+  ],
+  "measurements": [
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down to where the shorts should end."
+    },
+    {
+      "code": "inside_leg",
+      "label": "Inside leg",
+      "help": "From the fork down the inside of the leg to where the shorts should end."
+    },
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the natural waist."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "bottom",
+      "label": "Bottom round",
+      "help": "Round the bottom of one leg opening."
+    },
+    {
+      "code": "belt_width",
+      "label": "Belt width",
+      "help": "Finished width of the waistbelt."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "seat_rise",
+      "label": "Seat rise",
+      "help": "Extra rise at the centre back for a flat (2.5 cm) or prominent (4 cm) seat."
+    },
+    {
+      "code": "belt_overlap",
+      "label": "Belt overlap",
+      "help": "Extension of the waistbelt beyond the front for the buckle straps (4 to 5 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p6",
+      "label": "Front centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p7",
+      "label": "Side waist",
+      "out": "right"
+    },
+    {
+      "point": "p19",
+      "label": "Back centre waist",
+      "out": "up"
+    },
+    {
+      "point": "p10",
+      "label": "Seat point",
+      "out": "left"
+    },
+    {
+      "point": "p3",
+      "label": "Front fork",
+      "out": "left"
+    },
+    {
+      "point": "p14",
+      "label": "Back fork",
+      "out": "left"
+    },
+    {
+      "point": "p2",
+      "label": "Side at fork level",
+      "out": "right"
+    },
+    {
+      "point": "p1",
+      "label": "Side hem",
+      "out": "right"
+    },
+    {
+      "point": "w1",
+      "label": "Belt front end",
+      "out": "left"
+    },
+    {
+      "point": "w0",
+      "label": "Belt back end",
+      "out": "right"
+    }
+  ]
+}
