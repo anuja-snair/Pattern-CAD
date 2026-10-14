@@ -159,6 +159,42 @@ const ART: Record<string, ReactElement> = {
       <path {...L} d="M66 84 H80 V98 Q73 102 66 98 Z" />
     </>
   ),
+  zarapkar_katori_blouse: (
+    <>
+      <path {...S} d="M46 20 Q60 40 74 20 L88 26 L102 52 L90 58 L84 50 L86 96 H34 L36 50 L30 58 L18 52 L32 26 Z" />
+      <path {...L} d="M50 30 Q40 46 42 62 Q52 70 60 62 Q68 70 78 62 Q80 46 70 30" />
+      <path {...L} d="M60 40 V62 M42 62 L36 66 M78 62 L84 66" />
+      <path {...L} d="M35 82 H85" />
+      <path {...L} d="M50 82 L52 70 M70 82 L68 70" />
+    </>
+  ),
+  zarapkar_plain_frock: (
+    <>
+      <path {...S} d="M46 10 H74 L84 14 L98 30 L90 38 L84 32 L84 54 H36 L36 32 L30 38 L22 30 L36 14 Z" />
+      <path {...L} d="M50 10 V26 H70 V10" />
+      <path {...S} d="M36 54 H84 L106 128 Q60 136 14 128 Z" />
+      <path {...L} d="M44 54 L38 70 M52 54 L50 72 M60 54 V72 M68 54 L70 72 M76 54 L82 70" />
+    </>
+  ),
+  zarapkar_plain_knicker: (
+    <>
+      <path {...S} d="M26 30 H94 L102 92 H70 L60 74 L50 92 H18 Z" />
+      <path {...L} d="M26 40 H94" />
+      <path {...L} d="M36 40 L37 46 M48 40 L48 47 M72 40 L72 47 M84 40 L83 46" />
+      <path {...L} d="M20 84 H50 M70 84 H100" strokeDasharray="2 3" />
+      <path {...L} d="M58 40 Q56 48 52 52 M62 40 Q64 48 68 52" />
+    </>
+  ),
+  zarapkar_boys_shorts: (
+    <>
+      <path {...S} d="M30 20 H90 L98 104 H66 L60 64 L54 104 H22 Z" />
+      <path {...S} d="M30 20 H90 V30 H30 Z" />
+      <path {...S} d="M22 96 H54 V104 H22 Z M66 96 H98 V104 H66 Z" />
+      <path {...L} d="M44 30 L44 44 M50 30 L50 42 M70 30 L70 42 M76 30 L76 44 M60 30 V54" />
+      <path {...L} d="M30 36 Q36 44 34 54 M90 36 Q84 44 86 54" />
+      <path {...L} d="M40 20 V30 M80 20 V30" />
+    </>
+  ),
 };
 
 const FALLBACK = (
@@ -195,6 +231,10 @@ const SHORT: Record<string, string> = {
   zarapkar_high_neck_blouse: "High neck blouse",
   zarapkar_pyjama: "Pyjama",
   zarapkar_a_line_frock: "A-line frock",
+  zarapkar_katori_blouse: "Katori blouse",
+  zarapkar_plain_frock: "Plain frock",
+  zarapkar_plain_knicker: "Knicker",
+  zarapkar_boys_shorts: "Boys' shorts",
 };
 
 /** A short name for the gallery and buttons. */

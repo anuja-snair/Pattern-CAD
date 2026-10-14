@@ -1,0 +1,124 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: front p0-p15, back p16-p24
+# (drafted over the front outline), waistbelt w*. Every interpretation is
+# listed in README.md. Units: x to the right, y up; "left" is towards the fork.
+
+draft zarapkar_boys_shorts version 1
+garment shorts
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Boys' Shorts pp. 116-117"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input waist
+input seat
+input full_length
+input bottom
+input belt_width
+
+# p. 117: 20-19 = 2.5 to 3 cm "according to flat or prominent seat".
+param seat_rise range 2.5cm..3cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 117: keep 5 cm below 2-11 and 2-17 for inturns.
+let inturn = 5cm
+
+# ---------- Front ----------
+point p0 = origin
+# 1-0 = 1/4 seat + 5 cm less belt width, plus seam allowance (README item 1).
+point p1 = p0 down seat / 4 + 5cm - belt_width + seam_allowance
+point p2 = p0 down full_length - belt_width + 1cm
+point p3 = p1 left 4cm
+point p4 = p3 left seat / 4
+point p5 = p0 left dist(p1, p4)
+point p6 = p5 right waist / 4 + 7cm
+point p7 = p4 up seat / 6
+point p8 = p4 left seat / 12
+point p9 = bisector p7 p4 p8 dist(p8, p4) / 2 + 0.75cm
+point p10 = p8 right 1.5cm
+# 11-2 = 10 to 1, or half bottom round (README item 2).
+point p11 = p2 left bottom / 2
+point p12 = p5 right seat / 12
+point p13 = midpoint p12 p6
+point p12d = p12 down 7cm
+point p13d = p13 down 7cm
+point p6s = xy p6 p1
+
+# ---------- Back ----------
+point p16 = p8 left 4cm
+point p17 = p11 left 3cm
+point p18 = p16 down 0.75cm
+point p19 = intersect p10 p7 p5 p0
+point p20 = extend p10 p19 seat_rise
+point p21 = p20 left 1.5cm
+point p23 = circle_line p21 waist / 4 + 4cm p5 p0
+point p24 = along p23 p21 seat / 12 + 1.5cm
+point p24d = normal p23 p21 p24 7.5cm
+
+piece front "Front - boys' shorts (prototype)" quantity 2 mirror pair
+  line p6 p5
+  line p5 p7
+  curve p7 p9 p8 end left
+  curve p8 p11 end down
+  line p11 p2
+  line p2 p6s
+  line p6s p6
+  allowance p6 p11 seam_allowance included
+  allowance p11 p2 inturn added
+  allowance p2 p6 seam_allowance included
+  internal pleat_12 p12 p12d
+  internal pleat_13 p13 p13d
+  mark pleat_12_fold p5 back dist(p5, p12) + 3.25cm
+  mark pleat_13_fold p5 back dist(p5, p13) + 2.5cm
+  mark pocket_top p6 back 3cm
+  mark pocket_bottom p6 back 3cm + seat / 6
+  grain p2 p6s fixed
+end
+
+piece back "Back - boys' shorts (prototype)" quantity 2 mirror pair
+  line p21 p23
+  line p23 p1
+  line p1 p2
+  line p2 p17
+  line p17 p18
+  curve p18 p7 start right end along p7 p21
+  line p7 p21
+  allowance p21 p2 seam_allowance included
+  allowance p2 p17 inturn added
+  allowance p17 p21 seam_allowance included
+  dart seat_dart p24 p24d width 1.5cm
+  grain p2 p1 fixed
+end
+
+# ---------- Waistbelt (p. 117, fig. 5; cut canvas the same) ----------
+point w1 = origin
+point w2 = w1 right waist / 2 + 1cm
+# 3-1 = 3.25 cm "or to taste" for a 3 cm belt: belt width + 0.25 cm (README item 6).
+point w3 = w1 down belt_width + 0.25cm
+point w4 = w2 down dist(w1, w3)
+point w5 = w2 up 1.25cm
+point w7 = w5 down dist(w1, w3)
+point w8 = w2 left waist / 6
+point w9 = w4 left waist / 6
+point w10 = w1 left 4cm
+point w11 = w3 left 4cm
+
+piece belt "Waistbelt (prototype)" quantity 2 mirror pair
+  line w10 w8
+  curve w8 w5 start right
+  line w5 w7
+  curve w7 w9 end left
+  line w9 w11
+  line w11 w10
+  allowance w10 w10 seam_allowance included
+  grain w11 w9 fixed
+end
+
+measure front_rise front p5 p8
+measure back_rise back p18 p21
+measure front_inseam front p8 p11
+measure back_inseam back p17 p18
+measure front_waist front p6 p5
+measure back_waist back p21 p23
+measure belt_length belt w10 w5

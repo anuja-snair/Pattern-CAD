@@ -19,8 +19,10 @@ const FAMILY_LABELS: Record<string, string> = {
   trouser: "Trousers & pyjamas",
   pyjama: "Trousers & pyjamas",
   frock: "Frocks",
+  shorts: "Shorts & knickers",
+  knicker: "Shorts & knickers",
 };
-const GROUP_ORDER = ["Blouses", "Salwar suits", "Shirts & kurtas", "Skirts & petticoats", "Frocks", "Trousers & pyjamas"];
+const GROUP_ORDER = ["Blouses", "Salwar suits", "Shirts & kurtas", "Skirts & petticoats", "Frocks", "Trousers & pyjamas", "Shorts & knickers"];
 
 export function groupDrafts(drafts: readonly GarmentDraft[]): [string, GarmentDraft[]][] {
   const groups = new Map<string, GarmentDraft[]>();

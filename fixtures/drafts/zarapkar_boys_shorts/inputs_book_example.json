@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"waist": 600, "seat": 720, "full_length": 380, "bottom": 560, "belt_width": 30},
+  "params_mm": {"seat_rise": 25}
+}

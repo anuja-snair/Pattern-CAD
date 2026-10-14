@@ -1,0 +1,73 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: front (0-8) and back (9-13)
+# drafted together from the side line 0-1-2. Every interpretation is listed
+# in README.md. Units: x to the right, y up; "left" is towards the fork.
+
+draft zarapkar_plain_knicker version 1
+garment knicker
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Plain Knicker pp. 107-108"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input seat
+input full_length
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 108: keep 4 cm above 0-4 and 0-12 for the casing, 4 cm below 2-8 and 2-13 for inturns.
+let casing = 4cm
+let inturn = 4cm
+
+# ---------- Front ----------
+point p0 = origin
+point p1 = p0 down seat / 4 + 7.5cm
+point p2 = p0 down full_length + 1.5cm
+point p3 = p1 left seat / 4 + 4cm
+point p4 = p0 left dist(p1, p3)
+point p5 = p3 left seat / 12
+point p6 = p3 up seat / 6
+point p7 = bisector p6 p3 p5 dist(p5, p3) / 2 + 0.75cm
+# 8-2 = 5 to 1 less 2 cm (or half bottom: README item 2).
+point p8 = p2 left dist(p5, p1) - 2cm
+
+# ---------- Back ----------
+point p9 = p5 left 4cm
+point p10 = p5 right 2cm
+point p11 = along p10 p4 dist(p6, p3)
+point p12 = extend p10 p4 2cm
+point p13 = p8 left 3cm
+
+piece front "Front - plain knicker (prototype)" quantity 2 mirror pair
+  line p0 p4
+  line p4 p6
+  curve p6 p7 p5 end left
+  curve p5 p8 end down
+  line p8 p2
+  line p2 p0
+  allowance p0 p4 casing added
+  allowance p4 p8 seam_allowance included
+  allowance p8 p2 inturn added
+  allowance p2 p0 seam_allowance added
+  grain p2 p0 fixed
+end
+
+piece back "Back - plain knicker (prototype)" quantity 2 mirror pair
+  line p0 p12
+  line p12 p11
+  curve p11 p9 start along p12 p11 end left
+  curve p9 p13 end down
+  line p13 p2
+  line p2 p0
+  allowance p0 p12 casing added
+  allowance p12 p13 seam_allowance included
+  allowance p13 p2 inturn added
+  allowance p2 p0 seam_allowance added
+  grain p2 p0 fixed
+end
+
+measure front_rise front p4 p5
+measure back_rise back p12 p9
+measure front_inseam front p5 p8
+measure back_inseam back p9 p13
+measure side_seam front p2 p0

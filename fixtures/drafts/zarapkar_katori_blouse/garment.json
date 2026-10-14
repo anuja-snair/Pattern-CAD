@@ -1,0 +1,153 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_katori_blouse",
+  "draft_version": 1,
+  "draft_file": "katori_blouse.draft",
+  "garment_family": "blouse",
+  "display_name": "Katori blouse with yoked bottom",
+  "description": "Blouse for a prominent bust: each front is made of a side piece, a bias-cut katora (cup) over the bust, a lower part with a dart and a waist yoke; saree-blouse back and plain set-in sleeves.",
+  "source": "Zarapkar System of Cutting, Katori Blouse-1 pp. 92-94 (back: Saree Blouse pp. 88-89); Plain sleeve p. 46",
+  "style_keywords": [
+    "blouse",
+    "katori blouse",
+    "katori",
+    "katora blouse",
+    "cup blouse",
+    "princess cut blouse",
+    "padded blouse"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the natural waist."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the blouse should end."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder point and down the arm to where the sleeve should end."
+    },
+    {
+      "code": "sleeve_round",
+      "label": "Sleeve round",
+      "help": "Round the arm where the sleeve ends."
+    }
+  ],
+  "parameters": [],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "f3",
+      "label": "Front neck at shoulder",
+      "out": "left"
+    },
+    {
+      "point": "f8",
+      "label": "Front shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "f10",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "f12",
+      "label": "Front side waist",
+      "out": "left"
+    },
+    {
+      "point": "f4",
+      "label": "Centre front neck",
+      "out": "down"
+    },
+    {
+      "point": "f18",
+      "label": "Katora top",
+      "out": "up"
+    },
+    {
+      "point": "f17",
+      "label": "Katora side",
+      "out": "left"
+    },
+    {
+      "point": "f16",
+      "label": "Katora centre",
+      "out": "down"
+    },
+    {
+      "point": "f20",
+      "label": "Centre front waist",
+      "out": "down"
+    },
+    {
+      "point": "b4",
+      "label": "Centre back neck",
+      "out": "down"
+    },
+    {
+      "point": "b7",
+      "label": "Back shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "b8",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "b10",
+      "label": "Back side hem",
+      "out": "left"
+    },
+    {
+      "point": "b2",
+      "label": "Centre back hem",
+      "out": "down"
+    },
+    {
+      "point": "s0",
+      "label": "Sleeve crown",
+      "out": "right"
+    },
+    {
+      "point": "s4",
+      "label": "Sleeve back underarm",
+      "out": "down"
+    },
+    {
+      "point": "m4",
+      "label": "Sleeve front underarm",
+      "out": "up"
+    },
+    {
+      "point": "s10",
+      "label": "Sleeve back end",
+      "out": "down"
+    },
+    {
+      "point": "m10",
+      "label": "Sleeve front end",
+      "out": "up"
+    }
+  ]
+}

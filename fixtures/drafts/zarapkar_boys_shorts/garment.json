@@ -1,0 +1,105 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_boys_shorts",
+  "draft_version": 1,
+  "draft_file": "boys_shorts.draft",
+  "garment_family": "shorts",
+  "display_name": "Boys' shorts with pleats and waistbelt",
+  "description": "Roomy boys' half pants: two front pleats each side, side pockets, a back dart, a shaped waistbelt and deep turn-ups at the bottom.",
+  "source": "Zarapkar System of Cutting, Boys' Shorts pp. 116-117",
+  "style_keywords": [
+    "shorts",
+    "boys shorts",
+    "boy's shorts",
+    "half pants",
+    "half pant",
+    "school shorts",
+    "pleated shorts",
+    "knee pants"
+  ],
+  "measurements": [
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the waist where the belt sits."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the waist down to where the shorts should end."
+    },
+    {
+      "code": "bottom",
+      "label": "Bottom round",
+      "help": "Round the leg opening at the bottom."
+    },
+    {
+      "code": "belt_width",
+      "label": "Belt width",
+      "help": "Finished width of the waistbelt."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "seat_rise",
+      "label": "Back seat rise",
+      "help": "Extra height at the centre back (the book gives 2.5 to 3 cm, more for a prominent seat)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p5",
+      "label": "Front waist at centre",
+      "out": "left"
+    },
+    {
+      "point": "p7",
+      "label": "Front rise",
+      "out": "left"
+    },
+    {
+      "point": "p8",
+      "label": "Front fork",
+      "out": "left"
+    },
+    {
+      "point": "p11",
+      "label": "Front inside leg",
+      "out": "left"
+    },
+    {
+      "point": "p6",
+      "label": "Side waist",
+      "out": "right"
+    },
+    {
+      "point": "p2",
+      "label": "Side bottom",
+      "out": "right"
+    },
+    {
+      "point": "p21",
+      "label": "Back waist at centre",
+      "out": "up"
+    },
+    {
+      "point": "p18",
+      "label": "Back fork",
+      "out": "left"
+    },
+    {
+      "point": "p17",
+      "label": "Back inside leg",
+      "out": "left"
+    }
+  ]
+}

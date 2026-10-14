@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"seat": 600, "full_length": 280},
+  "params_mm": {}
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_plain_frock",
+  "draft_version": 1,
+  "garment": "frock",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Plain Frock pp. 75-76; Plain sleeve p. 46",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "bodice_length"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    },
+    {
+      "code": "sleeve_with_shoulder"
+    },
+    {
+      "code": "sleeve_round"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "back_neck_depth",
+      "range_mm": [
+        20.0,
+        25.0
+      ]
+    },
+    {
+      "code": "hem_inturn",
+      "range_mm": [
+        40.0,
+        75.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back",
+    "skirt",
+    "sleeve"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p14t",
+    "p14a",
+    "p14b",
+    "p15",
+    "p16",
+    "k14",
+    "k14t",
+    "k14a",
+    "k14b",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "k5",
+    "s0",
+    "s1",
+    "s2",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s10",
+    "m1",
+    "m4",
+    "m5",
+    "m8",
+    "m9",
+    "m10"
+  ]
+}

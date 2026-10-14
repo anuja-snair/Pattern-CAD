@@ -1,0 +1,80 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_boys_shorts",
+  "draft_version": 1,
+  "garment": "shorts",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Boys' Shorts pp. 116-117",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "waist"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "bottom"
+    },
+    {
+      "code": "belt_width"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "seat_rise",
+      "range_mm": [
+        25.0,
+        30.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back",
+    "belt"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p12d",
+    "p13d",
+    "p6s",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p23",
+    "p24",
+    "p24d",
+    "w1",
+    "w2",
+    "w3",
+    "w4",
+    "w5",
+    "w7",
+    "w8",
+    "w9",
+    "w10",
+    "w11"
+  ]
+}

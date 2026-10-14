@@ -1,0 +1,148 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: bodice p* (front and back drafted
+# together on a four-layer fold, folds at 2-0 and 6-0; back-only points 15,
+# 16, 17), skirt k* (two layers, fold at 1-0), ladies' plain sleeve s*/m*
+# (p. 46, unfolded). Every interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the side seam.
+
+draft zarapkar_plain_frock version 1
+garment frock
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Plain Frock pp. 75-76; Plain sleeve p. 46"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input bodice_length
+input full_length
+input shoulder
+input sleeve_with_shoulder
+input sleeve_round
+
+# p. 76 back: 15-0 = 2 to 2.5 cm (back neck depth); chosen per case.
+param back_neck_depth range 2cm..2.5cm
+# p. 76 skirt: keep 4 to 7.5 cm below 1-4 for inside turning; chosen per case.
+param hem_inturn range 4cm..7.5cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 46: keep 3 cm inturns at the sleeve end 10-2.
+let sleeve_inturn = 3cm
+
+# ---------- Bodice: front and back ----------
+point p0 = origin
+point p1 = p0 down chest / 8 + 6.5cm
+point p2 = p0 down bodice_length + 1.5cm
+# 3-0 = 1/12 chest "or plus 1 cm or to taste"; 4-0 = 1/8 chest "or to taste".
+point p3 = p0 left chest / 12
+point p4 = p0 down chest / 8
+# Square neckline: square out from 4 to 5, 5-4 = 3 to 0 less 1 cm; join 3-5.
+point p5 = p4 left dist(p3, p0) - 1cm
+point p6 = p0 left shoulder + 1cm
+point p7 = xy p6 p1
+point p8 = p6 down 1.5cm
+point p9 = bisector p6 p7 p1 2.5cm
+point p10 = p1 left chest / 4 + 4cm
+point p11 = xy p10 p2
+point p12 = p11 right 1.5cm
+point p13 = p2 down 1.5cm
+point p14 = p13 left chest / 12 + 1.5cm
+point p14t = p14 up 7cm
+point p14a = p14 left 0.5cm
+point p14b = p14 right 0.5cm
+point p15 = p0 down back_neck_depth
+point p16 = p15 left dist(p5, p4)
+point k14 = xy p14 p2
+point k14t = xy p14 p14t
+point k14a = k14 left 0.5cm
+point k14b = k14 right 0.5cm
+
+piece front "Front bodice - plain frock (prototype)" quantity 1 mirror on_fold
+  line p4 p5
+  line p5 p3
+  line p3 p8
+  curve p8 p9 p10 end left
+  line p10 p12
+  curve p12 p13 end right
+  line p13 p4
+  allowance p4 p13 seam_allowance included
+  allowance p13 p4 0mm included
+  dart waist_dart p14 p14t width 1cm
+  internal waist_dart_a p14a p14t
+  internal waist_dart_b p14b p14t
+  grain p13 p4 fixed
+end
+
+piece back "Back bodice - plain frock (prototype)" quantity 1 mirror on_fold
+  line p15 p16
+  line p16 p3
+  line p3 p8
+  curve p8 p10 start down end left
+  line p10 p12
+  line p12 p2
+  line p2 p15
+  allowance p15 p2 seam_allowance included
+  allowance p2 p15 0mm included
+  dart waist_dart k14 k14t width 1cm
+  internal waist_dart_a k14a k14t
+  internal waist_dart_b k14b k14t
+  grain p2 p15 fixed
+end
+
+# ---------- Skirt (p. 76): round about double the chest; fold at 1-0 ----------
+point k0 = origin
+point k1 = k0 down full_length - bodice_length + 1.5cm
+point k2 = k0 left chest / 2 + 1cm
+point k3 = xy k2 k1
+point k4 = k3 up 2cm
+point k5 = k2 right 2.5cm
+
+piece skirt "Skirt - plain frock (prototype)" quantity 2 mirror on_fold
+  line k0 k5
+  line k5 k4
+  curve k4 k1 end right
+  line k1 k0
+  allowance k0 k4 seam_allowance included
+  allowance k4 k1 hem_inturn added
+  allowance k1 k0 0mm included
+  grain k1 k0 fixed
+end
+
+# ---------- Plain sleeve (p. 46), drawn unfolded about the fold 2-0 ----------
+point s0 = origin
+point s1 = s0 down chest / 8 + 6.5cm
+point s2 = s0 left sleeve_with_shoulder - shoulder + 1cm
+point s4 = s1 left chest / 8
+point s5 = s0 down 2.5cm
+point s6 = midpoint s4 s5
+point s7 = normal s5 s4 s6 2cm
+point s10 = s2 down sleeve_round / 2 + 1.5cm
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m5 = s0 up 2.5cm
+point m8 = m4 down 5cm
+point m9 = midpoint m8 m5
+point m10 = s2 up dist(s2, s10)
+
+piece sleeve "Sleeve - plain sleeve (prototype)" quantity 2 mirror pair
+  line s10 s4
+  curve s4 s7 s5
+  line s5 s0
+  curve s0 m9 m8 m4 start up end up
+  line m4 m10
+  line m10 s10
+  allowance s10 m10 seam_allowance included
+  allowance m10 s10 sleeve_inturn added
+  notch crown s0
+  grain s2 s0 fixed
+end
+
+measure front_neck front p4 p3
+measure front_armhole front p8 p10
+measure back_armhole back p8 p10
+measure front_side_seam front p10 p12
+measure back_side_seam back p10 p12
+measure front_waist front p12 p13
+measure back_waist back p12 p2
+measure skirt_waist skirt k0 k5
+measure sleeve_head sleeve s4 m4

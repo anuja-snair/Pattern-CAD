@@ -1,0 +1,107 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_katori_blouse",
+  "draft_version": 1,
+  "garment": "blouse",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Katori Blouse-1 pp. 92-94 (back: Saree Blouse pp. 88-89); Plain sleeve p. 46",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    },
+    {
+      "code": "sleeve_with_shoulder"
+    },
+    {
+      "code": "sleeve_round"
+    }
+  ],
+  "parameters": [],
+  "pieces": [
+    "back",
+    "side",
+    "katora",
+    "lower",
+    "yoke",
+    "sleeve"
+  ],
+  "points": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10",
+    "b11",
+    "b1d",
+    "b12",
+    "b11a",
+    "b11b",
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f18x",
+    "f18",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f17",
+    "f19",
+    "f20",
+    "f21",
+    "f22",
+    "f22d",
+    "f23",
+    "f23t",
+    "f23a",
+    "f23b",
+    "f1817",
+    "f1817c",
+    "y24",
+    "y25",
+    "y26",
+    "y27",
+    "s0",
+    "s1",
+    "s2",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s10",
+    "m1",
+    "m4",
+    "m5",
+    "m8",
+    "m9",
+    "m10"
+  ]
+}
