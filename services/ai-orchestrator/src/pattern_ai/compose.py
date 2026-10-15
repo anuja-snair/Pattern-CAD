@@ -441,6 +441,13 @@ def compose(comp: Composition, by_id: dict[str, GarmentDraft]) -> GarmentDraft:
 def resolve(draft_id: str, catalogue: list[GarmentDraft]) -> GarmentDraft | None:
     """A catalogue draft or a composite by its mix key (None if neither)."""
     by_id = {g.draft_id: g for g in catalogue}
+    from .builder import BuildError, Design, build, is_build  # local: the builder imports intake types
+
+    if is_build(draft_id):
+        try:
+            return build(Design.parse(draft_id))
+        except BuildError:
+            return None
     if not is_mix(draft_id):
         return by_id.get(draft_id)
     try:

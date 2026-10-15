@@ -29,6 +29,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
+from .builder import OPTIONS as DESIGN_OPTIONS
+from .builder import BuildError, Design, build, feature_count, read_design
 from .compose import PARTS, ComposeError, Composition, PartOffer, compose
 from .gateway import Gateway, GatewayRecord, TenantAiPolicy
 from .prompts import REGISTRY, PromptTemplate
@@ -53,6 +55,8 @@ GARMENT_INTAKE = REGISTRY.register(
         "request is ambiguous (then ask which garment). If the garment is a variety or a combination of catalogue "
         "drafts, also give a composition: the base draft_id, swaps of parts (sleeve, collar) taken from another "
         "draft that lists that part under its parts, and/or further drafts made together with it (an outfit). "
+        "If the person describes a NEW design that no draft or mix covers (a dress or top defined by its "
+        "features), set draft_id null and give design instead: kind and the listed feature values only. "
         "Only use draft_ids and parts listed in allowed_drafts; never invent a draft or a part. For the chosen "
         "draft(s) only, report each measurement and parameter the TEXT states, using that draft's codes (and the "
         "draft_id it belongs to as garment when it is not the base), with the number and unit exactly as written "
@@ -98,6 +102,12 @@ _COMPOSITION = {
         "with": {"type": "array", "maxItems": 2, "items": _CODE},
     },
 }
+_DESIGN = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["kind"],
+    "properties": {k: {"enum": list(v)} for k, v in DESIGN_OPTIONS.items()},
+}
 GARMENT_INTAKE_V2: dict[str, Any] = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "pattern-ai/garment-intake/2",
@@ -107,6 +117,7 @@ GARMENT_INTAKE_V2: dict[str, Any] = {
     "properties": {
         "draft_id": {"anyOf": [_CODE, {"type": "null"}]},
         "composition": {"anyOf": [_COMPOSITION, {"type": "null"}]},
+        "design": {"anyOf": [_DESIGN, {"type": "null"}]},
         "style_notes": {
             "type": "array",
             "maxItems": 12,
@@ -416,9 +427,10 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
     low = text.lower()
     for alias, meaning in _ALIASES.items():
         low = re.sub(r"\b" + re.escape(alias) + r"\b", meaning, low)
-    nothing = {
+    nothing: dict[str, Any] = {
         "draft_id": None,
         "composition": None,
+        "design": None,
         "style_notes": [],
         "measurements": [],
         "parameters": [],
@@ -431,6 +443,20 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
             "draft_id": d["draft_id"],
             "measurements": _find_values(text, d["measurements"]),
             "parameters": _find_values(text, d["parameters"]),
+        }
+
+    # 0. A new design described by its features (dress / top + collar, sleeve, closure, skirt ...).
+    design = read_design(_strip_negated(low))
+    intent = bool(re.search(r"\b(create|design|custom|unique|fusion|new|indo[- ]western|combine)\b", low))
+    built: dict[str, Any] | None = None
+    if design is not None and feature_count(_strip_negated(low)) >= 2:
+        g = build(design).allow_list()
+        built = {
+            **nothing,
+            "design": {"kind": design.kind, **{k: getattr(design, k) for k in DESIGN_OPTIONS if k != "kind"}},
+            "style_notes": [{"note": "new design: " + design.name(), "source": "text"}],
+            "measurements": _find_values(text, g["measurements"]),
+            "parameters": _find_values(text, g["parameters"]),
         }
 
     # 1. Named parts ("full sleeves", "nehru collar") are read first and taken out of the text.
@@ -473,13 +499,19 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
         top = scored[0]
         if any(x[0] == top[0] and x[1]["garment_family"] == top[1]["garment_family"] for x in scored[1:]):
             if not chosen:
-                return nothing  # ambiguous within a family: ask which garment
+                return built or nothing  # ambiguous within a family: ask which garment
             break
         chosen.append((top[1], top[2]))
         for k in sorted(top[2], key=len, reverse=True):
             rest = re.sub(r"\b" + re.escape(k.lower()) + r"\b", " " * len(k), rest)
     if not chosen:
-        return nothing
+        return built or nothing
+    # A described new design wins over a loose catalogue match ("create a ... dress with ...").
+    longest = max((len(re.split(r"[\s-]+", k)) for _, hs in chosen for k in hs), default=0)
+    same_kind = {"dress": {"dress", "frock"}, "top": {"blouse", "shirt", "kameez", "kurta", "top"}}
+    if built is not None and intent and design is not None:
+        if longest < 3 or not any(d["garment_family"] in same_kind[design.kind] for d, _ in chosen):
+            return built
     chosen.sort(key=lambda x: rank(x[0]["garment_family"]))
     base, base_hits = chosen[0]
     # A garment that already has a skirt (a frock) is not paired with another skirt.
@@ -496,16 +528,17 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
         )
 
     swaps: list[dict[str, str]] = []
+
     # A garment that drafts its own part (sleeve, collar, pocket) without offering
     # it as a part keeps it.
-    def own(part: str) -> bool:
+    def drafts_own(part: str) -> bool:
         return base_style(part) is None and (
             part in base.get("built_in", []) or any(part in pc for pc in base.get("pieces", []))
         )
 
-    own_sleeve = own("sleeve")
+    own_sleeve = drafts_own("sleeve")
     for part, style, _ in part_hits:
-        if own(part):
+        if drafts_own(part):
             continue
         if base_style(part) != style:
             donor = donor_of(part, style)
@@ -610,7 +643,12 @@ def intake_garment_request(
             image_note["note"] = "Image used for style cues only; measurements are never taken from images."
 
     def target(value: Any) -> GarmentDraft | str:
-        """The chosen catalogue draft, the composite it describes, or an error message."""
+        """The chosen catalogue draft, the composite or new design it describes, or an error message."""
+        if value.get("design") is not None:
+            try:
+                return build(Design.make(**value["design"]))
+            except BuildError as e:
+                return f"design: {e}"
         did = value["draft_id"]
         comp = value.get("composition")
         if comp is None:
@@ -642,11 +680,14 @@ def intake_garment_request(
         if did is not None and did not in by_id:
             errs.append(f"draft_id: '{did}' is not in allowed_drafts")
             return errs, False
-        if did is None:
+        if did is not None and value.get("design") is not None:
+            return ["design: give either a draft_id or a design, not both"], False
+        if did is None and value.get("design") is None:
             if value.get("composition") is not None:
                 errs.append("composition: needs a draft_id")
             return errs, not errs
         g = target(value)
+        did = did or g.draft_id if not isinstance(g, str) else did
         if isinstance(g, str):
             return [g], False
         allowed_m = {m.code for m in g.measurements}
@@ -682,7 +723,7 @@ def intake_garment_request(
         )
     out = res.output
     questions: list[str] = list(out["questions"])
-    if out["draft_id"] is None:
+    if out["draft_id"] is None and out.get("design") is None:
         names = "; ".join(f"{g.display_name}" for g in catalogue)
         return GarmentIntake(
             "needs_garment",
@@ -697,7 +738,7 @@ def intake_garment_request(
     g = chosen
     issues: list[str] = []
     for v in out["measurements"] + out["parameters"]:
-        v["code"] = code_of(g, out["draft_id"], v)
+        v["code"] = code_of(g, out["draft_id"] or g.draft_id, v)
 
     def convert(vals: list[dict[str, Any]], fields: tuple[Field, ...]) -> tuple[list[dict[str, Any]], set[str]]:
         f_by = {f.code: f for f in fields}

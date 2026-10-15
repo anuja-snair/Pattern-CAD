@@ -39,10 +39,15 @@ interface Entry {
 const toCm = (mm: number) => String(Math.round(mm * 1e4) / 1e5);
 const toMm = (cm: string): number | null => {
   const v = Number(cm);
-  return cm.trim() !== "" && Number.isFinite(v) && v > 0 ? Math.round(v * 10 * 1e6) / 1e6 : null;
+  return cm.trim() !== "" && Number.isFinite(v) && v > 0
+    ? Math.round(v * 10 * 1e6) / 1e6
+    : null;
 };
 
-export function fieldProblem(f: GarmentField, e: Entry | undefined): string | null {
+export function fieldProblem(
+  f: GarmentField,
+  e: Entry | undefined,
+): string | null {
   const mm = e === undefined ? null : toMm(e.text);
   if (mm === null) return "required";
   if (f.range_mm && (mm < f.range_mm[0] || mm > f.range_mm[1])) {
@@ -64,7 +69,10 @@ function readImage(file: File): Promise<ImageUpload> {
     const r = new FileReader();
     r.onload = () => {
       const s = String(r.result);
-      resolve({ media_type: file.type as ImageUpload["media_type"], data_base64: s.slice(s.indexOf(",") + 1) });
+      resolve({
+        media_type: file.type as ImageUpload["media_type"],
+        data_base64: s.slice(s.indexOf(",") + 1),
+      });
     };
     r.onerror = () => reject(new Error("The image could not be read."));
     r.readAsDataURL(file);
@@ -73,7 +81,8 @@ function readImage(file: File): Promise<ImageUpload> {
 
 /** "e.g. Saree blouse — chest 87 cm, waist 68 cm, …" from the garment's own book example. */
 export function examplePrompt(draft: GarmentDraft | undefined): string {
-  if (!draft) return "e.g. Salwar kameez — chest 86 cm, seat 92 cm, full length 92 cm, shoulder 16.5 cm";
+  if (!draft)
+    return "e.g. Salwar kameez — chest 86 cm, seat 92 cm, full length 92 cm, shoulder 16.5 cm";
   const name = draft.display_name.split(/ with | tied | for | \(/)[0]!;
   const ex = draft.example?.measurements_mm ?? {};
   const parts = draft.measurements
@@ -85,13 +94,15 @@ export function examplePrompt(draft: GarmentDraft | undefined): string {
 
 /** The catalogue garments a draft is made of (a mix key lists its base and outfit garments). */
 export function garmentsOf(id: string): string[] {
+  if (id.startsWith("build:")) return [];
   if (!id.startsWith("mix:")) return [id];
   const [head = "", ...others] = id.slice(4).split(",");
   return [head.split(";")[0]!, ...others];
 }
 
 /** Measure and piece codes without the mixing prefixes ("x1_sleeve_head" -> "sleeve head"). */
-const plain = (code: string) => code.replace(/^[xg]\d+_/, "").replaceAll("_", " ");
+const plain = (code: string) =>
+  code.replace(/^[xg]\d+_/, "").replaceAll("_", " ");
 
 const fileName = (id: string) => id.replace(/[^A-Za-z0-9_-]+/g, "_");
 
@@ -104,7 +115,13 @@ function download(name: string, mime: string, data: BlobPart) {
   URL.revokeObjectURL(url);
 }
 
-export function DescribeScreen({ projectId, workflow }: { projectId: string; workflow: WorkflowServices }) {
+export function DescribeScreen({
+  projectId,
+  workflow,
+}: {
+  projectId: string;
+  workflow: WorkflowServices;
+}) {
   const [drafts, setDrafts] = useState<readonly GarmentDraft[]>([]);
   const [text, setText] = useState("");
   const [image, setImage] = useState<ImageUpload | null>(null);
@@ -113,7 +130,9 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
   const [values, setValues] = useState<Record<string, Entry>>({});
   const [checked, setChecked] = useState(false);
   const [result, setResult] = useState<DraftPatternResult | null>(null);
-  const [lastRequest, setLastRequest] = useState<DraftPatternRequest | null>(null);
+  const [lastRequest, setLastRequest] = useState<DraftPatternRequest | null>(
+    null,
+  );
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState<"" | "reading" | "drafting">("");
@@ -128,7 +147,9 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
     const start = peekPendingStart(projectId);
     if (start === undefined) return;
     clearPendingStart(projectId);
-    const known = drafts.some((d) => d.draft_id === start.draftId) ? start.draftId : "";
+    const known = drafts.some((d) => d.draft_id === start.draftId)
+      ? start.draftId
+      : "";
     setText(start.text);
     if (start.text !== "") void read(start.text, known);
     else if (known !== "") choose(known);
@@ -137,19 +158,33 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
 
   // A mixed garment is not in the catalogue list: it comes from the assistant's reading.
   const draft = useMemo(
-    () => drafts.find((d) => d.draft_id === draftId) ?? (intake?.draft?.draft_id === draftId ? intake.draft : undefined),
+    () =>
+      drafts.find((d) => d.draft_id === draftId) ??
+      (intake?.draft?.draft_id === draftId ? intake.draft : undefined),
     [drafts, draftId, intake],
   );
-  const fields = useMemo(() => (draft ? [...draft.measurements, ...draft.parameters] : []), [draft]);
-  const problems = fields.map((f) => [f, fieldProblem(f, values[f.code])] as const).filter(([, p]) => p !== null);
+  const fields = useMemo(
+    () => (draft ? [...draft.measurements, ...draft.parameters] : []),
+    [draft],
+  );
+  const problems = fields
+    .map((f) => [f, fieldProblem(f, values[f.code])] as const)
+    .filter(([, p]) => p !== null);
 
   function choose(id: string, from?: GarmentIntake) {
     setDraftId(id);
     setChecked(false);
     setResult(null);
     const next: Record<string, Entry> = {};
-    for (const v of [...(from?.measurements ?? []), ...(from?.parameters ?? [])]) {
-      next[v.code] = { text: toCm(v.value_mm), origin: "text", evidence: v.evidence };
+    for (const v of [
+      ...(from?.measurements ?? []),
+      ...(from?.parameters ?? []),
+    ]) {
+      next[v.code] = {
+        text: toCm(v.value_mm),
+        origin: "text",
+        evidence: v.evidence,
+      };
     }
     setValues(next);
   }
@@ -158,7 +193,12 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
     setBusy("reading");
     setError(null);
     try {
-      const out = await workflow.garmentIntake(projectId, t, image ?? undefined, chosenId || undefined);
+      const out = await workflow.garmentIntake(
+        projectId,
+        t,
+        image ?? undefined,
+        chosenId || undefined,
+      );
       setIntake(out);
       if (out.draft) choose(out.draft.draft_id, out);
       else if (chosenId) choose(chosenId);
@@ -170,8 +210,14 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
   }
 
   function exampleOf(d: GarmentDraft | undefined) {
-    if (d?.example?.measurements_mm && Object.keys(d.example.measurements_mm).length > 0) {
-      return { measurements_mm: d.example.measurements_mm, params_mm: d.example.params_mm ?? {} };
+    if (
+      d?.example?.measurements_mm &&
+      Object.keys(d.example.measurements_mm).length > 0
+    ) {
+      return {
+        measurements_mm: d.example.measurements_mm,
+        params_mm: d.example.params_mm ?? {},
+      };
     }
     return d ? demoExampleInputs(d.draft_id) : undefined;
   }
@@ -180,7 +226,10 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
     const ex = exampleOf(draft);
     if (!ex) return;
     const next: Record<string, Entry> = {};
-    for (const [k, v] of [...Object.entries(ex.measurements_mm), ...Object.entries(ex.params_mm)]) {
+    for (const [k, v] of [
+      ...Object.entries(ex.measurements_mm),
+      ...Object.entries(ex.params_mm),
+    ]) {
       next[k] = { text: toCm(v), origin: "example" };
     }
     setValues(next);
@@ -191,7 +240,10 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
     if (!draft) return;
     setBusy("drafting");
     setError(null);
-    const mm = (fs: readonly GarmentField[]) => Object.fromEntries(fs.map((f) => [f.code, toMm(values[f.code]?.text ?? "") ?? 0]));
+    const mm = (fs: readonly GarmentField[]) =>
+      Object.fromEntries(
+        fs.map((f) => [f.code, toMm(values[f.code]?.text ?? "") ?? 0]),
+      );
     const request: DraftPatternRequest = {
       draft_id: draft.draft_id,
       measurements_mm: mm(draft.measurements),
@@ -213,9 +265,10 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
     <section className="screen describe" aria-label="Describe the garment">
       <h2>Describe the garment</h2>
       <p className="muted">
-        Say what you want made and give the measurements you have. The assistant picks a garment draft and reads the values
-        you state; you check every value; the pattern kernel drafts the pattern. Images help with style only — measurements
-        are never taken from a photo.
+        Say what you want made and give the measurements you have. The assistant
+        picks a garment draft and reads the values you state; you check every
+        value; the pattern kernel drafts the pattern. Images help with style
+        only — measurements are never taken from a photo.
       </p>
       <label className="block">
         Description
@@ -240,7 +293,11 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
         />
       </label>
       <div className="actions">
-        <button type="button" disabled={text.trim() === "" || busy !== ""} onClick={() => void read()}>
+        <button
+          type="button"
+          disabled={text.trim() === "" || busy !== ""}
+          onClick={() => void read()}
+        >
           {busy === "reading" ? "Reading…" : "Read description"}
         </button>
       </div>
@@ -257,11 +314,17 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
                 : intake.status === "needs_garment"
                   ? "Which garment? Choose a draft below."
                   : "The description could not be read; please choose the draft and enter values."}
-            {intake.provider && <span className="muted"> ({intake.provider})</span>}
+            {intake.provider && (
+              <span className="muted"> ({intake.provider})</span>
+            )}
           </p>
-          {intake.image.received && <p className="muted">{intake.image.note}</p>}
+          {intake.image.received && (
+            <p className="muted">{intake.image.note}</p>
+          )}
           {intake.style_notes.length > 0 && (
-            <p className="muted">Style cues: {intake.style_notes.map((n) => n.note).join("; ")}</p>
+            <p className="muted">
+              Style cues: {intake.style_notes.map((n) => n.note).join("; ")}
+            </p>
           )}
           {intake.questions.length > 0 && (
             <ul aria-label="Questions">
@@ -279,9 +342,15 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
         Garment draft
         <select value={draftId} onChange={(e) => choose(e.target.value)}>
           <option value="">— choose —</option>
-          {intake?.draft && !drafts.some((d) => d.draft_id === intake.draft!.draft_id) && (
-            <option value={intake.draft.draft_id}>{intake.draft.display_name} (mixed)</option>
-          )}
+          {intake?.draft &&
+            !drafts.some((d) => d.draft_id === intake.draft!.draft_id) && (
+              <option value={intake.draft.draft_id}>
+                {intake.draft.display_name}{" "}
+                {intake.draft.draft_id.startsWith("build:")
+                  ? "(new design)"
+                  : "(mixed)"}
+              </option>
+            )}
           {drafts.map((d) => (
             <option key={d.draft_id} value={d.draft_id}>
               {d.display_name}
@@ -301,10 +370,19 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
           </div>
           {draft.mixed_from && draft.mixed_from.length > 0 && (
             <div className="mixed" aria-label="Mixed garment">
-              <p>
-                <strong>New combination:</strong> this garment is not in the book as such, so it is made by mixing
-                these drafts. A pattern maker must check the joins.
-              </p>
+              {draft.draft_id.startsWith("build:") ? (
+                <p>
+                  <strong>New design:</strong> no garment in the book matches,
+                  so it is built from these drafting blocks. A pattern maker
+                  must check the fit and the joins.
+                </p>
+              ) : (
+                <p>
+                  <strong>New combination:</strong> this garment is not in the
+                  book as such, so it is made by mixing these drafts. A pattern
+                  maker must check the joins.
+                </p>
+              )}
               <ul>
                 {draft.mixed_from.map((m) => (
                   <li key={m}>{m}</li>
@@ -318,8 +396,10 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
             </div>
           )}
           <p className="muted">
-            {draft.description} Source: {draft.source}. Pieces: {draft.pieces.join(", ")}.
-            {draft.status === "internal_prototype" && " Internal prototype — not for production or cutting."}
+            {draft.description} Source: {draft.source}. Pieces:{" "}
+            {draft.pieces.join(", ")}.
+            {draft.status === "internal_prototype" &&
+              " Internal prototype — not for production or cutting."}
           </p>
           <table className="values">
             <thead>
@@ -339,7 +419,9 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
                       <label htmlFor={`v-${f.code}`}>{f.label}</label>
                       <div className="muted">
                         {f.help}
-                        {f.range_mm ? ` (${f.range_mm[0] / 10}–${f.range_mm[1] / 10} cm)` : ""}
+                        {f.range_mm
+                          ? ` (${f.range_mm[0] / 10}–${f.range_mm[1] / 10} cm)`
+                          : ""}
                       </div>
                     </td>
                     <td>
@@ -349,14 +431,26 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
                         value={e?.text ?? ""}
                         aria-invalid={p !== null}
                         onChange={(ev) => {
-                          setValues({ ...values, [f.code]: { text: ev.target.value, origin: "manual" } });
+                          setValues({
+                            ...values,
+                            [f.code]: {
+                              text: ev.target.value,
+                              origin: "manual",
+                            },
+                          });
                           setChecked(false);
                         }}
                       />
                       {p && <div className="issue">{p}</div>}
                     </td>
                     <td className="muted">
-                      {e?.origin === "text" ? `from your text: “${e.evidence}”` : e?.origin === "example" ? "book example" : e ? "entered" : ""}
+                      {e?.origin === "text"
+                        ? `from your text: “${e.evidence}”`
+                        : e?.origin === "example"
+                          ? "book example"
+                          : e
+                            ? "entered"
+                            : ""}
                     </td>
                   </tr>
                 );
@@ -371,14 +465,25 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
             )}
           </div>
           <label className="check">
-            <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} disabled={problems.length > 0} /> I have
-            checked these values
+            <input
+              type="checkbox"
+              checked={checked}
+              onChange={(e) => setChecked(e.target.checked)}
+              disabled={problems.length > 0}
+            />{" "}
+            I have checked these values
           </label>
           <div className="actions">
             <button
               type="button"
               disabled={!checked || problems.length > 0 || busy !== ""}
-              title={problems.length > 0 ? "Fill in every value first." : !checked ? "Confirm the values first." : undefined}
+              title={
+                problems.length > 0
+                  ? "Fill in every value first."
+                  : !checked
+                    ? "Confirm the values first."
+                    : undefined
+              }
               onClick={() => void makePattern()}
             >
               {busy === "drafting" ? "Drafting…" : "Draft pattern"}
@@ -390,10 +495,15 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
       {result && (
         <div className="result" aria-label="Drafted pattern">
           <figure>
-            <img alt="Drafted pattern preview" src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(result.svg)}`} />
+            <img
+              alt="Drafted pattern preview"
+              src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(result.svg)}`}
+            />
             <figcaption className="muted">
               {result.report.notice}
-              {result.recorded ? " — recorded kernel output of the book example (browser demo)." : ""}
+              {result.recorded
+                ? " — recorded kernel output of the book example (browser demo)."
+                : ""}
             </figcaption>
           </figure>
           <table className="values">
@@ -431,7 +541,11 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
           {!result.recorded && (
             <div className="actions">
               {result.display && draft && lastRequest && (
-                <button type="button" onClick={() => setEditing(true)} disabled={editing}>
+                <button
+                  type="button"
+                  onClick={() => setEditing(true)}
+                  disabled={editing}
+                >
                   Edit pattern
                 </button>
               )}
@@ -441,13 +555,25 @@ export function DescribeScreen({ projectId, workflow }: { projectId: string; wor
                   download(
                     `${fileName(result.draft_id)}.pattx`,
                     "application/vnd.pattern-cad.pattx+zip",
-                    Uint8Array.from(atob(result.package.data_base64), (c) => c.charCodeAt(0)),
+                    Uint8Array.from(atob(result.package.data_base64), (c) =>
+                      c.charCodeAt(0),
+                    ),
                   )
                 }
               >
                 Download pattern (.pattx)
               </button>
-              <button type="button" className="ghost" onClick={() => download(`${fileName(result.draft_id)}.svg`, "image/svg+xml", result.svg)}>
+              <button
+                type="button"
+                className="ghost"
+                onClick={() =>
+                  download(
+                    `${fileName(result.draft_id)}.svg`,
+                    "image/svg+xml",
+                    result.svg,
+                  )
+                }
+              >
                 Download drawing (.svg)
               </button>
             </div>

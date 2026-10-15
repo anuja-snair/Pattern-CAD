@@ -319,7 +319,7 @@
             "type": "boolean"
           },
           "draft_id": {
-            "pattern": "^([a-z][a-z0-9_]{0,63}|mix:[a-z0-9_;=,]{1,300})$",
+            "pattern": "^([a-z][a-z0-9_]{0,63}|mix:[a-z0-9_;=,]{1,300}|build:[a-z0-9_;=,]{1,300})$",
             "title": "Draft Id",
             "type": "string"
           },
@@ -1354,7 +1354,7 @@
             "type": "object"
           },
           "draft_id": {
-            "pattern": "^([a-z][a-z0-9_]{0,63}|mix:[a-z0-9_;=,]{1,300})$",
+            "pattern": "^([a-z][a-z0-9_]{0,63}|mix:[a-z0-9_;=,]{1,300}|build:[a-z0-9_;=,]{1,300})$",
             "title": "Draft Id",
             "type": "string"
           },

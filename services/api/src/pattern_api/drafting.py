@@ -226,8 +226,9 @@ class PointEditIn(BaseModel):
     dy_mm: float = Field(ge=-2000, le=2000)
 
 
-# A catalogue draft ID, or a mix key composed from catalogue drafts (SPIKE-013).
-DRAFT_REF = r"^([a-z][a-z0-9_]{0,63}|mix:[a-z0-9_;=,]{1,300})$"
+# A catalogue draft ID, a mix key composed from catalogue drafts (SPIKE-013), or a
+# design key built from drafting blocks (SPIKE-024).
+DRAFT_REF = r"^([a-z][a-z0-9_]{0,63}|mix:[a-z0-9_;=,]{1,300}|build:[a-z0-9_;=,]{1,300})$"
 
 
 def find_draft(catalogue: list[GarmentDraft], draft_id: str) -> GarmentDraft:

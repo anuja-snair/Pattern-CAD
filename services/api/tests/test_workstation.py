@@ -186,3 +186,34 @@ def test_chat_edit_proposals(ws: tuple[TestClient, dict[str, str], pathlib.Path]
     skirt = next(d for d in drafts if d["draft_id"] == "zarapkar_four_gore_skirt")
     assert {"point": "p5", "label": "Side hem", "out": "left"} in skirt["points"]
     assert skirt["length_measurement"] == "full_length"
+
+
+def test_new_designs_are_built_and_drafted(ws: tuple[TestClient, dict[str, str], pathlib.Path]) -> None:
+    """SPIKE-024: a design no draft or mix covers is built from drafting blocks."""
+    c, h, _ = ws
+    pid = c.post("/v1/projects", json={"name": "New", "garment_family": "garment"}, headers=h).json()["project_id"]
+    text = (
+        "Create a fitted dress with a shirt collar, short puff sleeves with cuffs, front ties and a gathered "
+        "skirt with side pockets. Bust 86 cm, waist 70 cm."
+    )
+    r = c.post(f"/v1/projects/{pid}/assistant/garment-intake", json={"text": text}, headers=h)
+    assert r.status_code == 200, r.text
+    d = r.json()["draft"]
+    key = d["draft_id"]
+    assert key.startswith("build:dress;") and "collar=shirt" in key and "sleeve=puff" in key
+    assert "closure=front_ties" in key and "skirt=gathered" in key and "pockets=yes" in key
+    assert d["mixed_from"] and d["checks"]
+    ex = d["example"]
+    body = {
+        "draft_id": key,
+        "confirmed": True,
+        "measurements_mm": {m["code"]: ex["measurements_mm"][m["code"]] for m in d["measurements"]},
+        "params_mm": {p["code"]: ex["params_mm"][p["code"]] for p in d["parameters"]},
+    }
+    r = c.post(f"/v1/projects/{pid}/patterns/draft", json=body, headers=h)
+    assert r.status_code == 200, r.text
+    pieces = {p["piece"] if "piece" in p else p.get("code") for p in r.json()["report"]["pieces"]}
+    assert len(pieces) >= 9
+    # Unknown feature values are refused.
+    bad = {**body, "draft_id": key.replace("skirt=gathered", "skirt=bubble")}
+    assert c.post(f"/v1/projects/{pid}/patterns/draft", json=bad, headers=h).status_code == 404
