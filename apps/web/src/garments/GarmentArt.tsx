@@ -424,6 +424,48 @@ const ART: Record<string, ReactElement> = {
       <path {...L} d="M34 116 H54 M66 116 H86" />
     </>
   ),
+  zarapkar_full_open_shirt: (
+    <>
+      <path {...S} d="M48 14 L60 24 L72 14 L86 18 L106 92 L96 96 L84 52 L86 118 H34 L36 52 L24 96 L14 92 L34 18 Z" />
+      <path {...L} d="M48 14 L56 30 L60 24 L64 30 L72 14" />
+      <path {...L} d="M61 26 V118 M63 40 h1 M63 58 h1 M63 76 h1 M63 94 h1 M63 110 h1" />
+      <path {...L} d="M40 40 H54 V52 H40 Z" />
+    </>
+  ),
+  zarapkar_manila_shirt: (
+    <>
+      <path {...S} d="M48 14 L60 26 L72 14 L86 18 L104 60 L94 64 L84 46 L86 112 H34 L36 46 L26 64 L16 60 L34 18 Z" />
+      <path {...L} d="M48 14 L52 34 L60 26 L68 34 L72 14 M60 28 V112" />
+      <path {...L} d="M40 42 H54 V54 Q47 58 40 54 Z M66 42 H80 V54 Q73 58 66 54 Z" />
+    </>
+  ),
+  zarapkar_safari_shirt: (
+    <>
+      <path {...S} d="M48 14 L60 30 L72 14 L86 18 L104 60 L94 64 L84 46 L86 118 H34 L36 46 L26 64 L16 60 L34 18 Z" />
+      <path {...L} d="M48 14 L50 38 L60 30 L70 38 L72 14 M60 32 V118" />
+      <path {...L} d="M40 44 H54 V56 H40 Z M66 44 H80 V56 H66 Z M38 84 H54 V102 H38 Z M66 84 H82 V102 H66 Z" />
+    </>
+  ),
+  zarapkar_t_shirt: (
+    <>
+      <path {...S} d="M46 16 L60 22 L74 16 L88 20 L104 44 L92 52 L84 42 L86 110 H34 L36 42 L28 52 L16 44 L32 20 Z" />
+      <path {...L} d="M46 16 L54 30 L60 22 L66 30 L74 16 M60 22 V46" />
+    </>
+  ),
+  zarapkar_boys_plain_shirt: (
+    <>
+      <path {...S} d="M48 18 L60 26 L72 18 L86 22 L102 46 L92 54 L84 44 L86 106 H34 L36 44 L28 54 L18 46 L34 22 Z" />
+      <path {...L} d="M48 18 L54 34 L60 26 L66 34 L72 18 M61 28 V106 M63 44 h1 M63 62 h1 M63 80 h1" />
+      <path {...L} d="M18 46 L28 54 M92 54 L102 46" strokeWidth="3" />
+    </>
+  ),
+  zarapkar_night_shirt: (
+    <>
+      <path {...S} d="M48 12 L60 22 L72 12 L86 16 L106 98 L96 102 L84 50 L86 122 H34 L36 50 L24 102 L14 98 L34 16 Z" />
+      <path {...L} d="M48 12 L54 30 L60 22 L66 30 L72 12 M61 24 V122 M63 40 h1 M63 60 h1 M63 80 h1 M63 100 h1" />
+      <path {...L} d="M40 44 H52 V56 L46 60 L40 56 Z" />
+    </>
+  ),
 };
 
 const FALLBACK = (

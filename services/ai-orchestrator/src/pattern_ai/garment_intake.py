@@ -466,7 +466,7 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
             if h:
                 # A keyword inside a longer one that also matched ("frock" in "girls frock") counts once.
                 own = [k for k in h if not any(k != o and re.search(r"\b" + re.escape(k) + r"\b", o) for o in h)]
-                scored.append((sum(len(k.split()) for k in own), d, h))
+                scored.append((sum(len(re.split(r"[\s-]+", k)) for k in own), d, h))
         if not scored:
             break
         scored.sort(key=lambda x: (-x[0], rank(x[1]["garment_family"])))

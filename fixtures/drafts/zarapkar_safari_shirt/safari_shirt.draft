@@ -1,0 +1,207 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: front f* (line 0-1-3 about 4 cm
+# from the edge), back k* (fold at 0-1-3), collar c* (fold at 0-1), patch
+# pockets q* (chest) and r* (lower), plain full sleeve s* (p. 149, unfolded).
+# README.md lists every interpretation.
+# Units: x to the right, y up; "left" is towards the side.
+
+draft zarapkar_safari_shirt version 1
+garment shirt
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Safari Shirt pp. 161-162 (measures p. 154); Plain full sleeve p. 149"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input neck
+input chest
+input waist_length
+input full_length
+input shoulder
+input sleeve_length
+
+# p. 162: 10-1 = 1/4 chest plus 4 to 5 cm.
+param chest_ease range 4cm..5cm
+# p. 162: 18-5 = 4 cm or to taste (lapel).
+param lapel range 3cm..6cm
+# p. 162: 4-3 of the collar = 3 to 4 cm; 7-6 = 3 to 4 cm.
+param collar_point range 3cm..4cm
+# p. 149: keep 1 or 4 cm outside 2-8 for hem or inturns.
+param sleeve_inturn range 1cm..4cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+let hem = 2.5cm
+
+# ---------- Front ----------
+point f0 = origin
+point f1 = f0 down chest / 4
+point f2 = f0 down waist_length
+point f3 = f0 down full_length
+point f4 = f0 left chest / 12
+point f5 = f0 down dist(f4, f0)
+point fx = f4 down dist(f5, f0) - 2.5cm
+point f6 = f0 left shoulder + 1cm
+point f7 = f1 left chest / 4 - 1.5cm
+point f8 = along f6 f7 dist(f6, f7) / 4
+point f9 = bisector f6 f7 f1 3.25cm
+point f10 = f1 left chest / 4 + chest_ease
+point f11 = xy f10 f2
+point f12 = f11 right 1.5cm
+point f13 = f3 left dist(f10, f1) + 1.5cm
+point f14 = f3 down 2cm
+point f15 = f14 right 3.25cm
+point f16 = f1 right 2.5cm
+point f17 = f4 right 2cm
+point f18 = f5 right lapel
+# Pockets: chest pocket 19-7 = about 2.5 cm, 20-19 = 1/8 chest + 1.5 cm (width);
+# lower pocket 22 below 21 (midway 12-2) by about 1/12 chest.
+point f19 = f7 up 2.5cm
+point f20 = f19 right chest / 8 + 1.5cm
+point f21 = midpoint f12 f2
+point f22 = f21 down chest / 12
+
+piece front "Front - safari shirt (prototype)" quantity 2 mirror pair
+  curve f18 f5 end left
+  curve f5 fx f4 end up
+  line f4 f8
+  curve f8 f9 f10 end left
+  curve f10 f12 f13 start down
+  curve f13 f14 end right
+  line f14 f15
+  line f15 f16
+  curve f16 f18
+  allowance f18 f13 seam_allowance included
+  allowance f13 f15 hem added
+  allowance f15 f18 seam_allowance included
+  internal roll_line f16 f17
+  internal chest_pocket_top f19 f20
+  mark lower_pocket_top f12 forward dist(f12, f22)
+  grain f14 f5 fixed
+end
+
+# ---------- Back (fold at 0-1-3) ----------
+point k0 = origin
+point k1 = k0 down dist(f0, f1)
+point k2 = k0 down dist(f0, f2)
+point k3 = k0 down dist(f0, f3)
+point k4 = k0 left dist(f4, f0)
+point k5 = k4 up 2.5cm
+point k6 = k0 left dist(f6, f0)
+point k7 = xy k6 k1
+point k8 = k6 down 1.5cm
+point k9 = bisector k6 k7 k1 2.5cm
+point k10 = k1 left dist(f10, f1)
+point k11 = xy k10 k2
+point k12 = k11 right 1.5cm
+point k13 = k3 left dist(f13, f3)
+point k14 = midpoint k12 k2
+point k15 = k14 up chest / 6
+point k16 = k14 down chest / 6
+point k14a = k14 left 0.75cm
+point k14b = k14 right 0.75cm
+
+piece back "Back - safari shirt (prototype)" quantity 1 mirror on_fold
+  curve k0 k5 start left end up
+  line k5 k8
+  curve k8 k9 k10 end left
+  curve k10 k12 k13 start down
+  line k13 k3
+  line k3 k0
+  allowance k0 k13 seam_allowance included
+  allowance k13 k3 hem added
+  allowance k3 k0 0mm included
+  dart waist_dart k14 k15 width 1.5cm
+  internal dart_up_a k14a k15
+  internal dart_up_b k14b k15
+  internal dart_down_a k14a k16
+  internal dart_down_b k14b k16
+  grain k3 k0 fixed
+end
+
+# ---------- Collar (fold at 0-1) ----------
+point c0 = origin
+point c1 = c0 down chest / 8
+point c2 = c0 left neck / 2 + 1cm
+point c3 = c1 left dist(c2, c0)
+point c4 = c3 up collar_point
+point c5 = c1 left dist(c3, c1) / 2
+point c6 = c2 down 1.5cm
+point c7 = extend c4 c6 collar_point
+
+piece collar "Collar - safari shirt (prototype)" quantity 2 mirror on_fold
+  curve c0 c7 start left
+  line c7 c4
+  curve c4 c5 c1 end right
+  line c1 c0
+  allowance c0 c1 seam_allowance included
+  allowance c1 c0 0mm included
+  grain c1 c0 fixed
+end
+
+# ---------- Patch pockets ----------
+point q0 = origin
+point q1 = q0 left chest / 8 + 1.5cm
+point q2 = q1 down dist(q0, q1) + 1.5cm
+point q3 = xy q0 q2
+
+piece chest_pocket "Chest pocket - safari shirt (prototype)" quantity 2 mirror none
+  line q0 q1
+  line q1 q2
+  line q2 q3
+  line q3 q0
+  allowance q0 q1 2.5cm added
+  allowance q1 q0 seam_allowance added
+  grain q3 q0 fixed
+end
+
+point r0 = origin
+point r1 = r0 left chest / 8 + 3cm
+point r2 = r1 down dist(r0, r1) + 2cm
+point r3 = xy r0 r2
+
+piece lower_pocket "Lower pocket - safari shirt (prototype)" quantity 2 mirror none
+  line r0 r1
+  line r1 r2
+  line r2 r3
+  line r3 r0
+  allowance r0 r1 2.5cm added
+  allowance r1 r0 seam_allowance added
+  grain r3 r0 fixed
+end
+
+# ---------- Plain full sleeve (p. 149), drawn unfolded about the fold 0-2 ----------
+point s0 = origin
+point s1 = s0 down chest / 4 - 1.5cm
+point s2 = s0 left sleeve_length + 2cm
+point s4 = s1 left chest / 8 - 1.25cm
+point s5 = s0 down 4cm
+point s8 = s2 down chest / 8 + 6.5cm
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m7 = m4 down chest / 12
+point m8 = s2 up dist(s2, s8)
+
+piece sleeve "Sleeve - plain full sleeve (prototype)" quantity 2 mirror pair
+  line s8 s4
+  curve s4 s5 start up end up
+  line s5 s0
+  curve s0 m7 m4 start up
+  line m4 m8
+  line m8 s8
+  allowance s8 m8 seam_allowance included
+  allowance m8 s8 sleeve_inturn added
+  notch crown s0
+  grain s2 s0 fixed
+end
+
+
+measure front_neck front f5 f4
+measure back_neck back k0 k5
+measure front_shoulder front f4 f8
+measure back_shoulder back k5 k8
+measure front_armhole front f8 f10
+measure back_armhole back k8 k10
+measure front_side_seam front f10 f13
+measure back_side_seam back k10 k13
+measure collar_neck collar c4 c1
+measure sleeve_head sleeve s4 m4

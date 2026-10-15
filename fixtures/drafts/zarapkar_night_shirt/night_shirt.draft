@@ -1,0 +1,132 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Night Shirt (p. 165): the Boy's Plain Shirt proportions (p. 164; back
+# p0-p9, front p10-p22) with a centre-back seam 0-4-5 shaped in at the waist
+# and a wider front facing; sleeve s*/m* p. 149, unfolded. Every
+# interpretation is listed in README.md.
+# Units: x to the right, y up; "left" is towards the front.
+
+draft zarapkar_night_shirt version 1
+garment shirt
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Night Shirt p. 165 (proportions of Boy's Plain Shirt p. 164); Plain full sleeve p. 149"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input waist_length
+input full_length
+input shoulder
+input sleeve_with_shoulder
+
+# p. 149: keep 1 or 4 cm outside 2-8 for hem or inturns (permanent turn-ups).
+param sleeve_inturn range 1cm..4cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 164: keep 4 cm below 2-9 and 9-18 for inturns.
+let hem = 4cm
+# p. 149 / 156: plain sleeve with inside turning at the bottom.
+# p. 165: keep 6.5 to 7.5 cm outside 20-22 for facing.
+param front_extension range 6.5cm..7.5cm
+
+# ---------- Back (fold at 0-1-2) ----------
+point p0 = origin
+point p1 = p0 down chest / 4
+point p2 = p0 down full_length
+point p3 = p0 left chest / 12
+point p4 = p3 up 1.5cm
+point p5 = p0 left shoulder + 1cm
+point p6 = xy p5 p1
+point p7 = p5 down 1.5cm
+point p6b = bisector p5 p6 p1 2cm
+point p8 = p1 left chest / 4 + 2.5cm
+point p9 = xy p8 p2
+# p. 165: 2-0 = waist length (here pw), 4-2 = 1.5 cm; join 0-4 and extend to 5.
+point pw = p0 down waist_length
+point pw4 = pw left 1.5cm
+point p2s = intersect p0 pw4 p2 p9
+
+piece back "Back - night shirt, centre-back seam (prototype)" quantity 2 mirror pair
+  curve p0 p4 start left end up
+  line p4 p7
+  curve p7 p6b p8 end left
+  line p8 p9
+  line p9 p2s
+  line p2s pw4
+  line pw4 p0
+  allowance p0 p9 seam_allowance included
+  allowance p9 p2s hem added
+  allowance p2s p0 seam_allowance included
+  grain p2 p0 fixed
+end
+
+# ---------- Front (drafted on, from the side line 8-9) ----------
+point p10 = p8 left chest / 4 + 2.5cm
+point p11 = xy p10 p0
+point p12 = xy p10 p2
+point p13 = p11 right chest / 12
+point p14 = p13 down 4cm
+point p15 = p11 down chest / 12
+point p16 = extend p14 p15 front_extension
+point p17 = p12 left front_extension
+point p18 = extend p16 p17 1.5cm
+point p19 = p11 right shoulder + 1cm
+point p20 = xy p19 p1
+point p21 = p19 down 1.5cm
+point p22 = bisector p19 p20 p10 2.5cm
+# Pocket: marked 5 cm from 12.
+point p12p = p12 up 5cm
+
+piece front "Front - night shirt (prototype)" quantity 2 mirror pair
+  curve p13 p15 p16 start down end left
+  line p16 p18
+  curve p18 p9 end right
+  line p9 p8
+  curve p8 p22 p21 end up
+  line p21 p13
+  allowance p13 p16 seam_allowance included
+  allowance p16 p18 0mm included
+  allowance p18 p9 hem added
+  allowance p9 p13 seam_allowance included
+  internal centre_front p15 p12
+  grain p12 p15 fixed
+end
+
+# ---------- Plain full sleeve (p. 149), drawn unfolded about the fold 0-2 ----------
+point s0 = origin
+point s1 = s0 down chest / 4 - 1.5cm
+point s2 = s0 left sleeve_with_shoulder - shoulder + 2cm
+point s3 = xy s2 s1
+point s4 = s1 left chest / 8 - 1.25cm
+point s5 = s0 down 4cm
+point s7 = s4 up chest / 12
+point s8 = s2 down chest / 8 + 6.5cm
+# Front half: the mirror image of 4 and 8 about the fold; the front side is
+# shaped from 4 through 7 to 0 ("taking 1 cm above point 4": README item 7).
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m7 = m4 down chest / 12
+point m8 = s2 up dist(s2, s8)
+
+piece sleeve "Sleeve - plain full sleeve (prototype)" quantity 2 mirror pair
+  line s8 s4
+  curve s4 s5 start up end up
+  line s5 s0
+  curve s0 m7 m4 start up
+  line m4 m8
+  line m8 s8
+  allowance s8 m8 seam_allowance included
+  allowance m8 s8 sleeve_inturn added
+  notch crown s0
+  grain s2 s0 fixed
+end
+
+
+measure back_neck back p0 p4
+measure front_neck front p13 p16
+measure back_shoulder back p4 p7
+measure front_shoulder front p21 p13
+measure back_armhole back p7 p8
+measure front_armhole front p8 p21
+measure side_seam back p8 p9
+measure sleeve_head sleeve s4 m4

@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"neck": 350, "chest": 800, "full_length": 680, "shoulder": 200, "sleeve_length": 580},
+  "params_mm": {"front_extension": 80, "yoke_extension": 50, "sleeve_inturn": 10}
+}

@@ -1,0 +1,157 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: front f* (fig. 1), back k*
+# (fig. 2, fold at 0-3), back yoke y* (fig. 3, points 15-22 as the yoke of
+# p. 156 with the extended centre bottom 23), plain full sleeve s* (p. 149,
+# unfolded). README.md lists every interpretation.
+# Units: x to the right, y up; "left" is towards the side.
+
+draft zarapkar_manila_shirt version 1
+garment shirt
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Manila Shirt pp. 158-160 (measures p. 154); Plain full sleeve p. 149"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input neck
+input chest
+input full_length
+input shoulder
+input sleeve_length
+
+# p. 158: line 0-1-3 at 7.5 to 9 cm from the edge for an open collar (facing),
+# 5 cm for a closed collar.
+param front_extension range 5cm..9cm
+# p. 159: 23-16 = 4 to 6.5 cm (curved yoke extended at the centre bottom).
+param yoke_extension range 4cm..6.5cm
+# p. 149: keep 1 or 4 cm outside 2-8 for hem or inturns.
+param sleeve_inturn range 1cm..4cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+
+# ---------- Front (fig. 1), two layers ----------
+point f0 = origin
+point f1 = f0 down chest / 4 - 1.5cm
+point f2 = f1 down chest / 4
+point f3 = f0 down full_length
+point f4 = f0 left neck / 6
+point f5 = f0 down neck / 6 + 0.75cm
+point f6 = f0 left shoulder + 0.75cm
+point f7 = f1 left chest / 4 - 1.5cm
+point f8 = along f6 f7 dist(f6, f7) / 4
+point f9 = bisector f6 f7 f1 3cm
+point f10 = f1 left chest / 4 + 5cm
+point f11 = xy f10 f2
+point f12 = f11 right 1.5cm
+point f13 = f3 left dist(f10, f1) + 1.5cm
+point f14 = f2 left chest / 12 + 1.5cm
+point f15 = f3 down 2cm
+point f16 = f15 right 1.5cm
+point f17 = f5 right 1.5cm
+point fa = f5 right front_extension
+point fb = f15 right front_extension
+
+piece front "Front - Manila shirt (prototype)" quantity 2 mirror pair
+  line fa f5
+  curve f5 f4 start left end up
+  line f4 f8
+  curve f8 f9 f10 end left
+  curve f10 f12 f13 start down
+  curve f13 f15 end right
+  line f15 fb
+  line fb fa
+  allowance fa f15 seam_allowance included
+  allowance f15 fb seam_allowance included
+  allowance fb fa 0mm included
+  internal centre_front f5 f15
+  internal button_stand f17 f16
+  mark dart_14 f13 back dist(f13, f12)
+  grain f15 f5 fixed
+end
+
+# ---------- Back (fig. 2), fold at 0-3; plain top joined to the yoke ----------
+point k0 = origin
+point k1 = k0 down dist(f0, f1) - 2.5cm
+point k2 = k1 down dist(f1, f2)
+point k3 = k1 down dist(f1, f3)
+point k6 = k0 left shoulder + 1cm
+point k5 = midpoint k6 k0
+point k7 = xy k6 k1
+point k8 = k6 down 1.5cm
+point k9 = bisector k6 k7 k1 2.5cm
+point k10 = k1 left dist(f10, f1)
+point k11 = xy k10 k2
+point k12 = k11 right 1.5cm
+point k13 = k3 left dist(f10, f1) + 1.5cm
+
+piece back "Back - Manila shirt (prototype)" quantity 1 mirror on_fold
+  line k0 k5
+  curve k5 k8
+  curve k8 k9 k10 end left
+  curve k10 k12 k13 start down
+  line k13 k3
+  line k3 k0
+  allowance k0 k13 seam_allowance included
+  allowance k13 k3 seam_allowance included
+  allowance k3 k0 0mm included
+  grain k3 k0 fixed
+end
+
+# ---------- Back yoke (fig. 3), fold at 15-23; outer and inner pieces ----------
+point y15 = origin
+point y16 = y15 down chest / 8
+point y19 = y15 left shoulder + 0.75cm
+point y18 = y16 left dist(y19, y15)
+point y20 = y15 left neck / 6 + 0.75cm
+point y21 = y15 down dist(y20, y15) / 2 + 1cm
+point y22a = y19 down 3cm
+point y22 = extend y20 y22a 0.75cm
+point y23 = y16 down yoke_extension
+
+piece yoke "Back yoke - Manila shirt, cut two (outer and inner) (prototype)" quantity 2 mirror on_fold
+  curve y21 y20 start left
+  line y20 y22
+  line y22 y18
+  curve y18 y23 end right
+  line y23 y21
+  allowance y21 y23 seam_allowance included
+  allowance y23 y21 0mm included
+  grain y23 y21 fixed
+end
+
+# ---------- Plain full sleeve (p. 149), drawn unfolded about the fold 0-2 ----------
+point s0 = origin
+point s1 = s0 down chest / 4 - 1.5cm
+point s2 = s0 left sleeve_length + 2cm
+point s4 = s1 left chest / 8 - 1.25cm
+point s5 = s0 down 4cm
+point s8 = s2 down chest / 8 + 6.5cm
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m7 = m4 down chest / 12
+point m8 = s2 up dist(s2, s8)
+
+piece sleeve "Sleeve - plain full sleeve (prototype)" quantity 2 mirror pair
+  line s8 s4
+  curve s4 s5 start up end up
+  line s5 s0
+  curve s0 m7 m4 start up
+  line m4 m8
+  line m8 s8
+  allowance s8 m8 seam_allowance included
+  allowance m8 s8 sleeve_inturn added
+  notch crown s0
+  grain s2 s0 fixed
+end
+
+
+measure front_neck front f5 f4
+measure front_shoulder front f4 f8
+measure front_armhole front f8 f10
+measure back_armhole back k8 k10
+measure front_side_seam front f10 f13
+measure back_side_seam back k10 k13
+measure back_top back k0 k8
+measure yoke_back_edge yoke y18 y23
+measure yoke_shoulder yoke y20 y22
+measure sleeve_head sleeve s4 m4

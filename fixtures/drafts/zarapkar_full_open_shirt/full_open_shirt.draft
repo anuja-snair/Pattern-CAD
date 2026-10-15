@@ -1,0 +1,212 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: front f* (A-B is the cut edge; the
+# front opens full length, Full Open Shirt p. 157), plain back k* (fold at 0-2), yoke y* (fold at 17-18), plain full
+# sleeve s* (p. 149, shown unfolded; m* = mirrored front half), Shakespeare
+# collar c* (p. 152, fold at 0-2), chest pocket q*. README.md lists every
+# interpretation. Units: x to the right, y up; "left" is towards the side.
+
+draft zarapkar_full_open_shirt version 1
+garment shirt
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Full Open Shirt p. 157 (other proportions: Half Open Shirt pp. 154-156); Plain full sleeve p. 149; Shakespeare collar p. 152"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input neck
+input chest
+input full_length
+input shoulder
+input sleeve_length
+
+# p. 149: keep 1 or 4 cm outside 2-8 for hem or inturns; chosen per case.
+param sleeve_inturn range 1cm..4cm
+# p. 152: 15-13 = 10 to 13 cm "or to taste" (collar point).
+param collar_point range 10cm..13cm
+# p. 157: line 0-1-2 at 7.5 cm (open collar) or 5 cm (closed collar) from the
+# edge A-B: 6.25 or 3.75 cm inturn plus 1.25 cm button stand.
+param front_extension range 5cm..7.5cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+
+# ---------- Front (cut a pair): line 0-1-2 drawn from the edge A-B ----------
+point f0 = origin
+point fa = f0 right front_extension
+point f1 = f0 down chest / 4
+point f2 = f0 down full_length + 2.5cm
+point fb = xy fa f2
+point f3 = f0 left neck / 6
+point f4 = f0 down neck / 6 + 0.75cm
+point f5 = f0 left shoulder + 0.75cm
+point f6 = f1 left chest / 4
+point f7 = along f5 f6 dist(f5, f6) / 4
+point f8 = along f6 f5 3cm
+point f9 = f1 left chest / 4 + 5cm
+point f10 = f9 down chest / 4
+point f11 = xy f9 f2
+point f12 = f10 right 1.5cm
+# p. 157: 13-11 = 1/8 chest; shape 13-14.
+point f13 = f11 up chest / 8
+point f14 = f11 right chest / 8
+point fc = fa down dist(f3, f0)
+point fs = f4 right 1.25cm
+point fs2 = xy fs f2
+# Pocket: 17-1 = about 5 cm; 18-17 = 1/8 chest + 1.5 cm (width).
+point f17 = f1 left 5cm
+point f18 = f17 left chest / 8 + 1.5cm
+
+piece front "Front - full open shirt (prototype)" quantity 2 mirror pair
+  line fc f4
+  curve f4 f3 end up
+  line f3 f7
+  curve f7 f8 f9 end left
+  curve f9 f12 f13 start down
+  curve f13 f14 end right
+  line f14 fb
+  line fb fc
+  allowance fc fb seam_allowance included
+  allowance fb fc 0mm included
+  internal centre_front f4 f2
+  internal facing_fold fs fs2
+  internal pocket_top f17 f18
+  grain fb fc fixed
+end
+
+# ---------- Plain back without pleats (fold at 0-2) ----------
+point k0 = origin
+point k1 = k0 down dist(f0, f1) - 4cm
+point k2 = k1 down dist(f1, f2)
+point k5 = k0 left dist(f0, f5)
+point k6 = xy k5 k1
+point k7 = k5 down 1.5cm
+point k4 = midpoint k5 k0
+point k9 = k1 left chest / 4 + 5cm
+point k10 = k9 down chest / 4
+point k11 = xy k9 k2
+point k12 = k10 right 1.5cm
+point k13 = k11 up chest / 8
+point k14 = k11 right chest / 8
+
+piece back "Back - full open shirt (prototype)" quantity 1 mirror on_fold
+  line k0 k4
+  curve k4 k7 start left
+  curve k7 k9 end left
+  curve k9 k12 k13 start down
+  curve k13 k14 end right
+  line k14 k2
+  line k2 k0
+  allowance k0 k2 seam_allowance included
+  allowance k2 k0 0mm included
+  grain k2 k0 fixed
+end
+
+# ---------- Yoke (fold at 17-18) ----------
+point y17 = origin
+point y18 = y17 down chest / 8
+point y19 = y17 left shoulder + 0.75cm
+point y20 = y18 left dist(y19, y17)
+point y21 = y17 left neck / 6 + 0.75cm
+point y22 = y17 down dist(y21, y17) / 2 + 1cm
+# 23-19 = 3 cm (2.5 cm for boys); join 21-23 and produce 0.75 cm to 24.
+point y23 = y19 down 3cm
+point y24 = extend y21 y23 0.75cm
+
+piece yoke "Yoke - full open shirt (prototype)" quantity 1 mirror on_fold
+  curve y22 y21 start left
+  line y21 y24
+  line y24 y20
+  line y20 y18
+  line y18 y22
+  allowance y22 y18 seam_allowance included
+  allowance y18 y22 0mm included
+  grain y18 y17 fixed
+end
+
+# ---------- Plain full sleeve (p. 149), drawn unfolded about the fold 0-2 ----------
+point s0 = origin
+point s1 = s0 down chest / 4 - 1.5cm
+point s2 = s0 left sleeve_length + 2cm
+point s4 = s1 left chest / 8 - 1.25cm
+point s5 = s0 down 4cm
+point s8 = s2 down chest / 8 + 6.5cm
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m7 = m4 down chest / 12
+point m8 = s2 up dist(s2, s8)
+
+piece sleeve "Sleeve - plain full sleeve (prototype)" quantity 2 mirror pair
+  line s8 s4
+  curve s4 s5 start up end up
+  line s5 s0
+  curve s0 m7 m4 start up
+  line m4 m8
+  line m8 s8
+  allowance s8 m8 seam_allowance included
+  allowance m8 s8 sleeve_inturn added
+  notch crown s0
+  grain s2 s0 fixed
+end
+
+# ---------- Shakespeare collar (p. 152), fold at 0-2 ----------
+# "The proportions … are for cutting cloth": drawn at cut size; the seam width
+# is not stated and 1 cm does not fit the narrow stand end (README item 9).
+point c0 = origin
+point c1 = c0 down 6cm
+point c2 = c1 down 4cm
+point c3 = c0 right neck / 2 + 1cm
+point c4 = c3 down dist(c0, c1)
+point c5 = c4 down dist(c1, c2)
+point c6 = c4 right 4cm
+point c7 = c6 down dist(c1, c2)
+point c8 = c7 up 1cm
+point c9 = c5 left 5cm
+point c10 = c9 down 1cm
+point c11 = c6 down 1.5cm
+point c12 = c11 left 0.75cm
+point c13 = c4 down 1cm
+point c14 = c3 right 2.5cm
+point c15 = along c13 c14 collar_point
+point c16 = c1 up 1cm
+
+piece collar_fall "Collar fall - Shakespeare collar (prototype)" quantity 2 mirror on_fold
+  curve c0 c15 start right
+  line c15 c13
+  curve c13 c16 end left
+  line c16 c0
+  grain c16 c0 fixed
+end
+
+piece collar_stand "Collar stand - Shakespeare collar (prototype)" quantity 2 mirror on_fold
+  curve c1 c13 c12 start right
+  line c12 c8
+  curve c8 c5 c10 c2 end left
+  line c2 c1
+  grain c2 c1 fixed
+end
+
+# ---------- Chest pocket: width 1/8 chest + 1.5 cm, height width + 1.5 cm ----------
+point q0 = origin
+point q1 = q0 left dist(f17, f18)
+point q2 = q1 down dist(q0, q1) + 1.5cm
+point q3 = xy q0 q2
+
+piece pocket "Chest pocket - full open shirt (prototype)" quantity 1 mirror none
+  line q0 q1
+  line q1 q2
+  line q2 q3
+  line q3 q0
+  grain q3 q0 fixed
+end
+
+measure front_neck front f4 f3
+measure front_shoulder front f3 f7
+measure front_armhole front f7 f9
+measure back_armhole back k7 k9
+measure front_side_seam front f9 f13
+measure back_side_seam back k9 k13
+measure yoke_neck yoke y22 y21
+measure yoke_front_edge yoke y21 y24
+measure yoke_back_edge yoke y20 y18
+measure back_yoke_seam back k0 k7
+measure sleeve_head sleeve s4 m4
+measure stand_neck_edge collar_stand c8 c2

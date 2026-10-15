@@ -1,0 +1,113 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_manila_shirt",
+  "draft_version": 1,
+  "draft_file": "manila_shirt.draft",
+  "garment_family": "shirt",
+  "display_name": "Manila shirt (plain back, curved yoke)",
+  "description": "Men's full-open shirt with a plain back joined to a shoulder yoke curved down at the centre back, open or closed collar, half or full sleeves.",
+  "source": "Zarapkar System of Cutting, Manila Shirt pp. 158-160; Plain full sleeve p. 149",
+  "style_keywords": [
+    "manila shirt",
+    "manila",
+    "curved yoke shirt",
+    "bush shirt",
+    "casual full open shirt",
+    "open collar shirt"
+  ],
+  "measurements": [
+    {
+      "code": "neck",
+      "label": "Neck",
+      "help": "Round the base of the neck."
+    },
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the shirt should end."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_length",
+      "label": "Sleeve length",
+      "help": "From the shoulder point down the arm to where the sleeve should end."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "front_extension",
+      "label": "Front extension",
+      "help": "Cloth beyond the centre front: 7.5 to 9 cm for an open collar (facing), 5 cm for a closed collar."
+    },
+    {
+      "code": "yoke_extension",
+      "label": "Yoke curve depth",
+      "help": "How far the back yoke extends at the centre bottom (4 to 6.5 cm)."
+    },
+    {
+      "code": "sleeve_inturn",
+      "label": "Sleeve turn-up",
+      "help": "Turn-up at the sleeve end (the book gives 1 or 4 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "f5",
+      "label": "Centre front neck",
+      "out": "down"
+    },
+    {
+      "point": "f4",
+      "label": "Front neck at shoulder",
+      "out": "up"
+    },
+    {
+      "point": "f8",
+      "label": "Front shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "f10",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "f13",
+      "label": "Front side hem",
+      "out": "left"
+    },
+    {
+      "point": "k8",
+      "label": "Back shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "k10",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "y23",
+      "label": "Yoke centre bottom",
+      "out": "down"
+    },
+    {
+      "point": "s0",
+      "label": "Sleeve crown",
+      "out": "up"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_manila_shirt",
+  "draft_version": 1,
+  "garment": "shirt",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Manila Shirt pp. 158-160 (measures p. 154); Plain full sleeve p. 149",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "neck"
+    },
+    {
+      "code": "chest"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    },
+    {
+      "code": "sleeve_length"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "front_extension",
+      "range_mm": [
+        50.0,
+        90.0
+      ]
+    },
+    {
+      "code": "yoke_extension",
+      "range_mm": [
+        40.0,
+        65.0
+      ]
+    },
+    {
+      "code": "sleeve_inturn",
+      "range_mm": [
+        10.0,
+        40.0
+      ]
+    }
+  ],
+  "pieces": [
+    "front",
+    "back",
+    "yoke",
+    "sleeve"
+  ],
+  "points": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16",
+    "f17",
+    "fa",
+    "fb",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "k6",
+    "k5",
+    "k7",
+    "k8",
+    "k9",
+    "k10",
+    "k11",
+    "k12",
+    "k13",
+    "y15",
+    "y16",
+    "y19",
+    "y18",
+    "y20",
+    "y21",
+    "y22a",
+    "y22",
+    "y23",
+    "s0",
+    "s1",
+    "s2",
+    "s4",
+    "s5",
+    "s8",
+    "m1",
+    "m4",
+    "m7",
+    "m8"
+  ]
+}

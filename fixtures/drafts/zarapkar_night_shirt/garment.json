@@ -1,0 +1,105 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_night_shirt",
+  "draft_version": 1,
+  "draft_file": "night_shirt.draft",
+  "garment_family": "shirt",
+  "display_name": "Night shirt",
+  "description": "Loose open-collar shirt worn at night with a pyjama: front buttoning with a wide facing, a centre-back seam shaped in slightly at the waist, pocket and plain sleeves.",
+  "source": "Zarapkar System of Cutting, Night Shirt p. 165 (Boy's Plain Shirt p. 164); Plain full sleeve p. 149",
+  "style_keywords": [
+    "night shirt",
+    "nightshirt",
+    "night suit shirt",
+    "pyjama shirt",
+    "sleep shirt",
+    "pajama shirt",
+    "night suit top",
+    "night suit"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the highest shoulder point at the neck down to the natural waist."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the shirt should end."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder point and down the arm to where the sleeve should end."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "front_extension",
+      "label": "Front facing",
+      "help": "Cloth kept beyond the centre front for the facing (6.5 to 7.5 cm)."
+    },
+    {
+      "code": "sleeve_inturn",
+      "label": "Sleeve turning",
+      "help": "Turning inside at the sleeve end (the book gives 1 or 4 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p0",
+      "label": "Back neck",
+      "out": "up"
+    },
+    {
+      "point": "p15",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p4",
+      "label": "Back shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p7",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p21",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p8",
+      "label": "Underarm",
+      "out": "down"
+    },
+    {
+      "point": "p9",
+      "label": "Side hem",
+      "out": "down"
+    },
+    {
+      "point": "s0",
+      "label": "Sleeve crown",
+      "out": "up"
+    }
+  ]
+}

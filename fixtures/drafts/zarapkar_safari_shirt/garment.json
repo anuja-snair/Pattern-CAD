@@ -1,0 +1,124 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_safari_shirt",
+  "draft_version": 1,
+  "draft_file": "safari_shirt.draft",
+  "garment_family": "shirt",
+  "display_name": "Safari shirt (bush jacket)",
+  "description": "Men's safari shirt in suiting material: open lapel collar, four patch pockets, plain back with waist darts (or a belt), worn outside the pants.",
+  "source": "Zarapkar System of Cutting, Safari Shirt pp. 161-162; Plain full sleeve p. 149",
+  "style_keywords": [
+    "safari shirt",
+    "safari suit",
+    "safari",
+    "bush jacket",
+    "safari jacket",
+    "bush shirt with pockets",
+    "four pocket shirt"
+  ],
+  "measurements": [
+    {
+      "code": "neck",
+      "label": "Neck",
+      "help": "Round the base of the neck."
+    },
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the highest shoulder point at the neck down to the natural waist."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the shirt should end."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_length",
+      "label": "Sleeve length",
+      "help": "From the shoulder point down the arm to where the sleeve should end."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "chest_ease",
+      "label": "Chest ease",
+      "help": "Added to ¼ chest at the underarm (4 to 5 cm)."
+    },
+    {
+      "code": "lapel",
+      "label": "Lapel",
+      "help": "How far the lapel point extends beyond the neck point (4 cm or to taste)."
+    },
+    {
+      "code": "collar_point",
+      "label": "Collar point",
+      "help": "Collar end and point size (3 to 4 cm)."
+    },
+    {
+      "code": "sleeve_inturn",
+      "label": "Sleeve turn-up",
+      "help": "Turn-up at the sleeve end (the book gives 1 or 4 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "f5",
+      "label": "Front neck",
+      "out": "down"
+    },
+    {
+      "point": "f18",
+      "label": "Lapel point",
+      "out": "right"
+    },
+    {
+      "point": "f16",
+      "label": "Lapel break",
+      "out": "right"
+    },
+    {
+      "point": "f8",
+      "label": "Front shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "f10",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "f13",
+      "label": "Front side hem",
+      "out": "left"
+    },
+    {
+      "point": "k8",
+      "label": "Back shoulder point",
+      "out": "left"
+    },
+    {
+      "point": "k10",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "s0",
+      "label": "Sleeve crown",
+      "out": "up"
+    }
+  ]
+}

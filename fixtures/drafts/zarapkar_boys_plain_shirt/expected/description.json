@@ -1,0 +1,78 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_boys_plain_shirt",
+  "draft_version": 1,
+  "garment": "shirt",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Boy's Plain Shirt p. 164; Plain full sleeve p. 149",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "shoulder"
+    },
+    {
+      "code": "sleeve_with_shoulder"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "sleeve_inturn",
+      "range_mm": [
+        10.0,
+        40.0
+      ]
+    }
+  ],
+  "pieces": [
+    "back",
+    "front",
+    "sleeve"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p6b",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p12p",
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s7",
+    "s8",
+    "m1",
+    "m4",
+    "m7",
+    "m8"
+  ]
+}

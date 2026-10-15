@@ -1,0 +1,96 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_boys_plain_shirt",
+  "draft_version": 1,
+  "draft_file": "boys_plain_shirt.draft",
+  "garment_family": "shirt",
+  "display_name": "Boy's plain shirt",
+  "description": "Simple shirt for small boys without a back yoke: open collar, front buttoning, pocket and half sleeves with permanent turn-ups.",
+  "source": "Zarapkar System of Cutting, Boy's Plain Shirt p. 164; Plain full sleeve p. 149",
+  "style_keywords": [
+    "boys shirt",
+    "boy's shirt",
+    "boys plain shirt",
+    "kids shirt",
+    "children's shirt",
+    "child shirt",
+    "school shirt",
+    "half sleeve shirt for boys",
+    "small boys shirt"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the highest shoulder point at the neck down to where the shirt should end."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder point and down the arm to where the sleeve should end."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "sleeve_inturn",
+      "label": "Sleeve turn-up",
+      "help": "Permanent turn-up at the sleeve end (the book gives 1 or 4 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p0",
+      "label": "Back neck",
+      "out": "up"
+    },
+    {
+      "point": "p15",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p4",
+      "label": "Back shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p7",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p21",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p8",
+      "label": "Underarm",
+      "out": "down"
+    },
+    {
+      "point": "p9",
+      "label": "Side hem",
+      "out": "down"
+    },
+    {
+      "point": "s0",
+      "label": "Sleeve crown",
+      "out": "up"
+    }
+  ]
+}
