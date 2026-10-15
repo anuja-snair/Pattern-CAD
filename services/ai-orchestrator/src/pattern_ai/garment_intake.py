@@ -496,12 +496,16 @@ def garment_intake_handler(req: ProviderRequest) -> dict[str, Any]:
         )
 
     swaps: list[dict[str, str]] = []
-    # A garment that drafts its own sleeve without offering it as a part keeps it.
-    own_sleeve = base_style("sleeve") is None and (
-        "sleeve" in base.get("built_in", []) or any("sleeve" in pc for pc in base.get("pieces", []))
-    )
+    # A garment that drafts its own part (sleeve, collar, pocket) without offering
+    # it as a part keeps it.
+    def own(part: str) -> bool:
+        return base_style(part) is None and (
+            part in base.get("built_in", []) or any(part in pc for pc in base.get("pieces", []))
+        )
+
+    own_sleeve = own("sleeve")
     for part, style, _ in part_hits:
-        if part == "sleeve" and own_sleeve:
+        if own(part):
             continue
         if base_style(part) != style:
             donor = donor_of(part, style)

@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"chest": 860, "waist": 700, "waist_length": 380, "shoulder": 160, "sleeve_length": 150, "sleeve_round": 300, "skirt_length": 600},
+  "params_mm": {"front_neck_depth": 85, "skirt_flare": 120, "sleeve_fullness": 30, "cuff_width": 30, "stand_height": 30, "fall_width": 45, "tie_width": 20, "tie_length": 380}
+}

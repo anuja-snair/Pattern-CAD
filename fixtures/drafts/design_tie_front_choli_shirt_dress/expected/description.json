@@ -1,0 +1,217 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "design_tie_front_choli_shirt_dress",
+  "draft_version": 1,
+  "garment": "dress",
+  "status": "internal_prototype",
+  "sources": [
+    "Original design composed from K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala): Choli Blouse pp. 87-88, Saree Blouse back pp. 88-89, Puffed sleeve - 1 p. 51, sleeve band p. 50",
+    "Encoded as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "waist_length"
+    },
+    {
+      "code": "shoulder"
+    },
+    {
+      "code": "sleeve_length"
+    },
+    {
+      "code": "sleeve_round"
+    },
+    {
+      "code": "skirt_length"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "front_neck_depth",
+      "range_mm": [
+        70.0,
+        100.0
+      ]
+    },
+    {
+      "code": "skirt_flare",
+      "range_mm": [
+        80.0,
+        160.0
+      ]
+    },
+    {
+      "code": "sleeve_fullness",
+      "range_mm": [
+        20.0,
+        40.0
+      ]
+    },
+    {
+      "code": "cuff_width",
+      "range_mm": [
+        25.0,
+        40.0
+      ]
+    },
+    {
+      "code": "stand_height",
+      "range_mm": [
+        25.0,
+        35.0
+      ]
+    },
+    {
+      "code": "fall_width",
+      "range_mm": [
+        40.0,
+        55.0
+      ]
+    },
+    {
+      "code": "tie_width",
+      "range_mm": [
+        15.0,
+        30.0
+      ]
+    },
+    {
+      "code": "tie_length",
+      "range_mm": [
+        300.0,
+        450.0
+      ]
+    }
+  ],
+  "pieces": [
+    "back_bodice",
+    "front_bodice",
+    "sleeve",
+    "sleeve_cuff",
+    "collar_stand",
+    "collar",
+    "front_skirt",
+    "back_skirt",
+    "waist_facing_front",
+    "waist_facing_back",
+    "tie_strap",
+    "pocket_bag"
+  ],
+  "points": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b7",
+    "b8",
+    "b10",
+    "b11",
+    "b12",
+    "b11a",
+    "b11b",
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "fb",
+    "f11t",
+    "f11a",
+    "f11b",
+    "f12t",
+    "f12a",
+    "f12b",
+    "fa",
+    "fz",
+    "ft1",
+    "ft2",
+    "ft1e",
+    "ft2e",
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "sx",
+    "s5",
+    "s6",
+    "s7",
+    "s10",
+    "s11",
+    "m1",
+    "m4",
+    "m5",
+    "m8",
+    "m9",
+    "g10",
+    "m10",
+    "g11",
+    "m11",
+    "u0",
+    "u1",
+    "u2",
+    "u3",
+    "uf",
+    "uf1",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "k4c",
+    "c0",
+    "c1",
+    "c2",
+    "c2u",
+    "c3a",
+    "c3",
+    "q0",
+    "q1",
+    "q2",
+    "q2u",
+    "q3",
+    "q4",
+    "r0",
+    "r1",
+    "r2",
+    "r2u",
+    "r3",
+    "r4",
+    "w0",
+    "w1",
+    "w2",
+    "w3",
+    "v0",
+    "v1",
+    "v2",
+    "v3",
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "tf",
+    "tf1",
+    "o0",
+    "o1",
+    "o2",
+    "o3",
+    "o4",
+    "o4d"
+  ]
+}

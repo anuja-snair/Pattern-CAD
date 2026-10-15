@@ -1,0 +1,201 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "design_tie_front_choli_shirt_dress",
+  "draft_version": 1,
+  "draft_file": "tie_front_choli_shirt_dress.draft",
+  "garment_family": "dress",
+  "display_name": "Tie-Front Choli Shirt Dress",
+  "description": "Indo-Western fusion dress: fitted choli bodice with bust and waist darts, a small shirt collar on a stand, short puffed sleeves gathered into cuffs, two pairs of ties closing the centre front, and a high-waisted A-line skirt joined at the natural waist with a concealed centre-back zipper and optional side-seam pockets.",
+  "source": "Original design on Zarapkar blocks: Choli Blouse pp. 87-89, Puffed sleeve - 1 p. 51, sleeve band p. 50",
+  "style_keywords": [
+    "tie-front choli shirt dress",
+    "tie front choli shirt dress",
+    "choli shirt dress",
+    "choli dress",
+    "tie front dress",
+    "tie-front dress",
+    "indo western dress",
+    "indo-western dress",
+    "fusion dress",
+    "choli with collar dress",
+    "shirt dress with choli"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the natural waist."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the highest shoulder point at the neck down to the natural waist."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_length",
+      "label": "Sleeve length",
+      "help": "From the shoulder point down the arm to where the puffed sleeve should end (short sleeve)."
+    },
+    {
+      "code": "sleeve_round",
+      "label": "Sleeve round",
+      "help": "Round the arm where the cuff sits (comfortable, not tight)."
+    },
+    {
+      "code": "skirt_length",
+      "label": "Skirt length",
+      "help": "From the natural waist down to the hem."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "front_neck_depth",
+      "label": "Front neck depth",
+      "help": "Depth of the front neck below the shoulder line, for the shirt collar (7 to 10 cm)."
+    },
+    {
+      "code": "skirt_flare",
+      "label": "Skirt flare",
+      "help": "Extra hem width at each side seam of each skirt panel (8 to 16 cm)."
+    },
+    {
+      "code": "sleeve_fullness",
+      "label": "Sleeve fullness",
+      "help": "Extra sleeve length for the puff (2 to 4 cm)."
+    },
+    {
+      "code": "cuff_width",
+      "label": "Cuff width",
+      "help": "Finished width of the sleeve cuff (2.5 to 4 cm)."
+    },
+    {
+      "code": "stand_height",
+      "label": "Collar stand height",
+      "help": "Height of the collar stand at the centre back (2.5 to 3.5 cm)."
+    },
+    {
+      "code": "fall_width",
+      "label": "Collar width",
+      "help": "Width of the collar fall at the centre back (4 to 5.5 cm)."
+    },
+    {
+      "code": "tie_width",
+      "label": "Tie width",
+      "help": "Finished width of each tie (1.5 to 3 cm)."
+    },
+    {
+      "code": "tie_length",
+      "label": "Tie length",
+      "help": "Finished length of each tie (30 to 45 cm)."
+    }
+  ],
+  "length_measurement": "skirt_length",
+  "points": [
+    {
+      "point": "f3",
+      "label": "Centre front neck",
+      "out": "right"
+    },
+    {
+      "point": "f4",
+      "label": "Front neck at shoulder",
+      "out": "up"
+    },
+    {
+      "point": "f7",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "f8",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "f10",
+      "label": "Front side waist",
+      "out": "left"
+    },
+    {
+      "point": "fb",
+      "label": "Bust point",
+      "out": "down"
+    },
+    {
+      "point": "b3",
+      "label": "Back neck",
+      "out": "right"
+    },
+    {
+      "point": "b7",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "b8",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "b10",
+      "label": "Back side waist",
+      "out": "left"
+    },
+    {
+      "point": "s0",
+      "label": "Sleeve crown",
+      "out": "right"
+    },
+    {
+      "point": "q2u",
+      "label": "Skirt side waist",
+      "out": "left"
+    },
+    {
+      "point": "q4",
+      "label": "Skirt side hem",
+      "out": "left"
+    },
+    {
+      "point": "q1",
+      "label": "Skirt centre front hem",
+      "out": "down"
+    }
+  ],
+  "parts": [
+    {
+      "part": "sleeve",
+      "style": "puff_sleeve",
+      "label": "short puffed sleeve with cuff",
+      "pieces": [
+        "sleeve",
+        "sleeve_cuff"
+      ],
+      "keywords": [
+        "puff sleeves",
+        "puff sleeve",
+        "puffed sleeves",
+        "puffed sleeve",
+        "short puff sleeves",
+        "balloon sleeves"
+      ]
+    }
+  ],
+  "built_in": [
+    "collar",
+    "pocket"
+  ]
+}

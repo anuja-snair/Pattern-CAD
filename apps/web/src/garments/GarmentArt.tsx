@@ -514,6 +514,16 @@ const ART: Record<string, ReactElement> = {
       <path {...L} d="M34 100 H52 M68 100 H86" />
     </>
   ),
+  design_tie_front_choli_shirt_dress: (
+    <>
+      <path {...S} d="M48 14 L60 24 L72 14 L84 18 L86 54 H34 L36 18 Z" />
+      <path {...S} d="M36 18 Q22 20 22 34 Q30 38 36 34 Z M84 18 Q98 20 98 34 Q90 38 84 34 Z" />
+      <path {...L} d="M48 14 L54 26 L60 24 L66 26 L72 14 M60 24 V54 M24 34 L36 34 M96 34 L84 34" />
+      <path {...L} d="M60 34 L52 38 M60 34 L68 38 M60 44 L52 48 M60 44 L68 48" />
+      <path {...L} d="M46 54 L48 38 M74 54 L72 38" />
+      <path {...S} d="M34 54 H86 L104 128 Q60 134 16 128 Z" />
+    </>
+  ),
 };
 
 const FALLBACK = (

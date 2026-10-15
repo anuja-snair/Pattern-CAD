@@ -1,0 +1,363 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Tie-Front Choli Shirt Dress: an original fusion design built from book
+# blocks — the choli / saree-blouse bodice (pp. 87-89) taken down to the
+# natural waist, the "Puffed sleeve - 1" (p. 51) with its sleeve band (p. 50)
+# as the cuff, a two-piece shirt collar (fall and stand) drafted on the
+# bodice's own neckline, and an A-line skirt in front and back panels.
+# Pieces: back bodice b*, front bodice f*, sleeve s*/m*, cuff u*, collar
+# stand k*, collar fall c*, front skirt q*, back skirt r*, waist facings w*/v*,
+# tie strap t*, pocket bag o*. Every design decision is listed in README.md.
+# Units: x to the right, y up; the centre front / back is on the right.
+
+draft design_tie_front_choli_shirt_dress version 1
+garment dress
+status internal_prototype
+source "Original design composed from K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala): Choli Blouse pp. 87-88, Saree Blouse back pp. 88-89, Puffed sleeve - 1 p. 51, sleeve band p. 50"
+source "Encoded as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input waist
+input waist_length
+input shoulder
+input sleeve_length
+input sleeve_round
+input skirt_length
+
+# Depth of the front neck below the shoulder line (shirt-collar neckline).
+param front_neck_depth range 7cm..10cm
+# Extra hem width at each side seam of each skirt panel (moderate flare).
+param skirt_flare range 8cm..16cm
+# p. 51: 2-0 = sleeve length + 1 cm + 2 to 4 cm for fullness.
+param sleeve_fullness range 2cm..4cm
+# Finished cuff width (p. 50 band: 2.5 cm or to taste).
+param cuff_width range 2.5cm..4cm
+# Collar: stand height at the centre back and fall width at the centre back.
+param stand_height range 2.5cm..3.5cm
+param fall_width range 4cm..5.5cm
+# Finished width and length of each tie.
+param tie_width range 1.5cm..3cm
+param tie_length range 30cm..45cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# Centre back seam allowance for the concealed zipper.
+let zip_allowance = 1.5cm
+# Cut-on front facing beyond the centre front (folded back to anchor the ties).
+let front_facing = 4cm
+let hem = 3cm
+# Comfort ease at the waist on each quarter.
+let waist_ease = 1cm
+let waist_dart = 2cm
+let side_dart = 1.5cm
+let dart_short = 2.5cm
+let quarter_waist = waist / 4 + waist_ease
+
+# ---------- Back bodice (cut a pair; concealed zipper at the centre back) ----------
+point b0 = origin
+point b1 = b0 down chest / 8 + 5cm
+point b2 = b0 down waist_length
+point b3 = b0 down 2cm
+point b4 = b0 left chest / 12
+point b5 = b0 left shoulder + 1cm
+point b7 = b5 down 1.5cm
+point b8 = b1 left chest / 4 + 1.5cm
+point b10 = b2 left quarter_waist + waist_dart + seam_allowance + zip_allowance
+point b11 = b2 left chest / 12 + 1.5cm + zip_allowance
+point b12 = b11 up dist(b1, b2) - 3cm
+point b11a = b11 left waist_dart / 2
+point b11b = b11 right waist_dart / 2
+
+piece back_bodice "Back bodice - tie-front choli shirt dress (prototype)" quantity 2 mirror pair
+  curve b3 b4 start left end up
+  line b4 b7
+  curve b7 b8 start down end left
+  line b8 b10
+  line b10 b2
+  line b2 b3
+  allowance b3 b3 seam_allowance included
+  dart waist_dart b11 b12 width waist_dart
+  internal waist_dart_a b11a b12
+  internal waist_dart_b b11b b12
+  mark zip_top b2 forward 15cm
+  notch side_waist b10
+  notch centre_back_waist b2
+  grain b2 b3 fixed
+end
+
+# ---------- Front bodice (cut a pair; edge-to-edge tie closure) ----------
+point f0 = origin
+point f1 = f0 down chest / 8 + 5cm
+point f2 = f0 down waist_length + 1.5cm
+point f3 = f0 down front_neck_depth
+point f4 = f0 left chest / 12 + 1cm
+point f5 = f0 left shoulder + 1cm
+point f6 = xy f5 f1
+point f7 = f5 down 1.5cm
+point f8 = f1 left chest / 4 + 2.5cm
+point f9 = bisector f5 f6 f1 2.5cm
+point f10 = f2 left quarter_waist + waist_dart + seam_allowance
+# Bust point: level with the side dart, over the waist dart.
+point f11 = f2 left chest / 12 + 2cm
+point f12 = along f8 f10 chest / 12
+point fb = xy f11 f12
+point f11t = fb down dart_short
+point f11a = f11 left waist_dart / 2
+point f11b = f11 right waist_dart / 2
+point f12t = fb left dart_short
+point f12a = along f12 f8 side_dart / 2
+point f12b = along f12 f10 side_dart / 2
+# Cut-on facing beyond the centre front 3-2 (fold line).
+point fa = f3 right front_facing
+point fz = f2 right front_facing
+# Two pairs of ties: at a third and two thirds of the opening.
+point ft1 = along f3 f2 dist(f3, f2) / 3
+point ft2 = along f3 f2 dist(f3, f2) * 2 / 3
+point ft1e = ft1 right 1.5cm
+point ft2e = ft2 right 1.5cm
+
+piece front_bodice "Front bodice - tie-front choli shirt dress (prototype)" quantity 2 mirror pair
+  curve f3 f4 start left end up
+  line f4 f7
+  curve f7 f9 f8 end left
+  line f8 f10
+  line f10 f2
+  line f2 fz
+  line fz fa
+  line fa f3
+  allowance f3 f3 seam_allowance included
+  dart waist_dart f11 f11t width waist_dart
+  internal waist_dart_a f11a f11t
+  internal waist_dart_b f11b f11t
+  dart bust_dart f12 f12t width side_dart
+  internal bust_dart_a f12a f12t
+  internal bust_dart_b f12b f12t
+  internal centre_front_fold f3 f2
+  internal tie_1 ft1 ft1e
+  internal tie_2 ft2 ft2e
+  notch side_waist f10
+  notch centre_front_waist f2
+  grain f2 f3 fixed
+end
+
+# ---------- Puffed sleeve (p. 51), fold 2-0 shown open ----------
+point s0 = origin
+point s1 = s0 down chest / 8 + 6.5cm + 3.75cm
+point s2 = s0 left sleeve_length + 1cm + sleeve_fullness
+point s3 = xy s2 s1
+point s4 = s1 left chest / 8
+point sx = s0 down 3.75cm
+point s5 = sx down 2.5cm
+point s6 = midpoint s4 s5
+point s7 = normal s5 s4 s6 2cm
+point s10 = s3 up 4cm
+point s11 = s10 right 2cm
+point m1 = s0 up dist(s0, s1)
+point m4 = m1 left dist(s1, s4)
+point m5 = s0 up dist(s0, s5)
+point m8 = m4 down 5cm
+point m9 = midpoint m8 m5
+point g10 = xy s10 s0
+point m10 = g10 up dist(s10, g10)
+point g11 = xy s11 s0
+point m11 = g11 up dist(s11, g11)
+
+piece sleeve "Sleeve - short puffed sleeve (prototype)" quantity 2 mirror pair
+  line s11 s4
+  curve s4 s7 s5
+  line s5 s0
+  line s0 m5
+  curve m5 m9 m8 m4 start up end up
+  line m4 m11
+  curve m11 m10
+  line m10 s10
+  curve s10 s11
+  allowance s11 s11 seam_allowance included
+  notch crown s0
+  notch gather_front s5
+  notch gather_back m5
+  grain s2 s0 fixed
+end
+
+# ---------- Sleeve cuff (sleeve band p. 50), folded lengthwise ----------
+point u0 = origin
+point u1 = u0 left sleeve_round + 3cm
+point u2 = u1 down cuff_width * 2 + seam_allowance * 2
+point u3 = xy u0 u2
+point uf = u0 down cuff_width + seam_allowance
+point uf1 = xy u1 uf
+
+piece sleeve_cuff "Sleeve cuff - folded band (prototype)" quantity 2 mirror none
+  line u0 u1
+  line u1 u2
+  line u2 u3
+  line u3 u0
+  allowance u0 u0 seam_allowance included
+  internal fold_line uf uf1
+  grain u1 u0 fixed
+end
+
+# ---------- Shirt collar on the bodice neckline ----------
+# Half the neckline (back + front neck curves), from the chords; the
+# stand's neck edge is checked against the measured necklines (README).
+let half_neck = (dist(b3, b4) + dist(f3, f4)) * 1.13
+point k0 = origin
+point k1 = k0 up stand_height
+point k2 = k0 right half_neck
+point k3 = k2 up 1.25cm
+point k4 = k3 up stand_height - 0.5cm
+point k4c = k4 left 1cm
+
+piece collar_stand "Collar stand - shirt collar, centre back on the fold (prototype)" quantity 2 mirror on_fold
+  curve k0 k3 start right
+  line k3 k4
+  curve k4 k1 end left
+  line k1 k0
+  allowance k0 k1 seam_allowance included
+  allowance k1 k0 0mm included
+  notch shoulder_point k0
+  grain k0 k1 fixed
+end
+
+point c0 = origin
+point c1 = c0 up fall_width
+point c2 = c0 right half_neck
+point c2u = c2 up 0.75cm
+point c3a = c2u right 2cm
+point c3 = c3a up fall_width + 1cm
+
+piece collar "Collar fall - shirt collar, centre back on the fold (prototype)" quantity 2 mirror on_fold
+  curve c0 c2u start right
+  line c2u c3
+  curve c3 c1 end left
+  line c1 c0
+  allowance c0 c1 seam_allowance included
+  allowance c1 c0 0mm included
+  grain c0 c1 fixed
+end
+
+# ---------- Front skirt (cut one on the fold at the centre front) ----------
+point q0 = origin
+point q1 = q0 down skirt_length
+point q2 = q0 left quarter_waist + seam_allowance
+point q2u = q2 up 0.75cm
+point q3 = q1 left dist(q0, q2) + skirt_flare
+point q4 = along q2u q3 dist(q0, q1)
+
+piece front_skirt "Front skirt panel - A-line, on the fold (prototype)" quantity 1 mirror on_fold
+  curve q0 q2u start left
+  line q2u q4
+  curve q4 q1 end right
+  line q1 q0
+  allowance q0 q4 seam_allowance included
+  allowance q4 q1 hem added
+  allowance q1 q0 0mm included
+  mark pocket_top q2u forward 3cm
+  mark pocket_bottom q2u forward 19cm
+  notch side_waist q2u
+  grain q1 q0 fixed
+end
+
+# ---------- Back skirt (cut a pair; centre-back seam with the zipper) ----------
+point r0 = origin
+point r1 = r0 down skirt_length
+point r2 = r0 left quarter_waist + seam_allowance + zip_allowance
+point r2u = r2 up 0.75cm
+point r3 = r1 left dist(r0, r2) + skirt_flare
+point r4 = along r2u r3 dist(r0, r1)
+
+piece back_skirt "Back skirt panel - A-line (prototype)" quantity 2 mirror pair
+  curve r0 r2u start left
+  line r2u r4
+  curve r4 r1 end right
+  line r1 r0
+  allowance r0 r4 seam_allowance included
+  allowance r4 r1 hem added
+  allowance r1 r0 seam_allowance included
+  mark pocket_top r2u forward 3cm
+  mark pocket_bottom r2u forward 19cm
+  mark zip_bottom r0 back 20cm
+  notch side_waist r2u
+  grain r1 r0 fixed
+end
+
+# ---------- Waist seam facings (inside, over the bodice-skirt join) ----------
+point w0 = origin
+point w1 = w0 left quarter_waist + seam_allowance
+point w2 = w1 down 5cm
+point w3 = xy w0 w2
+
+piece waist_facing_front "Waist seam facing - front (prototype)" quantity 2 mirror pair
+  line w0 w1
+  line w1 w2
+  line w2 w3
+  line w3 w0
+  allowance w0 w0 seam_allowance included
+  grain w1 w0 fixed
+end
+
+point v0 = origin
+point v1 = v0 left quarter_waist + seam_allowance + zip_allowance
+point v2 = v1 down 5cm
+point v3 = xy v0 v2
+
+piece waist_facing_back "Waist seam facing - back (prototype)" quantity 2 mirror pair
+  line v0 v1
+  line v1 v2
+  line v2 v3
+  line v3 v0
+  allowance v0 v0 seam_allowance included
+  grain v1 v0 fixed
+end
+
+# ---------- Tie straps (two pairs), folded lengthwise ----------
+point t0 = origin
+point t1 = t0 left tie_length + seam_allowance
+point t2 = t1 down tie_width * 2 + seam_allowance * 2
+point t3 = xy t0 t2
+point tf = t0 down tie_width + seam_allowance
+point tf1 = xy t1 tf
+
+piece tie_strap "Tie strap - fold lengthwise, two pairs (prototype)" quantity 4 mirror none
+  line t0 t1
+  line t1 t2
+  line t2 t3
+  line t3 t0
+  allowance t0 t0 seam_allowance included
+  internal fold_line tf tf1
+  grain t1 t0 fixed
+end
+
+# ---------- Side-seam pocket bag (optional) ----------
+point o0 = origin
+point o1 = o0 down 18cm
+point o2 = o0 right 14cm
+point o3 = o2 down 17cm
+point o4 = o1 right 8cm
+point o4d = o4 down 4cm
+
+piece pocket_bag "Pocket bag - side-seam pocket, optional (prototype)" quantity 4 mirror pair
+  line o0 o2
+  line o2 o3
+  curve o3 o4d o1
+  line o1 o0
+  allowance o0 o0 seam_allowance included
+  grain o1 o0 fixed
+end
+
+measure front_neck front_bodice f3 f4
+measure back_neck back_bodice b3 b4
+measure stand_neck collar_stand k0 k3
+measure front_armhole front_bodice f7 f8
+measure back_armhole back_bodice b7 b8
+measure sleeve_head sleeve s4 m4
+measure front_side_seam front_bodice f8 f10
+measure back_side_seam back_bodice b8 b10
+measure front_bodice_waist front_bodice f10 f2
+measure back_bodice_waist back_bodice b10 b2
+measure front_skirt_waist front_skirt q0 q2u
+measure back_skirt_waist back_skirt r0 r2u
+measure front_skirt_side front_skirt q2u q4
+measure back_skirt_side back_skirt r2u r4
+measure sleeve_bottom sleeve m10 s10
+measure cuff_length sleeve_cuff u0 u1

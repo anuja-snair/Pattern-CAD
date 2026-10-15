@@ -112,6 +112,9 @@ def test_resolve_accepts_catalogue_ids_and_mix_keys(catalogue: list[GarmentDraft
         ("baby frock with yoke and puff sleeves", "zarapkar_baby_frock"),
         ("girls frock with frills", "zarapkar_frilled_frock"),
         ("school uniform with pleated skirt", "zarapkar_school_uniform"),
+        # A garment keeps the collar it drafts itself; its puff sleeve can be lent.
+        ("tie-front choli shirt dress with a small shirt collar", "design_tie_front_choli_shirt_dress"),
+        ("saree blouse with puff sleeves", "mix:zarapkar_saree_blouse;sleeve=design_tie_front_choli_shirt_dress"),
     ],
 )
 def test_descriptions_become_catalogue_or_mixed_garments(
