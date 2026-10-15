@@ -1,0 +1,210 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: back p0-p22 (centre-back seam
+# 0-5-7-8-9), front p23-p54 drawn to the left of the back with its centre
+# line 23-24-25 on the right (as in the diagram), stand collar c0-c7 (p. 182),
+# two-piece sleeve of the S.B. Coat s0-s23 (p. 178). Every interpretation is
+# listed in README.md.
+# Units: x to the right, y up.
+
+draft zarapkar_jodhpur_coat version 1
+garment coat
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Jodhpur Coat pp. 180-182 (measures p. 175); sleeve of the S. B. Coat p. 178"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input neck
+input chest
+input waist
+input seat
+input full_length
+input waist_length
+input half_back
+input shoulder
+input sleeve_with_shoulder
+
+# p. 181: the right side front 51-52-54 is 4 cm beyond the left 46-47-48-50.
+param overlap range 0cm..4cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+let sleeve_hem = 4cm
+let sleeve_length = sleeve_with_shoulder - shoulder
+
+# ---------- Back (cut a pair; centre-back seam) ----------
+point p0 = origin
+point p1 = p0 down chest / 4
+point p2 = p0 down waist_length
+point p3 = p2 down waist_length / 2
+point p4 = p0 down full_length
+point p5 = p0 down dist(p0, p1) / 4
+point p6 = p0 down dist(p0, p1) / 2
+point p7 = p1 left 1cm
+point p8 = p2 left 2.5cm
+point p9 = p4 left 2cm
+point p3l = p3 left 10cm
+point p10 = intersect p8 p9 p3 p3l
+point p11 = p0 left neck / 6 + 0.75cm
+point p12 = p11 up 2cm
+point p13 = p6 left half_back + 1cm
+point p14 = xy p13 p0
+point p15 = xy p13 p1
+point p16 = p14 down 1.5cm
+point p17 = p16 left 1.5cm
+point p18 = p15 up 4cm
+point p19 = p18 left 0.75cm
+point p20 = p8 left chest / 6
+point p21 = p10 left dist(p8, p20) + 1.5cm
+point p22 = xy p21 p4
+
+piece back "Back - Jodhpur coat (prototype)" quantity 2 mirror pair
+  curve p0 p12 start left end up
+  line p12 p17
+  curve p17 p13 p19 start down
+  curve p19 p20 p21
+  line p21 p22
+  line p22 p9
+  line p9 p8
+  curve p8 p7 p5
+  line p5 p0
+  allowance p0 p22 seam_allowance included
+  allowance p22 p9 seam_allowance included
+  allowance p9 p0 seam_allowance included
+  grain p9 p8 fixed
+end
+
+# ---------- Front (cut a pair; centre line 23-24-25 on the right) ----------
+point p23 = p15 left 3cm
+point p24 = xy p23 p2
+point p25 = xy p23 p4
+point p26 = p23 left chest / 2 + 6.5cm - dist(p15, p7)
+point p27 = xy p26 p0
+point p28 = p23 left chest / 4 - 3cm
+point p29 = p28 right chest / 12 + 2.5cm
+point p30 = p29 up dist(p0, p1)
+point p31 = p27 down dist(p0, p5)
+point p32 = along p30 p31 dist(p12, p17) - 1cm
+point p33 = p28 up 2.5cm
+point p34 = p32 down 1.5cm
+point p35 = p26 up dist(p15, p18)
+point p36 = p35 right 1cm
+point p37 = p36 down 1.5cm
+point p38 = p24 left waist / 2 + 7.5cm - dist(p8, p20)
+point p39 = p25 up dist(p10, p9)
+point p39s = p39 left seat / 2 + 5cm - dist(p21, p10)
+point p40 = xy p39s p4
+point p41 = p25 right 1cm
+point p42 = extend p24 p41 1cm
+point p43 = p30 right neck / 6 + 0.75cm
+point p44 = p30 down 5cm
+point p45 = p43 down neck / 6 + 1cm
+point p46 = p45 right 2cm
+point p47 = p23 right 2.5cm
+point p48 = p24 right 2.5cm
+point p49 = p42 right 2.5cm
+point p50 = p49 down 2cm
+point p46o = p46 right overlap
+point p50o = p50 right overlap
+
+piece front "Front - Jodhpur coat (prototype)" quantity 2 mirror pair
+  line p30 p34
+  curve p34 p33 p37 start down
+  curve p37 p26 p38 start down
+  curve p38 p39s p40
+  curve p40 p50 end right
+  line p50 p50o
+  line p50o p46o
+  line p46o p45
+  curve p45 p44 p30 start left end up
+  allowance p30 p30 seam_allowance included
+  internal centre_front p45 p42
+  internal button_line p46 p50
+  grain p25 p23 fixed
+end
+
+# ---------- Stand collar (p. 182), centre back on the fold c0-c1 ----------
+point c0 = origin
+point c1 = c0 up 5.75cm
+point c2 = c0 right neck / 2
+point c3 = c2 up 5.75cm
+point c6 = c2 up 1.5cm
+point c7 = c3 down 2.5cm
+
+piece collar "Stand collar - Jodhpur coat (prototype)" quantity 2 mirror on_fold
+  curve c0 c6 start right
+  line c6 c7
+  curve c7 c1 end left
+  line c1 c0
+  allowance c0 c1 seam_allowance included
+  allowance c1 c0 0mm included
+  grain c0 c1 fixed
+end
+
+# ---------- Two-piece sleeve (p. 178, woollen coats) ----------
+point s0 = origin
+point s1 = s0 up chest / 4 - 1.5cm
+point s2 = s0 left sleeve_length + 2.5cm
+point s3 = s0 left chest / 8 + 1.5cm
+point s4 = s3 left dist(s2, s3) / 2 - 2.5cm
+point s5 = s0 left 4cm
+point s6 = s2 up dist(s0, s1)
+point s4u = s4 up 1cm
+point s5u = s5 up 1cm
+point s7 = intersect s4 s4u s1 s6
+point s8 = intersect s5 s5u s1 s6
+point s9 = midpoint s1 s0
+point s10 = midpoint s9 s0
+point s11 = s4 up 1.5cm
+point s12 = s11 up chest / 6 + 4cm
+point s13 = s2 up chest / 6
+point s14 = extend s12 s13 3cm
+point s15 = s3 up chest / 12
+point s16 = s8 down 4cm
+point s17 = s3 down 3cm
+point s18 = s11 down 3cm
+point s19 = s2 down 3cm
+point s20 = s17 right 1cm
+point s21 = s3 up 2cm
+point s22 = s11 up 2cm
+point s23 = s2 up 2cm
+point s315 = midpoint s3 s15
+point s315b = s315 left 1cm
+
+piece top_sleeve "Top sleeve - Jodhpur coat (prototype)" quantity 2 mirror pair
+  curve s20 s9 s8 end left
+  curve s8 s12 s14
+  line s14 s2
+  line s2 s19
+  line s19 s18
+  line s18 s20
+  allowance s20 s14 seam_allowance included
+  allowance s14 s19 sleeve_hem added
+  allowance s19 s20 seam_allowance included
+  notch crown s9
+  grain s2 s0 fixed
+end
+
+piece under_sleeve "Under sleeve - Jodhpur coat (prototype)" quantity 2 mirror pair
+  curve s21 s315b s15
+  curve s15 s16 start up
+  curve s16 s12 s14
+  line s14 s23
+  line s23 s22
+  line s22 s21
+  allowance s21 s14 seam_allowance included
+  allowance s14 s23 sleeve_hem added
+  allowance s23 s21 seam_allowance included
+  grain s2 s0 fixed
+end
+
+measure back_shoulder back p12 p17
+measure front_shoulder front p30 p34
+measure back_armhole back p17 p19
+measure front_armhole front p34 p37
+measure back_side_seam back p19 p22
+measure front_side_seam front p37 p40
+measure front_neck front p45 p30
+measure back_neck back p0 p12
+measure collar_neck collar c0 c6
+measure top_sleeve_head top_sleeve s20 s8
+measure under_sleeve_head under_sleeve s21 s16

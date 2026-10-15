@@ -1,0 +1,87 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_nehru_jacket",
+  "draft_version": 1,
+  "garment": "coat",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Nehru Jakit pp. 170-172",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "waist_length"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "shoulder_slope",
+      "range_mm": [
+        25.0,
+        30.0
+      ]
+    },
+    {
+      "code": "overlap",
+      "range_mm": [
+        0.0,
+        25.0
+      ]
+    }
+  ],
+  "pieces": [
+    "back",
+    "front"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p5",
+    "p3l",
+    "p1l",
+    "p6",
+    "p4",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p26",
+    "p27",
+    "p25",
+    "p28",
+    "p29",
+    "p30",
+    "p31",
+    "p32",
+    "p33",
+    "p34",
+    "p35",
+    "p36",
+    "p37",
+    "p37b",
+    "p25o",
+    "p28o"
+  ]
+}

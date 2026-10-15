@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"chest": 920, "waist": 800, "vest_opening": 300, "full_length": 600, "waist_length": 420},
+  "params_mm": {"back_drop": 55, "side_drop": 55}
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_db_coat",
+  "draft_version": 1,
+  "garment": "coat",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Double Breasted Coat pp. 186-187 (on the S. B. Coat pp. 175-178); coat collars p. 187",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "seat"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "waist_length"
+    },
+    {
+      "code": "half_back"
+    },
+    {
+      "code": "shoulder"
+    },
+    {
+      "code": "sleeve_with_shoulder"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "overlap",
+      "range_mm": [
+        70.0,
+        110.0
+      ]
+    },
+    {
+      "code": "collar_fall",
+      "range_mm": [
+        40.0,
+        50.0
+      ]
+    },
+    {
+      "code": "collar_stand",
+      "range_mm": [
+        30.0,
+        40.0
+      ]
+    }
+  ],
+  "pieces": [
+    "back",
+    "front",
+    "collar",
+    "top_sleeve",
+    "under_sleeve"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p7",
+    "p8",
+    "p1l",
+    "p6",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "p21",
+    "p22",
+    "p23",
+    "p24",
+    "p25",
+    "p26",
+    "p27",
+    "p28",
+    "p29",
+    "p30",
+    "p31",
+    "p32",
+    "p33",
+    "p34",
+    "p48",
+    "p35",
+    "p36",
+    "p37",
+    "d23",
+    "d24",
+    "d25",
+    "d47",
+    "d48",
+    "d49",
+    "d50a",
+    "d50",
+    "p42",
+    "p40",
+    "p41",
+    "p43",
+    "p44",
+    "p45",
+    "p45t",
+    "p46",
+    "p46b",
+    "p47",
+    "p47a",
+    "p47b",
+    "fd",
+    "fdt",
+    "fdt2",
+    "ud",
+    "udt",
+    "px",
+    "p49",
+    "p4344",
+    "p50",
+    "p51",
+    "p52",
+    "p53",
+    "p54",
+    "p55",
+    "p56",
+    "p57",
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s4u",
+    "s5u",
+    "s7",
+    "s8",
+    "s9",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s315",
+    "s315b"
+  ]
+}

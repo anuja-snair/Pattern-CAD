@@ -1,0 +1,113 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: back p0-p15 (centre-back seam
+# 0-3-X-5-6, here px) and front p16-p34 drafted on from the side 12.
+# Every interpretation is listed in README.md.
+# Units: x to the right, y up; the centre back is on the right.
+
+draft zarapkar_sb_waistcoat version 1
+garment coat
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), S. B. Waistcoat pp. 172-174"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input waist
+input vest_opening
+input full_length
+input waist_length
+
+# p. 173: 6-5 = 4.5 to 6.5 cm (back length below the waist).
+param back_drop range 4.5cm..6.5cm
+# p. 173: 14-13 = 5 to 6 cm plus 1.25 cm (side length below the waist).
+param side_drop range 5cm..6cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+# p. 173: 11-10 = 2 cm, or to taste.
+let shoulder_slope = 2cm
+
+# ---------- Back (cut a pair; centre-back seam) ----------
+point p0 = origin
+point p1 = p0 down chest / 4
+point p2 = p0 down waist_length
+point p3 = p0 down chest / 16
+point p4 = p2 left 2cm
+point p1l = p1 left 10cm
+point px = intersect p3 p4 p1 p1l
+point p5 = p4 left 1.25cm
+point p6 = p5 down back_drop
+point p7 = p0 left chest / 12 + 0.75cm
+point p8 = p7 up 2cm
+point p9 = px left chest / 6 + 4cm
+point p10 = xy p9 p3
+point p11 = p10 up shoulder_slope
+point p12 = px left chest / 4 + 2cm
+point p13 = xy p12 p2
+point p14 = p13 down side_drop + 1.25cm
+point p15 = p13 right 1.5cm
+
+piece back "Back - S.B. waistcoat (prototype)" quantity 2 mirror pair
+  curve p0 p8 start left end up
+  line p8 p11
+  curve p11 p9 p12 start down end left
+  curve p12 p15 p14
+  line p14 p6
+  line p6 p5
+  curve p5 px p3 end up
+  line p3 p0
+  allowance p0 p0 seam_allowance included
+  grain p2 p0 fixed
+end
+
+# ---------- Front (cut a pair) ----------
+point p16 = p12 left chest / 4 + 2cm
+point p17 = p16 right chest / 4 - 4cm
+point p18 = p17 left chest / 12 + 1.25cm
+point p19 = p18 up chest / 4
+point p20 = extend p10 p19 1.25cm
+# 21 is taken level with the back shoulder point 11 (README).
+point h21a = xy p18 p11
+point h21b = xy p12 p11
+point p21 = circle_line p20 dist(p8, p11) - 1cm h21a h21b
+point p22 = p17 up 4cm
+point p23 = p22 left 2cm
+point p2123 = midpoint p21 p23
+point p24 = normal p23 p21 p2123 1.25cm
+point p25 = p19 left chest / 12
+point p16d = p16 down 80cm
+point p26 = circle_line p20 full_length + 2.5cm - dist(p0, p7) p16 p16d
+point p27 = circle_line p20 vest_opening + 1.25cm - dist(p0, p7) p25 p16
+point p28 = p26 down 2.5cm
+point p30 = p16 left 2cm
+point p31 = xy p16 p2
+point p32 = p31 left 2cm
+point p33 = p31 right waist / 2 + 4cm - dist(p5, p15)
+point p34 = p33 down dist(p13, p14) - 1.25cm
+point q33 = p33 left 2.5cm
+point q33b = q33 left chest / 12 + 5.75cm
+point q1 = p17 down 5.75cm
+point q1b = q1 left chest / 12 + 3.25cm
+
+piece front "Front - S.B. waistcoat (prototype)" quantity 2 mirror pair
+  line p20 p21
+  curve p21 p24 p23 end down
+  curve p23 p12 start down end right
+  curve p12 p33 p34
+  line p34 p28
+  curve p28 p32 p30 p27
+  line p27 p20
+  allowance p20 p20 seam_allowance included
+  internal lower_pocket q33 q33b
+  internal upper_pocket q1 q1b
+  grain p28 p30 fixed
+end
+
+measure back_neck back p0 p8
+measure back_shoulder back p8 p11
+measure front_shoulder front p20 p21
+measure back_armhole back p11 p12
+measure front_armhole front p21 p12
+measure back_side_seam back p12 p14
+measure front_side_seam front p12 p34
+measure front_edge front p28 p20

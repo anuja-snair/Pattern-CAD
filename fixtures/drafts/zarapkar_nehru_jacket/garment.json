@@ -1,0 +1,105 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_nehru_jacket",
+  "draft_version": 1,
+  "draft_file": "nehru_jacket.draft",
+  "garment_family": "coat",
+  "display_name": "Nehru jacket (sleeveless)",
+  "description": "Sleeveless hip-length jacket worn over a kurta or shirt: high round neck for a stand collar, five-button front, welt pockets, slits at the side seams.",
+  "source": "Zarapkar System of Cutting, Nehru Jakit pp. 170-172",
+  "style_keywords": [
+    "nehru jacket",
+    "nehru jakit",
+    "modi jacket",
+    "bandhgala jacket",
+    "sleeveless jacket",
+    "waistcoat jacket",
+    "koti",
+    "half jacket",
+    "bundi",
+    "jawahar jacket"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the centre of the back neck down to where the jacket should end."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the centre of the back neck down to the natural waist."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "shoulder_slope",
+      "label": "Shoulder slope",
+      "help": "Drop of the shoulder at the shoulder point (2.5 to 3 cm)."
+    },
+    {
+      "code": "overlap",
+      "label": "Front overlap",
+      "help": "Extra kept on the right front for the overlap (book: 2.5 cm; 0 on the left front)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p0",
+      "label": "Back neck",
+      "out": "up"
+    },
+    {
+      "point": "p8",
+      "label": "Back shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p12",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p13",
+      "label": "Underarm",
+      "out": "down"
+    },
+    {
+      "point": "p15",
+      "label": "Side hem",
+      "out": "down"
+    },
+    {
+      "point": "p23",
+      "label": "Front shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p31",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p25",
+      "label": "Front neck",
+      "out": "left"
+    },
+    {
+      "point": "p28",
+      "label": "Front hem point",
+      "out": "down"
+    }
+  ],
+  "built_in": [
+    "sleeve"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_sb_waistcoat",
+  "draft_version": 1,
+  "garment": "coat",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), S. B. Waistcoat pp. 172-174",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "waist"
+    },
+    {
+      "code": "vest_opening"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "waist_length"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "back_drop",
+      "range_mm": [
+        45.0,
+        65.0
+      ]
+    },
+    {
+      "code": "side_drop",
+      "range_mm": [
+        50.0,
+        60.0
+      ]
+    }
+  ],
+  "pieces": [
+    "back",
+    "front"
+  ],
+  "points": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p1l",
+    "px",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20",
+    "h21a",
+    "h21b",
+    "p21",
+    "p22",
+    "p23",
+    "p2123",
+    "p24",
+    "p25",
+    "p16d",
+    "p26",
+    "p27",
+    "p28",
+    "p30",
+    "p31",
+    "p32",
+    "p33",
+    "p34",
+    "q33",
+    "q33b",
+    "q1",
+    "q1b"
+  ]
+}

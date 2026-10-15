@@ -1,0 +1,143 @@
+{
+  "schema_version": "pattern-draft-description/0.1",
+  "draft": "zarapkar_dressing_gown",
+  "draft_version": 1,
+  "garment": "coat",
+  "status": "internal_prototype",
+  "sources": [
+    "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Dressing Gown pp. 188-190; two-piece sleeve of the S. B. Coat p. 178",
+    "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+  ],
+  "measurements": [
+    {
+      "code": "chest"
+    },
+    {
+      "code": "full_length"
+    },
+    {
+      "code": "waist_length"
+    },
+    {
+      "code": "half_back"
+    },
+    {
+      "code": "shoulder"
+    },
+    {
+      "code": "sleeve_with_shoulder"
+    }
+  ],
+  "parameters": [
+    {
+      "code": "pocket_drop",
+      "range_mm": [
+        85.0,
+        100.0
+      ]
+    }
+  ],
+  "pieces": [
+    "back",
+    "front",
+    "pocket",
+    "top_sleeve",
+    "under_sleeve"
+  ],
+  "points": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b3l",
+    "b7",
+    "b1l",
+    "b8",
+    "b9",
+    "b10",
+    "b11",
+    "b12",
+    "b13",
+    "b14",
+    "b15",
+    "b16",
+    "b17",
+    "b18",
+    "b19a",
+    "b19",
+    "b20",
+    "fe",
+    "f22",
+    "f23",
+    "f24",
+    "fc",
+    "f25",
+    "f26",
+    "f27",
+    "f28",
+    "f29",
+    "f30",
+    "f31",
+    "f32",
+    "f33",
+    "f34",
+    "f35",
+    "f36",
+    "f37",
+    "f38",
+    "f39",
+    "fm",
+    "fmc",
+    "f40",
+    "f41",
+    "f42",
+    "f43",
+    "f45",
+    "f46",
+    "f47",
+    "f48",
+    "f49",
+    "f50",
+    "f51",
+    "f52",
+    "f53",
+    "f53p",
+    "f53a",
+    "f53b",
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s4u",
+    "s5u",
+    "s7",
+    "s8",
+    "s9",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22",
+    "s23",
+    "s315",
+    "s315b"
+  ]
+}

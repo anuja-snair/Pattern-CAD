@@ -1,0 +1,114 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method: back p0-p16 (fold on the
+# slanting line 0-4-6) and front p17-p37 drafted on from the side 13.
+# Every interpretation is listed in README.md.
+# Units: x to the right, y up; the back fold is on the right.
+
+draft zarapkar_nehru_jacket version 1
+garment coat
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Nehru Jakit pp. 170-172"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input full_length
+input waist_length
+
+# p. 171: 11-9 (and 31-29) = 2.5 to 3 cm (shoulder slope).
+param shoulder_slope range 2.5cm..3cm
+# p. 172: right side front keeps 2.5 cm extra outside 25-26-28 (overlap).
+param overlap range 0cm..2.5cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+let hem = 2.5cm
+
+# ---------- Back (fold on 0-4-6) ----------
+point p0 = origin
+point p1 = p0 down chest / 4
+point p2 = p0 down waist_length
+point p3 = p0 down full_length + 1cm
+point p5 = p2 left 1.5cm
+point p3l = p3 left 10cm
+point p1l = p1 left 10cm
+point p6 = intersect p0 p5 p3 p3l
+point p4 = intersect p0 p5 p1 p1l
+point p7 = p0 left chest / 12
+point p8 = p7 up 2cm
+point p9 = p0 left chest / 6 + 4cm
+point p10 = xy p9 p1
+point p11 = p9 down shoulder_slope
+point p12 = extend p8 p11 1.5cm
+point p13 = p4 left chest / 4 + 2cm
+point p14 = xy p13 p2
+point p15 = xy p13 p3
+point p16 = p14 right 1.5cm
+
+piece back "Back - Nehru jacket (prototype)" quantity 1 mirror on_fold
+  curve p0 p8 start left end up
+  line p8 p12
+  curve p12 p13 start down end left
+  curve p13 p16 p15
+  line p15 p6
+  line p6 p0
+  allowance p0 p15 seam_allowance included
+  allowance p15 p6 hem added
+  allowance p6 p0 0mm included
+  grain p3 p0 fixed
+end
+
+# ---------- Front (cut a pair; the right front keeps the overlap) ----------
+point p17 = p13 left chest / 4 + 2cm
+point p18 = xy p17 p0
+point p19 = xy p17 p2
+point p20 = xy p17 p3
+point p21 = p18 right 1.5cm
+point p22 = p21 down chest / 12
+point p23 = p21 right chest / 12
+point p24 = bisector p23 p21 p22 chest / 12 - 2.5cm
+point p26 = p17 left 2cm
+point p27 = p20 left 2cm
+point p25 = xy p26 p22
+point p28 = p27 down 2cm
+point p29 = p21 right chest / 6 + 4cm
+point p30 = p17 right chest / 4 - 4cm
+point p31 = p29 down shoulder_slope
+point p32 = p30 up 2.5cm
+point p33 = p14 left 1.5cm
+point p34 = p17 down 4cm
+point p35 = along p30 p13 2.5cm
+point p36 = extend p13 p35 chest / 8 - 1.5cm
+point p37 = p19 down 4cm
+point p37b = p37 right chest / 8 + 0.5cm
+point p25o = p25 left overlap
+point p28o = p28 left overlap
+
+piece front "Front - Nehru jacket (prototype)" quantity 2 mirror pair
+  line p23 p31
+  curve p31 p32 p13 end down
+  curve p13 p33 p15
+  curve p15 p28 end left
+  line p28 p28o
+  line p28o p25o
+  line p25o p25
+  line p25 p22
+  curve p22 p24 p23 start right end up
+  allowance p23 p15 seam_allowance included
+  allowance p15 p28o hem added
+  allowance p28o p23 seam_allowance included
+  internal centre_front p26 p27
+  internal top_pocket p35 p36
+  internal lower_pocket p37 p37b
+  mark slit p15 back 10cm
+  grain p20 p18 fixed
+end
+
+measure back_neck back p0 p8
+measure back_shoulder back p8 p12
+measure front_shoulder front p23 p31
+measure back_armhole back p12 p13
+measure front_armhole front p31 p13
+measure back_side_seam back p13 p15
+measure front_side_seam front p13 p15
+measure front_neck front p25 p23

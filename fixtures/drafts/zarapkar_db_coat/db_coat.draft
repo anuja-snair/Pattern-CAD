@@ -1,0 +1,245 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Double Breasted Coat (pp. 186-187): the S.B. Coat (pp. 175-178, back
+# p0-p20, front p21-p48, two-piece sleeve s*) with the D.B. overlap, neck and
+# peaked lapel (d* here = the book's D.B. points 22-51: d23 break, d47-d48
+# gorge, d49-d50 peak, d51 roll line top); collar as the S.B. collar on the
+# D.B. neck (p. 187 fig. 2).
+# Every interpretation is listed in README.md.
+# Units: x to the right, y up; the centre back is on the right.
+
+draft zarapkar_db_coat version 1
+garment coat
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Double Breasted Coat pp. 186-187 (on the S. B. Coat pp. 175-178); coat collars p. 187"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input waist
+input seat
+input full_length
+input waist_length
+input half_back
+input shoulder
+input sleeve_with_shoulder
+
+# p. 186: line 22-23-24 at 1/12 chest + 1.5 cm or to taste outside 26-28-30.
+param overlap range 7cm..11cm
+# p. 177: 54-53 = 4 to 5 cm (collar fall at the centre back).
+param collar_fall range 4cm..5cm
+# p. 177: 56-53 = 3 to 4 cm (collar stand at the centre back).
+param collar_stand range 3cm..4cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+let hem = 4cm
+let sleeve_hem = 4cm
+let sleeve_length = sleeve_with_shoulder - shoulder
+
+# ---------- Back (cut a pair; centre-back seam) ----------
+point p0 = origin
+point p1 = p0 down chest / 4
+point p2 = p0 down waist_length
+point p3 = p2 down waist_length / 2
+point p4 = p0 down full_length
+point p5 = p0 down chest / 16
+point p7 = p2 left 2cm
+point p8 = p4 left 2cm
+point p1l = p1 left 10cm
+point p6 = intersect p5 p7 p1 p1l
+point p9 = xy p7 p3
+point p10 = p0 left chest / 12
+point p11 = p10 up 2cm
+point p12 = p0 left half_back + 1.5cm
+point p13 = xy p12 p1
+point p14 = p12 down 3cm
+point p15 = extend p11 p14 2cm
+point p16 = p13 up 6.5cm
+point p17 = p16 left 1cm
+point p18 = p7 left chest / 6
+point p19 = p9 left dist(p7, p18) + 2cm
+point p20 = xy p19 p4
+
+piece back "Back - D.B. coat (prototype)" quantity 2 mirror pair
+  curve p0 p11 start left end up
+  line p11 p15
+  curve p15 p16 start down end left
+  line p16 p17
+  curve p17 p18 p19
+  line p19 p20
+  line p20 p8
+  line p8 p9
+  line p9 p7
+  line p7 p6
+  line p6 p5
+  line p5 p0
+  allowance p0 p20 seam_allowance included
+  allowance p20 p8 hem added
+  allowance p8 p0 seam_allowance included
+  grain p8 p9 fixed
+end
+
+# ---------- Front (cut a pair) ----------
+point p21 = p6 left chest / 2 + 6.5cm
+point p22 = xy p21 p0
+point p23 = xy p21 p2
+point p24 = xy p21 p3
+point p25 = xy p21 p4
+point p26 = p25 down 2.5cm
+point p27 = p21 right chest / 4 - 2.5cm
+point p28 = p27 left chest / 12 + 1.5cm
+point p29 = xy p28 p0
+point p30 = p12 down chest / 16 + 2cm
+point p31 = along p29 p30 dist(p11, p15) - 1cm
+point p32 = p27 up 2.5cm
+point p33 = p31 down 1cm
+point p34 = p17 left 1cm
+point p48 = p27 right 4cm
+point p35 = p23 right waist / 2 + 7.5cm - dist(p7, p18)
+point p36 = p24 right seat / 2 + 5cm - dist(p9, p19)
+point p37 = xy p36 p4
+# ---------- D.B. overlap, neck and peaked lapel (pp. 186-187) ----------
+point d23 = p23 left overlap
+point d24 = p25 left overlap
+point d25 = d24 down 2cm
+point d47 = p29 down chest / 12 - 2.5cm
+point d48 = p22 down chest / 12 + 1.5cm
+point d49 = extend d47 d48 2.5cm
+point d50a = d49 left 4cm
+point d50 = d50a up 6.5cm
+# Collar construction (kept with the S.B. names): gorge end, neck, break.
+point p42 = d49 left 0mm
+point p40 = d48 left 0mm
+point p41 = d47 left 0mm
+point p43 = d23 left 0mm
+point p44 = p29 left 2.5cm
+point p45 = along p40 p41 3cm
+point p45t = normal p40 p41 p45 8cm
+point p46 = p27 right 2.5cm
+point p46b = p46 left 10cm
+point p47 = p46 down dist(p27, p23) + chest / 12
+point p47a = p47 left 7.5cm
+point p47b = p47 right 7.5cm
+# Front dart: 2 cm inside the pocket's front edge, up to 6.5 cm below the welt.
+point fd = p47a right 2cm
+point fdt = xy fd p46
+point fdt2 = fdt down 6.5cm
+# Underarm dart: 2 cm inside the pocket's rear edge, from 48.
+point ud = p47b left 2cm
+point udt = xy ud p48
+
+piece front "Front - D.B. coat (prototype)" quantity 2 mirror pair
+  line p29 p33
+  curve p33 p32 p48 p34 start down end right
+  curve p34 p13 p35
+  curve p35 p36 p37
+  curve p37 p26 d25
+  line d25 d23
+  line d23 d50
+  line d50 d49
+  line d49 d48
+  curve d48 d47 p29 end up
+  # The rounded front bottom runs smoothly into the hem: 1 cm all round
+  # (the hem turning is cut on as an inlay by the tailor; README).
+  allowance p29 p29 seam_allowance included
+  internal roll_line d23 p44
+  internal centre_front p22 p25
+  internal neck_dart p45 p45t
+  internal welt_pocket p46 p46b
+  internal lower_pocket p47a p47b
+  dart front_dart fd fdt2 width 1cm
+  dart underarm_dart ud udt width 1.75cm
+  grain p25 p22 fixed
+end
+
+# ---------- S.B. collar (p. 177) ----------
+point px = along p42 p40 4cm
+point p49 = px down 1cm
+point p4344 = intersect p43 p44 p40 p41
+point p50 = p4344 down 1cm
+point p51 = along p29 p33 1.5cm
+point p52 = extend p43 p44 chest / 12 + 1cm
+point p53 = normal p44 p52 p52 1cm
+point p54 = normal p52 p53 p53 collar_fall
+point p55 = extend p53 p54 1cm
+point p56 = normal p53 p52 p53 collar_stand
+point p57 = px up 4cm
+
+piece collar "Collar - D.B. coat, cut on canvas (prototype)" quantity 2 mirror pair
+  curve p49 p50 p51 p56
+  line p56 p55
+  curve p55 p57
+  line p57 p49
+  allowance p49 p49 seam_allowance included
+  grain p56 p55 fixed
+end
+
+# ---------- Two-piece sleeve (p. 178, woollen coats) ----------
+point s0 = origin
+point s1 = s0 up chest / 4 - 1.5cm
+point s2 = s0 left sleeve_length + 2.5cm
+point s3 = s0 left chest / 8 + 1.5cm
+point s4 = s3 left dist(s2, s3) / 2 - 2.5cm
+point s5 = s0 left 4cm
+point s6 = s2 up dist(s0, s1)
+point s4u = s4 up 1cm
+point s5u = s5 up 1cm
+point s7 = intersect s4 s4u s1 s6
+point s8 = intersect s5 s5u s1 s6
+point s9 = midpoint s1 s0
+point s10 = midpoint s9 s0
+point s11 = s4 up 1.5cm
+point s12 = s11 up chest / 6 + 4cm
+point s13 = s2 up chest / 6
+point s14 = extend s12 s13 3cm
+point s15 = s3 up chest / 12
+point s16 = s8 down 4cm
+point s17 = s3 down 3cm
+point s18 = s11 down 3cm
+point s19 = s2 down 3cm
+point s20 = s17 right 1cm
+point s21 = s3 up 2cm
+point s22 = s11 up 2cm
+point s23 = s2 up 2cm
+point s315 = midpoint s3 s15
+point s315b = s315 left 1cm
+
+piece top_sleeve "Top sleeve - D.B. coat (prototype)" quantity 2 mirror pair
+  curve s20 s9 s8 end left
+  curve s8 s12 s14
+  line s14 s2
+  line s2 s19
+  line s19 s18
+  line s18 s20
+  allowance s20 s14 seam_allowance included
+  allowance s14 s19 sleeve_hem added
+  allowance s19 s20 seam_allowance included
+  notch crown s9
+  grain s2 s0 fixed
+end
+
+piece under_sleeve "Under sleeve - D.B. coat (prototype)" quantity 2 mirror pair
+  curve s21 s315b s15
+  curve s15 s16 start up
+  curve s16 s12 s14
+  line s14 s23
+  line s23 s22
+  line s22 s21
+  allowance s21 s14 seam_allowance included
+  allowance s14 s23 sleeve_hem added
+  allowance s23 s21 seam_allowance included
+  grain s2 s0 fixed
+end
+
+measure back_shoulder back p11 p15
+measure front_shoulder front p29 p33
+measure back_armhole back p15 p17
+measure front_armhole front p33 p34
+measure top_sleeve_head top_sleeve s20 s8
+measure under_sleeve_head under_sleeve s21 s16
+measure back_side_seam back p17 p20
+measure front_side_seam front p34 p37
+measure top_hindarm top_sleeve s8 s14
+measure under_hindarm under_sleeve s16 s14
+measure top_forearm top_sleeve s19 s20
+measure under_forearm under_sleeve s23 s21

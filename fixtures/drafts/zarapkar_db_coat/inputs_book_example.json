@@ -1,0 +1,18 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {
+    "chest": 920,
+    "waist": 820,
+    "seat": 960,
+    "full_length": 760,
+    "waist_length": 410,
+    "half_back": 190,
+    "shoulder": 215,
+    "sleeve_with_shoulder": 800
+  },
+  "params_mm": {
+    "collar_fall": 45,
+    "collar_stand": 35,
+    "overlap": 92
+  }
+}

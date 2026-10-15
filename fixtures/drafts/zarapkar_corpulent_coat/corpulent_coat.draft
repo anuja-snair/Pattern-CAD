@@ -1,0 +1,207 @@
+# INTERNAL PROTOTYPE — NOT FOR PRODUCTION OR CUTTING.
+# Not reviewed by a Pattern SME. Commercial-use rights PENDING (R-0015).
+# Point numbers follow the published method (pp. 183-185): back p0-p24,
+# front p25-p55 with the pocket cut 53-52-51 and the hem dart 55-51-54 that
+# the tailor closes to move the dart under the arm; two-piece sleeve s* of
+# the S. B. Coat (p. 178). Every interpretation is listed in README.md.
+# Units: x to the right (towards the front edge), y up.
+
+draft zarapkar_corpulent_coat version 1
+garment coat
+status internal_prototype
+source "K. R. Zarapkar & A. K. Zarapkar, Zarapkar System of Cutting (Navneet/Gala), Corpulent Coat pp. 183-185; two-piece sleeve of the S. B. Coat p. 178"
+source "Encoded from the published drafting method as an internal engineering prototype; commercial-use rights pending owner decision (R-0015)"
+
+input chest
+input waist
+input full_length
+input waist_length
+input half_back
+input sleeve_with_shoulder
+
+# p. 184: 17-14 = 1/24 chest + 1 cm, or about 4.5 to 5 cm.
+param scye_rise range 4.5cm..5cm
+# p. 185: 44-25 = 8 cm or to taste (lapel break below the chest line).
+param lapel_break range 6cm..12cm
+# p. 185: 50 is about 7.5 to 9 cm below the waist line (pocket).
+param pocket_drop range 7.5cm..9cm
+
+# p. 24 note 6: 1 cm seam allowance is included in all the drafts.
+let seam_allowance = 1cm
+let hem = 4cm
+let sleeve_hem = 4cm
+# The page names no sleeve: the S. B. coat sleeve, its length from the sleeve
+# with shoulder less the drafted back shoulder width (README).
+let sleeve_length = sleeve_with_shoulder - half_back - 3cm
+# p. 183: scale = 1/3 chest + 15 cm; proportionate waist = chest - 10 cm.
+let scale = chest / 3 + 15cm
+let disproportion = max(waist - chest + 10cm, 0cm)
+
+# ---------- Back (cut a pair; centre-back seam 0-1-7-8) ----------
+point p0 = origin
+point p1 = p0 down scale / 2
+point p2 = p0 down waist_length
+point p3 = p2 down 20cm
+point p4 = p0 down full_length
+point p5 = p0 down scale / 8
+point p6 = p0 down scale / 4
+point p7 = p2 right 1.5cm
+point p8 = p4 right 1.5cm
+point p10 = p0 right scale / 6
+point p11 = p10 up 2cm
+point p12 = p6 right half_back + 1cm
+point p13 = xy p12 p5
+point p14 = xy p12 p1
+point p15 = p13 right 1.5cm
+point p16 = p15 up 2cm
+point p17 = p14 up scye_rise
+point p18 = p17 right 0.75cm
+point p19 = p18 right 1cm
+point p20 = p14 left 2.5cm
+point p21 = xy p20 p2
+point p22 = xy p20 p3
+point p23 = p22 right 1.5cm
+point p24 = xy p23 p4
+
+piece back "Back - corpulent coat (prototype)" quantity 2 mirror pair
+  curve p0 p11 start right
+  line p11 p16
+  curve p16 p12 p18 start down
+  curve p18 p21 p23
+  line p23 p24
+  line p24 p8
+  line p8 p7
+  curve p7 p1 p0 end up
+  allowance p0 p24 seam_allowance included
+  allowance p24 p8 hem added
+  allowance p8 p0 seam_allowance included
+  grain p8 p7 fixed
+end
+
+# ---------- Front (cut a pair) ----------
+point p25 = p1 right chest / 2 + 6.5cm
+point p26 = p25 left scale / 2 - 2.5cm
+point p27 = p26 right scale / 6 + 1.25cm
+point p28 = p27 up scale / 2
+point p29 = along p28 p13 dist(p11, p16) - 1cm
+point p30 = p26 up 2.5cm
+point p31 = along p29 p30 1.5cm
+point p33 = p28 right scale / 6
+point p34 = p28 down scale / 6 - 2.5cm
+point p35 = p33 down scale / 6
+point p36 = extend p34 p35 6.5cm
+point p37 = p28 right 2.5cm
+point p38 = xy p25 p2
+point p39 = p38 right disproportion / 4
+point p4r = p4 right 10cm
+point p40 = intersect p25 p39 p4 p4r
+point p41 = xy p39 p4
+point p42 = midpoint p41 p40
+point p43 = extend p39 p42 4cm
+point p44 = p25 down lapel_break
+point p45 = p44 right 2.5cm
+point p46 = p39 left waist / 2 + 5cm - dist(p7, p21)
+point p47 = p22 left 2cm
+point p48 = along p46 p47 dist(p21, p24)
+point p49 = p26 right 2cm
+point p50a = xy p49 p2
+point p50 = p50a down pocket_drop
+point p50n = normal p48 p43 p50 1cm
+point p51 = normal p50n p50 p50 9cm
+point p52 = extend p51 p50 9cm
+point p53 = p26 left 6.5cm
+point p51d = p51 down 30cm
+point p54 = intersect p51 p51d p48 p43
+point p55 = along p54 p48 dist(p41, p42)
+
+piece front "Front - corpulent coat (prototype)" quantity 2 mirror pair
+  line p28 p31
+  curve p31 p30 p53 p19
+  line p19 p14
+  curve p14 p46 p47
+  line p47 p48
+  line p48 p55
+  line p55 p51
+  line p51 p54
+  line p54 p43
+  curve p43 p40 end up
+  line p40 p45
+  curve p45 p36
+  line p36 p35
+  line p35 p28
+  allowance p28 p48 seam_allowance included
+  allowance p48 p55 hem added
+  allowance p55 p54 0mm included
+  allowance p54 p43 hem added
+  allowance p43 p28 seam_allowance included
+  internal roll_line p37 p45
+  internal pocket_cut p53 p52
+  internal pocket_line p52 p51
+  grain p40 p25 fixed
+end
+
+# ---------- Two-piece sleeve (p. 178, woollen coats) ----------
+point s0 = origin
+point s1 = s0 up chest / 4 - 1.5cm
+point s2 = s0 left sleeve_length + 2.5cm
+point s3 = s0 left chest / 8 + 1.5cm
+point s4 = s3 left dist(s2, s3) / 2 - 2.5cm
+point s5 = s0 left 4cm
+point s6 = s2 up dist(s0, s1)
+point s4u = s4 up 1cm
+point s5u = s5 up 1cm
+point s7 = intersect s4 s4u s1 s6
+point s8 = intersect s5 s5u s1 s6
+point s9 = midpoint s1 s0
+point s10 = midpoint s9 s0
+point s11 = s4 up 1.5cm
+point s12 = s11 up chest / 6 + 4cm
+point s13 = s2 up chest / 6
+point s14 = extend s12 s13 3cm
+point s15 = s3 up chest / 12
+point s16 = s8 down 4cm
+point s17 = s3 down 3cm
+point s18 = s11 down 3cm
+point s19 = s2 down 3cm
+point s20 = s17 right 1cm
+point s21 = s3 up 2cm
+point s22 = s11 up 2cm
+point s23 = s2 up 2cm
+point s315 = midpoint s3 s15
+point s315b = s315 left 1cm
+
+piece top_sleeve "Top sleeve - corpulent coat (prototype)" quantity 2 mirror pair
+  curve s20 s9 s8 end left
+  curve s8 s12 s14
+  line s14 s2
+  line s2 s19
+  line s19 s18
+  line s18 s20
+  allowance s20 s14 seam_allowance included
+  allowance s14 s19 sleeve_hem added
+  allowance s19 s20 seam_allowance included
+  notch crown s9
+  grain s2 s0 fixed
+end
+
+piece under_sleeve "Under sleeve - corpulent coat (prototype)" quantity 2 mirror pair
+  curve s21 s315b s15
+  curve s15 s16 start up
+  curve s16 s12 s14
+  line s14 s23
+  line s23 s22
+  line s22 s21
+  allowance s21 s14 seam_allowance included
+  allowance s14 s23 sleeve_hem added
+  allowance s23 s21 seam_allowance included
+  grain s2 s0 fixed
+end
+
+measure back_shoulder back p11 p16
+measure front_shoulder front p28 p31
+measure back_armhole back p16 p18
+measure front_armhole front p31 p19
+measure back_side_seam back p18 p24
+measure front_side_seam front p19 p48
+measure top_sleeve_head top_sleeve s20 s8
+measure under_sleeve_head under_sleeve s21 s16

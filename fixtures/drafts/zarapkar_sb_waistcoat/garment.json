@@ -1,0 +1,115 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_sb_waistcoat",
+  "draft_version": 1,
+  "draft_file": "sb_waistcoat.draft",
+  "garment_family": "coat",
+  "display_name": "Single-breasted waistcoat (vest)",
+  "description": "Men's single-breasted waistcoat without collar: V opening, pointed front bottom, centre-back seam, two welt pockets each side; worn under a coat.",
+  "source": "Zarapkar System of Cutting, S. B. Waistcoat pp. 172-174",
+  "style_keywords": [
+    "waistcoat",
+    "s.b. waistcoat",
+    "single breasted waistcoat",
+    "vest",
+    "men's vest",
+    "suit vest",
+    "gilet",
+    "three piece suit vest",
+    "formal waistcoat"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the natural waist."
+    },
+    {
+      "code": "vest_opening",
+      "label": "Vest opening",
+      "help": "From the centre of the back neck over the shoulder to where the fronts overlap."
+    },
+    {
+      "code": "full_length",
+      "label": "Vest length",
+      "help": "From the centre of the back neck over the shoulder to the required full length of the waistcoat."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the centre of the back neck down to the natural waist."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "back_drop",
+      "label": "Back drop",
+      "help": "Back length below the waist at the centre (4.5 to 6.5 cm)."
+    },
+    {
+      "code": "side_drop",
+      "label": "Side drop",
+      "help": "Side length below the waist (5 to 6 cm, plus 1.25 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p0",
+      "label": "Back neck",
+      "out": "up"
+    },
+    {
+      "point": "p8",
+      "label": "Back shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p11",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p12",
+      "label": "Underarm",
+      "out": "down"
+    },
+    {
+      "point": "p20",
+      "label": "Front shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p21",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p27",
+      "label": "Front opening",
+      "out": "left"
+    },
+    {
+      "point": "p28",
+      "label": "Front point",
+      "out": "down"
+    },
+    {
+      "point": "p34",
+      "label": "Front side hem",
+      "out": "down"
+    }
+  ],
+  "built_in": [
+    "sleeve",
+    "collar"
+  ]
+}

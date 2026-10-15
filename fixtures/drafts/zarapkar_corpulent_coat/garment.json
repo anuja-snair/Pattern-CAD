@@ -1,0 +1,130 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_corpulent_coat",
+  "draft_version": 1,
+  "draft_file": "corpulent_coat.draft",
+  "garment_family": "coat",
+  "display_name": "Corpulent coat (large abdomen)",
+  "description": "Men's single-breasted coat for a figure whose waist is near or above the chest: the front is widened by a quarter of the disproportion and its dart is moved under the arm through the pocket cut; two-piece sleeves.",
+  "source": "Zarapkar System of Cutting, Corpulent Coat pp. 183-185; S. B. Coat sleeve p. 178",
+  "style_keywords": [
+    "corpulent coat",
+    "coat for big belly",
+    "coat for large abdomen",
+    "plus size coat",
+    "stout coat",
+    "big man coat",
+    "pot belly coat",
+    "plus size blazer"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the natural waist."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the back neck down to where the coat should end."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the back neck down to the natural waist."
+    },
+    {
+      "code": "half_back",
+      "label": "Half back",
+      "help": "From the centre of the back across to the back arm crease, half the back width."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder point and down the arm to where the sleeve should end."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "scye_rise",
+      "label": "Back scye rise",
+      "help": "Back scye point above the chest line (4.5 to 5 cm)."
+    },
+    {
+      "code": "lapel_break",
+      "label": "Lapel break",
+      "help": "How far the lapel break is below the chest line (8 cm or to taste)."
+    },
+    {
+      "code": "pocket_drop",
+      "label": "Pocket position",
+      "help": "Pocket line below the waist (7.5 to 9 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p0",
+      "label": "Back neck",
+      "out": "up"
+    },
+    {
+      "point": "p16",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p18",
+      "label": "Back underarm",
+      "out": "right"
+    },
+    {
+      "point": "p24",
+      "label": "Back side hem",
+      "out": "down"
+    },
+    {
+      "point": "p28",
+      "label": "Front neck point",
+      "out": "up"
+    },
+    {
+      "point": "p31",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p45",
+      "label": "Lapel break",
+      "out": "right"
+    },
+    {
+      "point": "p36",
+      "label": "Lapel top",
+      "out": "right"
+    },
+    {
+      "point": "p48",
+      "label": "Front side hem",
+      "out": "down"
+    },
+    {
+      "point": "p51",
+      "label": "Pocket dart point",
+      "out": "down"
+    },
+    {
+      "point": "s9",
+      "label": "Sleeve crown",
+      "out": "up"
+    }
+  ]
+}

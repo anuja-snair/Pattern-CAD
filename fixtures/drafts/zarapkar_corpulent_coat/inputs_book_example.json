@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"chest": 1140, "waist": 1220, "full_length": 760, "waist_length": 460, "half_back": 225, "sleeve_with_shoulder": 820},
+  "params_mm": {"scye_rise": 48, "lapel_break": 80, "pocket_drop": 80}
+}

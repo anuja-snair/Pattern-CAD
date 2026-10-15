@@ -32,7 +32,17 @@ def all_mixes() -> list[Composition]:
     # is not a real body (the kernel rightly refuses it); with real values it drafts.
     # Overgarments (cape, apron) are worn over an outfit, not as its lower half.
     bottoms = [g for g in cat if g.garment_family not in TOPS + ("knicker", "cape", "apron")]
-    return mixes + [Composition(t.draft_id, (), (b.draft_id,)) for t in tops for b in bottoms]
+    # A corpulent draft (waist above the seat) is paired only with corpulent drafts: the
+    # other garment's example waist and seat are not one body with it.
+    def corpulent(g: object) -> bool:
+        return "corpulent" in g.draft_id  # type: ignore[attr-defined]
+
+    return mixes + [
+        Composition(t.draft_id, (), (b.draft_id,))
+        for t in tops
+        for b in bottoms
+        if corpulent(t) == corpulent(b)
+    ]
 
 
 def test_every_offered_mix_drafts(kernel_cli: str, tmp_path: pathlib.Path) -> None:

@@ -466,6 +466,54 @@ const ART: Record<string, ReactElement> = {
       <path {...L} d="M40 44 H52 V56 L46 60 L40 56 Z" />
     </>
   ),
+  zarapkar_nehru_jacket: (
+    <>
+      <path {...S} d="M46 14 Q60 22 74 14 L84 18 Q80 36 88 50 L90 118 H30 L32 50 Q40 36 36 18 Z" />
+      <path {...L} d="M46 14 V10 Q60 16 74 10 V14 M61 20 V118 M63 34 h1 M63 52 h1 M63 70 h1 M63 88 h1" />
+      <path {...L} d="M40 50 H50 M70 82 H82 M38 82 H50" />
+    </>
+  ),
+  zarapkar_sb_waistcoat: (
+    <>
+      <path {...S} d="M46 14 L60 52 L74 14 L84 18 Q80 36 88 50 L90 108 L74 116 L60 110 L46 116 L30 108 L32 50 Q40 36 36 18 Z" />
+      <path {...L} d="M60 52 V110 M62 64 h1 M62 78 h1 M62 92 h1 M38 64 H50 M70 64 H82 M38 88 H52 M68 88 H82" />
+    </>
+  ),
+  zarapkar_sb_coat: (
+    <>
+      <path {...S} d="M46 12 L60 22 L74 12 L88 16 L108 104 L98 108 L88 56 L92 132 H28 L32 56 L22 108 L12 104 L32 16 Z" />
+      <path {...L} d="M46 12 L52 30 L58 62 L60 22 L62 62 L68 30 L74 12 M60 62 V132 M62 76 h1 M62 92 h1" />
+      <path {...L} d="M36 96 H52 M68 96 H84 M70 46 H80" />
+    </>
+  ),
+  zarapkar_jodhpur_coat: (
+    <>
+      <path {...S} d="M46 12 L60 18 L74 12 L88 16 L108 104 L98 108 L88 56 L92 132 H28 L32 56 L22 108 L12 104 L32 16 Z" />
+      <path {...L} d="M46 12 V7 Q60 13 74 7 V12 M62 18 V132 M64 28 h1 M64 44 h1 M64 60 h1 M64 76 h1 M64 92 h1 M64 108 h1" />
+      <path {...L} d="M36 96 H52 M70 46 H80" />
+    </>
+  ),
+  zarapkar_db_coat: (
+    <>
+      <path {...S} d="M46 12 L60 22 L74 12 L88 16 L108 104 L98 108 L88 56 L92 132 H28 L32 56 L22 108 L12 104 L32 16 Z" />
+      <path {...L} d="M46 12 L50 30 L44 28 L54 62 L60 22 L72 28 L70 70 V132" />
+      <path {...L} d="M58 70 h1 M58 90 h1 M78 70 h1 M78 90 h1 M36 100 H52 M74 100 H86" />
+    </>
+  ),
+  zarapkar_dressing_gown: (
+    <>
+      <path {...S} d="M46 8 L60 16 L74 8 L88 12 L108 92 L96 96 L86 50 L96 134 H24 L34 50 L24 96 L12 92 L32 12 Z" />
+      <path {...L} d="M46 8 Q50 40 68 64 M74 8 Q70 40 68 64 L72 134" />
+      <path {...L} d="M30 66 H90 M30 66 L24 84 M90 66 L96 84 M36 92 H52 V106 H36 Z" />
+    </>
+  ),
+  zarapkar_corpulent_coat: (
+    <>
+      <path {...S} d="M46 12 L60 22 L74 12 L90 16 L110 104 L100 108 L92 56 Q100 92 94 132 H26 Q20 92 28 56 L20 108 L10 104 L30 16 Z" />
+      <path {...L} d="M46 12 L52 30 L58 62 L60 22 L62 62 L68 30 L74 12 M60 62 V132" />
+      <path {...L} d="M34 100 H52 M68 100 H86" />
+    </>
+  ),
 };
 
 const FALLBACK = (

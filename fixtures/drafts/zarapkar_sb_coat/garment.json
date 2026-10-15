@@ -1,0 +1,144 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_sb_coat",
+  "draft_version": 1,
+  "draft_file": "sb_coat.draft",
+  "garment_family": "coat",
+  "display_name": "Single-breasted coat (suit jacket)",
+  "description": "Men's two-button single-breasted coat with step collar and lapels, centre-back seam, front and underarm darts, welt breast pocket, flapped lower pockets and a two-piece sleeve.",
+  "source": "Zarapkar System of Cutting, S. B. Coat pp. 175-178",
+  "style_keywords": [
+    "s.b. coat",
+    "sb coat",
+    "single breasted coat",
+    "suit jacket",
+    "blazer",
+    "suit coat",
+    "sport coat",
+    "formal coat",
+    "coat suit",
+    "two button coat",
+    "men's coat",
+    "jacket"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the natural waist."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the centre of the back neck down to where the coat should end."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the centre of the back neck down to the natural waist."
+    },
+    {
+      "code": "half_back",
+      "label": "Half back",
+      "help": "From the centre of the back to the back-arm (across the back, half)."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder point and down the arm to where the sleeve should end."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "gorge",
+      "label": "Gorge line",
+      "help": "How far the gorge line runs beyond the neck (book: 6 cm or to taste)."
+    },
+    {
+      "code": "collar_fall",
+      "label": "Collar fall",
+      "help": "Collar fall at the centre back (4 to 5 cm)."
+    },
+    {
+      "code": "collar_stand",
+      "label": "Collar stand",
+      "help": "Collar stand at the centre back (3 to 4 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p0",
+      "label": "Back neck",
+      "out": "up"
+    },
+    {
+      "point": "p11",
+      "label": "Back shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p15",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p17",
+      "label": "Back underarm",
+      "out": "right"
+    },
+    {
+      "point": "p29",
+      "label": "Front shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p33",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p42",
+      "label": "Lapel point",
+      "out": "left"
+    },
+    {
+      "point": "p43",
+      "label": "Break point",
+      "out": "left"
+    },
+    {
+      "point": "p26",
+      "label": "Front bottom",
+      "out": "down"
+    },
+    {
+      "point": "p37",
+      "label": "Front side hem",
+      "out": "down"
+    },
+    {
+      "point": "s9",
+      "label": "Sleeve crown",
+      "out": "right"
+    }
+  ]
+}

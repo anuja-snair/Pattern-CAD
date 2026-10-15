@@ -1,0 +1,120 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_dressing_gown",
+  "draft_version": 1,
+  "draft_file": "dressing_gown.draft",
+  "garment_family": "coat",
+  "display_name": "Dressing gown (robe)",
+  "description": "Men's tailored robe reaching 20 to 25 cm above the floor, with a lapel opening to about the waist, shawl collar, patch pockets, two-piece sleeves and a belt tied at the front.",
+  "source": "Zarapkar System of Cutting, Dressing Gown pp. 188-190; S. B. Coat sleeve p. 178",
+  "style_keywords": [
+    "dressing gown",
+    "robe",
+    "bathrobe",
+    "bath robe",
+    "house robe",
+    "night gown for men",
+    "lounge robe",
+    "smoking jacket"
+  ],
+  "measurements": [
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the back neck down to 20 to 25 cm above the floor."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the back neck down to the natural waist."
+    },
+    {
+      "code": "half_back",
+      "label": "Half back",
+      "help": "From the centre of the back across to the back arm crease, half the back width."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder point and down the arm to where the sleeve should end."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "pocket_drop",
+      "label": "Pocket position",
+      "help": "Distance of the lower pocket centre below the waist (8.5 to 10 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "b0",
+      "label": "Back neck",
+      "out": "up"
+    },
+    {
+      "point": "b15",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "b17",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "b20",
+      "label": "Back side hem",
+      "out": "down"
+    },
+    {
+      "point": "f33",
+      "label": "Front neck point",
+      "out": "up"
+    },
+    {
+      "point": "f37",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "f39",
+      "label": "Front underarm",
+      "out": "left"
+    },
+    {
+      "point": "f50",
+      "label": "Lapel break",
+      "out": "right"
+    },
+    {
+      "point": "f49",
+      "label": "Lapel top",
+      "out": "right"
+    },
+    {
+      "point": "f45",
+      "label": "Front side hem",
+      "out": "down"
+    },
+    {
+      "point": "s9",
+      "label": "Sleeve crown",
+      "out": "up"
+    }
+  ]
+}

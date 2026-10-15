@@ -1,0 +1,132 @@
+{
+  "schema_version": "garment-draft-manifest/0.1",
+  "status": "internal_prototype",
+  "rights_status": "pending",
+  "example_inputs": "inputs_book_example.json",
+  "draft_id": "zarapkar_jodhpur_coat",
+  "draft_version": 1,
+  "draft_file": "jodhpur_coat.draft",
+  "garment_family": "coat",
+  "display_name": "Jodhpur coat (bandhgala)",
+  "description": "Men's short coat with a stand collar, buttoned up the front with five or six buttons, centre-back seam, patch or cut pockets and a two-piece sleeve; worn with pants or chudidar.",
+  "source": "Zarapkar System of Cutting, Jodhpur Coat pp. 180-182; sleeve of the S.B. Coat p. 178",
+  "style_keywords": [
+    "jodhpur coat",
+    "jodhpuri",
+    "jodhpuri coat",
+    "jodhpuri suit",
+    "bandhgala",
+    "bandh gala",
+    "band gala",
+    "prince coat",
+    "closed neck coat",
+    "stand collar coat"
+  ],
+  "measurements": [
+    {
+      "code": "neck",
+      "label": "Neck",
+      "help": "Round the neck; for the coat keep 2.5 cm more than the shirt's neck."
+    },
+    {
+      "code": "chest",
+      "label": "Chest",
+      "help": "Round the fullest part of the chest (bust), under the arms."
+    },
+    {
+      "code": "waist",
+      "label": "Waist",
+      "help": "Round the natural waist."
+    },
+    {
+      "code": "seat",
+      "label": "Seat",
+      "help": "Round the fullest part of the seat."
+    },
+    {
+      "code": "full_length",
+      "label": "Full length",
+      "help": "From the centre of the back neck down to where the coat should end."
+    },
+    {
+      "code": "waist_length",
+      "label": "Waist length",
+      "help": "From the centre of the back neck down to the natural waist."
+    },
+    {
+      "code": "half_back",
+      "label": "Half back",
+      "help": "From the centre of the back to the back-arm (across the back, half)."
+    },
+    {
+      "code": "shoulder",
+      "label": "Shoulder",
+      "help": "Half the shoulder width: from the centre of the back neck to the shoulder point."
+    },
+    {
+      "code": "sleeve_with_shoulder",
+      "label": "Sleeve with shoulder",
+      "help": "From the centre of the back neck over the shoulder point and down the arm to where the sleeve should end."
+    }
+  ],
+  "parameters": [
+    {
+      "code": "overlap",
+      "label": "Front overlap",
+      "help": "How far the right front extends beyond the left for buttoning (book: 4 cm)."
+    }
+  ],
+  "length_measurement": "full_length",
+  "points": [
+    {
+      "point": "p0",
+      "label": "Back neck",
+      "out": "up"
+    },
+    {
+      "point": "p12",
+      "label": "Back shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p17",
+      "label": "Back shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p19",
+      "label": "Back underarm",
+      "out": "left"
+    },
+    {
+      "point": "p30",
+      "label": "Front shoulder at neck",
+      "out": "up"
+    },
+    {
+      "point": "p34",
+      "label": "Front shoulder point",
+      "out": "up"
+    },
+    {
+      "point": "p45",
+      "label": "Front neck",
+      "out": "right"
+    },
+    {
+      "point": "p50",
+      "label": "Front bottom",
+      "out": "down"
+    },
+    {
+      "point": "p40",
+      "label": "Front side hem",
+      "out": "down"
+    },
+    {
+      "point": "s9",
+      "label": "Sleeve crown",
+      "out": "right"
+    }
+  ]
+}

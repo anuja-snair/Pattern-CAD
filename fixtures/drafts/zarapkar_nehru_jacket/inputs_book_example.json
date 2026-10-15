@@ -1,0 +1,5 @@
+{
+  "schema_version": "pattern-draft-inputs/0.1",
+  "measurements_mm": {"chest": 640, "full_length": 420, "waist_length": 280},
+  "params_mm": {"shoulder_slope": 25, "overlap": 25}
+}
