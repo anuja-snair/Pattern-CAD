@@ -11,6 +11,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "5.3.0",
+    "@fontsource/jost": "5.3.0",
     "@pattern-cad/command-registry": "workspace:*",
     "@tauri-apps/api": "2.11.1",
     "react": "19.2.8",

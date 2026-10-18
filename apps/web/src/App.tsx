@@ -27,7 +27,9 @@ export interface AppProps {
 }
 
 function useOnline(): boolean {
-  const [online, setOnline] = useState(() => (typeof navigator === "undefined" ? true : navigator.onLine));
+  const [online, setOnline] = useState(() =>
+    typeof navigator === "undefined" ? true : navigator.onLine,
+  );
   useEffect(() => {
     const on = () => setOnline(true);
     const off = () => setOnline(false);
@@ -42,7 +44,9 @@ function useOnline(): boolean {
 }
 
 export function App({ services, initialPath, isMac = false }: AppProps) {
-  const [route, setRoute] = useState<Route>(() => parseRoute(initialPath ?? window.location.pathname));
+  const [route, setRoute] = useState<Route>(() =>
+    parseRoute(initialPath ?? window.location.pathname),
+  );
   // Explicit tenant context: there is no default tenant (MOI §4.7).
   const [tenant, setTenant] = useState<TenantSummary | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -59,7 +63,8 @@ export function App({ services, initialPath, isMac = false }: AppProps) {
   const navigate = useCallback((next: Route) => {
     setRoute(next);
     const path = routePath(next);
-    if (window.location.pathname !== path) window.history.pushState(null, "", path);
+    if (window.location.pathname !== path)
+      window.history.pushState(null, "", path);
   }, []);
 
   useEffect(() => {
@@ -68,7 +73,10 @@ export function App({ services, initialPath, isMac = false }: AppProps) {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const dispatcher = useMemo(() => new CommandDispatcher((i) => services.sendCommand(i)), [services]);
+  const dispatcher = useMemo(
+    () => new CommandDispatcher((i) => services.sendCommand(i)),
+    [services],
+  );
 
   // Undo depth, selection and dirty state come from the Rust editor session
   // (desktop). Without a kernel they stay false, so those commands are visibly
@@ -93,7 +101,9 @@ export function App({ services, initialPath, isMac = false }: AppProps) {
       setLastMessage(r.ok ? `Dispatched ${id}.` : r.reason);
       // View commands change only the camera: the canvas applies them locally.
       if (r.ok && id.startsWith("view.")) {
-        window.dispatchEvent(new CustomEvent(VIEW_EVENT, { detail: r.invocation }));
+        window.dispatchEvent(
+          new CustomEvent(VIEW_EVENT, { detail: r.invocation }),
+        );
       }
     },
     [dispatcher, ctx],
@@ -107,7 +117,11 @@ export function App({ services, initialPath, isMac = false }: AppProps) {
         return;
       }
       const target = e.target as HTMLElement | null;
-      if (target !== null && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+      if (
+        target !== null &&
+        ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)
+      )
+        return;
       let shortcut: string;
       try {
         shortcut = shortcutFromEvent(e, isMac);
@@ -124,13 +138,18 @@ export function App({ services, initialPath, isMac = false }: AppProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [isMac, run]);
 
-  const needsTenant = route.name === "projects" || route.name === "project" || route.name === "admin";
+  const needsTenant =
+    route.name === "projects" ||
+    route.name === "project" ||
+    route.name === "admin";
   let page;
-  if (route.name === "login") page = <LoginPage onContinue={() => navigate({ name: "tenant" })} />;
+  if (route.name === "login")
+    page = <LoginPage onContinue={() => navigate({ name: "tenant" })} />;
   else if (route.name === "tenant" || (needsTenant && tenant === null))
     page = (
       <TenantPage
         services={services}
+        autoSelect={services.simple === true}
         onSelect={(t) => {
           setTenant(t);
           navigate(route.name === "tenant" ? { name: "projects" } : route);
@@ -138,7 +157,9 @@ export function App({ services, initialPath, isMac = false }: AppProps) {
       />
     );
   else if (route.name === "projects" && tenant !== null)
-    page = <ProjectsPage services={services} tenant={tenant} navigate={navigate} />;
+    page = (
+      <ProjectsPage services={services} tenant={tenant} navigate={navigate} />
+    );
   else if (route.name === "project" && tenant !== null)
     page = (
       <ProjectPage
@@ -151,15 +172,47 @@ export function App({ services, initialPath, isMac = false }: AppProps) {
         run={run}
       />
     );
-  else if (route.name === "admin") page = <EmptyState title="Administration" detail="Tenant administration arrives with P1-032." />;
-  else page = <EmptyState title="Page not found" detail="This address does not match a known screen." />;
+  else if (route.name === "admin")
+    page = (
+      <EmptyState
+        title="Administration"
+        detail="Tenant administration arrives with P1-032."
+      />
+    );
+  else
+    page = (
+      <EmptyState
+        title="Page not found"
+        detail="This address does not match a known screen."
+      />
+    );
 
   return (
     <div className="app">
       <header className="topbar">
-        <span className="brand">Pattern CAD</span>
-        <span className="tenant">{tenant === null ? "No organisation selected" : tenant.displayName}</span>
-        <button type="button" className="ghost" onClick={() => setPaletteOpen(true)}>
+        <button
+          type="button"
+          className="brand"
+          aria-label="Pattern CAD — new pattern"
+          onClick={() =>
+            navigate({ name: tenant === null ? "tenant" : "projects" })
+          }
+        >
+          <BrandMark />
+          <span className="brand-name">Pattern CAD</span>
+        </button>
+        <span className="tenant">
+          {services.simple
+            ? ""
+            : tenant === null
+              ? "No organisation selected"
+              : tenant.displayName}
+        </span>
+        <button
+          type="button"
+          className="ghost commands"
+          onClick={() => setPaletteOpen(true)}
+        >
           Commands <kbd>{isMac ? "⌘K" : "Ctrl+K"}</kbd>
         </button>
       </header>
@@ -176,5 +229,42 @@ export function App({ services, initialPath, isMac = false }: AppProps) {
         />
       )}
     </div>
+  );
+}
+
+/** A tailor's needle crossing a stitched seam line: the Pattern CAD mark. */
+function BrandMark() {
+  return (
+    <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <circle
+        cx="16"
+        cy="16"
+        r="13"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeDasharray="2.4 2.2"
+      />
+      <path
+        d="M7 25 L24 8"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <ellipse
+        cx="22.6"
+        cy="9.4"
+        rx="1.4"
+        ry="0.6"
+        transform="rotate(-45 22.6 9.4)"
+        fill="var(--bg)"
+      />
+      <path
+        d="M24 8 C 28 12, 20 18, 26 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="0.9"
+      />
+    </svg>
   );
 }

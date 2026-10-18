@@ -264,11 +264,10 @@ export function DescribeScreen({
   return (
     <section className="screen describe" aria-label="Describe the garment">
       <h2>Describe the garment</h2>
-      <p className="muted">
-        Say what you want made and give the measurements you have. The assistant
-        picks a garment draft and reads the values you state; you check every
-        value; the pattern kernel drafts the pattern. Images help with style
-        only — measurements are never taken from a photo.
+      <p className="muted lede">
+        The assistant chooses the garment and reads the values you state. You
+        check every value, then the pattern is drafted. A reference image helps
+        with style only — measurements never come from a photo.
       </p>
       <label className="block">
         Description
@@ -327,13 +326,21 @@ export function DescribeScreen({
             </p>
           )}
           {intake.questions.length > 0 && (
-            <ul aria-label="Questions">
-              {intake.questions.map((q) => (
-                <li key={q} className="question">
-                  {q}
-                </li>
-              ))}
-            </ul>
+            <details className="questions" open={intake.questions.length <= 3}>
+              <summary>
+                {intake.questions.length === 1
+                  ? "1 question"
+                  : `${intake.questions.length} questions`}{" "}
+                — answer them in the values below
+              </summary>
+              <ul aria-label="Questions">
+                {intake.questions.map((q) => (
+                  <li key={q} className="question">
+                    {q}
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
         </div>
       )}
@@ -476,6 +483,7 @@ export function DescribeScreen({
           <div className="actions">
             <button
               type="button"
+              className="primary"
               disabled={!checked || problems.length > 0 || busy !== ""}
               title={
                 problems.length > 0
