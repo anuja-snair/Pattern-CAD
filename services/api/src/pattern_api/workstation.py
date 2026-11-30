@@ -13,7 +13,11 @@ the Describe → draft flow:
   output.
 
 It listens on 127.0.0.1 only and has no accounts: anyone who can use this
-computer can use it. It is not multi-user, has no audit trail and no
+computer can use it. Sharing through a Cloudflare quick tunnel
+(``deploy/workstation/share-online.ps1``) is allowed only while a tunnel
+password file exists in the data folder: requests addressed to a
+``*.trycloudflare.com`` host must then give that password (HTTP Basic), and
+repeated wrong passwords are slowed down. It is not multi-user, has no audit trail and no
 revisions — those need the control plane (Atelier install). Not for customer
 data.
 
@@ -24,11 +28,14 @@ data.
 from __future__ import annotations
 
 import argparse
+import base64
+import hmac
 import json
 import os
 import pathlib
 import re
 import threading
+import time
 import uuid
 import webbrowser
 from datetime import UTC, datetime
@@ -61,6 +68,53 @@ SYNTHETIC = "SYNTHETIC_NOT_FOR_PRODUCTION"
 MAX_PROJECTS = 500
 MAX_BODY_BYTES = 8 * 1024 * 1024
 LOCAL_HOSTS = ("127.0.0.1", "localhost", "::1")
+TUNNEL_HOST = re.compile(r"^[a-z0-9-]{1,63}\.trycloudflare\.com$")
+TUNNEL_PASSWORD_FILE = "tunnel-password.txt"  # noqa: S105 - a file name, not a password
+MAX_FAILURES = 10
+FAILURE_WINDOW_S = 600.0
+
+
+class TunnelGate:
+    """HTTP Basic password for visitors coming through a Cloudflare quick tunnel."""
+
+    def __init__(self, data_dir: pathlib.Path) -> None:
+        self.file = data_dir / TUNNEL_PASSWORD_FILE
+        self.failures: dict[str, list[float]] = {}
+
+    def password(self) -> str | None:
+        try:
+            pw = self.file.read_text(encoding="utf-8-sig").strip()
+        except OSError:
+            return None
+        return pw if len(pw) >= 8 else None
+
+    def check(self, request: Request) -> Response | None:
+        """None when the visitor may pass, else the response to send."""
+        pw = self.password()
+        if pw is None:
+            return Response(status_code=421)  # not sharing: only this computer
+        who = request.headers.get("cf-connecting-ip") or "unknown"
+        now = time.monotonic()
+        recent = [t for t in self.failures.get(who, []) if now - t < FAILURE_WINDOW_S]
+        self.failures[who] = recent
+        if len(recent) >= MAX_FAILURES:
+            return Response("Too many wrong passwords - wait 10 minutes.", status_code=429)
+        given = ""
+        auth = request.headers.get("authorization", "")
+        if auth.lower().startswith("basic "):
+            try:
+                given = base64.b64decode(auth[6:], validate=True).decode("utf-8").split(":", 1)[-1]
+            except (ValueError, UnicodeDecodeError):
+                given = ""
+        if hmac.compare_digest(given.encode(), pw.encode()):
+            return None
+        if auth:
+            recent.append(now)
+        return Response(
+            "Pattern CAD: enter the password you were given (any user name).",
+            status_code=401,
+            headers={"WWW-Authenticate": 'Basic realm="Pattern CAD", charset="UTF-8"'},
+        )
 
 
 class WorkstationConfig(BaseModel):
@@ -160,13 +214,19 @@ def create_app(cfg: WorkstationConfig) -> FastAPI:
     app.state.store = store
     catalogue: list[GarmentDraft] = build_catalogue(cfg.drafts_dir, cfg.kernel_cli, cfg.kernel_timeout_s)
     gateway = mock_gateway()
+    gate = TunnelGate(pathlib.Path(cfg.data_dir))
 
     @app.middleware("http")
     async def local_only(request: Request, call_next: Any) -> Response:
-        # Refuse requests addressed to another host name (DNS rebinding) and big bodies.
-        host = (request.headers.get("host") or "").rsplit(":", 1)[0].strip("[]")
+        # Refuse requests addressed to another host name (DNS rebinding) and big bodies;
+        # a Cloudflare quick-tunnel host passes only with the tunnel password.
+        host = (request.headers.get("host") or "").rsplit(":", 1)[0].strip("[]").lower()
         if host not in LOCAL_HOSTS:
-            return Response(status_code=421)
+            if not TUNNEL_HOST.match(host):
+                return Response(status_code=421)
+            refused = gate.check(request)
+            if refused is not None:
+                return refused
         length = request.headers.get("content-length")
         if length is not None and (not length.isdigit() or int(length) > MAX_BODY_BYTES):
             return Response(status_code=413)

@@ -217,3 +217,29 @@ def test_new_designs_are_built_and_drafted(ws: tuple[TestClient, dict[str, str],
     # Unknown feature values are refused.
     bad = {**body, "draft_id": key.replace("skirt=gathered", "skirt=bubble")}
     assert c.post(f"/v1/projects/{pid}/patterns/draft", json=bad, headers=h).status_code == 404
+
+
+def test_cloudflare_tunnel_needs_the_password(ws: tuple[TestClient, dict[str, str], pathlib.Path]) -> None:
+    """Visitors through a quick tunnel pass only while sharing, with the password."""
+    import base64
+
+    c, h, data = ws
+    tun = {"host": "calm-river-1234.trycloudflare.com", "cf-connecting-ip": "203.0.113.9"}
+    assert c.get("/health", headers=tun).status_code == 421  # not sharing
+    (data / "tunnel-password.txt").write_text("silk-and-zari\n")
+
+    def basic(pw: str) -> dict[str, str]:
+        return {**tun, "authorization": "Basic " + base64.b64encode(f"x:{pw}".encode()).decode()}
+
+    r = c.get("/health", headers=tun)
+    assert r.status_code == 401 and "Basic" in r.headers["www-authenticate"]
+    assert c.get("/health", headers=basic("wrong")).status_code == 401
+    assert c.get("/health", headers=basic("silk-and-zari")).status_code == 200
+    assert c.get("/v1/garment-drafts", headers={**h, **basic("silk-and-zari")}).status_code == 200
+    # Other host names stay refused, password or not.
+    assert c.get("/health", headers={**basic("silk-and-zari"), "host": "evil.example.com"}).status_code == 421
+    for _ in range(10):
+        c.get("/health", headers=basic("guess"))
+    assert c.get("/health", headers=basic("silk-and-zari")).status_code == 429
+    (data / "tunnel-password.txt").unlink()
+    assert c.get("/health", headers={**tun, "cf-connecting-ip": "198.51.100.1"}).status_code == 421
